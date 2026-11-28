@@ -1472,7 +1472,7 @@ async function syncPoints() {
       }
     });
     if (changed) { renderSeats(); renderTop() }
-    if (mineChanged) { room?.track(presence()); renderProf() }
+    if (mineChanged) { trackRoom(); renderProf() }
   } finally { ptsBusy = false }
 }
 function repaintMine() { renderProf(); renderSeats(); renderTop(); repaintAvatars(uid) }
@@ -1509,7 +1509,7 @@ async function syncTitle() {
     if (!data || (data.points === me.points && data.title_expires_at === me.title_expires_at && data.title_renew === me.title_renew)) return;
     const changed = data.points !== me.points;
     me = { ...me, ...data }; prof[uid] = { ...prof[uid], ...data };
-    if (changed) { repaintMine(); room?.track(presence()) } else renderProf();
+    if (changed) { repaintMine(); trackRoom() } else renderProf();
   } finally { syncTitle.busy = false }
 }
 function titleEnded() {
@@ -2076,6 +2076,22 @@ let HAS_SB = false; /* kolom banner kursi (banner_kursi.sql) */
 try { HAS_SB = !(await sb.from('profiles').select('seat_banner').limit(1)).error } catch {}
 const SC = () => HAS_SB ? ',seat_banner' : '';
 const presence = () => ({ name: me.name, avatar: me.avatar, points: me.points || 0, border: me.avatar_border || '', host: !!me.is_host, t: Date.now() });
+/* Supabase hanya mengizinkan 5x kirim presence per 30 detik; lebih dari itu saluran DITUTUP server.
+   Karena itu: hanya kirim bila isinya benar-benar berubah, dan antre bila jatah hampir habis. */
+let presLog = [], presTimer = {};
+function presPush(key, getCh, make) {
+  clearTimeout(presTimer[key]);
+  const ch = getCh(); if (!ch || !ch.__sub) return;
+  const data = make(), sg = JSON.stringify({ ...data, t: 0 });
+  if (ch.__sig === sg) return;
+  const now = Date.now(), cap = key === 'gp' ? 3 : 4; /* room didahulukan */
+  presLog = presLog.filter(t => now - t < 31000);
+  const later = ms => { presTimer[key] = setTimeout(() => presPush(key, getCh, make), ms) };
+  if (presLog.length >= cap) return later(presLog[presLog.length - cap] + 31000 - now + 50);
+  presLog.push(now); ch.__sig = sg;
+  return Promise.resolve(ch.track(data)).then(r => { if (r && r !== 'ok') { ch.__sig = null; later(8000) } }, () => { ch.__sig = null; later(8000) });
+}
+const trackRoom = () => presPush('room', () => room, presence);
 const { data: old } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
 if (old) { $('#nm').value = old.name; avatar = old.avatar || ''; me = old }
 function drawAv() {
@@ -2096,8 +2112,8 @@ H.exit = async () => {
   await stopMessageSync();
   try { await sb.from('seats').delete().eq('user_id', uid) } catch {} /* kursi dikosongkan DULU supaya langsung hilang di semua anggota */
   stopMic(); closeAll();
-  try { await room?.untrack() } catch {}
-  try { await gp?.untrack() } catch {}
+  if (room) room.__bye = true; if (gp) gp.__bye = true;
+  try { gp && await sb.removeChannel(gp) } catch {}
   try { room && await sb.removeChannel(room); dbChannel && await sb.removeChannel(dbChannel); relChannel && await sb.removeChannel(relChannel) } catch {}
   location.reload();
 };
@@ -2110,7 +2126,7 @@ H.doHost = async () => {
   const { data } = await sb.rpc('claim_host', { pw: $('#pw').value });
   if (!data) return toast('Sandi salah');
   me.is_host = true; toast('Mode Host aktif 👑'); H.close(); prof[uid] = { ...prof[uid], is_host: true };
-  if (inRoom) { room?.track(presence()); renderSeats(); H.panel(); renderProf() }
+  if (inRoom) { trackRoom(); renderSeats(); H.panel(); renderProf() }
 };
 
 
@@ -2312,7 +2328,7 @@ H.tix = async (id, n = 100) => {
   toast(error ? error.message : `+${n.toLocaleString('id-ID')} koin emas terkirim 🪙`);
 };
 H.thm = async id => { const { error } = await sb.rpc('give_theme', { target: id }); toast(error ? error.message : 'Tema chat dibuka untuk dia 🎨'); if (!error) H.panel() };
-H.unhost = async () => { const { error } = await sb.rpc('release_host'); if (error) return toast(error.message); me = { ...me, is_host: false }; prof[uid] = { ...prof[uid], is_host: false }; room?.track(presence()); renderSeats(); H.close(); renderProf(); renderPosts(); toast('Kamu keluar dari mode Host') };
+H.unhost = async () => { const { error } = await sb.rpc('release_host'); if (error) return toast(error.message); me = { ...me, is_host: false }; prof[uid] = { ...prof[uid], is_host: false }; trackRoom(); renderSeats(); H.close(); renderProf(); renderPosts(); toast('Kamu keluar dari mode Host') };
 H.reset = async () => { let q = sb.from('seats').delete().neq('seat_no', 0); if (RID) q = q.eq('room_id', RID); await q; await loadSeats(); toast('Semua kursi dikosongkan') };
 H.clear = async () => { let q = sb.from('messages').delete().neq('id', 0); if (RID) q = q.eq('room_id', RID); await q; $('#chat').innerHTML = ''; toast('Chat dibersihkan') };
 
@@ -2472,7 +2488,7 @@ async function startRoom() {
         if (p.new.gift_tickets > me.gift_tickets && Date.now() > chestQuiet) { const add = (p.new.gift_tickets - (me.gift_tickets || 0)).toLocaleString('id-ID'); showFx({ e: '🎉' }, `Kamu dapat +${add} Koin Emas 🪙 dari Host`); pushNotif({ type: 'host', icon: '🪙', title: 'Host 👑', text: `memberimu +${add} Koin Emas`, tab: 'me', act: { k: 'tab', t: 'me' } }) }
         if (p.new.theme_ok && !me.theme_ok) { showFx({ e: '🎨' }, 'Tema chat terbuka! Semua tema bebas dipakai'); pushNotif({ type: 'host', icon: '🎨', title: 'Host 👑', text: 'membuka semua tema chat untukmu', tab: 'me', act: { k: 'tab', t: 'me' } }) }
         if ((p.new.borders || []).length > (me.borders || []).length) pushNotif({ type: 'host', icon: '🖼️', title: 'Host 👑', text: 'membuka border baru untukmu', tab: 'me', act: { k: 'tab', t: 'me' } });
-        me = { ...me, ...p.new, ...(bdKeep ? { avatar_border: me.avatar_border } : {}) }; room?.track(presence()); renderProf();
+        me = { ...me, ...p.new, ...(bdKeep ? { avatar_border: me.avatar_border } : {}) }; trackRoom(); renderProf();
       }
       renderSeats(); renderTop();
     }).subscribe(async status => {
@@ -2496,6 +2512,55 @@ function openRooms(mode, id) {
 function closeRooms() { $('#roomsOv').classList.add('hidden'); $('#roomsFrame').src = 'about:blank' }
 const canEditRoom = () => !!(me?.is_host || (curRoom && curRoom.owner_id === uid));
 function renderRoomBtns() { $('#rsetb')?.classList.toggle('hidden', !(HAS_ROOMS && RID && canEditRoom())) }
+/* Saluran room (daftar online, suara, efek). Dipakai saat masuk dan saat menyambung ulang. */
+function openRoomChannel() {
+  const ch = room = sb.channel('room:' + (RID || 'main'), { config: { presence: { key: uid }, broadcast: { self: false } } })
+    .on('presence', { event: 'sync' }, () => { online = room.presenceState(); syncBordersFromPresence(); renderTop() })
+    .on('presence', { event: 'leave' }, ({ key, leftPresences, currentPresences }) => {
+      if (key === uid || currentPresences?.length) return; /* currentPresences > 0 = hanya ganti profil, bukan keluar */
+      addMsg({ type: 'leave', name: leftPresences?.[0]?.name || 'Seseorang' }, false);
+      purgeUser(key); /* tutup suara orang itu. Kursinya TIDAK dihapus dari sini: server yang menentukan dia benar sudah keluar */
+      setTimeout(sweep, 1500);
+    })
+    .on('broadcast', { event: 'sig' }, ({ payload }) => onSig(payload))
+    .on('broadcast', { event: 'mus' }, () => musicLoad())
+    .on('broadcast', { event: 'bd' }, ({ payload }) => { if (payload?.uid === uid) refreshMyBorders() })
+    .on('broadcast', { event: 'emo' }, ({ payload }) => payload?.uid && showEmo(String(payload.uid), Number(payload.i)))
+    .on('broadcast', { event: 'ent' }, ({ payload }) => payload?.uid && entranceFor(payload.uid, String(payload.name || 'Anggota'), Number(payload.level) || 0))
+    .subscribe(async s => {
+      if (ch !== room || ch.__bye) return;
+      if (s === 'CLOSED') { ch.__sub = false; setTimeout(reviveRoom, 3000); return }
+      if (s !== 'SUBSCRIBED') { ch.__sub = false; return }
+      ch.__sub = true; ch.__sig = null; /* sambungan baru: server perlu status kita lagi */
+      await trackRoom();
+      syncPeers(); /* pendengar langsung menyambung ke yang sudah duduk */
+      if (joined) return; /* sambung ulang jaringan: jangan umumkan 'bergabung' dan jangan buat timer lagi */
+      joined = true;
+      sb.rpc('cleanup_room').then(() => {});
+      setTimeout(sweep, 4000); clearInterval(enterRoom.sw); enterRoom.sw = setInterval(sweep, 10000);
+      await sb.from('messages').insert({ user_id: uid, name: me.name, avatar: me.avatar, type: 'join', ...ridp() });
+      /* Entrance SVIP 5-9: broadcast langsung ke semua anggota + pesan type 'chat' bertanda [ENT] (lolos RLS seperti pesan suara) */
+      const myLevel = Math.min(MAX_LV, lvl(me.points || 0));
+      const plan = entPlan((await loadMyEnt(uid)).row, myLevel, !!me.is_host);
+      if (plan && room) {
+        const sent = plan.custom ? 0 : myLevel; /* 0 = efek pilihan sendiri */
+        entranceFor(uid, me.name, myLevel);
+        room.send({ type: 'broadcast', event: 'ent', payload: { uid, name: me.name, level: sent } });
+        const { error: entErr } = await sb.from('messages').insert({ user_id: uid, name: me.name, avatar: me.avatar, type: 'chat', body: '[ENT]' + sent, ...ridp() });
+        if (entErr) console.warn('Entrance message:', entErr.message);
+      }
+    });
+}
+/* Kalau server menutup saluran, buka lagi tanpa keluar-masuk room */
+async function reviveRoom() {
+  if (!inRm || !room || reviveRoom.busy || room.state !== 'closed') return;
+  reviveRoom.busy = true;
+  try {
+    const old = room; old.__bye = true;
+    try { await sb.removeChannel(old) } catch {}
+    if (inRm && room === old) openRoomChannel();
+  } finally { reviveRoom.busy = false }
+}
 async function enterRoom(rid, pass) {
   if (enterRoom.busy) throw new Error('Sedang masuk room, tunggu sebentar…');
   if (inRm && (RID || null) === (rid || null)) { closeRooms(); H.tab('room'); return }
@@ -2517,45 +2582,13 @@ async function enterRoom(rid, pass) {
     await syncRecentMessages(); msgReady = true;
     startMessageSync();
     clearInterval(enterRoom.hb);
-    if (HAS_ROOMS) enterRoom.hb = setInterval(async () => { /* denyut: tetap tercatat sebagai anggota; keluar otomatis jika room dihapus */
+    if (HAS_ROOMS) enterRoom.hb = setInterval(enterRoom.beat = async () => { /* denyut: tetap tercatat sebagai anggota; keluar otomatis jika room dihapus */
       if (!inRm || !RID) return;
       const { error } = await sb.rpc('join_room', { p_id: RID });
       if (error && /tidak ditemukan|dihapus|penuh/i.test(error.message)) { toast(error.message); H.leaveRoom() }
     }, 30000);
   /* Presence = pengganti onDisconnect: saat tab ditutup, kursi otomatis kosong + muncul keterangan keluar */
-    room = sb.channel('room:' + (RID || 'main'), { config: { presence: { key: uid }, broadcast: { self: false } } })
-      .on('presence', { event: 'sync' }, () => { online = room.presenceState(); syncBordersFromPresence(); renderTop() })
-      .on('presence', { event: 'leave' }, ({ key, leftPresences, currentPresences }) => {
-        if (key === uid || currentPresences?.length) return; /* currentPresences > 0 = hanya ganti profil, bukan keluar */
-        addMsg({ type: 'leave', name: leftPresences?.[0]?.name || 'Seseorang' }, false);
-        purgeUser(key); /* kursi + suara + cache orang itu langsung dibersihkan di layar ini */
-        sb.from('seats').delete().eq('user_id', key).then(() => {}); /* dan di database */
-      })
-      .on('broadcast', { event: 'sig' }, ({ payload }) => onSig(payload))
-      .on('broadcast', { event: 'mus' }, () => musicLoad())
-      .on('broadcast', { event: 'bd' }, ({ payload }) => { if (payload?.uid === uid) refreshMyBorders() })
-      .on('broadcast', { event: 'emo' }, ({ payload }) => payload?.uid && showEmo(String(payload.uid), Number(payload.i)))
-      .on('broadcast', { event: 'ent' }, ({ payload }) => payload?.uid && entranceFor(payload.uid, String(payload.name || 'Anggota'), Number(payload.level) || 0))
-      .subscribe(async s => {
-        if (s !== 'SUBSCRIBED') return;
-        await room.track(presence());
-        syncPeers(); /* pendengar langsung menyambung ke yang sudah duduk */
-        if (joined) return; /* sambung ulang jaringan: jangan umumkan 'bergabung' dan jangan buat timer lagi */
-        joined = true;
-        sb.rpc('cleanup_room').then(() => {});
-        setTimeout(sweep, 4000); clearInterval(enterRoom.sw); enterRoom.sw = setInterval(sweep, 10000);
-        await sb.from('messages').insert({ user_id: uid, name: me.name, avatar: me.avatar, type: 'join', ...ridp() });
-        /* Entrance SVIP 5-9: broadcast langsung ke semua anggota + pesan type 'chat' bertanda [ENT] (lolos RLS seperti pesan suara) */
-        const myLevel = Math.min(MAX_LV, lvl(me.points || 0));
-        const plan = entPlan((await loadMyEnt(uid)).row, myLevel, !!me.is_host);
-        if (plan && room) {
-          const sent = plan.custom ? 0 : myLevel; /* 0 = efek pilihan sendiri */
-          entranceFor(uid, me.name, myLevel);
-          room.send({ type: 'broadcast', event: 'ent', payload: { uid, name: me.name, level: sent } });
-          const { error: entErr } = await sb.from('messages').insert({ user_id: uid, name: me.name, avatar: me.avatar, type: 'chat', body: '[ENT]' + sent, ...ridp() });
-          if (entErr) console.warn('Entrance message:', entErr.message);
-        }
-      });
+    openRoomChannel();
     closeRooms(); H.tab('room'); renderTop(); gpTrack(); musicStart();
     chest = { level: 1, progress: 0 }; renderChest(); loadChestSoon(150); /* peti tiap room berdiri sendiri: tampil Lv.1 dulu sampai data room ini dimuat */
   } finally { enterRoom.busy = false }
@@ -2707,9 +2740,9 @@ async function leaveRoomCore(noRpc) {
   try { await sb.from('seats').delete().eq('user_id', uid) } catch {}
   stopMic(); closeAll();
   Object.keys(online).forEach(k => { document.getElementById('a' + k)?.remove(); unwatch(k) });
-  try { await room?.untrack() } catch {}
+  if (room) room.__bye = true;
   try { room && await sb.removeChannel(room) } catch {}
-  room = null; online = {}; seats = {}; mySeat = null; joined = false; ghostPrev = new Set();
+  room = null; dbLive = new Set(); online = {}; seats = {}; mySeat = null; joined = false; ghostPrev = new Set();
   if (HAS_ROOMS && !noRpc) sb.rpc('leave_room').then(() => {});
   inRm = false; RID = null; curRoom = null; msgReady = false;
   $('#chat').innerHTML = ''; renderedMessageIds.clear(); renderRoomBtns(); gpTrack();
@@ -2837,32 +2870,34 @@ H.voiceEnded = id => {
   if (button) button.innerHTML = ms('play_arrow');
 };
 
-/* Hapus semua jejak satu user yang sudah keluar: kursi (lokal), koneksi suara, audio, cache sinyal */
+/* Tutup koneksi suara & cache satu user. Kursi hanya mengikuti database (loadSeats). */
 function purgeUser(id) {
   if (!id || id === uid) return;
-  let hadSeat = false;
-  for (const n of Object.keys(seats)) if (seats[n].user_id === id) { delete seats[n]; hadSeat = true }
   drop(id); /* tutup WebRTC + hapus elemen <audio> */
   document.getElementById('a' + id)?.remove(); unwatch(id); /* audio + pemantau suara orang itu */
-  delete early[id]; delete online[id];
-  if (hadSeat) renderSeats();
+  delete early[id]; delete online[id]; dbLive.delete(id);
   renderTop();
+  loadSeats();
 }
-/* Jaring pengaman: kursi 'hantu' (pemilik sudah tidak online tapi event keluar terlewat).
-   Harus terlihat hilang di 2 pengecekan berturut-turut agar koneksi yang berkedip sebentar tidak menendang orang. */
-let ghostPrev = new Set();
+/* Kursi 'hantu' dibersihkan SERVER (room_alive di perbaikan_kursi.sql): hanya anggota yang denyutnya sudah
+   mati > 90 detik. HP tidak boleh menghapus kursi orang lain hanya karena orang itu tak terlihat di layarnya. */
+let dbLive = new Set(), sweepBusy = false;
 async function sweep() {
-  if (!room) return;
-  const on = new Set(Object.keys(room.presenceState()));
-  if (!on.has(uid)) return; /* presence kita sendiri belum tersambung: jangan hapus kursi siapa pun */
-  const stale = [...new Set(Object.values(seats).map(s => s.user_id))].filter(i => i !== uid && !on.has(i));
-  const confirmed = stale.filter(i => ghostPrev.has(i));
-  ghostPrev = new Set(stale);
-  if (!confirmed.length) return;
-  confirmed.forEach(purgeUser);
-  await sb.from('seats').delete().in('user_id', confirmed);
+  if (!inRm || !room) return;
+  reviveRoom();
+  if (!RID || sweepBusy) return; sweepBusy = true;
+  try {
+    const rid = RID, { data, error } = await sb.rpc('room_alive', { p_room: rid });
+    if (error || !Array.isArray(data) || rid !== RID) return; /* SQL belum dijalankan: biarkan saja */
+    dbLive = new Set(data.filter(i => i !== uid));
+    const miss = [...dbLive].filter(i => !online[i] && !prof[i]?.name);
+    if (miss.length) ((await sb.from('profiles').select('id,name,avatar').in('id', miss.slice(0, 80))).data || []).forEach(x => prof[x.id] = { ...prof[x.id], ...x });
+    await ensureProf([...dbLive].filter(i => !online[i]));
+    if (rid !== RID) return;
+    if (Object.values(seats).some(x => x.user_id !== uid && !dbLive.has(x.user_id))) await loadSeats(); else { renderTop(); syncPeers() }
+  } finally { sweepBusy = false }
 }
-window.addEventListener('pagehide', () => { if (inRoom) { stopMessageSync(); room?.untrack(); freeMySeatNow() } });
+window.addEventListener('pagehide', () => { if (inRoom) { stopMessageSync(); freeMySeatNow() } });
 async function ensureProf(ids, force) {
   const miss = [...new Set(ids)].filter(i => i && (force || prof[i]?.points === undefined)); if (!miss.length) return;
   const { data } = await sb.from('profiles').select('id,points,gifts_sent,chat_theme,is_host' + BC()).in('id', miss);
@@ -2953,10 +2988,12 @@ function renderSeats() {
   }
 }
 function renderTop() {
-  $('#ttl').textContent = settings.title; const n = Object.keys(online).length;
+  const extra = [...dbLive].filter(i => !online[i] && prof[i]?.name); /* ada di room menurut server */
+  $('#ttl').textContent = settings.title; const n = Object.keys(online).length + extra.length;
   $('#sub').textContent = `${n}${curRoom?.max_members ? ' / ' + curRoom.max_members : ''} online${curRoom?.is_private ? ' · privat' : ''}`; $('#onl').textContent = `👥 ${n}`;
   const seated = new Set(Object.values(seats).map(s => s.user_id));
-  const L = Object.entries(online).filter(([k]) => !seated.has(k)).map(([k, v]) => ({ k, ...pmeta(v) }));
+  const L = Object.entries(online).filter(([k]) => !seated.has(k)).map(([k, v]) => ({ k, ...pmeta(v) }))
+    .concat(extra.filter(k => !seated.has(k)).map(k => ({ k, name: prof[k].name, avatar: prof[k].avatar })));
   $('#mini').innerHTML = L.slice(0, 3).map(u => `<img src="${esc(u.avatar)}">`).join('');
   $('#listen').innerHTML = L.slice(0, 7).map(u => `<div class="ring r${hash(u.k) % 5}${ringBd(prof[u.k]?.points ?? u.points, prof[u.k]?.avatar_border ?? u.border, prof[u.k]?.is_host ?? u.host)}" onclick="H.view('${u.k}')" style="cursor:pointer"><img src="${esc(u.avatar)}"></div>`).join('') + `<b>${L.length || ''}</b>`;
 }
@@ -3472,7 +3509,7 @@ async function setAvatar(url) {
   if (error) return toast(error.message);
   me = { ...me, avatar: url }; avatar = url;
   await sb.from('seats').update({ avatar: url }).eq('user_id', uid);
-  room?.track(presence());
+  trackRoom();
   H.close(); renderProf(); loadPosts(true); toast('Foto profil diperbarui ✅');
 }
 H.editNm = () => sheet(`<h3>Ubah Nama</h3><input id="newnm" class="inp" maxlength="16" value="${esc(me.name)}" style="margin:8px 0 14px"><button class="btn" onclick="H.saveNm()">Simpan</button>`);
@@ -3481,7 +3518,7 @@ H.saveNm = async () => {
   const { error } = await sb.from('profiles').update({ name }).eq('id', uid);
   if (error) return toast(error.message);
   me = { ...me, name }; await sb.from('seats').update({ name }).eq('user_id', uid);
-  room?.track(presence());
+  trackRoom();
   H.close(); renderProf(); loadPosts(true); toast('Nama diperbarui ✅');
 };
 
@@ -3527,7 +3564,7 @@ H.useBorder = async id => {
   const prev = me.avatar_border || null, nb = id || null;
   bdBusy++; bdLock = Date.now() + 10000;
   me = { ...me, avatar_border: nb }; prof[uid] = { ...prof[uid], avatar_border: nb };
-  room?.track(presence()); repaintMine();
+  trackRoom(); repaintMine();
   const isTitle = TITLE_BORDERS.some(b => b.id === id);
   const isLux = BORDERS.some(b => b.lux && b.id === id);
   const isCpl = !!coupleKind(id);
@@ -3557,7 +3594,7 @@ H.useBorder = async id => {
   if (error) {
     bdLock = 0;
     me = { ...me, avatar_border: prev }; prof[uid] = { ...prof[uid], avatar_border: prev };
-    room?.track(presence()); repaintMine(); return toast('Gagal memakai border: ' + error.message);
+    trackRoom(); repaintMine(); return toast('Gagal memakai border: ' + error.message);
   }
   bdLock = Date.now() + 4000; /* beri waktu event realtime lama lewat sebelum polling boleh membaca lagi */
   toast(id ? 'Border dipakai ✨' : 'Border dilepas');
@@ -3572,7 +3609,7 @@ async function refreshMyBorders() {
   const more = nb.length > ob.length;
   me = { ...me, borders: nb, avatar_border: data.avatar_border }; prof[uid] = { ...prof[uid], avatar_border: data.avatar_border };
   if (more) pushNotif({ type: 'host', icon: '🖼️', title: 'Host 👑', text: 'membuka border baru untukmu', tab: 'me', act: { k: 'tab', t: 'me' } });
-  room?.track(presence()); repaintMine();
+  trackRoom(); repaintMine();
 }
 H.titleBdLocked = id => {
   const b = TITLE_BORDERS.find(x => x.id === id); if (!b) return;
@@ -3865,7 +3902,7 @@ async function onChestOpen(evId, level) {
 /* ---------- Radar: semua yang online terdeteksi, tidak perlu berteman/follow ---------- */
 let rdProf = {}, rdSig = '', rdPrev = new Set(), rdBusy = false, rdAgain = false;
 const rdHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 };
-function gpTrack() { try { return gp?.track({ t: Date.now(), name: me?.name || '', avatar: me?.avatar || '', room: (inRm && curRoom?.name) || '' }) } catch {} }
+function gpTrack() { return presPush('gp', () => gp, () => ({ t: Date.now(), name: me?.name || '', avatar: me?.avatar || '', room: (inRm && curRoom?.name) || '' })) }
 async function renderRadar(force) {
   const box = $('#radarBox'), pg = $('#pgFriends'); if (!box || !pg || pg.classList.contains('hidden')) return;
   if (rdBusy) { rdAgain = true; return } rdBusy = true;
@@ -4299,7 +4336,7 @@ H.dmStopTyping = () => {
 function startGlobalPresence() {
   if (gp || !uid) return;
   sb.from('direct_messages').select('read_at').limit(1).then(r => { HAS_READ = !r.error });
-  gp = sb.channel('gp', { config: { presence: { key: uid }, broadcast: { self: false } } })
+  const ch = gp = sb.channel('gp', { config: { presence: { key: uid }, broadcast: { self: false } } })
     .on('presence', { event: 'sync' }, () => { gOnline = gp.presenceState(); refreshFriendStatus(); renderRadar() })
     .on('broadcast', { event: 'typ' }, ({ payload }) => {
       if (!payload || payload.to !== uid) return;
@@ -4313,8 +4350,13 @@ function startGlobalPresence() {
       dmMessages.forEach(m => { if (m.sender_id === uid && m.recipient_id === payload.from && !m.read_at) { m.read_at = now; ch = true } });
       if (ch && dmPeer?.id === payload.from && dmVisible()) updateTicks();
     })
-    .subscribe(async st => { if (st === 'SUBSCRIBED') { await gpTrack() } });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { markDMRead(); gpTrack() } });
+    .subscribe(async st => {
+      if (ch !== gp || ch.__bye) return;
+      ch.__sub = st === 'SUBSCRIBED';
+      if (ch.__sub) { ch.__sig = null; await gpTrack() }
+      else if (st === 'CLOSED') setTimeout(async () => { if (gp !== ch) return; ch.__bye = true; try { await sb.removeChannel(ch) } catch {} gp = null; startGlobalPresence() }, 5000);
+    });
+  if (!startGlobalPresence.vis) { startGlobalPresence.vis = true; document.addEventListener('visibilitychange', () => { if (!document.hidden) { markDMRead(); gpTrack() } }) }
 }
 
 /* ---------- 8C. Check-in harian ----------
@@ -4568,7 +4610,7 @@ function watch(st, id) {
 /* HP sering memblokir suara otomatis: setiap sentuhan pertama membuka semua audio */
 const wake = () => { ACS.forEach(c => c.state === 'suspended' && c.resume().catch(() => {})); document.querySelectorAll('audio.rtc').forEach(a => { a.muted = !spk; a.paused && a.play().catch(() => {}) }) };
 document.addEventListener('pointerdown', wake);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); syncPeers() } });
+document.addEventListener('visibilitychange', async () => { if (!document.hidden) { wake(); if (inRm && RID) { await enterRoom.beat?.(); sweep() } syncPeers() } });
 
 const sig = (to, p) => room?.send({ type: 'broadcast', event: 'sig', payload: { to, from: uid, ...p } });
 const seatedOthers = () => Object.values(seats).map(s => s.user_id).filter(i => i !== uid);
@@ -4627,7 +4669,7 @@ async function onSig({ to, from, d, c, bye }) {
 function closeAll() { Object.keys(pcs).forEach(k => drop(k, true)) }
 function syncPeers() {
   if (!room || sitting) return;
-  const ids = seatedOthers(), on = new Set(Object.keys(room.presenceState()));
+  const ids = seatedOthers(), on = new Set([...Object.keys(room.presenceState()), ...dbLive]);
   Object.keys(pcs).forEach(k => {
     /* yang kita telepon: hanya penghuni kursi. Yang menelepon kita (pendengar): tetap dijaga selama online */
     const keep = pcs[k].init ? ids.includes(k) : (ids.includes(k) || on.has(k));
