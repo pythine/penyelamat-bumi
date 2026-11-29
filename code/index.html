@@ -2388,6 +2388,7 @@ async function startRoom() {
   refreshMySocialStats(); startGlobalPresence(); startCheckin();
   clearInterval(startRoom.bt); startRoom.bt = setInterval(() => { if (!document.hidden) { refreshMyBorders(); syncPoints() } }, 10000);
   loadMyGifts();
+  setTimeout(catchUp, 2500); setTimeout(pushStart, 3500); clearInterval(startRoom.cu); startRoom.cu = setInterval(catchUp, 60000); /* juga menambal event realtime yang terlewat */
   loadPosts(true); loadStories();
   loadChestLevels().then(loadChest).catch(() => {}).then(() => {
     if (startRoom.chestSub) return; startRoom.chestSub = true;
@@ -2463,7 +2464,7 @@ async function startRoom() {
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'follows', filter: `following_id=eq.${uid}` }, p => {
       refreshMySocialStats();
-      if (p.eventType === 'INSERT') pushNotif({ key: 'fl:' + p.new.follower_id + ':' + (p.new.created_at || ''), type: 'follow', icon: '👤', from: p.new.follower_id, text: 'mulai mengikutimu', tab: 'me', act: { k: 'user', id: p.new.follower_id } });
+      if (p.eventType === 'INSERT') pushNotif({ key: 'fl:' + p.new.follower_id + ':' + (Date.parse(p.new.created_at) || ''), type: 'follow', icon: '👤', from: p.new.follower_id, text: 'mulai mengikutimu', tab: 'me', act: { k: 'user', id: p.new.follower_id } });
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'direct_messages', filter: `recipient_id=eq.${uid}` }, p => {
       const fromPeer = dmPeer && p.new.sender_id === dmPeer.id;
@@ -2742,7 +2743,7 @@ async function leaveRoomCore(noRpc) {
   Object.keys(online).forEach(k => { document.getElementById('a' + k)?.remove(); unwatch(k) });
   if (room) room.__bye = true;
   try { room && await sb.removeChannel(room) } catch {}
-  room = null; dbLive = new Set(); online = {}; seats = {}; mySeat = null; joined = false; ghostPrev = new Set();
+  room = null; dbLive = new Set(); online = {}; seats = {}; mySeat = null; joined = false;
   if (HAS_ROOMS && !noRpc) sb.rpc('leave_room').then(() => {});
   inRm = false; RID = null; curRoom = null; msgReady = false;
   $('#chat').innerHTML = ''; renderedMessageIds.clear(); renderRoomBtns(); gpTrack();
@@ -3408,7 +3409,7 @@ async function getGifts(id) {
 /* Kiriman banyak menghasilkan banyak baris gift_log: kumpulkan dulu, lalu muat ulang & beri notifikasi sekali */
 const giftIn = {}; let giftInT = null;
 function onGiftReceived(row) {
-  if (row.from_id !== uid) { const k = row.from_id + ':' + row.gift; (giftIn[k] ??= { row, n: 0 }).n++ }
+  if (row.from_id !== uid) { const k = row.from_id + ':' + row.gift; (giftIn[k] ??= { row, n: 0 }).n++; nSeen.add('giftrow:' + row.id) }
   clearTimeout(giftInT);
   giftInT = setTimeout(() => {
     loadMyGifts(); syncPointsSoon(300);
@@ -4412,11 +4413,13 @@ function startCheckin() {
 const nKey = () => 'nt_' + uid;
 const curTab = () => document.querySelector('#nav button.on')?.dataset.t || 'room';
 const dmVisible = () => !$('#sheet').classList.contains('hidden') && !!$('#dmFeed');
-const dmBadge = id => { const n = notifs.filter(x => !x.read && x.type === 'dm' && x.from === id).length; return n ? `<em class="nb">${n}</em>` : '' };
+const dmBadge = id => { const n = notifs.filter(x => !x.read && x.type === 'dm' && x.from === id).reduce((a, x) => a + (x.count || 1), 0); return n ? `<em class="nb">${n}</em>` : '' };
 function nLoad() {
   try { notifs = JSON.parse(localStorage.getItem(nKey()) || '[]') } catch { notifs = [] }
+  try { nSeen = new Set(JSON.parse(localStorage.getItem('ntk_' + uid) || '[]')) } catch { nSeen = new Set() }
   notifs.forEach(n => n.key && nSeen.add(n.key)); nRender();
 }
+function nSeenSave() { try { localStorage.setItem('ntk_' + uid, JSON.stringify([...nSeen].slice(-800))) } catch {} }
 function nSave() { try { localStorage.setItem(nKey(), JSON.stringify(notifs.slice(0, 60))) } catch {} }
 function nRender() {
   const un = notifs.filter(n => !n.read), per = {};
@@ -4444,14 +4447,14 @@ async function whoIs(id) {
 /* o: { key, type, icon, from, who:{name,avatar}, title, text, tab, act } — satu pintu untuk semua jenis notifikasi */
 async function pushNotif(o) {
   if (!uid) return;
-  if (o.key) { if (nSeen.has(o.key)) return; nSeen.add(o.key) }
+  if (o.key) { if (nSeen.has(o.key)) return; nSeen.add(o.key); nSeenSave() }
   const who = o.who || (o.from ? await whoIs(o.from) : null);
   const tab = o.tab || 'room';
   const here = tab === 'room' && curTab() === 'room' && !document.hidden; /* tag/balasan di room yang sedang dibuka: sudah terlihat di chat */
   const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: o.key, type: o.type, icon: o.icon || '🔔',
-    title: o.title || who?.name || 'Notifikasi', text: o.text || '', from: o.from || '', avatar: who?.avatar || '', t: Date.now(), read: here, tab, act: o.act || null };
-  notifs.unshift(n); notifs = notifs.slice(0, 60); nSave(); nRender();
-  if (here) return;
+    title: o.title || who?.name || 'Notifikasi', text: o.text || '', from: o.from || '', avatar: who?.avatar || '', t: o.t || Date.now(), count: o.count || 1, read: here, tab, act: o.act || null };
+  notifs.unshift(n); if (o.t) notifs.sort((a, b) => b.t - a.t); notifs = notifs.slice(0, 60); nSave(); nRender();
+  if (here || o.silent) return n;
   nBannerQ.push(n); if (nBannerQ.length > 4) nBannerQ.shift();
   if (!nBannerBusy) nBannerNext();
   nAlert(n);
@@ -4479,28 +4482,169 @@ function nAlert(n) {
   const now = Date.now();
   if (nSound && now - nLastBeep > 1200) { nLastBeep = now; nBeep() }
   try { navigator.vibrate?.(n.type === 'dm' ? [60, 40, 60] : 40) } catch {}
-  if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+  if (document.hidden && 'Notification' in window && Notification.permission === 'granted' && !(pushIsOn() && ['dm', 'friend', 'rel', 'comment'].includes(n.type))) {
     const opt = { body: `${n.icon} ${n.text}`, icon: n.avatar || 'icon-192.png', badge: 'icon-192.png', tag: n.type };
     navigator.serviceWorker?.ready.then(r => r.showNotification(n.title, opt)).catch(() => { try { new Notification(n.title, opt) } catch {} });
   }
 }
 const nItemHTML = n => `<div class="nitem ${n.read ? '' : 'un'}" onclick="H.nOpen('${n.id}')">${n.avatar ? `<img src="${esc(n.avatar)}">` : `<span class="ni">${n.icon}</span>`}<div><b>${esc(n.title)}</b><small>${n.icon} ${esc(n.text)}</small></div><small class="nt">${ago(n.t)}</small></div>`;
 H.notifs = () => {
-  const perm = 'Notification' in window ? Notification.permission : 'unsupported';
-  sheet(`<div class="dmhead"><div style="flex:1"><h3 style="margin:0">🔔 Notifikasi</h3><p class="sub" style="margin:0">${notifs.filter(n => !n.read).length} belum dibaca</p></div><button class="sm o" onclick="H.close()">Tutup</button></div>
+    sheet(`<div class="dmhead"><div style="flex:1"><h3 style="margin:0">🔔 Notifikasi</h3><p class="sub" style="margin:0">${notifs.filter(n => !n.read).length} belum dibaca</p></div><button class="sm o" onclick="H.close()">Tutup</button></div>
+   ${pushCan() || iosNeedsHome() ? pushRowHTML() : ''}
    <div class="nlist">${notifs.map(nItemHTML).join('') || '<p class="empty-t">Belum ada notifikasi.</p>'}</div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="sm o" onclick="H.nSnd()">${nSound ? ms('volume_up') + ' Suara nyala' : ms('volume_off') + ' Suara mati'}</button>${perm === 'default' ? '<button class="sm o" onclick="H.nPerm()"><span class="ms">notifications_active</span> Aktifkan notifikasi HP</button>' : ''}${notifs.length ? '<button class="sm o" onclick="H.nClear()"><span class="ms">delete</span> Hapus semua</button>' : ''}</div>`);
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="sm o" onclick="H.nSnd()">${nSound ? ms('volume_up') + ' Suara nyala' : ms('volume_off') + ' Suara mati'}</button>${''}${notifs.length ? '<button class="sm o" onclick="H.nClear()"><span class="ms">delete</span> Hapus semua</button>' : ''}</div>`);
   notifs.forEach(n => n.read = true); nSave(); nRender(); /* dibuka = dianggap dibaca (item baru tetap tersorot di daftar ini) */
 };
 H.nOpen = id => {
+  if (id === 'susulan') return H.notifs();
   const n = notifs.find(x => x.id === id); if (!n) return;
   if (!n.read) { n.read = true; nSave(); nRender() }
   H.close(); const a = n.act; if (!a) return;
   if (a.k === 'dm') { H.tab('friends'); H.openDM(a.id) } else if (a.k === 'user') H.view(a.id); else if (a.k === 'tab') H.tab(a.t); else if (a.k === 'story') { H.tab('posts'); H.viewStory(a.id) }
 };
 H.nSnd = () => { nSound = !nSound; try { localStorage.setItem('nt_snd', nSound ? '1' : '0') } catch {} H.notifs() };
-H.nPerm = () => { try { Notification.requestPermission().then(() => H.notifs()) } catch { toast('Browser ini tidak mendukung notifikasi') } };
 H.nClear = () => { notifs = []; nSave(); nRender(); H.notifs() };
+/* ---------- Notifikasi susulan: yang masuk saat offline diambil dari database begitu online lagi ----------
+   Pesan pribadi: semua yang belum dibaca (selama apa pun). Lainnya: sejak data terakhir yang sudah dilihat HP ini
+   (waktu memakai jam server, jadi jam HP yang salah tidak berpengaruh). */
+let cuBusy = false, cuLast = 0;
+async function catchUp() {
+  if (!uid || !inRoom || cuBusy || navigator.onLine === false || Date.now() - cuLast < 8000) return;
+  cuBusy = true; cuLast = Date.now();
+  const got = [], me0 = uid;
+  let mark = {}; try { mark = JSON.parse(localStorage.getItem('ntm_' + uid) || '{}') } catch {}
+  const since = k => mark[k] || (mark[k] = new Date(Date.now() - 864e5).toISOString());
+  const rows = async (k, q) => { /* k = nama penanda waktu; kosong = tanpa penanda */
+    const { data, error } = await q; if (error || !data) return [];
+    if (k) data.forEach(r => { if (Date.parse(r.created_at) > Date.parse(mark[k])) mark[k] = r.created_at });
+    return data;
+  };
+  const add = async o => { const n = await pushNotif({ ...o, silent: true }); if (n) got.push(n) };
+  const at = r => Date.parse(r.created_at) || Date.now();
+  const sources = [
+    async () => { /* pesan pribadi: satu baris per pengirim */
+      let { data, error } = await sb.from('direct_messages').select('id,sender_id,body,created_at,read_at').eq('recipient_id', me0).is('read_at', null).order('created_at', { ascending: false }).limit(200);
+      if (error) data = await rows('dm', sb.from('direct_messages').select('id,sender_id,body,created_at').eq('recipient_id', me0).gte('created_at', since('dm')).order('created_at', { ascending: false }).limit(200));
+      const by = new Map();
+      (data || []).forEach(m => { if (!nSeen.has('dm:' + m.id)) (by.get(m.sender_id) || by.set(m.sender_id, []).get(m.sender_id)).push(m) });
+      for (const [from, list] of by) {
+        const last = list[0]; list.slice(1).forEach(m => nSeen.add('dm:' + m.id));
+        if (dmPeer?.id === from && dmVisible()) { nSeen.add('dm:' + last.id); continue } /* chatnya sedang terbuka */
+        const old = notifs.filter(x => !x.read && x.type === 'dm' && x.from === from);
+        const count = list.length + old.reduce((a, x) => a + (x.count || 1), 0);
+        notifs = notifs.filter(x => !old.includes(x));
+        const text = String(last.body || '').startsWith('[ONCE]') ? '📷 Mengirim foto sekali lihat' : (dmText(last.body).slice(0, 80) || 'Pesan baru');
+        await add({ key: 'dm:' + last.id, type: 'dm', icon: '💬', from, count, t: at(last), text: count > 1 ? `${count} pesan baru · ${text}` : text, tab: 'friends', act: { k: 'dm', id: from } });
+      }
+    },
+    async () => { for (const r of await rows('', sb.from('friend_requests').select('id,sender_id,created_at').eq('recipient_id', me0).eq('status', 'pending').limit(30)))
+      await add({ key: 'fr:' + r.id, type: 'friend', icon: '👥', from: r.sender_id, t: at(r), text: 'ingin berteman denganmu', tab: 'friends', act: { k: 'tab', t: 'friends' } }) },
+    async () => { if (!HAS_REL) return; for (const r of await rows('', sb.from('relation_requests').select('id,sender_id,kind,created_at').eq('recipient_id', me0).limit(20)))
+      await add({ key: 'rr:' + r.id, type: 'rel', icon: '💞', from: r.sender_id, t: at(r), text: 'mengajakmu menjalin hubungan', tab: 'friends', act: { k: 'tab', t: 'friends' } }) },
+    async () => { for (const r of await rows('fl', sb.from('follows').select('follower_id,created_at').eq('following_id', me0).gte('created_at', since('fl')).order('created_at', { ascending: false }).limit(30)))
+      await add({ key: 'fl:' + r.follower_id + ':' + at(r), type: 'follow', icon: '👤', from: r.follower_id, t: at(r), text: 'mulai mengikutimu', tab: 'me', act: { k: 'user', id: r.follower_id } }) },
+    async () => { /* permintaan temanku yang diterima */
+      const fs = await rows('fa', sb.from('friends').select('friend_id,created_at').eq('user_id', me0).gte('created_at', since('fa')).limit(30)); if (!fs.length) return;
+      const mine = new Set((await rows('', sb.from('friend_requests').select('recipient_id').eq('sender_id', me0).in('recipient_id', fs.map(f => f.friend_id)))).map(r => r.recipient_id));
+      for (const f of fs) if (mine.has(f.friend_id)) await add({ key: 'fa:' + f.friend_id, type: 'friend', icon: '🎉', from: f.friend_id, t: at(f), text: 'sekarang berteman denganmu', tab: 'friends', act: { k: 'user', id: f.friend_id } });
+    },
+    async () => { /* hadiah: digabung per pengirim & jenis */
+      const gs = await rows('gift', sb.from('gift_log').select('id,from_id,gift,created_at').eq('to_id', me0).gte('created_at', since('gift')).order('created_at', { ascending: false }).limit(200));
+      const by = new Map();
+      gs.forEach(r => { if (r.from_id === me0 || nSeen.has('giftrow:' + r.id) || nSeen.has('gift:' + r.id)) return; const k = r.from_id + ':' + r.gift; (by.get(k) || by.set(k, []).get(k)).push(r) });
+      for (const list of by.values()) {
+        const r = list[0], g = GIFTS[r.gift], n = list.length; list.forEach(x => nSeen.add('giftrow:' + x.id));
+        await add({ key: 'gift:' + r.id, type: 'gift', icon: g?.e || '🎁', from: r.from_id, t: at(r), text: `mengirim ${n > 1 ? n + '× ' : ''}${g?.name || 'hadiah'} untukmu`, tab: 'me', act: { k: 'user', id: r.from_id } });
+      }
+    },
+    async () => { /* komentar di postinganku */
+      const ids = (await rows('', sb.from('posts').select('id').eq('user_id', me0).order('id', { ascending: false }).limit(100))).map(x => x.id); if (!ids.length) return;
+      for (const c of await rows('cm', sb.from('post_comments').select('id,user_id,body,created_at').in('post_id', ids).neq('user_id', me0).gte('created_at', since('cm')).order('created_at', { ascending: false }).limit(30)))
+        await add({ key: 'cm:' + c.id, type: 'comment', icon: '💬', from: c.user_id, t: at(c), text: 'mengomentari postinganmu: ' + String(c.body || '').slice(0, 60), tab: 'posts', act: { k: 'tab', t: 'posts' } });
+    }
+  ];
+  try {
+    for (const run of sources) { try { await run() } catch (e) { console.warn('Notifikasi susulan:', e?.message || e) } } /* satu sumber gagal tidak menghentikan yang lain */
+    try { localStorage.setItem('ntm_' + me0, JSON.stringify(mark)) } catch {}
+    nSeenSave();
+    if (!got.length) return;
+    nSave(); nRender();
+    if (got.some(n => n.type === 'dm') && !$('#pgFriends').classList.contains('hidden')) loadFriends();
+    const dm = got.filter(n => n.type === 'dm'), total = dm.reduce((a, n) => a + n.count, 0), other = got.length - dm.length;
+    const sum = got.length === 1 ? got[0] : { id: 'susulan', type: dm.length ? 'dm' : 'info', icon: dm.length ? '💬' : '🔔', avatar: '', title: 'Selama kamu tidak online',
+      text: [total && `${total} pesan dari ${dm.length} orang`, other && `${other} notifikasi lain`].filter(Boolean).join(' · ') };
+    nBannerQ.push(sum); if (!nBannerBusy) nBannerNext();
+    nAlert(sum);
+  } finally { cuBusy = false }
+}
+addEventListener('online', () => { cuLast = 0; setTimeout(catchUp, 1500) });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp() });
+/* ---------- Notifikasi HP saat web ditutup (web push): push.sql + Edge Function "push" + push-sw.js ---------- */
+const PUSH_FN = SUPABASE_URL + '/functions/v1/push';
+const pushCan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const pushIsOn = () => { try { return localStorage.getItem('push_' + uid) === '1' && Notification.permission === 'granted' } catch { return false } };
+const iosNeedsHome = () => /iP(hone|ad|od)/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
+const keyBytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function pushReg() {
+  /* scope tersendiri supaya sw.js (cache) tidak tergantikan */
+  const reg = await navigator.serviceWorker.register('push-sw.js', { scope: './push-scope/', updateViaCache: 'none' });
+  const w = reg.installing || reg.waiting;
+  if (!reg.active && w) await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('push-sw.js tidak aktif')), 10000); w.addEventListener('statechange', () => { if (w.state === 'activated') { clearTimeout(t); ok() } }) });
+  return reg;
+}
+async function pushSubscribe() {
+  const res = await fetch(PUSH_FN).catch(() => null);
+  const key = res?.ok ? (await res.json()).publicKey : null;
+  if (!key) throw new Error('Fungsi "push" di Supabase belum terpasang' + (res ? ' (' + res.status + ')' : ''));
+  const reg = await pushReg().catch(e => { throw new Error('push-sw.js belum terpasang: ' + e.message) });
+  let sub = await reg.pushManager.getSubscription();
+  const want = keyBytes(key), old = sub?.options?.applicationServerKey;
+  if (old && String(new Uint8Array(old)) !== String(want)) { await sub.unsubscribe(); sub = null } /* kunci server berganti */
+  sub ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want });
+  const j = sub.toJSON();
+  const { error } = await sb.rpc('push_register', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+  if (error) throw new Error('Jalankan push.sql di Supabase: ' + error.message);
+}
+H.pushOn = async () => {
+  if (!pushCan()) return toast(iosNeedsHome() ? 'Di iPhone: Bagikan → Tambah ke Layar Utama, lalu buka dari ikon itu' : 'Browser ini tidak mendukung notifikasi HP');
+  try {
+    if ((await Notification.requestPermission()) !== 'granted') return toast('Izin notifikasi ditolak. Buka pengaturan situs di browser lalu izinkan.');
+    toast('Mengaktifkan…');
+    await pushSubscribe();
+    localStorage.setItem('push_' + uid, '1');
+    toast('Notifikasi HP aktif ✅'); H.notifs();
+  } catch (e) { toast(e.message || 'Gagal mengaktifkan notifikasi') }
+};
+H.pushOff = async () => {
+  try {
+    const reg = await navigator.serviceWorker.getRegistration('./push-scope/'), sub = await reg?.pushManager.getSubscription();
+    if (sub) { await sb.rpc('push_unregister', { p_endpoint: sub.endpoint }); await sub.unsubscribe() }
+  } catch (e) { console.warn('push off:', e) }
+  localStorage.removeItem('push_' + uid); toast('Notifikasi HP dimatikan'); H.notifs();
+};
+H.pushTest = async () => {
+  const { data, error } = await sb.rpc('push_test');
+  toast(error ? error.message : data === 'ok' ? 'Tes dikirim. Tunggu beberapa detik…' : data);
+};
+const pushRowHTML = () => `<div style="margin-top:12px">${pushIsOn()
+  ? `<p class="sub" style="margin:0 0 6px">📲 Notifikasi HP aktif: tetap masuk walau web ditutup.</p><div style="display:flex;gap:8px"><button class="sm o" onclick="H.pushTest()">Kirim tes</button><button class="sm o" onclick="H.pushOff()">Matikan</button></div>`
+  : `<button class="btn" onclick="H.pushOn()">📲 Aktifkan notifikasi saat web ditutup</button>${iosNeedsHome() ? '<p class="sub" style="margin:6px 0 0">iPhone: tekan Bagikan → Tambah ke Layar Utama dulu, lalu buka dari ikon itu.</p>' : ''}`}</div>`;
+/* Ketukan pada notifikasi HP membuka halaman yang sesuai */
+let pushPending = new URLSearchParams(location.search).get('buka');
+function pushOpen(type, from) {
+  if (type === 'dm' && from) { H.tab('friends'); H.openDM(from) } else if (type === 'friend' || type === 'rel') H.tab('friends'); else if (type === 'comment') H.tab('posts');
+}
+navigator.serviceWorker?.addEventListener('message', e => { const d = e.data; if (d?.type === 'PUSH_OPEN' && inRoom) pushOpen(d.data.type, d.data.from) });
+function pushStart() {
+  if (pushPending) { const [t, f] = pushPending.split(':'); pushPending = null; history.replaceState(null, '', location.pathname); if (!f || /^[0-9a-f-]{36}$/i.test(f)) pushOpen(t, f) }
+  if (!pushCan()) return;
+  if (pushIsOn()) pushSubscribe().catch(e => console.warn('push:', e.message)); /* pastikan perangkat masih terdaftar */
+  else if (Notification.permission !== 'denied' && !localStorage.getItem('push_ask')) {
+    localStorage.setItem('push_ask', '1');
+    nBannerQ.push({ id: 'susulan', icon: '📲', avatar: '', title: 'Aktifkan notifikasi HP', text: 'Ketuk agar pesan masuk walau web ditutup' });
+    if (!nBannerBusy) nBannerNext();
+  }
+}
 async function notifyLike(r) {
   if (!r) return;
   let owner = posts.find(x => String(x.id) === String(r.post_id))?.user_id;
