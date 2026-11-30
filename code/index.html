@@ -1068,6 +1068,35 @@ img,video{max-width:100%;height:auto}
 .sbprev img{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-top:18px;border:2px solid #fff8}
 .sbprev .sbn{top:0;bottom:4px;left:0;right:0}
 @media (prefers-reduced-motion:reduce){.sbn b{animation:none}}
+
+/* ---------- Layar penuh foto/video (geser seperti TikTok) ---------- */
+#reel{position:fixed;inset:0;z-index:80;background:#000;display:flex;justify-content:center}
+#reel.hidden{display:none!important}
+#reel .rwrap{position:relative;width:100%;max-width:520px;height:100dvh}
+#reel .rscroll{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#reel .rscroll::-webkit-scrollbar{display:none}
+#reel .rs{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+#reel .rm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#reel .rplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#0008;color:#fff;display:none;place-items:center;pointer-events:none}
+#reel .rs.paused .rplay{display:grid}
+#reel .rplay .ms{font-size:44px}
+#reel .rinfo{position:absolute;left:0;right:0;bottom:0;padding:60px 76px calc(18px + env(safe-area-inset-bottom)) 14px;background:linear-gradient(transparent,#000c);color:#fff;pointer-events:none}
+#reel .rwho{display:flex;align-items:center;gap:10px;pointer-events:auto;cursor:pointer;width:fit-content;max-width:100%}
+#reel .rwho small{display:block;color:#d8d0c8;font-size:12px}
+#reel .rwho>img,#reel .rwho .av9w>img:first-child{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;background:#1c1410;border:2px solid var(--gold)}
+#reel .rwho>.av9w{flex:none;margin:0}
+#reel .rtxt{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;max-height:4.4em;overflow:hidden;pointer-events:auto}
+#reel .rtxt.open{max-height:40dvh;overflow:auto}
+#reel .rside{position:absolute;right:10px;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff}
+#reel .rside button,#reel .rside .rview{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px inherit;text-shadow:0 1px 3px #000;padding:0;width:48px}
+#reel .rside .ms{font-size:32px}
+#reel .rside .on{color:#ff4d6d}
+#reel .rbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#f5c15a}
+#reel .rtop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+#reel .rtop button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:0;background:#0009;color:#fff;display:grid;place-items:center}
+body.reel-open #sheet{z-index:90}
+#toast{z-index:95}
+img.pi,.pvimg{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -1166,7 +1195,7 @@ img,video{max-width:100%;height:auto}
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -3265,7 +3294,7 @@ function keepVids(el, draw) {
   draw();
   if (old.size) el.querySelectorAll('.pvid').forEach(x => { const o = old.get(x.dataset.vid); if (o) x.replaceWith(o) });
 }
-function renderPosts() { keepVids($('#plist'), () => $('#plist').innerHTML = posts.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan. Jadilah yang pertama! 📝</p>'); observePosts(); renderPostView() }
+function renderPosts() { keepVids($('#plist'), () => $('#plist').innerHTML = posts.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan. Jadilah yang pertama! 📝</p>'); observePosts(); renderPostView(); reelSync() }
 /* ---------- Postingan: ketuk untuk memperbesar, isi bisa di-scroll ---------- */
 let openPostId = null;
 function postViewHTML(p) {
@@ -3319,6 +3348,110 @@ function observePosts() {
   }), { threshold: .6 });
   document.querySelectorAll('#plist .post[data-pid]').forEach(el => pvIO.observe(el));
 }
+/* ---------- Layar penuh: ketuk foto/video, geser ke atas untuk postingan berikutnya ---------- */
+let reelIO = null, reelCur = null, reelMuted = false, reelViewT = null;
+const reelOpen = () => !$('#reel').classList.contains('hidden');
+const reelPost = id => posts.find(x => String(x.id) === String(id));
+function reelSideHTML(p) {
+  const L = p.post_likes || [], liked = L.some(l => l.user_id === uid);
+  return `<button class="${liked ? 'on' : ''}" onclick="H.like(${p.id})" title="Suka">${ms('favorite', liked ? '' : 'o')}<span>${kfmt(L.length)}</span></button>
+    <button onclick="H.comments(${p.id})" title="Komentar">${ms('chat_bubble')}<span>${kfmt(cmtCount[p.id] || 0)}</span></button>
+    ${HAS_PV === false ? '' : `<div class="rview" title="Penonton">${ms('visibility')}<b data-pv="${p.id}">${kfmt(pvCount[p.id] || 0)}</b></div>`}`;
+}
+function reelSlideHTML(p) {
+  const u = p.profiles || {};
+  return `<section class="rs" data-rid="${p.id}">
+    ${p.video ? `${p.image ? `<img class="rm rposter" loading="lazy" src="${esc(p.image)}" alt="">` : ''}<div class="rplay">${ms('play_arrow')}</div>` : `<img class="rm" loading="lazy" src="${esc(p.image)}" alt="">`}
+    <div class="rinfo"><div class="rwho" data-user="${p.user_id}">${avatarHTML(u.avatar, u.points, '', 40, '', u.avatar_border, u.is_host, p.user_id)}<div><b>${esc(u.name)}</b><small>${ago(p.created_at)}</small></div></div>
+      ${p.body ? `<p class="rtxt">${esc(p.body)}</p>` : ''}</div>
+    <div class="rside">${reelSideHTML(p)}</div>${p.video ? '<i class="rbar"></i>' : ''}</section>`;
+}
+/* Hanya video yang sedang terlihat yang ada di memori */
+function reelStop(sl) {
+  const v = sl?.querySelector('video'); if (!v) return;
+  v.pause(); v.removeAttribute('src'); v.load(); v.remove(); sl.classList.remove('paused');
+  const b = sl.querySelector('.rbar'); if (b) b.style.width = '0';
+}
+function reelPlay(v, sl) {
+  v.muted = reelMuted;
+  v.play().then(() => sl.classList.remove('paused')).catch(() => {
+    if (!v.isConnected) return;
+    v.muted = true; reelMuted = true; reelMuteIcon(); /* HP menolak putar otomatis bersuara */
+    v.play().then(() => sl.classList.remove('paused')).catch(() => sl.classList.add('paused'));
+  });
+}
+function reelActivate(sl) {
+  const id = sl.dataset.rid; if (reelCur === sl) return;
+  reelStop(reelCur); reelCur = sl;
+  clearTimeout(reelViewT); reelViewT = setTimeout(() => recPostView(id), 1000);
+  const p = reelPost(id); if (!p?.video) return;
+  const v = document.createElement('video');
+  v.className = 'rm'; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = p.video;
+  v.ontimeupdate = () => { const b = sl.querySelector('.rbar'); if (b && v.duration) b.style.width = (v.currentTime / v.duration * 100) + '%' };
+  v.onerror = () => { if (v.getAttribute('src')) toast('Video tidak bisa diputar di HP ini') };
+  v.onplaying = () => sl.querySelector('.rposter')?.style.setProperty('visibility', 'hidden');
+  sl.querySelector('.rplay').before(v); reelPlay(v, sl);
+}
+function reelMuteIcon() { const b = $('#reelMute'); if (b) b.innerHTML = ms(reelMuted ? 'volume_off' : 'volume_up') }
+function openReel(id, author) {
+  const list = posts.filter(p => (p.video || p.image) && (!author || p.user_id === author));
+  if (!list.some(p => String(p.id) === String(id))) return false;
+  pauseVids(); reelCur = null; reelMuted = false;
+  const box = $('#reel'), hasVid = list.some(p => p.video);
+  box.innerHTML = `<div class="rwrap"><div class="rtop"><button onclick="H.closeReel()" title="Tutup">${ms('arrow_back')}</button>${hasVid ? '<button id="reelMute" onclick="H.reelMute()" title="Suara"></button>' : ''}</div>
+    <div class="rscroll">${list.map(reelSlideHTML).join('')}</div></div>`;
+  box.classList.remove('hidden'); document.body.classList.add('reel-open'); reelMuteIcon();
+  const sc = box.querySelector('.rscroll'), first = box.querySelector(`.rs[data-rid="${CSS.escape(String(id))}"]`);
+  sc.scrollTop = first.offsetTop;
+  reelIO?.disconnect();
+  reelIO = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= .6) reelActivate(e.target) }), { root: sc, threshold: .6 });
+  box.querySelectorAll('.rs').forEach(x => reelIO.observe(x));
+  reelActivate(first); /* langsung, masih dalam ketukan pengguna supaya suara boleh jalan */
+  if (!history.state?.reel) history.pushState({ reel: 1 }, ''); /* tombol Kembali HP menutup layar penuh */
+  return true;
+}
+function reelHide() {
+  if (!reelOpen()) return;
+  reelIO?.disconnect(); clearTimeout(reelViewT); reelStop(reelCur); reelCur = null;
+  const box = $('#reel'); box.classList.add('hidden'); box.innerHTML = ''; document.body.classList.remove('reel-open');
+}
+H.closeReel = () => { reelHide(); if (history.state?.reel) history.back() };
+H.reelMute = () => { reelMuted = !reelMuted; const v = reelCur?.querySelector('video'); if (v) v.muted = reelMuted; reelMuteIcon() };
+/* Digambar ulang berkala (like/komentar): cukup perbarui angkanya, video tidak terputus */
+function reelSync() {
+  if (!reelOpen()) return;
+  document.querySelectorAll('#reel .rs').forEach(sl => {
+    const p = reelPost(sl.dataset.rid);
+    if (!p) { if (sl === reelCur) { reelStop(sl); reelCur = null } sl.remove(); return } /* sudah dihapus */
+    const side = sl.querySelector('.rside'), h = reelSideHTML(p); if (side.dataset.h !== h) { side.innerHTML = h; side.dataset.h = h }
+  });
+  if (!document.querySelector('#reel .rs')) H.closeReel();
+}
+addEventListener('popstate', () => {
+  if (!reelOpen()) return;
+  if (!$('#sheet').classList.contains('hidden')) { H.close(); history.pushState({ reel: 1 }, ''); return } /* tutup komentar dulu */
+  reelHide();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && reelOpen()) H.closeReel() });
+document.addEventListener('visibilitychange', () => { const v = reelCur?.querySelector('video'); if (v) { if (document.hidden) v.pause(); else if (!reelCur.classList.contains('paused')) v.play().catch(() => {}) } });
+$('#reel').addEventListener('click', e => {
+  const who = e.target.closest('.rwho'); if (who) { const id = who.dataset.user; H.closeReel(); H.view(id); return }
+  const t = e.target.closest('.rtxt'); if (t) { t.classList.toggle('open'); return }
+  if (e.target.closest('button,.rside,.rtop')) return;
+  const sl = e.target.closest('.rs'), v = sl?.querySelector('video'); if (!v) return;
+  if (v.paused) reelPlay(v, sl); else { v.pause(); sl.classList.add('paused') }
+});
+/* Ketukan pada foto/video di daftar postingan, profil, atau tampilan postingan */
+document.addEventListener('click', e => {
+  const m = e.target.closest?.('#plist .pi, #plist .pvid, #pfBox .pi, #pfBox .pvid, #sheet .pi, #sheet .pvid, #postView .pvimg, #postView .pvid');
+  if (!m) return;
+  const art = m.closest('article.post');
+  let id = art?.dataset.pid ?? m.dataset.vid ?? (m.closest('#postView') ? openPostId : null);
+  if (id == null) { const src = m.getAttribute('src'); id = posts.find(p => p.image === src)?.id }
+  const p = reelPost(id); if (!p) return; /* postingan lama di luar daftar: biarkan seperti biasa */
+  const author = m.closest('#pfBox, #sheet') ? p.user_id : null; /* dari profil: hanya postingan orang itu */
+  if (openReel(p.id, author)) { e.preventDefault(); e.stopPropagation(); if (m.closest('#sheet')) H.close() }
+}, true);
 H.like = async id => {
   const p = posts.find(x => x.id === id); if (!p) return;
   const liked = (p.post_likes || []).some(l => l.user_id === uid);
@@ -4632,7 +4765,7 @@ const pushRowHTML = () => `<div style="margin-top:12px">${pushIsOn()
 /* Ketukan pada notifikasi HP membuka halaman yang sesuai */
 let pushPending = new URLSearchParams(location.search).get('buka');
 function pushOpen(type, from) {
-  if (type === 'dm' && from) { H.tab('friends'); H.openDM(from) } else if (type === 'friend' || type === 'rel') H.tab('friends'); else if (type === 'comment') H.tab('posts');
+  if ((type === 'dm' || type === 'balas') && from) { H.tab('friends'); Promise.resolve(H.openDM(from)).then(() => { if (type === 'balas') $('#dmInput')?.focus() }) } else if (type === 'friend' || type === 'rel') H.tab('friends'); else if (type === 'comment') H.tab('posts');
 }
 navigator.serviceWorker?.addEventListener('message', e => { const d = e.data; if (d?.type === 'PUSH_OPEN' && inRoom) pushOpen(d.data.type, d.data.from) });
 function pushStart() {
@@ -4666,7 +4799,7 @@ function checkRoomMention(m) {
 let updPending = false;
 function appUpdated() {
   if (updPending) return; updPending = true;
-  const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#roomsOv').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden');
+  const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#roomsOv').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden') || reelOpen();
   if (!busy) { toast('Versi baru ditemukan, memperbarui…'); setTimeout(() => location.reload(), 1200); return } /* aman: tidak sedang di room / mengetik / merekam */
   $('#updBar').classList.remove('hidden'); /* sedang sibuk: biarkan pengguna memilih kapan memperbarui */
 }
