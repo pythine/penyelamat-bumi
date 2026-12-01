@@ -930,6 +930,16 @@ textarea.inp{resize:none;display:block}
 #musicBar button.wide{width:auto;padding:0 12px;border-radius:99px;font-size:12px;font-weight:900;background:#ffd36e;color:#2a1700}
 #musicBar button .ms{font-size:19px}
 @media(prefers-reduced-motion:reduce){#musicBar.on .md{animation:none}}
+/* ===== Tombol & layar Ayo Foto (photobooth di folder foto/) ===== */
+.fotob{flex:none;display:flex;align-items:center;gap:5px;height:38px;padding:0 11px;border-radius:999px;background:linear-gradient(135deg,#ff4757,#ff6b9d);color:#fff;font-weight:900;font-size:13px;white-space:nowrap}
+.fotob .ms{font-size:20px}.fotob b{font-weight:900}
+#room .top{gap:5px}
+#room .fotob{flex-direction:column;justify-content:center;gap:0;width:38px;padding:0}
+#room .fotob .ms{font-size:18px;line-height:1}#room .fotob b{font-size:9px;line-height:1.1}
+@media (max-width:340px){.fotob{width:38px;padding:0;justify-content:center}.fotob b{display:none}.top{gap:5px}}
+#fotoOv{position:fixed;inset:0;z-index:48;background:#121214;display:flex;flex-direction:column}#fotoOv.hidden{display:none!important}
+#fotoOv .fbar{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:#1e1e24;color:#fff}
+#fotoOv iframe{display:block;flex:1;min-height:0;width:100%;border:0}
 </style>
 <style>
 /* Reset dasar (pengganti Tailwind CDN) */
@@ -1131,7 +1141,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="room" class="scr hn hidden" style="flex-direction:column">
   <div class="top">
     <div class="t"><b id="ttl"></b><small id="sub"></small></div>
-    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" id="spkb" onclick="H.spk()" title="Speaker (dengar suara)"><span class="ms">volume_up</span></button>
     <button class="ib" onclick="H.panel()" title="Panel Host"><span class="ms">admin_panel_settings</span></button>
     <button class="ib hidden" id="rsetb" onclick="H.roomSettings()" title="Pengaturan room"><span class="ms">tune</span></button>
@@ -1162,7 +1172,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="pgPosts" class="scr hn col hidden">
   <div class="top">
     <div class="t"><b>Postingan</b><small>Dari semua anggota room</small></div>
-    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Ayo Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.games()" title="Game koin"><span class="ms">sports_esports</span></button>
     <button class="ib plus" onclick="H.compose()" title="Buat postingan"><span class="ms">add</span></button>
   </div>
@@ -1172,7 +1182,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <!-- ================= TEMAN ================= -->
 <section id="pgFriends" class="scr hn col hidden">
   <div class="top"><div class="t"><b>Teman</b><small>Tambah teman dan mulai percakapan pribadi</small></div>
-    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Ayo Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib plus" onclick="H.findFriends()" title="Tambah teman"><span class="ms">add</span></button></div>
   <div class="pg"><div id="radarBox"></div><div id="friendBox"></div></div>
 </section>
@@ -1181,11 +1191,13 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="pgMe" class="scr hn col hidden">
   <div class="top">
     <div class="t"><b>Profil</b><small>Kelola akunmu</small></div>
-    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Ayo Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.panel()" title="Panel Host"><span class="ms">admin_panel_settings</span></button>
   </div>
   <div class="pg" id="pfBox"></div>
 </section>
+
+<div id="fotoOv" class="hidden"><div class="fbar"><button class="ib" onclick="H.closeFoto()" title="Kembali"><span class="ms">arrow_back</span></button><b>Ayo Foto</b></div></div>
 
 <nav id="nav" class="nav hidden">
   <button data-t="room" onclick="H.tab('room')"><i><span class="ms">meeting_room</span></i>Room<em class="nb"></em></button>
@@ -4130,6 +4142,15 @@ async function purgeMyOnce() {
 }
 
 
+/* ---------- Ayo Foto: foto/index.html dibuka sebagai layar di dalam halaman ini (room tidak terputus) ---------- */
+H.foto = () => {
+  H.closeFoto(); pauseVids();
+  const f = document.createElement('iframe'); /* iframe baru: tidak menambah riwayat tombol Kembali */
+  f.title = 'Ayo Foto'; f.allow = 'camera; microphone; autoplay; fullscreen; clipboard-write; web-share';
+  f.src = 'foto/index.html';
+  $('#fotoOv').append(f); $('#fotoOv').classList.remove('hidden');
+};
+H.closeFoto = () => { $('#fotoOv').classList.add('hidden'); $('#fotoOv iframe')?.remove() }; /* iframe dihapus = kamera & mic mati */
 /* ---------- Game koin: game.html dibuka sebagai layar di dalam halaman ini (tanpa pindah halaman) ---------- */
 /* ---------- Feed Video: video.html dibuka sebagai layar di atas halaman ini (room/voice tidak terputus) ---------- */
 H.videos = () => { pauseVids(); $('#videoFrame').src = 'video.html'; $('#videoOv').classList.remove('hidden') };
@@ -4799,7 +4820,7 @@ function checkRoomMention(m) {
 let updPending = false;
 function appUpdated() {
   if (updPending) return; updPending = true;
-  const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#roomsOv').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden') || reelOpen();
+  const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#roomsOv').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden') || !$('#fotoOv').classList.contains('hidden') || reelOpen();
   if (!busy) { toast('Versi baru ditemukan, memperbarui…'); setTimeout(() => location.reload(), 1200); return } /* aman: tidak sedang di room / mengetik / merekam */
   $('#updBar').classList.remove('hidden'); /* sedang sibuk: biarkan pengguna memilih kapan memperbarui */
 }
