@@ -189,6 +189,7 @@ textarea.inp{resize:none;display:block}
 .tagged{color:#ffd886;font-weight:900}
 .lnk{color:#6ec6ff;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;pointer-events:auto}
 .friendcard{display:flex;align-items:center;gap:10px;padding:10px;background:var(--glass);border:1px solid #f5c15a30;border-radius:14px;margin:8px 0}
+.friendcard.chatrow{cursor:pointer;-webkit-tap-highlight-color:#ffffff12}.friendcard.chatrow:active{background:#ffffff14}.friendcard.chatrow .nb{position:static;flex:none;box-shadow:none}
 .friendcard img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .friendcard .finfo{flex:1;min-width:0}.friendcard small{display:block;color:#a99d92}
 .dmhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -942,6 +943,22 @@ textarea.inp{resize:none;display:block}
 #fotoOv{position:fixed;inset:0;z-index:48;background:#121214;display:flex;flex-direction:column}#fotoOv.hidden{display:none!important}
 #fotoOv .fbar{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:#1e1e24;color:#fff}
 #fotoOv iframe{display:block;flex:1;min-height:0;width:100%;border:0}
+
+/* ===== penyunting postingan & musik ===== */
+.pedcv{display:block;width:auto;max-width:100%;height:auto;max-height:52dvh;margin:0 auto;border-radius:14px;background:#000;touch-action:none}
+.lbl2{margin:12px 0 4px;font-weight:800;font-size:13px;color:#d8cdc2;display:flex;justify-content:space-between}.lbl2 b{color:var(--gold)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.trim{display:flex;align-items:center;gap:8px}.trim span{width:54px;font-size:12px;color:#a99d92}.trim input{flex:1}
+input[type=range]{width:100%;accent-color:#f5c15a}
+.musbox{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid #f5c15a40}
+.musbox .big{font-size:30px;color:var(--gold)}.musbox small{display:block;color:#a99d92}.musbox .mtt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switch2{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px}.switch2 input{width:18px;height:18px;accent-color:#f5c15a}
+.pmus{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin-top:8px;padding:5px 12px 5px 8px;border-radius:999px;background:#000a;border:1px solid #f5c15a80;color:#fff;font-weight:800;font-size:12px}
+.pmus .ms{font-size:16px;color:var(--gold)}.pmus .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+.pmus .eq{display:none;gap:2px;align-items:flex-end;height:12px}.pmus .eq b{width:3px;background:var(--gold);border-radius:2px;animation:eqA .7s ease-in-out infinite alternate}
+.pmus .eq b:nth-child(2){animation-delay:.2s}.pmus .eq b:nth-child(3){animation-delay:.4s}
+.pmus.on .eq{display:flex}@keyframes eqA{from{height:3px}to{height:12px}}
+.rinfo .pmus{pointer-events:auto}
 </style>
 <style>
 /* Reset dasar (pengganti Tailwind CDN) */
@@ -1143,7 +1160,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="room" class="scr hn hidden" style="flex-direction:column">
   <div class="top">
     <div class="t"><b id="ttl"></b><small id="sub"></small></div>
-    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" id="spkb" onclick="H.spk()" title="Speaker (dengar suara)"><span class="ms">volume_up</span></button>
     <button class="ib" onclick="H.panel()" title="Panel Host"><span class="ms">admin_panel_settings</span></button>
     <button class="ib hidden" id="rsetb" onclick="H.roomSettings()" title="Pengaturan room"><span class="ms">tune</span></button>
@@ -1174,7 +1191,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="pgPosts" class="scr hn col hidden">
   <div class="top">
     <div class="t"><b>Postingan</b><small>Dari semua anggota room</small></div>
-    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Ayo Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.games()" title="Game koin"><span class="ms">sports_esports</span></button>
     <button class="ib plus" onclick="H.compose()" title="Buat postingan"><span class="ms">add</span></button>
   </div>
@@ -1184,7 +1201,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <!-- ================= TEMAN ================= -->
 <section id="pgFriends" class="scr hn col hidden">
   <div class="top"><div class="t"><b>Teman</b><small>Tambah teman dan mulai percakapan pribadi</small></div>
-    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Ayo Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib plus" onclick="H.findFriends()" title="Tambah teman"><span class="ms">add</span></button></div>
   <div class="pg"><div id="radarBox"></div><div id="friendBox"></div></div>
 </section>
@@ -1193,7 +1210,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="pgMe" class="scr hn col hidden">
   <div class="top">
     <div class="t"><b>Profil</b><small>Kelola akunmu</small></div>
-    <button class="fotob" onclick="H.foto()" title="Ayo Foto"><span class="ms">photo_camera</span><b>Ayo Foto</b></button><button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.panel()" title="Panel Host"><span class="ms">admin_panel_settings</span></button>
   </div>
   <div class="pg" id="pfBox"></div>
@@ -1628,7 +1645,7 @@ H.wa = msg => {
     try { location.href = u } catch {}
   }
 };
-H.close = () => { cmtPost = null; document.querySelectorAll('#sheet video').forEach(v => v.pause()); $('#sheet').classList.add('hidden') };
+H.close = () => { cmtPost = null; try { pedCleanup(); musStop2() } catch {} document.querySelectorAll('#sheet video').forEach(v => v.pause()); $('#sheet').classList.add('hidden') };
 const GFX_DUR = [3.6, 4.2, 4.8, 5.6, 6.8, 8.5];
 const GFX_COL = [['#ffd36e','#3a2a0066'],['#ffd36e','#3a2a0066'],['#ffd36e','#5b3a0099'],['#ffd36e','#8a5a1299'],['#ff8ad8','#6a1b5a99'],['#fff1a8','#b8420099']];
 const tierOf = p => p >= 15000 ? 5 : p >= 5000 ? 4 : p >= 1000 ? 3 : p >= 250 ? 2 : p >= 50 ? 1 : 0;
@@ -3290,25 +3307,26 @@ async function loadPosts(quiet) {
   let { data, error } = await q();
   if (noVid(error)) { HAS_PVID = false; ({ data, error } = await q()) }
   if (error) { if (!quiet) toast('Postingan: ' + error.message); return }
-  posts = data || []; renderPosts(); renderProf(); loadCmtCounts(); loadPostViews();
+  posts = (data || []).map(unpackPost); renderPosts(); renderProf(); loadCmtCounts(); loadPostViews();
 }
 function postHTML(p) {
   const u = p.profiles || {}, can = p.user_id === uid || me.is_host, L = p.post_likes || [], n = L.length, liked = L.some(l => l.user_id === uid);
   return `<article class="post" data-pid="${p.id}"><div class="hd">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}<div><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name)}</b><small>${ago(p.created_at)}</small></div>
     ${can ? `<button class="del" onclick="H.delPost(${p.id})" title="Hapus"><span class="ms">delete</span></button>` : ''}</div>
-    ${p.body ? `<p>${esc(p.body)}</p>` : ''}${mediaHTML(p)}
+    ${p.body ? `<p>${esc(p.body)}</p>` : ''}${mediaHTML(p)}${musChip(p)}
     <div class="postbar"><button class="likebtn ${liked ? 'on' : ''}" onclick="H.like(${p.id})">${ms('favorite', liked ? '' : 'o')} ${n}</button><button class="likebtn" onclick="H.comments(${p.id})">${ms('chat_bubble', 'o')} ${cmtCount[p.id] || 0}</button>${HAS_PV === false ? '' : `<span class="viewchip" title="Penonton">${ms('visibility', 'o')} <b data-pv="${p.id}">${kfmt(pvCount[p.id] || 0)}</b></span>`}</div></article>`;
 }
 /* Video tidak diunduh sebelum ditekan (hemat kuota & HP kentang). Foto sampul disimpan di kolom image. */
 function mediaHTML(p) {
-  if (p.video) return `<div class="pvid" data-vid="${p.id}" data-src="${esc(p.video)}">${p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="">` : ''}<button onclick="H.playVid(this)" title="Putar video"><span class="ms">play_arrow</span></button></div>`;
+  if (p.video) return `<div class="pvid" data-vid="${p.id}" data-src="${esc(p.video)}"${p.music ? ` data-mus="${esc(p.music.url)}"${p.music.mute ? ' data-mm="1"' : ''}` : ''}>${p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="">` : ''}<button onclick="H.playVid(this)" title="Putar video"><span class="ms">play_arrow</span></button></div>`;
   return p.image ? `<img class="pi" loading="lazy" src="${esc(p.image)}">` : '';
 }
 H.playVid = b => {
   const box = b.parentNode, v = document.createElement('video');
-  v.src = box.dataset.src; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', '');
+  v.src = box.dataset.src; v.controls = true; if (box.dataset.mm) v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
   v.onerror = () => toast('Video tidak bisa diputar di HP ini');
   box.replaceChildren(v); v.play().catch(() => {});
+  if (box.dataset.mus) { v.addEventListener('pause', () => pMusStop()); v.addEventListener('play', () => pMusPlay(box.dataset.mus)) ; pMusPlay(box.dataset.mus) }
 };
 const pauseVids = (except) => document.querySelectorAll('.pvid video').forEach(v => { if (v !== except) v.pause() });
 document.addEventListener('play', e => { if (e.target.closest?.('.pvid')) pauseVids(e.target) }, true);
@@ -3327,7 +3345,7 @@ function postViewHTML(p) {
     <div class="pvh"><button class="ib" onclick="H.closePost()" title="Tutup"><span class="ms">arrow_back</span></button><b>Postingan</b></div>
     <div class="pvs" id="pvScroll">
       <div class="hd">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.closePost();H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}<div><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name)}</b><small>${ago(p.created_at)}</small></div></div>
-      ${p.video ? mediaHTML(p) : p.image ? `<img class="pvimg" src="${esc(p.image)}" alt="">` : ''}${p.body ? `<p class="pvtxt">${esc(p.body)}</p>` : ''}
+      ${p.video ? mediaHTML(p) : p.image ? `<img class="pvimg" src="${esc(p.image)}" alt="">` : ''}${p.body ? `<p class="pvtxt">${esc(p.body)}</p>` : ''}${musChip(p)}
       <div class="postbar"><button class="likebtn ${liked ? 'on' : ''}" onclick="H.like(${p.id})">${ms('favorite', liked ? '' : 'o')} ${n}</button><button class="likebtn" onclick="H.closePost();H.comments(${p.id})">${ms('chat_bubble', 'o')} ${cmtCount[p.id] || 0}</button>${HAS_PV === false ? '' : `<span class="viewchip" title="Penonton">${ms('visibility', 'o')} <b>${kfmt(pvCount[p.id] || 0)}</b></span>`}</div>
     </div></div>`;
 }
@@ -3387,17 +3405,18 @@ function reelSlideHTML(p) {
   return `<section class="rs" data-rid="${p.id}">
     ${p.video ? `${p.image ? `<img class="rm rposter" loading="lazy" src="${esc(p.image)}" alt="">` : ''}<div class="rplay">${ms('play_arrow')}</div>` : `<img class="rm" loading="lazy" src="${esc(p.image)}" alt="">`}
     <div class="rinfo"><div class="rwho" data-user="${p.user_id}">${avatarHTML(u.avatar, u.points, '', 40, '', u.avatar_border, u.is_host, p.user_id)}<div><b>${esc(u.name)}</b><small>${ago(p.created_at)}</small></div></div>
-      ${p.body ? `<p class="rtxt">${esc(p.body)}</p>` : ''}</div>
+      ${p.body ? `<p class="rtxt">${esc(p.body)}</p>` : ''}${musChip(p)}</div>
     <div class="rside">${reelSideHTML(p)}</div>${p.video ? '<i class="rbar"></i>' : ''}</section>`;
 }
 /* Hanya video yang sedang terlihat yang ada di memori */
 function reelStop(sl) {
+  pMusStop();
   const v = sl?.querySelector('video'); if (!v) return;
   v.pause(); v.removeAttribute('src'); v.load(); v.remove(); sl.classList.remove('paused');
   const b = sl.querySelector('.rbar'); if (b) b.style.width = '0';
 }
 function reelPlay(v, sl) {
-  v.muted = reelMuted;
+  v.muted = reelMuted || v.dataset.mm === '1';
   v.play().then(() => sl.classList.remove('paused')).catch(() => {
     if (!v.isConnected) return;
     v.muted = true; reelMuted = true; reelMuteIcon(); /* HP menolak putar otomatis bersuara */
@@ -3408,8 +3427,10 @@ function reelActivate(sl) {
   const id = sl.dataset.rid; if (reelCur === sl) return;
   reelStop(reelCur); reelCur = sl;
   clearTimeout(reelViewT); reelViewT = setTimeout(() => recPostView(id), 1000);
-  const p = reelPost(id); if (!p?.video) return;
-  const v = document.createElement('video');
+  const p = reelPost(id);
+  if (p?.music) { pmAu.muted = reelMuted; pMusPlay(p.music.url, sl.querySelector('.pmus')) }
+  if (!p?.video) return;
+  const v = document.createElement('video'); if (p.music?.mute) v.dataset.mm = '1';
   v.className = 'rm'; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = p.video;
   v.ontimeupdate = () => { const b = sl.querySelector('.rbar'); if (b && v.duration) b.style.width = (v.currentTime / v.duration * 100) + '%' };
   v.onerror = () => { if (v.getAttribute('src')) toast('Video tidak bisa diputar di HP ini') };
@@ -3421,7 +3442,7 @@ function openReel(id, author) {
   const list = posts.filter(p => (p.video || p.image) && (!author || p.user_id === author));
   if (!list.some(p => String(p.id) === String(id))) return false;
   pauseVids(); reelCur = null; reelMuted = false;
-  const box = $('#reel'), hasVid = list.some(p => p.video);
+  const box = $('#reel'), hasVid = list.some(p => p.video || p.music);
   box.innerHTML = `<div class="rwrap"><div class="rtop"><button onclick="H.closeReel()" title="Tutup">${ms('arrow_back')}</button>${hasVid ? '<button id="reelMute" onclick="H.reelMute()" title="Suara"></button>' : ''}</div>
     <div class="rscroll">${list.map(reelSlideHTML).join('')}</div></div>`;
   box.classList.remove('hidden'); document.body.classList.add('reel-open'); reelMuteIcon();
@@ -3440,7 +3461,7 @@ function reelHide() {
   const box = $('#reel'); box.classList.add('hidden'); box.innerHTML = ''; document.body.classList.remove('reel-open');
 }
 H.closeReel = () => { reelHide(); if (history.state?.reel) history.back() };
-H.reelMute = () => { reelMuted = !reelMuted; const v = reelCur?.querySelector('video'); if (v) v.muted = reelMuted; reelMuteIcon() };
+H.reelMute = () => { reelMuted = !reelMuted; pmAu.muted = reelMuted; const v = reelCur?.querySelector('video'); if (v) v.muted = reelMuted || v.dataset.mm === '1'; reelMuteIcon() };
 /* Digambar ulang berkala (like/komentar): cukup perbarui angkanya, video tidak terputus */
 function reelSync() {
   if (!reelOpen()) return;
@@ -3489,23 +3510,263 @@ H.delPost = async id => {
   if (!confirm('Hapus postingan ini?')) return;
   const p = posts.find(x => String(x.id) === String(id));
   const { error } = await sb.from('posts').delete().eq('id', id); if (error) return toast(error.message);
-  if (p?.video) sb.storage.from('media').remove([p.video, p.image].map(mediaPath).filter(Boolean)).then(() => {}, () => {}); /* kosongkan penyimpanan */
+  if (p?.video || p?.music) sb.storage.from('media').remove([p.video, p.image, p.music?.url].map(mediaPath).filter(Boolean)).then(() => {}, () => {}); /* kosongkan penyimpanan */
   loadPosts();
 };
 let draftVid = null, draftPoster = null, pvBusy = false, pvSeq = 0;
-H.compose = () => {
-  draftImg = null; draftVid = null; draftPoster = null; pvBusy = false; pvSeq++;
+/* =====================================================================
+   POSTINGAN: pengaturan foto/video (ukuran, potong) + musik latar ala status WhatsApp
+   Musik disimpan sebagai penanda kecil di akhir isi postingan (tanpa ubah database).
+   ===================================================================== */
+const MUS_RE = /\n?​♪\|([^|\n]+)\|([^|\n]*)\|([01])\s*$/;
+const ownMediaUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.host === new URL(SUPABASE_URL).host && x.pathname.startsWith('/storage/v1/object/public/media/') } catch { return false } };
+function unpackPost(p) {
+  if (!p || p._u) return p; p._u = 1;
+  const m = String(p.body || '').match(MUS_RE);
+  if (m) { p.body = p.body.replace(MUS_RE, '').trim(); if (ownMediaUrl(m[1])) p.music = { url: m[1], title: m[2], mute: m[3] === '1' } }
+  return p;
+}
+const musChip = p => p?.music ? `<button class="pmus" data-url="${esc(p.music.url)}" onclick="event.stopPropagation();H.pMus(this)" title="Putar musik"><span class="ms">music_note</span><i class="eq"><b></b><b></b><b></b></i><span class="mt">${esc(p.music.title || 'Musik')}</span></button>` : '';
+const pmAu = new Audio(); pmAu.loop = true; pmAu.preload = 'auto';
+function pMusStop() { try { pmAu.pause() } catch {} document.querySelectorAll('.pmus.on').forEach(b => b.classList.remove('on')) }
+function pMusPlay(url, btn) {
+  if (pmAu.src !== url) pmAu.src = url;
+  pmAu.currentTime = 0; pmAu.muted = false;
+  document.querySelectorAll('.pmus.on').forEach(b => b.classList.remove('on')); btn?.classList.add('on');
+  return pmAu.play().catch(() => { btn?.classList.remove('on'); toast('Ketuk tombol musik untuk memutar 🎵') });
+}
+H.pMus = b => { if (b.classList.contains('on') && !pmAu.paused) return pMusStop(); pauseVids(); pMusPlay(b.dataset.url, b) };
+pmAu.addEventListener('pause', () => document.querySelectorAll('.pmus.on').forEach(b => b.classList.remove('on')));
+
+/* ----- penyunting: foto & video ----- */
+const P_RATIOS = [['Asli', 0], ['1:1', 1], ['4:5', .8], ['9:16', 9 / 16], ['16:9', 16 / 9]];
+let ped = null, pedRaf = 0, draftText = '', draftMusic = null, draftSrc = null, draftMuteVid = false;
+/* Gambar sumber ke kanvas W×H: isi penuh (cover) + zoom + geser */
+function drawCrop(ctx, src, sw, sh, W, H, zoom, ox, oy) {
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const k = Math.max(W / sw, H / sh) * zoom, dw = sw * k, dh = sh * k;
+  const x = (W - dw) / 2 + ox * Math.max(0, dw - W) / 2, y = (H - dh) / 2 + oy * Math.max(0, dh - H) / 2;
+  ctx.drawImage(src, x, y, dw, dh);
+}
+function pedDims(long) {
+  const r = ped.ratio || (ped.sw / ped.sh); let W, H;
+  if (r >= 1) { W = long; H = Math.round(long / r) } else { H = long; W = Math.round(long * r) }
+  return [W & ~1 || 2, H & ~1 || 2];
+}
+function pedDraw() {
+  const cv = $('#pedCv'); if (!cv || !ped) return;
+  const [W, H] = pedDims(Math.min(720, Math.round(($('#sheet').clientWidth || 360) * 1.6)));
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H }
+  drawCrop(cv.getContext('2d'), ped.src, ped.sw, ped.sh, W, H, ped.zoom, ped.ox, ped.oy);
+}
+function pedLoop() { cancelAnimationFrame(pedRaf); const t = () => { if (!ped || ped.kind !== 'video' || !$('#pedCv')) return; pedDraw(); if (!ped.v.paused && ped.v.currentTime >= ped.end) { ped.v.pause(); ped.v.currentTime = ped.start; syncPedPlay() } pedRaf = requestAnimationFrame(t) }; pedRaf = requestAnimationFrame(t) }
+function pedDrag() {
+  const cv = $('#pedCv'); let d = null;
+  cv.style.touchAction = 'none';
+  cv.onpointerdown = e => { d = { x: e.clientX, y: e.clientY, ox: ped.ox, oy: ped.oy }; cv.setPointerCapture(e.pointerId) };
+  cv.onpointermove = e => { if (!d) return; const r = cv.getBoundingClientRect(); ped.ox = Math.max(-1, Math.min(1, d.ox - (e.clientX - d.x) / r.width * 4)); ped.oy = Math.max(-1, Math.min(1, d.oy - (e.clientY - d.y) / r.height * 4)); pedDraw() };
+  cv.onpointerup = cv.onpointercancel = () => { d = null };
+}
+function pedUI() {
+  const vid = ped.kind === 'video', dur = ped.dur || 0;
+  $('#sheet > div').innerHTML = `<div class="dmhead"><button class="ib" onclick="H.pedCancel()" title="Batal"><span class="ms">arrow_back</span></button><div style="flex:1"><h3 style="margin:0">${vid ? 'Atur Video' : 'Atur Foto'}</h3><p class="sub" style="margin:0">Ukuran, potong, dan posisi</p></div></div>
+    <canvas id="pedCv" class="pedcv"></canvas><p class="sub" style="margin:4px 0 8px;text-align:center">Geser gambar untuk mengatur bagian yang tampil</p>
+    <div class="lbl2">Ukuran</div><div class="pchips">${P_RATIOS.map(r => `<button class="sm ${ped.ratio === r[1] ? '' : 'o'}" onclick="H.pedRatio(${r[1]})">${r[0]}</button>`).join('')}${vid ? '' : `<button class="sm o" onclick="H.pedRot()"><span class="ms">rotate_right</span></button>`}</div>
+    <div class="lbl2">Zoom <b id="pedZv">${Math.round(ped.zoom * 100)}%</b></div><input type="range" id="pedZ" min="100" max="300" value="${Math.round(ped.zoom * 100)}" oninput="H.pedZoom(this.value)">
+    ${vid ? `<div class="lbl2">Potong video <b id="pedTv"></b></div>
+      <div class="trim"><span>Mulai</span><input type="range" id="pedS" min="0" max="${dur * 10 | 0}" value="${ped.start * 10 | 0}" oninput="H.pedTrim('s',this.value)"></div>
+      <div class="trim"><span>Selesai</span><input type="range" id="pedE" min="0" max="${dur * 10 | 0}" value="${ped.end * 10 | 0}" oninput="H.pedTrim('e',this.value)"></div>
+      <button class="sm o" id="pedPlay" onclick="H.pedPlay()" style="margin-top:8px"><span class="ms">play_arrow</span> Putar</button>` : ''}
+    <div id="pedStat" class="sub" style="margin-top:8px"></div>
+    <button class="btn" id="pedOk" style="margin-top:12px" onclick="H.pedDone()">Pakai ${vid ? 'video' : 'foto'}</button>`;
+  pedDrag(); pedDraw(); if (vid) { pedTrimLabel(); pedLoop() }
+}
+const fmtT = s => s.toFixed(1) + ' dtk';
+function pedTrimLabel() { const e = $('#pedTv'); if (e) e.textContent = `${fmtT(ped.start)} → ${fmtT(ped.end)} (${fmtT(ped.end - ped.start)})` }
+function syncPedPlay() { const b = $('#pedPlay'); if (b) b.innerHTML = `<span class="ms">${ped.v.paused ? 'play_arrow' : 'pause'}</span> ${ped.v.paused ? 'Putar' : 'Jeda'}` }
+H.pedRatio = r => { ped.ratio = r; ped.ox = ped.oy = 0; pedUI() };
+H.pedZoom = v => { ped.zoom = v / 100; $('#pedZv').textContent = v + '%'; pedDraw() };
+H.pedRot = () => {
+  const c = document.createElement('canvas'); c.width = ped.sh; c.height = ped.sw; const x = c.getContext('2d');
+  x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(ped.src, 0, 0);
+  ped.src = c; [ped.sw, ped.sh] = [c.width, c.height]; ped.rot = ((ped.rot || 0) + 1) % 4; ped.ox = ped.oy = 0; pedUI();
+};
+H.pedTrim = (w, val) => {
+  let s = ped.start, e = ped.end; const v = val / 10;
+  if (w === 's') s = Math.min(v, e - 1); else e = Math.max(v, s + 1);
+  if (e - s > POST_VID_SEC) { if (w === 's') e = s + POST_VID_SEC; else s = e - POST_VID_SEC }
+  s = Math.max(0, s); e = Math.min(ped.dur, e); ped.start = s; ped.end = e;
+  $('#pedS').value = s * 10; $('#pedE').value = e * 10; pedTrimLabel();
+  ped.v.pause(); ped.v.currentTime = w === 's' ? s : Math.max(s, e - .1); syncPedPlay();
+};
+H.pedPlay = () => { const v = ped.v; if (v.paused) { if (v.currentTime < ped.start || v.currentTime >= ped.end) v.currentTime = ped.start; v.muted = false; v.play().catch(() => {}) } else v.pause(); syncPedPlay() };
+H.pedCancel = () => { pedCleanup(); H.compose(true) };
+function pedCleanup() { cancelAnimationFrame(pedRaf); if (ped?.v) { try { ped.v.pause(); ped.v.removeAttribute('src'); ped.v.load() } catch {} } if (ped?.url) URL.revokeObjectURL(ped.url); ped = null }
+async function pedOpen(f, kind) {
+  draftText = $('#pbody')?.value ?? draftText;
+  if (kind === 'image') {
+    let bmp; try { bmp = await createImageBitmap(f) } catch { return toast('Foto tidak bisa dibuka') }
+    const k = Math.min(1, 2200 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    ped = { kind, file: f, src: c, sw: c.width, sh: c.height, ratio: 0, zoom: 1, ox: 0, oy: 0 };
+  } else {
+    const v = document.createElement('video'), url = URL.createObjectURL(f);
+    v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.src = url;
+    try { await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('Video tidak bisa dibaca. Pakai MP4 (H.264) atau WebM.')); setTimeout(() => rej(new Error('Video terlalu lama dibuka')), 12000) }) }
+    catch (e) { URL.revokeObjectURL(url); return toast(e.message) }
+    const dur = Number.isFinite(v.duration) ? v.duration : 0;
+    if (!dur) { URL.revokeObjectURL(url); return toast('Durasi video tidak terbaca') }
+    ped = { kind, file: f, v, url, src: v, sw: v.videoWidth, sh: v.videoHeight, dur, start: 0, end: Math.min(dur, POST_VID_SEC), ratio: 0, zoom: 1, ox: 0, oy: 0 };
+    v.currentTime = 0;
+  }
+  pedUI();
+}
+const stat = t => { const e = $('#pedStat'); if (e) e.textContent = t };
+H.pedDone = async () => {
+  const ok = $('#pedOk'); if (!ped || ok.disabled) return; ok.disabled = true; pvBusy = true;
+  try {
+    if (ped.kind === 'image') {
+      const [W, H2] = pedDims(1080), c = document.createElement('canvas'); c.width = W; c.height = H2;
+      drawCrop(c.getContext('2d'), ped.src, ped.sw, ped.sh, W, H2, ped.zoom, ped.ox, ped.oy);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .87)), path = `${uid}/${Date.now()}.jpg`;
+      stat('Mengunggah foto…');
+      const { error } = await sb.storage.from('media').upload(path, blob, { contentType: 'image/jpeg' }); if (error) throw error;
+      draftImg = sb.storage.from('media').getPublicUrl(path).data.publicUrl; draftVid = draftPoster = null;
+    } else {
+      const untouched = !ped.ratio && ped.zoom === 1 && ped.start < .05 && ped.end >= ped.dur - .05 && ped.file.size <= POST_VID_MB * 1048576 && /^video\/(mp4|webm)$/.test(ped.file.type);
+      let blob = ped.file, ext = ped.file.type === 'video/webm' ? 'webm' : 'mp4', poster = null;
+      if (!untouched) { const r = await encodeVideo(p => stat(`Memproses video… ${Math.round(p * 100)}% (jangan tutup layar)`)); blob = r.blob; ext = r.ext; poster = r.poster }
+      else { try { const rv = await readVideo(ped.file); poster = rv.blob } catch {} }
+      if (blob.size > POST_VID_MB * 1048576) throw new Error(`Hasil ${(blob.size / 1048576).toFixed(1)} MB, maksimal ${POST_VID_MB} MB. Potong durasi atau perkecil.`);
+      stat('Mengunggah video…');
+      const base = `${uid}/post-${Date.now()}`, up = async (path, body, type) => { const { error } = await sb.storage.from('media').upload(path, body, { contentType: type }); if (error) throw error; return sb.storage.from('media').getPublicUrl(path).data.publicUrl };
+      draftVid = await up(`${base}.${ext}`, blob, 'video/' + ext);
+      draftPoster = poster ? await up(`${base}.jpg`, poster, 'image/jpeg').catch(() => null) : null; draftImg = null;
+    }
+    pedCleanup(); H.compose(true); toast('Siap ✅');
+  } catch (e) { stat(''); toast(e.message || 'Gagal memproses'); const b = $('#pedOk'); if (b) b.disabled = false }
+  finally { pvBusy = false }
+};
+/* Potong/ubah ukuran video dengan merekam ulang bagian terpilih ke kanvas (berjalan real-time) */
+async function encodeVideo(onProg) {
+  const v = ped.v, [W, H2] = pedDims(720), cv = document.createElement('canvas'); cv.width = W; cv.height = H2;
+  const x = cv.getContext('2d'); cancelAnimationFrame(pedRaf);
+  const stream = cv.captureStream(30), AC = window.AudioContext || window.webkitAudioContext; let ac2 = null;
+  try { ac2 = new AC(); const dest = ac2.createMediaStreamDestination(); ac2.createMediaElementSource(v).connect(dest); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t)) } catch { ac2 = null }
+  const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  if (!mime) throw new Error('Browser ini belum bisa memotong video. Pilih video asli tanpa diubah.');
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2000000, audioBitsPerSecond: 96000 }), chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  v.pause(); v.muted = false; v.currentTime = ped.start;
+  await new Promise(r => { v.onseeked = r; setTimeout(r, 1500) });
+  drawCrop(x, v, ped.sw, ped.sh, W, H2, ped.zoom, ped.ox, ped.oy);
+  const poster = await new Promise(r => cv.toBlob(r, 'image/jpeg', .8));
+  const stopped = new Promise(r => rec.onstop = r);
+  rec.start(500); if (ac2?.state === 'suspended') await ac2.resume(); await v.play();
+  await new Promise(res => {
+    const t = () => {
+      drawCrop(x, v, ped.sw, ped.sh, W, H2, ped.zoom, ped.ox, ped.oy);
+      const p = (v.currentTime - ped.start) / Math.max(.1, ped.end - ped.start); onProg(Math.max(0, Math.min(1, p)));
+      if (v.currentTime >= ped.end - .03 || v.ended) return res(); requestAnimationFrame(t);
+    }; t();
+  });
+  v.pause(); rec.stop(); await stopped; try { ac2?.close() } catch {}
+  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.startsWith('video/mp4') ? 'mp4' : 'webm', poster };
+}
+
+/* ----- musik latar (pilih lagu dari HP → pilih bagian 15/30 detik) ----- */
+let mus2 = null;
+function musStop2() { if (mus2?.au) { mus2.au.pause(); mus2.au.removeAttribute('src') } if (mus2?.url) URL.revokeObjectURL(mus2.url); clearTimeout(mus2?.t); mus2 = null }
+H.pMusPick = () => {
+  draftText = $('#pbody')?.value ?? draftText;
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'audio/*,.mp3,.m4a,.aac,.ogg,.wav'; i.style.cssText = 'position:fixed;left:-9999px';
+  i.onchange = async () => { const f = i.files?.[0]; i.remove(); if (f) musOpen(f) }; document.body.append(i); i.click();
+};
+async function musOpen(f) {
+  if (f.size > 40 * 1048576) return toast('Ukuran lagu maksimal 40 MB');
+  toast('Membaca lagu…'); musStop2();
+  let buf; try { const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(); buf = await ac.decodeAudioData(await f.arrayBuffer()); ac.close?.() } catch { return toast('Lagu tidak bisa dibaca. Pakai MP3, M4A, AAC, OGG, atau WAV') }
+  const url = URL.createObjectURL(f), au = new Audio(url);
+  mus2 = { f, buf, url, au, len: Math.min(15, buf.duration), start: 0, title: f.name.replace(/\.\w+$/, '').replace(/[|\n]/g, ' ').slice(0, 40) };
+  musUI();
+}
+function musUI() {
+  const m = mus2, max = Math.max(0, m.buf.duration - m.len), hasVid = !!(draftVid);
+  $('#sheet > div').innerHTML = `<div class="dmhead"><button class="ib" onclick="H.musCancel()" title="Batal"><span class="ms">arrow_back</span></button><div style="flex:1"><h3 style="margin:0">Pilih Musik</h3><p class="sub" style="margin:0">Pilih bagian lagu yang diputar</p></div></div>
+    <div class="musbox"><span class="ms big">music_note</span><div style="flex:1;min-width:0"><b class="mtt">${esc(m.title)}</b><small>${fmtT(m.buf.duration)} · bagian terpilih ${fmtT(m.len)}</small></div></div>
+    <div class="lbl2">Lama</div><div class="pchips">${[15, 30].map(s => `<button class="sm ${m.len === Math.min(s, m.buf.duration) ? '' : 'o'}" onclick="H.musLen(${s})">${s} detik</button>`).join('')}</div>
+    <div class="lbl2">Mulai dari <b id="musSv">${fmtT(m.start)}</b></div><input type="range" id="musS" min="0" max="${Math.floor(max * 10)}" value="${Math.floor(m.start * 10)}" oninput="H.musStart(this.value)">
+    <button class="sm o" id="musPlay" onclick="H.musPlay()" style="margin-top:10px"><span class="ms">play_arrow</span> Dengarkan</button>
+    ${hasVid ? `<label class="switch2"><input type="checkbox" id="musMute" checked> Matikan suara asli video</label>` : ''}
+    <div id="musStat" class="sub" style="margin-top:8px"></div>
+    <button class="btn" id="musOk" style="margin-top:12px" onclick="H.musDone()">Pakai musik</button>`;
+}
+H.musLen = s => { mus2.len = Math.min(s, mus2.buf.duration); mus2.start = Math.min(mus2.start, Math.max(0, mus2.buf.duration - mus2.len)); mus2.au.pause(); musUI() };
+H.musStart = v => { mus2.start = v / 10; $('#musSv').textContent = fmtT(mus2.start); if (!mus2.au.paused) H.musPlay(true) };
+H.musPlay = restart => {
+  const a = mus2.au; clearTimeout(mus2.t);
+  if (!restart && !a.paused) { a.pause(); $('#musPlay').innerHTML = '<span class="ms">play_arrow</span> Dengarkan'; return }
+  a.currentTime = mus2.start; a.play().catch(() => {}); $('#musPlay').innerHTML = '<span class="ms">pause</span> Jeda';
+  mus2.t = setTimeout(() => { a.pause(); const b = $('#musPlay'); if (b) b.innerHTML = '<span class="ms">play_arrow</span> Dengarkan' }, mus2.len * 1000);
+};
+H.musCancel = () => { musStop2(); H.compose(true) };
+function wavFromBuffer(ab) {
+  const d = ab.getChannelData(0), n = d.length, sr = ab.sampleRate, out = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, sr, true); out.setUint32(28, sr * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); w(36, 'data'); out.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const s = Math.max(-1, Math.min(1, d[i])); out.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true) }
+  return new Blob([out], { type: 'audio/wav' });
+}
+H.musDone = async () => {
+  const m = mus2, b = $('#musOk'); if (!m || b.disabled) return; b.disabled = true; m.au.pause();
+  const st = t => { const e = $('#musStat'); if (e) e.textContent = t };
+  try {
+    st('Memotong lagu…');
+    const SR = 32000, off = new OfflineAudioContext(1, Math.max(1, Math.round(m.len * SR)), SR), src = off.createBufferSource();
+    src.buffer = m.buf; const g = off.createGain(); g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(1, .05); g.gain.setValueAtTime(1, Math.max(.06, m.len - .4)); g.gain.linearRampToValueAtTime(0, m.len);
+    src.connect(g).connect(off.destination); src.start(0, m.start, m.len);
+    const blob = wavFromBuffer(await off.startRendering());
+    st('Mengunggah…'); const path = `${uid}/postmusic/${Date.now()}.wav`;
+    const { error } = await sb.storage.from('media').upload(path, blob, { contentType: 'audio/wav' }); if (error) throw error;
+    const mute = !!$('#musMute')?.checked;
+    dropDraftMusic(); draftMusic = { url: sb.storage.from('media').getPublicUrl(path).data.publicUrl, title: m.title, mute: draftVid ? mute : false, len: m.len };
+    musStop2(); H.compose(true); toast('Musik ditambahkan 🎵');
+  } catch (e) { st(''); toast(e.message || 'Gagal memproses lagu'); const bb = $('#musOk'); if (bb) bb.disabled = false }
+};
+const dropDraftMusic = () => { const p = mediaPath(draftMusic?.url); if (p) sb.storage.from('media').remove([p]).then(() => {}, () => {}); draftMusic = null };
+H.musRemove = () => { dropDraftMusic(); H.compose(true) };
+
+/* ----- formulir postingan ----- */
+H.compose = keep => {
+  if (keep !== true) { draftImg = null; draftVid = null; draftPoster = null; draftMusic = null; draftText = ''; draftSrc = null; pvBusy = false; pvSeq++; pedCleanup(); musStop2() }
+  const prev = draftVid ? `<video class="pi" style="margin-top:10px;max-height:40dvh" src="${esc(draftVid)}"${draftPoster ? ` poster="${esc(draftPoster)}"` : ''} controls ${draftMusic?.mute ? 'muted' : ''} playsinline preload="metadata"></video>`
+    : draftImg ? `<img class="pi" style="margin-top:10px" src="${esc(draftImg)}">` : '';
   sheet(`<h3>Postingan Baru</h3><p class="sub">Semua anggota bisa melihatnya.</p>
-   <textarea id="pbody" class="inp" rows="4" maxlength="500" placeholder="Apa yang ingin kamu bagikan?"></textarea>
-   <div id="pprev"></div>
-   <div style="margin-top:12px"><button class="sm o" onclick="H.pickPost()"><span class="ms">image</span> Tambah Foto</button>${HAS_PVID ? ' <button class="sm o" onclick="H.pickPostVideo()"><span class="ms">videocam</span> Tambah Video</button><p class="sub" style="margin:8px 0 0">Video MP4 atau WebM, maksimal 60 detik dan 20 MB.</p>' : ''}</div>
+   <textarea id="pbody" class="inp" rows="4" maxlength="500" placeholder="Apa yang ingin kamu bagikan?">${esc(draftText)}</textarea>
+   <div id="pprev">${prev}</div>
+   ${draftMusic ? `<div class="musbox" style="margin-top:10px"><span class="ms big">music_note</span><div style="flex:1;min-width:0"><b class="mtt">${esc(draftMusic.title)}</b><small>${Math.round(draftMusic.len)} detik${draftMusic.mute ? ' · suara video dimatikan' : ''}</small></div><button class="ib" onclick="H.musRemove()" title="Hapus musik"><span class="ms">close</span></button></div>` : ''}
+   <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px"><button class="sm o" onclick="H.pickPost()"><span class="ms">image</span> ${draftImg ? 'Ganti' : 'Tambah'} Foto</button>${HAS_PVID ? `<button class="sm o" onclick="H.pickPostVideo()"><span class="ms">videocam</span> ${draftVid ? 'Ganti' : 'Tambah'} Video</button>` : ''}${draftSrc ? `<button class="sm o" onclick="H.pedReopen()"><span class="ms">tune</span> Atur ulang</button>` : ''}<button class="sm o" onclick="H.pMusPick()"><span class="ms">music_note</span> ${draftMusic ? 'Ganti' : 'Tambah'} Musik</button></div>
+   ${HAS_PVID ? '<p class="sub" style="margin:8px 0 0">Video MP4/WebM, maksimal 60 detik dan 20 MB (setelah dipotong).</p>' : ''}
    <button class="btn" style="margin-top:14px" onclick="H.doPost()">Kirim</button>`);
 };
-H.pickPost = () => pick(async f => {
-  toast('Mengunggah foto…');
-  try { draftImg = await upImg(f, 1080); draftVid = draftPoster = null; pvSeq++; pvBusy = false; $('#pprev').innerHTML = `<img class="pi" style="margin-top:10px" src="${esc(draftImg)}">`; toast('Foto siap ✅') }
-  catch (e) { toast(e.message || 'Gagal mengunggah foto') }
+H.pedReopen = () => draftSrc && pedOpen(draftSrc.file, draftSrc.kind);
+H.pickPost = () => pick(f => { draftSrc = { file: f, kind: 'image' }; pedOpen(f, 'image') });
+H.pickPostVideo = () => pickVideo(f => {
+  const ok = /^video\/(mp4|webm)$/.test(f.type) || /\.(mp4|webm)$/i.test(f.name);
+  if (!ok) return toast('Format harus MP4 atau WebM.');
+  if (f.size > 300 * 1048576) return toast('Ukuran video terlalu besar (maks 300 MB)');
+  draftSrc = { file: f, kind: 'video' }; pedOpen(f, 'video');
 });
+H.doPost = async () => {
+  if (pvBusy) return toast('Tunggu, masih diproses…');
+  if (H.doPost.busy) return; H.doPost.busy = true; setTimeout(() => H.doPost.busy = false, 1500);
+  let body = ($('#pbody').value || '').trim();
+  if (!body && !draftImg && !draftVid) return toast('Tulis sesuatu atau tambah foto/video dulu');
+  if (draftMusic) body += `\n​♪|${draftMusic.url}|${draftMusic.title.replace(/[|\n]/g, ' ')}|${draftMusic.mute ? 1 : 0}`;
+  const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImg });
+  if (error) return toast(error.message);
+  draftMusic = null; draftSrc = null; H.close(); toast('Terposting ✅'); loadPosts();
+};
 const POST_VID_MB = 20, POST_VID_SEC = 60;
 /* Baca durasi dan ambil satu gambar sampul dari video */
 function readVideo(f) {
@@ -3525,38 +3786,6 @@ function readVideo(f) {
     v.src = url;
   });
 }
-H.pickPostVideo = () => pickVideo(async f => {
-  const seq = ++pvSeq;
-  try {
-    const ext = f.type === 'video/webm' || /\.webm$/i.test(f.name) ? 'webm' : f.type === 'video/mp4' || /\.mp4$/i.test(f.name) ? 'mp4' : '';
-    if (!ext) throw new Error('Format harus MP4 atau WebM.');
-    if (f.size > POST_VID_MB * 1048576) throw new Error(`Ukuran video ${(f.size / 1048576).toFixed(1)} MB, maksimal ${POST_VID_MB} MB.`);
-    pvBusy = true;
-    const { dur, blob } = await readVideo(f);
-    if (Number.isFinite(dur) && dur > POST_VID_SEC + 1) throw new Error(`Durasi video maksimal ${POST_VID_SEC} detik.`);
-    toast('Mengunggah video… mohon tunggu');
-    const base = `${uid}/post-${Date.now()}`, up = async (path, body, type) => {
-      const { error } = await sb.storage.from('media').upload(path, body, { contentType: type }); if (error) throw error;
-      return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
-    };
-    const video = await up(`${base}.${ext}`, f, 'video/' + ext);
-    const poster = blob ? await up(`${base}.jpg`, blob, 'image/jpeg').catch(() => null) : null;
-    if (seq !== pvSeq) return; /* form sudah ditutup atau diganti */
-    draftVid = video; draftPoster = poster; draftImg = null;
-    const box = $('#pprev'); if (box) box.innerHTML = `<video class="pi" style="margin-top:10px;max-height:40dvh" src="${esc(video)}"${poster ? ` poster="${esc(poster)}"` : ''} controls muted playsinline preload="metadata"></video>`;
-    toast('Video siap ✅');
-  } catch (e) { if (seq === pvSeq) toast(e.message || 'Upload video gagal') }
-  finally { if (seq === pvSeq) pvBusy = false }
-});
-H.doPost = async () => {
-  if (pvBusy) return toast('Tunggu, video masih diunggah…');
-  if (H.doPost.busy) return; H.doPost.busy = true; setTimeout(() => H.doPost.busy = false, 1500);
-  const body = ($('#pbody').value || '').trim();
-  if (!body && !draftImg && !draftVid) return toast('Tulis sesuatu atau tambah foto/video dulu');
-  const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImg });
-  if (error) return toast(error.message);
-  H.close(); toast('Terposting ✅'); loadPosts();
-};
 
 /* ---------- 6. Profil ---------- */
 async function getGifts(id) {
@@ -3613,7 +3842,7 @@ H.view = async id => {
     socialStats(id),
     sb.from('follows').select('follower_id').eq('follower_id', uid).eq('following_id', id).maybeSingle(),
     HAS_REL ? loadRelations(id) : Promise.resolve(null)]);
-  const isFriend = !!fr.data, isFollowing = !!following.data, seated = Object.values(seats).some(x => x.user_id === id), on = isOn(id), list = ps.data || [];
+  const isFriend = !!fr.data, isFollowing = !!following.data, seated = Object.values(seats).some(x => x.user_id === id), on = isOn(id), list = (ps.data || []).map(unpackPost);
   sheet(`<div class="pf" style="padding-top:0">${avatarHTML(u.avatar, u.points, 'pav', 112, '', u.avatar_border, u.is_host, u.id)}<h2>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${esc(u.name)}</h2>${titleHTML(u.points, u)}
     <div class="stats" style="flex-wrap:wrap"><span class="chip">${seated ? ms('mic') + ' Di kursi' : on ? ms('circle', 'on') + ' Online' : ms('circle', 'o off') + ' Offline'}</span><span class="chip"><span class="ms">group</span> ${social.friends ?? '—'} Teman</span><span class="chip"><span class="ms">person</span> ${social.followers ?? '—'} Followers</span><span class="chip"><span class="ms">star</span> ${u.points ?? 0}</span><span class="chip"><span class="ms">redeem</span> ${u.gifts_sent ?? 0} dikirim</span><span class="chip"><span class="ms">edit_note</span> ${list.length}</span></div></div>
     <div class="pfacts">${isFriend ? `<button onclick="H.openDM('${u.id}')"><i>${ms('chat')}</i>Chat</button>` : `<button onclick="H.requestFriend('${u.id}')"><i>${ms('add')}</i>Tambah Teman</button>`}
@@ -3621,7 +3850,7 @@ H.view = async id => {
       <button onclick="H.giftView()"><i>${ms('redeem')}</i>Kirim Gift</button><button onclick="H.viewUserPhoto()"><i>${ms('account_circle')}</i>Lihat Foto</button>${HAS_REL ? `<button onclick="H.relPick('${u.id}')"><i>${ms('favorite')}</i>Hubungan</button>` : ''}</div>
     ${me.is_host ? `<button class="btn" style="margin-bottom:6px;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
     ${HAS_REL ? `<h3 class="sec"><span class="ms">favorite</span> Hubungan</h3>${(rels || []).map(r => relCardHTML(r, false)).join('') || '<p class="empty-t">Belum ada hubungan.</p>'}` : ''}<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(rows)}
-    <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`);
+    <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`);
 };
 H.seatMenu = id => {
   const x = Object.values(seats).find(v => v.user_id === id); if (!x) return;
@@ -4254,7 +4483,7 @@ async function loadFriends() {
     ${pendingRows.map(x=>`<div class="friendcard"><img src="${esc(x.user?.avatar||'')}" onclick="H.view('${x.sender_id}')" style="cursor:pointer"><div class="finfo"><b>${esc(x.user?.name||'Anggota')}</b><small>Ingin berteman denganmu</small></div><button class="sm" onclick="H.acceptFriend('${x.id}')">Terima</button></div>`).join('')||'<p class="empty-t">Tidak ada permintaan baru.</p>'}
     ${relHtml}
     <h3 class="sec">Daftar Teman (${friendRows.length})</h3>
-    ${[...friendRows].sort((a,b)=>isOn(b.id)-isOn(a.id)).map(u=>`<div class="friendcard"><img src="${esc(u.avatar||'')}" onclick="H.view('${u.id}')" style="cursor:pointer"><div class="finfo"><b>${esc(u.name)}</b><small class="fst off" data-fst="${u.id}"></small></div><button class="sm" onclick="H.openDM('${u.id}')"><span class="ms">chat</span> Chat${dmBadge(u.id)}</button></div>`).join('')||'<p class="empty-t">Belum ada teman. Tambahkan teman untuk mulai chat.</p>'}`;
+    ${[...friendRows].sort((a,b)=>isOn(b.id)-isOn(a.id)).map(u=>`<div class="friendcard chatrow" onclick="H.openDM('${u.id}')"><img src="${esc(u.avatar||'')}" onclick="event.stopPropagation();H.view('${u.id}')"><div class="finfo"><b>${esc(u.name)}</b><small class="fst off" data-fst="${u.id}"></small></div>${dmBadge(u.id)}</div>`).join('')||'<p class="empty-t">Belum ada teman. Tambahkan teman untuk mulai chat.</p>'}`;
   refreshFriendStatus(); renderRadar(true);
 }
 H.findFriends=()=>sheet(`<h3>Tambah Teman</h3><p class="sub">Cari anggota menggunakan nama profilnya.</p><input id="friendSearch" class="inp" placeholder="Ketik nama teman..." oninput="H.searchFriends()" autocomplete="off"><div id="friendResults" style="margin-top:10px"><p class="empty-t">Masukkan nama untuk mencari.</p></div>`);
