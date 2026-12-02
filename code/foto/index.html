@@ -287,6 +287,8 @@ body{touch-action:manipulation}
   .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));overflow:visible}
   .gifts .chip{min-width:0;padding:7px 4px;border-radius:14px;text-align:center}
 }
+/* mode tertanam di Penyelamat Bumi: ruang dibuat otomatis lewat chat teman, tanpa kode/link */
+body.embed #joinRow,body.embed #inviteRow,body.embed #btnNew,body.embed #btnHost,body.embed #btnSetup{display:none!important}
 </style>
 </head>
 <body>
@@ -3000,6 +3002,21 @@ async function init(){
   }
 }
 init();
+/* ===== Tertanam di Penyelamat Bumi: ?embed=1&room=KODE&name=NAMA ===== */
+(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.get('embed')!=='1')return;
+  document.body.classList.add('embed');
+  hostOn=true;
+  const nm=(q.get('name')||'').slice(0,20),rc=(q.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(nm){ME.name=nm;lsSet('sb_name',nm);$('#myName').value=nm}
+  const t0=Date.now();
+  const go=()=>{
+    if(fbReady&&rc){joinRoom(rc);return}
+    if(Date.now()-t0<15000)setTimeout(go,300);else toast('Tidak bisa tersambung ke server foto');
+  };
+  go();
+})();
 })();
 </script>
 </body>

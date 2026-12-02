@@ -187,6 +187,7 @@ textarea.inp{resize:none;display:block}
 .msgtools{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}
 .msgtools button{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#e8c98e;background:#ffffff12;border-radius:999px;padding:3px 9px}
 .tagged{color:#ffd886;font-weight:900}
+.lnk{color:#6ec6ff;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;pointer-events:auto}
 .friendcard{display:flex;align-items:center;gap:10px;padding:10px;background:var(--glass);border:1px solid #f5c15a30;border-radius:14px;margin:8px 0}
 .friendcard img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .friendcard .finfo{flex:1;min-width:0}.friendcard small{display:block;color:#a99d92}
@@ -937,6 +938,7 @@ textarea.inp{resize:none;display:block}
 #room .fotob{flex-direction:column;justify-content:center;gap:0;width:38px;padding:0}
 #room .fotob .ms{font-size:18px;line-height:1}#room .fotob b{font-size:9px;line-height:1.1}
 @media (max-width:340px){.fotob{width:38px;padding:0;justify-content:center}.fotob b{display:none}.top{gap:5px}}
+#sheet .dmhead{gap:6px}.fotoinv{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:2px 0}.fotoinv small{opacity:.8}
 #fotoOv{position:fixed;inset:0;z-index:48;background:#121214;display:flex;flex-direction:column}#fotoOv.hidden{display:none!important}
 #fotoOv .fbar{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:#1e1e24;color:#fff}
 #fotoOv iframe{display:block;flex:1;min-height:0;width:100%;border:0}
@@ -1298,6 +1300,16 @@ const HOST_BORDERS = [
 const $ = s => document.querySelector(s);
 const ms = (n, c = '') => `<span class="ms ${c}">${n}</span>`; /* ikon Google */
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Teks chat/komentar: aman (di-escape), tautan http(s)/www bisa diketuk (buka tab baru), @tag tetap disorot */
+const TAGRE = /(@[\w.-]+)/g, URLRE = /((?:https?:\/\/|www\.)[^\s<>"']+)/gi;
+function rich(t) {
+  return String(t ?? '').split(URLRE).map((part, i) => {
+    if (i % 2 === 0) return esc(part).replace(TAGRE, '<span class="tagged">$1</span>');
+    let u = part, tail = ''; const m = u.match(/[.,;:!?)\]]+$/); if (m) { tail = m[0]; u = u.slice(0, -tail.length) }
+    const href = /^www\./i.test(u) ? 'https://' + u : u;
+    return `<a class="lnk" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow" onclick="event.stopPropagation()">${esc(u)}</a>${esc(tail)}`;
+  }).join('');
+}
 const hash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const ago = t => { const s = (Date.now() - new Date(t)) / 1000; return s < 60 ? 'baru saja' : s < 3600 ? Math.floor(s / 60) + ' mnt lalu' : s < 86400 ? Math.floor(s / 3600) + ' jam lalu' : new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) };
 /* Gelar SVIP dihitung dari poin hadiah yang DITERIMA. Ambang bisa diubah. */
@@ -3203,7 +3215,7 @@ async function svCount(id){
 }
 function svCmtHTML(c,st){
   const u=c.profiles||{},can=c.user_id===uid||me.is_host||st.user_id===uid;
-  return `<div class="cmt"><img src="${esc(u.avatar||'')}" onclick="H.closeStory();H.view('${c.user_id}')"><div class="cb"><b>${badge(u.points)}${esc(u.name||'Anggota')}</b> <small>${ago(c.created_at)}</small><p>${esc(c.body).replace(/(@[\w.-]+)/g,'<span class="tagged">$1</span>')}</p></div>${can?`<button class="del" onclick="H.svDel('${c.id}')" title="Hapus"><span class="ms">delete</span></button>`:''}</div>`;
+  return `<div class="cmt"><img src="${esc(u.avatar||'')}" onclick="H.closeStory();H.view('${c.user_id}')"><div class="cb"><b>${badge(u.points)}${esc(u.name||'Anggota')}</b> <small>${ago(c.created_at)}</small><p>${rich(c.body)}</p></div>${can?`<button class="del" onclick="H.svDel('${c.id}')" title="Hapus"><span class="ms">delete</span></button>`:''}</div>`;
 }
 async function svLoadCmts(){
   const st=stCur?.list[stCur.i],p=$('#svPanel');if(!st||!p)return;
@@ -3244,7 +3256,7 @@ async function loadCmtCounts() {
 }
 function cmtHTML(c) {
   const u = c.profiles || {}, can = c.user_id === uid || me.is_host || cmtPost?.user_id === uid;
-  return `<div class="cmt"><img src="${esc(u.avatar || '')}" onclick="H.view('${c.user_id}')"><div class="cb"><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name || 'Anggota')}</b> <small>${ago(c.created_at)}</small><p>${esc(c.body).replace(/(@[\w.-]+)/g, '<span class="tagged">$1</span>')}</p></div>${can ? `<button class="del" onclick="H.delCmt(${Number(c.id)})" title="Hapus"><span class="ms">delete</span></button>` : ''}</div>`;
+  return `<div class="cmt"><img src="${esc(u.avatar || '')}" onclick="H.view('${c.user_id}')"><div class="cb"><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name || 'Anggota')}</b> <small>${ago(c.created_at)}</small><p>${rich(c.body)}</p></div>${can ? `<button class="del" onclick="H.delCmt(${Number(c.id)})" title="Hapus"><span class="ms">delete</span></button>` : ''}</div>`;
 }
 async function renderCmts() {
   if (!cmtPost) return;
@@ -3835,7 +3847,7 @@ function addMsg(m, live) {
   } else {
     if (m.id != null) { msgCache.set(String(m.id), { id: m.id, body: m.body || '', name: m.name || '', user_id: m.user_id }); if (msgCache.size > 300) msgCache.delete(msgCache.keys().next().value); }
     const quoted = m.reply_to_id ? `<div class="replybox"><b>↩ Membalas pesan</b>${esc(m.reply_preview || 'Pesan sebelumnya')}</div>` : '';
-    const body = esc(m.body).replace(/(@[\w.-]+)/g,'<span class="tagged">$1</span>');
+    const body = rich(m.body);
     d.innerHTML = `${head}<div>${meta}<div class="bub"${bubStyle(m.user_id)} data-bu="${m.user_id}">${quoted}${body}</div><div class="msgtools"><button onclick="H.replyRoom(${Number(m.id)})">${ms('reply')} Balas</button><button onclick="H.forwardRoom(${Number(m.id)})">${ms('forward')} Teruskan</button></div></div>`;
   }
   c.append(d); while (c.children.length > 80) c.firstChild.remove(); c.scrollTop = c.scrollHeight;
@@ -4143,14 +4155,28 @@ async function purgeMyOnce() {
 
 
 /* ---------- Ayo Foto: foto/index.html dibuka sebagai layar di dalam halaman ini (room tidak terputus) ---------- */
-H.foto = () => {
+H.foto = (room, nameOverride) => {
   H.closeFoto(); pauseVids();
   const f = document.createElement('iframe'); /* iframe baru: tidak menambah riwayat tombol Kembali */
   f.title = 'Ayo Foto'; f.allow = 'camera; microphone; autoplay; fullscreen; clipboard-write; web-share';
-  f.src = 'foto/index.html';
+  f.src = 'foto/index.html?embed=1' + (room ? '&room=' + encodeURIComponent(room) : '') + '&name=' + encodeURIComponent(nameOverride || me?.name || '');
   $('#fotoOv').append(f); $('#fotoOv').classList.remove('hidden');
 };
 H.closeFoto = () => { $('#fotoOv').classList.add('hidden'); $('#fotoOv iframe')?.remove() }; /* iframe dihapus = kamera & mic mati */
+/* Ajak foto jarak jauh lewat chat teman: pesan "[FOTO]KODE" tampil sebagai undangan dengan tombol Gabung */
+const FOTO_TAG = '[FOTO]', FOTO_TTL = 30 * 60 * 1000;
+const fotoCode = () => Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
+H.fotoInvite = async () => {
+  if (!dmPeer) return; const peer = dmPeer.id, code = fotoCode();
+  const { error } = await sb.from('direct_messages').insert({ sender_id: uid, recipient_id: peer, body: FOTO_TAG + code });
+  if (error) return toast(error.message);
+  H.close(); H.foto(code); toast('Undangan foto terkirim. Menunggu ' + (dmPeer?.name || 'teman') + ' bergabung 📸');
+};
+H.fotoJoin = code => { H.close(); H.foto(String(code || '')) };
+function fotoBubble(code, mine, at) {
+  const old = Date.now() - Date.parse(at) > FOTO_TTL;
+  return `<div class="fotoinv"><b>📸 Ajak foto jarak jauh</b><small>${old ? 'Undangan sudah berakhir' : mine ? 'Menunggu temanmu bergabung' : 'Ketuk untuk bergabung'}</small>${old ? '' : `<button class="sm" onclick="H.fotoJoin('${esc(code)}')">${mine ? 'Buka lagi' : 'Gabung'}</button>`}</div>`;
+}
 /* ---------- Game koin: game.html dibuka sebagai layar di dalam halaman ini (tanpa pindah halaman) ---------- */
 /* ---------- Feed Video: video.html dibuka sebagai layar di atas halaman ini (room/voice tidak terputus) ---------- */
 H.videos = () => { pauseVids(); $('#videoFrame').src = 'video.html'; $('#videoOv').classList.remove('hidden') };
@@ -4300,8 +4326,8 @@ function renderDM(){
   const seen=new Set();dmMessages=dmMessages.filter(m=>{const k=String(m.id);if(seen.has(k)||dmExpired(m))return false;seen.add(k);return true}).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||(a.id>b.id?1:-1));
   const lines=dmMessages.map(m=>{try{
     const mine=m.sender_id===uid,quoted=m.reply_to_id?dmMessages.find(x=>x.id===m.reply_to_id):null;
-    const isOnce=String(m.body||'').startsWith(ONCE_TAG),gif=gifUrl(m.body);
-    const body=gif?`<img class="gifmsg" src="${esc(gif)}" alt="GIF" onload="H.gifLoaded()">`:isOnce?onceBubble(String(m.body).slice(ONCE_TAG.length),mine,'dm',m.created_at):esc(m.body??'').replace(/(@[\w.-]+)/g,'<span class="tagged">$1</span>')||'<i style="opacity:.6">(pesan tanpa teks)</i>';
+    const isOnce=String(m.body||'').startsWith(ONCE_TAG),gif=gifUrl(m.body),isFoto=String(m.body||'').startsWith('[FOTO]');
+    const body=isFoto?fotoBubble(String(m.body).slice(6),mine,m.created_at):gif?`<img class="gifmsg" src="${esc(gif)}" alt="GIF" onload="H.gifLoaded()">`:isOnce?onceBubble(String(m.body).slice(ONCE_TAG.length),mine,'dm',m.created_at):rich(m.body??'')||'<i style="opacity:.6">(pesan tanpa teks)</i>';
     return `<div class="dmline ${mine?'mine':''}">${quoted?`<div class="replybox"><b>${ms('reply')} ${quoted.sender_id===uid?'Kamu':esc(dmPeer.name)}</b>${esc(dmText(quoted.body).slice(0,100))}</div>`:''}${m.forwarded_from_id?`<small>${ms('forward')} Pesan diteruskan</small>`:''}${body}<small>${new Date(m.created_at).toLocaleString('id-ID',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'})}${mine?`<span class="tk${m.read_at?' rd':''}" data-tk="${m.id}">${m.read_at?'✓✓ Dibaca':'✓ Terkirim'}</span>`:''}</small><div class="msgtools"><button onclick="H.replyDM('${m.id}')">${ms('reply')} Balas</button><button onclick="H.forwardDM('${m.id}')">${ms('forward')} Teruskan</button></div></div>`;
   }catch(err){console.warn('DM render',m?.id,err);return ''}}).join('');
   /* Jika chat teman yang sama sudah terbuka: perbarui daftar pesan SAJA. Kolom ketik tidak dibuat ulang,
@@ -4314,7 +4340,7 @@ function renderDM(){
       if(nearEnd||last?.sender_id===uid)feed.scrollTop=feed.scrollHeight;
       renderDMReplyHint();refreshFriendStatus();return;
     } }
-  sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Kembali"><span class="ms">arrow_back</span></button><img src="${esc(dmPeer.avatar||'')}"><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(dmPeer.name)}</h3><p class="sub fst off" id="dmStatus" data-fst="${esc(dmPeer.id)}" style="margin:0"></p></div><button class="sm" onclick="H.giftDM()" title="Kirim gift hadiah"><span class="ms">redeem</span> Gift</button></div><p class="dmnote">🧹 Pesan yang sudah dibaca terhapus otomatis setelah 24 jam</p><div class="dmfeed" id="dmFeed" data-peer="${esc(dmPeer.id)}">${lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>'}<div class="dmline typ hidden" id="dmTyp"><i></i><i></i><i></i></div></div><div id="dmReplyHint"></div><div id="gifPanel" class="hidden"></div><div class="dmcomposer"><button class="ib" onclick="H.tagDM()" title="Tag teman"><span class="ms">alternate_email</span></button><button class="ib" onclick="H.onceDM()" title="Kirim foto sekali lihat"><span class="ms">photo_camera</span></button><button class="ib gifbtn" onclick="H.gifDM()" title="Kirim GIF">GIF</button><input id="dmInput" class="inp" maxlength="200" placeholder="Tulis pesan..." oninput="H.dmTyping()" onkeydown="if(event.key==='Enter')H.sendDM()"><button class="ib sendb" onclick="H.sendDM()"><span class="ms">send</span></button></div>`, true);
+  sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Kembali"><span class="ms">arrow_back</span></button><img src="${esc(dmPeer.avatar||'')}"><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(dmPeer.name)}</h3><p class="sub fst off" id="dmStatus" data-fst="${esc(dmPeer.id)}" style="margin:0"></p></div><button class="sm" onclick="H.fotoInvite()" title="Ajak foto jarak jauh"><span class="ms">photo_camera</span> Foto</button><button class="sm" onclick="H.giftDM()" title="Kirim gift hadiah"><span class="ms">redeem</span> Gift</button></div><p class="dmnote">🧹 Pesan yang sudah dibaca terhapus otomatis setelah 24 jam</p><div class="dmfeed" id="dmFeed" data-peer="${esc(dmPeer.id)}">${lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>'}<div class="dmline typ hidden" id="dmTyp"><i></i><i></i><i></i></div></div><div id="dmReplyHint"></div><div id="gifPanel" class="hidden"></div><div class="dmcomposer"><button class="ib" onclick="H.tagDM()" title="Tag teman"><span class="ms">alternate_email</span></button><button class="ib" onclick="H.onceDM()" title="Kirim foto sekali lihat"><span class="ms">photo_camera</span></button><button class="ib gifbtn" onclick="H.gifDM()" title="Kirim GIF">GIF</button><input id="dmInput" class="inp" maxlength="200" placeholder="Tulis pesan..." oninput="H.dmTyping()" onkeydown="if(event.key==='Enter')H.sendDM()"><button class="ib sendb" onclick="H.sendDM()"><span class="ms">send</span></button></div>`, true);
   const f=$('#dmFeed');if(f)f.scrollTop=f.scrollHeight;renderDMReplyHint();const di=$('#dmInput');if(di&&keep){di.value=keep;if(foc){di.focus();try{di.setSelectionRange(keep.length,keep.length)}catch{}}}
   refreshFriendStatus();
 }
@@ -4344,7 +4370,7 @@ function gifUrl(body) {
     return u.protocol === 'https:' && (own || /^(media\d*|i)\.giphy\.com$/.test(u.host)) ? u.href : '';
   } catch { return '' }
 }
-const dmText = body => gifUrl(body) ? '🎞️ GIF' : String(body || '').startsWith(ONCE_TAG) ? '📷 Foto sekali lihat' : String(body || '');
+const dmText = body => String(body || '').startsWith('[FOTO]') ? '📸 Mengajak foto bareng' : gifUrl(body) ? '🎞️ GIF' : String(body || '').startsWith(ONCE_TAG) ? '📷 Foto sekali lihat' : String(body || '');
 H.gifLoaded = () => { const f = $('#dmFeed'); if (f && f.scrollHeight - f.scrollTop - f.clientHeight < 340) f.scrollTop = f.scrollHeight };
 async function sendGif(url, peer) {
   if (!dmPeer || dmPeer.id !== peer || sendGif.busy) return;
