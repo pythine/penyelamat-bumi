@@ -426,6 +426,8 @@ textarea.inp{resize:none;display:block}
 .storyring.seen{background:#6b6259;box-shadow:none}
 .storyadd{position:relative}.storyadd::after{content:'＋';position:absolute;right:2px;bottom:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2a1700;display:grid;place-items:center;font-size:15px;font-weight:900;border:2px solid #160e09}
 /* Komentar postingan */
+.cmtreply{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 0;font-size:12px;font-weight:800;color:#e8c98e;background:none}
+.cmtreply .ms{font-size:14px}
 .cmtfeed{max-height:46dvh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:8px 0}
 .cmt{display:flex;gap:9px;align-items:flex-start}
 .cmt>img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;cursor:pointer;background:#1c1410}
@@ -1645,7 +1647,7 @@ H.wa = msg => {
     try { location.href = u } catch {}
   }
 };
-H.close = () => { cmtPost = null; try { pedCleanup(); musStop2() } catch {} document.querySelectorAll('#sheet video').forEach(v => v.pause()); $('#sheet').classList.add('hidden') };
+H.close = () => { cmtPost = null; cmtReply = null; try { pedCleanup(); musStop2() } catch {} document.querySelectorAll('#sheet video').forEach(v => v.pause()); $('#sheet').classList.add('hidden') };
 const GFX_DUR = [3.6, 4.2, 4.8, 5.6, 6.8, 8.5];
 const GFX_COL = [['#ffd36e','#3a2a0066'],['#ffd36e','#3a2a0066'],['#ffd36e','#5b3a0099'],['#ffd36e','#8a5a1299'],['#ff8ad8','#6a1b5a99'],['#fff1a8','#b8420099']];
 const tierOf = p => p >= 15000 ? 5 : p >= 5000 ? 4 : p >= 1000 ? 3 : p >= 250 ? 2 : p >= 50 ? 1 : 0;
@@ -2470,7 +2472,9 @@ async function startRoom() {
     sb.channel('cmt').on('postgres_changes', { event: '*', schema: 'public', table: 'post_comments' }, p => {
       loadCmtCounts();
       if (cmtPost && $('#cmtFeed') && (p.eventType === 'DELETE' || String(p.new?.post_id) === String(cmtPost.id))) renderCmts();
-      if (p.eventType === 'INSERT' && p.new?.user_id !== uid && String(posts.find(x => String(x.id) === String(p.new.post_id))?.user_id) === String(uid))
+      if (p.eventType === 'INSERT' && p.new?.user_id !== uid && p.new?.reply_user_id === uid)
+        pushNotif({ key: 'cm:' + p.new.id, type: 'comment', icon: '↩️', from: p.new.user_id, text: 'membalas komentarmu: ' + String(p.new.body || '').slice(0, 60), tab: 'posts', act: { k: 'tab', t: 'posts' } });
+      else if (p.eventType === 'INSERT' && p.new?.user_id !== uid && String(posts.find(x => String(x.id) === String(p.new.post_id))?.user_id) === String(uid))
         pushNotif({ key: 'cm:' + p.new.id, type: 'comment', icon: '💬', from: p.new.user_id, text: 'mengomentari postinganmu: ' + String(p.new.body || '').slice(0, 60), tab: 'posts', act: { k: 'tab', t: 'posts' } });
     }).subscribe();
   });
@@ -2488,7 +2492,9 @@ async function startRoom() {
     sb.channel('scmt').on('postgres_changes', { event: '*', schema: 'public', table: 'story_comments' }, p => {
       if (stCur) { if (svPanel) svLoadCmts(); svCount(stCur.list[stCur.i].id) }
       const st = stories.find(x => String(x.id) === String(p.new?.story_id));
-      if (p.eventType === 'INSERT' && p.new.user_id !== uid && st?.user_id === uid)
+      if (p.eventType === 'INSERT' && p.new.user_id !== uid && p.new.reply_user_id === uid)
+        pushNotif({ key: 'sc:' + p.new.id, type: 'comment', icon: '↩️', from: p.new.user_id, text: 'membalas komentarmu di story: ' + String(p.new.body || '').slice(0, 60), tab: 'posts', act: st ? { k: 'story', id: st.user_id } : { k: 'tab', t: 'posts' } });
+      else if (p.eventType === 'INSERT' && p.new.user_id !== uid && st?.user_id === uid)
         pushNotif({ key: 'sc:' + p.new.id, type: 'comment', icon: '💬', from: p.new.user_id, text: 'mengomentari story-mu: ' + String(p.new.body || '').slice(0, 60), tab: 'posts', act: { k: 'story', id: uid } });
     }).subscribe();
   });
@@ -3160,7 +3166,7 @@ H.viewStory=(userId,idx)=>{
 };
 function drawStory(){
   const c=stCur;if(!c)return;const st=c.list[c.i],e=$('#storyView'),own=st.user_id===uid,vid=isVid(st.media_url);
-  clearTimeout(drawStory.t);killStoryMedia();stSeen.add(String(st.id));svPaused=false;svPanel=false;
+  clearTimeout(drawStory.t);killStoryMedia();stSeen.add(String(st.id));svPaused=false;svPanel=false;svReply=null;
   e.innerHTML=`<div class="sv-top"><div class="sv-bars">${c.list.map((_,k)=>`<span><i class="${k<c.i?'done':k===c.i?(vid?'runv':'run'):''}"></i></span>`).join('')}</div>
     <div class="sv-who"><img src="${esc(st.profiles?.avatar||'')}"><div><b>${esc(st.profiles?.name||'Anggota')}</b><small>${ago(st.created_at)} · hilang dalam ${Math.max(1,Math.ceil((STORY_MS-(Date.now()-Date.parse(st.created_at)))/36e5))} jam${HAS_SV===false?'':` · <span class="svviews" id="svViews" onclick="H.svViewers()"><span class="ms o">visibility</span> <b>0</b></span>`}</small></div>${vid?`<button id="svMuteBtn" onclick="H.svMute()" title="Suara"><span class="ms">${svMuted?'volume_off':'volume_up'}</span></button>`:''}${own?'<button onclick="H.delStory()" title="Hapus story"><span class="ms">delete</span></button>':''}<button onclick="H.closeStory()"><span class="ms">close</span></button></div></div>
     <div class="sv-body">${vid?`<video id="svVid" src="${esc(st.media_url)}" playsinline preload="auto" ${svMuted?'muted':''} onloadedmetadata="H.svVid(this)" ontimeupdate="H.svProg(this)" onended="H.stepStory(1)" onerror="H.stepStory(1)"></video>`:`<img src="${esc(st.media_url)}">`}${st.caption?`<div class="sv-cap">${esc(st.caption)}</div>`:''}<button class="sv-nav l" onclick="H.stepStory(-1)"></button><button class="sv-nav r" onclick="H.stepStory(1)"></button></div>
@@ -3187,7 +3193,7 @@ H.stepStory=d=>{
 };
 /* Hentikan total semua media story: tanpa ini suara video tetap jalan walau layar sudah ditutup / pindah story */
 function killStoryMedia(){const e=$('#storyView');if(!e)return;e.querySelectorAll('video,audio').forEach(v=>{try{v.onloadedmetadata=v.ontimeupdate=v.onended=v.onerror=null;v.muted=true;v.pause();v.removeAttribute('src');v.load()}catch{}})}
-H.closeStory=()=>{clearTimeout(drawStory.t);stCur=null;svPaused=false;svPanel=false;const e=$('#storyView');killStoryMedia();e.classList.add('hidden');e.innerHTML='';loadStories()};
+H.closeStory=()=>{clearTimeout(drawStory.t);stCur=null;svPaused=false;svPanel=false;svReply=null;const e=$('#storyView');killStoryMedia();e.classList.add('hidden');e.innerHTML='';loadStories()};
 document.addEventListener('visibilitychange',()=>{const v=$('#svVid');if(!v||!stCur)return;if(document.hidden)v.pause();else if(!svPaused)v.play().catch(()=>{})});
 window.addEventListener('pagehide',killStoryMedia);
 
@@ -3219,12 +3225,38 @@ H.svLike = async () => {
 };
 H.svViewers = async () => {
   const st = stCur?.list[stCur.i], p = $('#svPanel'); if (!st || st.user_id !== uid || !p) return;
-  svPanel = true; p.classList.remove('hidden'); H.svPause(true);
+  svPanel = true; H.cancelReplySv(); p.classList.remove('hidden'); H.svPause(true);
   const { data, error } = await sb.from('story_views').select('user_id,created_at,profiles!user_id(name,avatar)').eq('story_id', st.id).order('created_at', { ascending: false }).limit(200);
   const head = n => `<div class="sv-ph"><b>${n}</b><button onclick="H.svCmts()"><span class="ms">close</span></button></div>`;
   if (error) { p.innerHTML = head('Penonton') + '<p class="empty-t">Fitur penonton story belum aktif.<br>Jalankan views_story_likes.sql di Supabase.</p>'; return }
   p.innerHTML = head(`Penonton (${(data || []).length})`) + `<div class="cmtfeed">${(data || []).map(r => `<div class="cmt"><img src="${esc(r.profiles?.avatar || '')}" onclick="H.closeStory();H.view('${r.user_id}')"><div class="cb"><b>${esc(r.profiles?.name || 'Anggota')}</b> <small>${ago(r.created_at)}</small></div></div>`).join('') || '<p class="empty-t">Belum ada yang menonton.</p>'}</div>`;
 };
+/* ---- balas komentar (postingan & story) ---- */
+const cmtMap = { post: new Map(), story: new Map() };
+let cmtReply = null, svReply = null;
+const SQL_BALAS = 'Fitur balas komentar belum aktif. Jalankan balas_komentar.sql di Supabase.';
+const noReplyCol = e => !!e && /reply_(user_id|name|preview)/i.test(e.message || '');
+const replyData = c => ({ id: String(c.id), user_id: c.user_id, name: c.profiles?.name || 'Anggota', preview: String(c.body || '').slice(0, 80) });
+const replyCols = r => r ? { reply_user_id: r.user_id, reply_name: r.name, reply_preview: r.preview } : {};
+const replyQuote = c => c.reply_name ? `<div class="replybox"><b>↩ Membalas ${esc(c.reply_name)}</b>${esc(c.reply_preview || '')}</div>` : '';
+const replyBtn = (fn, id) => `<button class="cmtreply" onclick="H.${fn}('${esc(id)}')"><span class="ms">reply</span> Balas</button>`;
+const replyHint = (r, cancel) => r ? `<div class="replyhint">↩ Membalas ${esc(r.name)}: ${esc(r.preview)}<button onclick="H.${cancel}()"><span class="ms">close</span></button></div>` : '';
+async function loadCmts(table, key, val) {
+  const prof = table === 'post_comments' ? 'name,avatar,points,is_host' + BC() : 'name,avatar,points';
+  const q = extra => sb.from(table).select('id,user_id,body,created_at,' + extra + 'profiles!user_id(' + prof + ')').eq(key, val).order('created_at', { ascending: false }).limit(200);
+  const r = await q('reply_user_id,reply_name,reply_preview,');
+  return noReplyCol(r.error) ? q('') : r; /* kolom balasan belum dibuat: komentar biasa tetap jalan */
+}
+function renderCmtReplyHint() { const e = $('#cmtReplyHint'); if (e) e.innerHTML = replyHint(cmtReply, 'cancelReplyCmt') }
+H.replyCmt = id => { const c = cmtMap.post.get(id); if (!c) return; cmtReply = replyData(c); renderCmtReplyHint(); $('#cmtInput')?.focus() };
+H.cancelReplyCmt = () => { cmtReply = null; renderCmtReplyHint() };
+function renderSvReplyHint() {
+  const e = $('#svReplyHint'); if (e) e.innerHTML = replyHint(svReply, 'cancelReplySv');
+  const i = $('#svInput'); if (i) i.placeholder = svReply ? 'Balas ' + svReply.name + '...' : 'Tulis komentar...';
+}
+H.replySv = id => { const c = cmtMap.story.get(id); if (!c) return; svReply = replyData(c); renderSvReplyHint(); $('#svInput')?.focus() };
+H.cancelReplySv = () => { svReply = null; renderSvReplyHint() };
+
 /* ---- komentar story ---- */
 async function svCount(id){
   const {count,error}=await sb.from('story_comments').select('id',{count:'exact',head:true}).eq('story_id',id);
@@ -3232,29 +3264,34 @@ async function svCount(id){
 }
 function svCmtHTML(c,st){
   const u=c.profiles||{},can=c.user_id===uid||me.is_host||st.user_id===uid;
-  return `<div class="cmt"><img src="${esc(u.avatar||'')}" onclick="H.closeStory();H.view('${c.user_id}')"><div class="cb"><b>${badge(u.points)}${esc(u.name||'Anggota')}</b> <small>${ago(c.created_at)}</small><p>${rich(c.body)}</p></div>${can?`<button class="del" onclick="H.svDel('${c.id}')" title="Hapus"><span class="ms">delete</span></button>`:''}</div>`;
+  return `<div class="cmt"><img src="${esc(u.avatar||'')}" onclick="H.closeStory();H.view('${c.user_id}')"><div class="cb"><b>${badge(u.points)}${esc(u.name||'Anggota')}</b> <small>${ago(c.created_at)}</small>${replyQuote(c)}<p>${rich(c.body)}</p>${replyBtn('replySv',c.id)}</div>${can?`<button class="del" onclick="H.svDel('${c.id}')" title="Hapus"><span class="ms">delete</span></button>`:''}</div>`;
 }
 async function svLoadCmts(){
   const st=stCur?.list[stCur.i],p=$('#svPanel');if(!st||!p)return;
-  const {data,error}=await sb.from('story_comments').select('id,user_id,body,created_at,profiles!user_id(name,avatar,points)').eq('story_id',st.id).order('created_at',{ascending:false}).limit(200);
+  const {data,error}=await loadCmts('story_comments','story_id',st.id);
+  if(stCur?.list[stCur.i]?.id!==st.id)return;
   if(data)data.reverse();
   const head=n=>`<div class="sv-ph"><b>${n}</b><button onclick="H.svCmts()"><span class="ms">close</span></button></div>`;
   if(error){p.innerHTML=head('Komentar')+'<p class="empty-t">Fitur komentar story belum aktif.<br>Jalankan story_comments.sql di Supabase.</p>';return}
-  p.innerHTML=head(`Komentar (${(data||[]).length})`)+`<div class="cmtfeed" id="svFeed">${(data||[]).map(c=>svCmtHTML(c,st)).join('')||'<p class="empty-t">Belum ada komentar. Jadilah yang pertama!</p>'}</div>`;
+  cmtMap.story=new Map((data||[]).map(c=>[String(c.id),c]));
+  p.innerHTML=head(`Komentar (${(data||[]).length})`)+`<div class="cmtfeed" id="svFeed">${(data||[]).map(c=>svCmtHTML(c,st)).join('')||'<p class="empty-t">Belum ada komentar. Jadilah yang pertama!</p>'}</div><div id="svReplyHint"></div>`;
+  renderSvReplyHint();
   const f=$('#svFeed');if(f)f.scrollTop=f.scrollHeight;
   const el=$('#svCnt');if(el)el.textContent=String((data||[]).length);
 }
 H.svCmts=async()=>{
   const p=$('#svPanel');if(!p)return;
   svPanel=!svPanel;p.classList.toggle('hidden',!svPanel);
-  if(svPanel){H.svPause(true);await svLoadCmts()}else H.svPause(false);
+  if(svPanel){H.svPause(true);await svLoadCmts()}else{H.cancelReplySv();H.svPause(false)}
 };
 H.svSend=async()=>{
   const st=stCur?.list[stCur.i],i=$('#svInput'),body=(i?.value||'').trim();if(!st||!body||H.svSend.busy)return;
   H.svSend.busy=true;setTimeout(()=>H.svSend.busy=false,500);
-  const {error}=await sb.from('story_comments').insert({story_id:st.id,user_id:uid,body});
+  const reply=svReply;
+  const {error}=await sb.from('story_comments').insert({story_id:st.id,user_id:uid,body,...replyCols(reply)});
+  if(noReplyCol(error))return toast(SQL_BALAS);
   if(error)return toast(/story_comments|relation|schema cache/i.test(error.message)?'Fitur komentar story belum aktif. Jalankan story_comments.sql di Supabase.':error.message);
-  i.value='';toast('Komentar terkirim');svCount(st.id);if(svPanel)svLoadCmts();
+  i.value='';H.cancelReplySv();toast(reply?'Balasan terkirim':'Komentar terkirim');svCount(st.id);if(svPanel)svLoadCmts();
 };
 H.svDel=async id=>{if(!confirm('Hapus komentar ini?'))return;const {error}=await sb.from('story_comments').delete().eq('id',id);if(error)return toast(error.message);svLoadCmts();if(stCur)svCount(stCur.list[stCur.i].id)};
 H.delStory=async()=>{
@@ -3273,25 +3310,30 @@ async function loadCmtCounts() {
 }
 function cmtHTML(c) {
   const u = c.profiles || {}, can = c.user_id === uid || me.is_host || cmtPost?.user_id === uid;
-  return `<div class="cmt"><img src="${esc(u.avatar || '')}" onclick="H.view('${c.user_id}')"><div class="cb"><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name || 'Anggota')}</b> <small>${ago(c.created_at)}</small><p>${rich(c.body)}</p></div>${can ? `<button class="del" onclick="H.delCmt(${Number(c.id)})" title="Hapus"><span class="ms">delete</span></button>` : ''}</div>`;
+  return `<div class="cmt"><img src="${esc(u.avatar || '')}" onclick="H.view('${c.user_id}')"><div class="cb"><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name || 'Anggota')}</b> <small>${ago(c.created_at)}</small>${replyQuote(c)}<p>${rich(c.body)}</p>${replyBtn('replyCmt', c.id)}</div>${can ? `<button class="del" onclick="H.delCmt(${Number(c.id)})" title="Hapus"><span class="ms">delete</span></button>` : ''}</div>`;
 }
 async function renderCmts() {
   if (!cmtPost) return;
-  const { data, error } = await sb.from('post_comments').select('id,user_id,body,created_at,profiles!user_id(name,avatar,points,is_host' + BC() + ')').eq('post_id', cmtPost.id).order('created_at', { ascending: false }).limit(200);
+  const post = cmtPost, { data, error } = await loadCmts('post_comments', 'post_id', post.id);
+  if (cmtPost !== post) return;
   if (data) data.reverse();
   if (error) { sheet(`<h3><span class="ms">chat</span> Komentar</h3><p class="sub">${esc(error.message)}<br>Jalankan stories_comments_migration.sql di Supabase.</p>`); return }
+  cmtMap.post = new Map((data || []).map(c => [String(c.id), c]));
   const old = $('#cmtInput'), keep = old?.value || '', focused = document.activeElement === old;
   sheet(`<h3><span class="ms">chat</span> Komentar (${(data || []).length})</h3><div class="cmtfeed" id="cmtFeed">${(data || []).map(cmtHTML).join('') || '<p class="empty-t">Belum ada komentar. Jadilah yang pertama! 💬</p>'}</div>
+   <div id="cmtReplyHint"></div>
    <div class="dmcomposer"><input id="cmtInput" class="inp" maxlength="300" placeholder="Tulis komentar..." autocomplete="off" onkeydown="if(event.key==='Enter')H.sendCmt()"><button class="ib sendb" onclick="H.sendCmt()"><span class="ms">send</span></button></div>`);
+  renderCmtReplyHint();
   const i = $('#cmtInput'); if (i) { i.value = keep; if (focused) i.focus() }
   const f = $('#cmtFeed'); if (f) f.scrollTop = f.scrollHeight;
 }
-H.comments = async id => { cmtPost = posts.find(x => x.id === id) || { id }; await renderCmts(); $('#cmtInput')?.focus() };
+H.comments = async id => { cmtReply = null; cmtPost = posts.find(x => x.id === id) || { id }; await renderCmts(); $('#cmtInput')?.focus() };
 H.sendCmt = async () => {
   const i = $('#cmtInput'), body = i?.value.trim(); if (!body || !cmtPost || H.sendCmt.busy) return;
   H.sendCmt.busy = true; setTimeout(() => H.sendCmt.busy = false, 500);
-  const { error } = await sb.from('post_comments').insert({ post_id: cmtPost.id, user_id: uid, body });
-  if (error) return toast(error.message);
+  const { error } = await sb.from('post_comments').insert({ post_id: cmtPost.id, user_id: uid, body, ...replyCols(cmtReply) });
+  if (error) return toast(noReplyCol(error) ? SQL_BALAS : error.message);
+  cmtReply = null;
   i.value = ''; await renderCmts(); loadCmtCounts(); $('#cmtInput')?.focus();
 };
 H.delCmt = async id => {
@@ -4965,6 +5007,11 @@ async function catchUp() {
         const r = list[0], g = GIFTS[r.gift], n = list.length; list.forEach(x => nSeen.add('giftrow:' + x.id));
         await add({ key: 'gift:' + r.id, type: 'gift', icon: g?.e || '🎁', from: r.from_id, t: at(r), text: `mengirim ${n > 1 ? n + '× ' : ''}${g?.name || 'hadiah'} untukmu`, tab: 'me', act: { k: 'user', id: r.from_id } });
       }
+    },
+    async () => { /* balasan untuk komentarku */
+      for (const [table, mk, pre, tail] of [['post_comments', 'cmr', 'cm:', ''], ['story_comments', 'scr', 'sc:', ' di story']])
+        for (const c of await rows(mk, sb.from(table).select('id,user_id,body,created_at').eq('reply_user_id', me0).neq('user_id', me0).gte('created_at', since(mk)).order('created_at', { ascending: false }).limit(30)))
+          await add({ key: pre + c.id, type: 'comment', icon: '↩️', from: c.user_id, t: at(c), text: 'membalas komentarmu' + tail + ': ' + String(c.body || '').slice(0, 60), tab: 'posts', act: { k: 'tab', t: 'posts' } });
     },
     async () => { /* komentar di postinganku */
       const ids = (await rows('', sb.from('posts').select('id').eq('user_id', me0).order('id', { ascending: false }).limit(100))).map(x => x.id); if (!ids.length) return;
