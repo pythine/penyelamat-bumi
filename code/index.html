@@ -1128,6 +1128,31 @@ img,video{max-width:100%;height:auto}
 body.reel-open #sheet{z-index:90}
 #toast{z-index:95}
 img.pi,.pvimg{cursor:zoom-in}
+
+/* ---------- Pop up Event (muncul setiap masuk web) ---------- */
+#evPop{position:fixed;inset:0;z-index:78;background:#000d;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+#evPop .evc{position:relative;width:100%;max-width:480px;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#2a1c10,#120c08);border:2px solid var(--gold);border-radius:22px;box-shadow:0 0 46px #f5c15a55;animation:evIn .35s cubic-bezier(.2,1.3,.5,1)}
+@keyframes evIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+#evPop .evhd{flex:none;text-align:center;padding:11px 48px;border-radius:20px 20px 0 0;background:linear-gradient(#ffd886,#d9962f);color:#2a1700;font-weight:900;font-size:17px;letter-spacing:.12em}
+#evPop .evx{position:absolute;right:-4px;top:-8px;width:42px;height:42px;border-radius:50%;background:#150f0b;border:2px solid var(--gold);color:#fff;display:grid;place-items:center;z-index:2}
+#evPop .evbody{flex:1;min-height:0;overflow-y:auto;padding:12px}
+#evPop .evimg{width:100%;max-height:50dvh;object-fit:contain;border-radius:14px;background:#000}
+#evPop h3{margin:10px 0 4px;font-size:21px;color:var(--gold);overflow-wrap:anywhere}
+#evPop .evdesc{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;font-weight:700;line-height:1.5;color:#eadfd2}
+#evPop .evtime{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:5px 12px;border-radius:99px;background:#e0123f33;border:1px solid #ff6a80;font-size:13px}
+#evPop .evtime .ms{font-size:17px}
+#evPop .evft{flex:none;padding:0 12px 12px}
+#evPop .evnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#evPop .evnav button{width:38px;height:38px;border-radius:50%;background:#ffffff14;border:1px solid #f5c15a66;display:grid;place-items:center}
+#evPop .evdots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#evPop .evdots i{width:8px;height:8px;border-radius:99px;background:#ffffff40}
+#evPop .evdots i.on{width:22px;background:var(--gold)}
+.evform .inp{width:100%;margin-bottom:8px}
+.evform textarea.inp{min-height:84px;resize:vertical}
+.evform label{display:block;font-size:13px;color:#ffd886;margin:4px 0}
+.evform input[type=datetime-local]{color-scheme:dark}
+.evprev{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#000;margin-bottom:8px}
+.evquick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -1194,6 +1219,7 @@ img.pi,.pvimg{cursor:zoom-in}
   <div class="top">
     <div class="t"><b>Postingan</b><small>Dari semua anggota room</small></div>
     <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
+    <button class="ib" onclick="H.events()" title="Event"><span class="ms">celebration</span></button>
     <button class="ib" onclick="H.games()" title="Game koin"><span class="ms">sports_esports</span></button>
     <button class="ib plus" onclick="H.compose()" title="Buat postingan"><span class="ms">add</span></button>
   </div>
@@ -1219,6 +1245,8 @@ img.pi,.pvimg{cursor:zoom-in}
 </section>
 
 <div id="fotoOv" class="hidden"><div class="fbar"><button class="ib" onclick="H.closeFoto()" title="Kembali"><span class="ms">arrow_back</span></button><b>Ayo Foto</b></div></div>
+
+<div id="evPop" class="hidden" role="dialog" aria-modal="true" aria-label="Event terbaru"></div>
 
 <nav id="nav" class="nav hidden">
   <button data-t="room" onclick="H.tab('room')"><i><span class="ms">meeting_room</span></i>Room<em class="nb"></em></button>
@@ -2317,7 +2345,9 @@ H.panel = async () => {
   if (!me.is_host) return H.hostLogin();
   const ids = Object.keys(online);
   const { data } = ids.length ? await sb.from('profiles').select('id,name,avatar,gift_tickets,theme_ok' + (HAS_BORDER ? ',borders' : '')).in('id', ids) : { data: [] };
-  sheet(`<h3>Panel Host</h3><p class="sub">Jumlah kursi</p>
+  sheet(`<h3>Panel Host</h3>
+   <button class="btn" style="margin:6px 0 14px" onclick="H.evAdmin()"><span class="ms">celebration</span> Upload &amp; Kelola Event</button>
+   <p class="sub">Jumlah kursi</p>
    <div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc" style="font-size:24px">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div>
    <h3 class="sec"><span class="ms">movie</span> Video Entrance SVIP</h3>
    <p class="sub">Upload MP4/WebM maksimal 30 MB per level. Video akan diputar untuk semua anggota saat pemilik level bergabung.</p>
@@ -2403,6 +2433,120 @@ H.thm = async id => { const { error } = await sb.rpc('give_theme', { target: id 
 H.unhost = async () => { const { error } = await sb.rpc('release_host'); if (error) return toast(error.message); me = { ...me, is_host: false }; prof[uid] = { ...prof[uid], is_host: false }; trackRoom(); renderSeats(); H.close(); renderProf(); renderPosts(); toast('Kamu keluar dari mode Host') };
 H.reset = async () => { let q = sb.from('seats').delete().neq('seat_no', 0); if (RID) q = q.eq('room_id', RID); await q; await loadSeats(); toast('Semua kursi dikosongkan') };
 H.clear = async () => { let q = sb.from('messages').delete().neq('id', 0); if (RID) q = q.eq('room_id', RID); await q; $('#chat').innerHTML = ''; toast('Chat dibersihkan') };
+
+/* ---------- Event Web: pop up besar saat masuk + upload oleh Host ----------
+   Butuh tabel web_events (jalankan events_migration.sql di Supabase > SQL Editor). */
+let evList = [], evIdx = 0, evTick = null, evDraft = null;
+const evAlive = e => Date.parse(e.expires_at) > Date.now();
+const evOpen = () => !$('#evPop').classList.contains('hidden');
+const evMissing = e => /web_events|schema cache|does not exist|Could not find/i.test(e?.message || '');
+const evErr = e => evMissing(e) ? 'Fitur event belum aktif. Jalankan events_migration.sql di Supabase > SQL Editor.' : (e?.message || String(e));
+const evDate = t => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+function evLeft(t) {
+  const s = Math.max(0, Math.floor((Date.parse(t) - Date.now()) / 1000)), d = Math.floor(s / 86400), p = n => String(n).padStart(2, '0');
+  return `${d ? d + ' hari ' : ''}${p(Math.floor(s / 3600) % 24)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+}
+async function loadEvents() {
+  const { data, error } = await sb.from('web_events').select('*').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(20);
+  if (error) { console.warn('Event web:', error.message); return { error } }
+  evList = (data || []).filter(evAlive); return {};
+}
+function renderEvent() {
+  const e = evList[evIdx]; if (!e) return H.evClose();
+  const many = evList.length > 1;
+  $('#evPop').innerHTML = `<div class="evc"><button class="evx" onclick="H.evClose()" title="Tutup">${ms('close')}</button>
+    <div class="evhd">EVENT TERBARU</div>
+    <div class="evbody">${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="">` : ''}
+      <h3>${esc(e.title)}</h3>${e.body ? `<p class="evdesc">${esc(e.body)}</p>` : ''}
+      <div class="evtime">${ms('schedule')}<span>Berakhir dalam <b id="evCd">${evLeft(e.expires_at)}</b></span></div>
+      <p class="sub" style="margin:6px 0 0;font-size:12px">Sampai ${evDate(e.expires_at)}</p></div>
+    <div class="evft">${many ? `<div class="evnav"><button onclick="H.evGo(-1)" title="Sebelumnya">${ms('chevron_left')}</button><div class="evdots">${evList.map((_, i) => `<i class="${i === evIdx ? 'on' : ''}"></i>`).join('')}</div><button onclick="H.evGo(1)" title="Berikutnya">${ms('chevron_right')}</button></div>` : ''}
+      <button class="btn" onclick="H.evNext()">${evIdx < evList.length - 1 ? 'Event Berikutnya' : 'Tutup'}</button></div></div>`;
+}
+function openEvents(i = 0) {
+  evIdx = i; $('#evPop').classList.remove('hidden'); renderEvent();
+  clearInterval(evTick); evTick = setInterval(() => {
+    const cur = evList[evIdx];
+    if (cur && evAlive(cur)) { const c = $('#evCd'); if (c) c.textContent = evLeft(cur.expires_at); return }
+    evList = evList.filter(evAlive); evIdx = Math.min(evIdx, Math.max(0, evList.length - 1)); renderEvent(); /* kadaluarsa saat sedang dibuka */
+  }, 1000);
+}
+H.evClose = () => {
+  if (!evOpen()) return;
+  clearInterval(evTick); $('#evPop').classList.add('hidden'); $('#evPop').innerHTML = '';
+  setTimeout(() => showRatePop().catch(() => {}), 800);
+};
+H.evGo = d => { evIdx = (evIdx + d + evList.length) % evList.length; renderEvent() };
+H.evNext = () => evIdx < evList.length - 1 ? H.evGo(1) : H.evClose();
+H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
+async function startEvents() {
+  const { error } = await loadEvents(); if (error) return;
+  if (evList.length) openEvents();
+  if (startEvents.sub) return; startEvents.sub = true;
+  sb.channel('webev').on('postgres_changes', { event: '*', schema: 'public', table: 'web_events' }, async p => {
+    const keep = evList[evIdx]?.id;
+    await loadEvents();
+    if (evOpen()) { evIdx = Math.max(0, evList.findIndex(x => x.id === keep)); renderEvent() }
+    if (p.eventType !== 'INSERT' || p.new.created_by === uid || !evList.some(x => x.id === p.new.id)) return;
+    const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden') || !$('#fotoOv').classList.contains('hidden') || !$('#reel').classList.contains('hidden');
+    if (busy) toast('🎉 Event baru: ' + p.new.title + ' (buka ikon Event di Postingan)');
+    else openEvents(Math.max(0, evList.findIndex(x => x.id === p.new.id)));
+  }).subscribe();
+}
+
+/* Kelola event (khusus Host) */
+const evLocal = t => { const d = new Date(t); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) };
+H.evAdmin = async (editId) => {
+  if (!me?.is_host) return H.hostLogin();
+  const { data, error } = await sb.from('web_events').select('*').order('created_at', { ascending: false }).limit(50);
+  if (error) return sheet(`<h3>Kelola Event</h3><p class="sub">${esc(evErr(error))}</p><button class="sm" onclick="H.close()">Mengerti</button>`);
+  H.evAdmin.rows = data || [];
+  const old = H.evAdmin.rows.find(x => String(x.id) === String(editId));
+  evDraft = { id: old?.id || null, image: old?.image || '', oldImage: old?.image || '', busy: false };
+  sheet(`<h3>${old ? 'Edit Event' : 'Upload Event Baru'}</h3><p class="sub">Event aktif muncul sebagai pop up setiap anggota masuk web, sampai batas waktunya habis.</p>
+   <div class="evform"><div id="evPrev"></div>
+   <button class="sm o" style="margin-bottom:10px" onclick="H.evPick()">${ms('image')} Pilih gambar poster</button>
+   <input id="evTitle" class="inp" maxlength="80" placeholder="Judul event" value="${esc(old?.title || '')}">
+   <textarea id="evBody" class="inp" maxlength="1000" placeholder="Keterangan, hadiah, cara ikut (opsional)">${esc(old?.body || '')}</textarea>
+   <label for="evExp">Batas waktu (event kadaluarsa)</label>
+   <input id="evExp" type="datetime-local" class="inp" min="${evLocal(Date.now())}" value="${evLocal(old ? old.expires_at : Date.now() + 7 * 864e5)}">
+   <div class="evquick">${[1, 3, 7, 14, 30].map(n => `<button class="sm o" onclick="H.evDays(${n})">${n} hari</button>`).join('')}</div>
+   <button class="btn" id="evSave" onclick="H.evSave()">${old ? 'Simpan Perubahan' : 'Terbitkan Event'}</button>
+   ${old ? '<button class="sm o" style="margin-top:8px" onclick="H.evAdmin()">Batal edit</button>' : ''}</div>
+   <h3 class="sec"><span class="ms">list</span> Daftar Event</h3>
+   ${H.evAdmin.rows.map(x => `<div class="mrow" style="align-items:flex-start">${x.image ? `<img src="${esc(x.image)}" alt="">` : ''}<span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(x.title)}</b><small style="display:block;color:${evAlive(x) ? '#6be07a' : '#ff8a8a'}">${evAlive(x) ? 'Aktif sampai ' : 'Kadaluarsa '}${evDate(x.expires_at)}</small></span><div class="bt"><button class="sm" onclick="H.evAdmin('${x.id}')">Edit</button><button class="sm o" onclick="H.evDel('${x.id}')">Hapus</button></div></div>`).join('') || '<p class="sub">Belum ada event.</p>'}`);
+  evDrawPrev();
+  if (old) $('#sheet > div').scrollTop = 0;
+};
+function evDrawPrev() { const b = $('#evPrev'); if (b) b.innerHTML = evDraft.image ? `<img class="evprev" src="${esc(evDraft.image)}" alt="">` : '' }
+H.evPick = () => pick(async f => {
+  const d = evDraft; d.busy = true; toast('Mengunggah gambar…');
+  try { d.image = await upImg(f, 1280); if (d === evDraft) evDrawPrev(); toast('Gambar siap ✅') }
+  catch (e) { toast(e.message || 'Gagal mengunggah gambar') }
+  d.busy = false;
+});
+H.evDays = n => { $('#evExp').value = evLocal(Date.now() + n * 864e5) };
+const evDropImg = url => { const p = String(url || '').split('/object/public/media/')[1]; if (p) sb.storage.from('media').remove([decodeURIComponent(p.split('?')[0])]).then(() => {}, () => {}) };
+H.evSave = async () => {
+  const d = evDraft, title = $('#evTitle').value.trim(), body = $('#evBody').value.trim(), exp = new Date($('#evExp').value);
+  if (d.busy) return toast('Tunggu, gambar masih diunggah…');
+  if (!title) return toast('Isi judul event dulu');
+  if (isNaN(exp) || exp <= Date.now()) return toast('Batas waktu harus di masa depan');
+  const btn = $('#evSave'); btn.disabled = true;
+  const row = { title, body, image: d.image || null, expires_at: exp.toISOString() };
+  const q = d.id ? sb.from('web_events').update(row).eq('id', d.id) : sb.from('web_events').insert({ ...row, created_by: uid });
+  const { data, error } = await q.select();
+  if (error || !data?.length) { btn.disabled = false; return toast(error ? evErr(error) : 'Ditolak server. Pastikan mode Host aktif.') }
+  if (d.oldImage && d.oldImage !== d.image) evDropImg(d.oldImage);
+  toast(d.id ? 'Event diperbarui ✅' : 'Event diterbitkan 🎉'); await loadEvents(); H.evAdmin();
+};
+H.evDel = async id => {
+  if (!confirm('Hapus event ini?')) return;
+  const old = H.evAdmin.rows.find(x => String(x.id) === String(id));
+  const { data, error } = await sb.from('web_events').delete().eq('id', id).select();
+  if (error || !data?.length) return toast(error ? evErr(error) : 'Gagal menghapus event');
+  evDropImg(old?.image); toast('Event dihapus'); await loadEvents(); H.evAdmin();
+};
 
 /* ---------- 3. Room ---------- */
 let joined = false;
@@ -2579,7 +2723,7 @@ async function startRoom() {
 
   $('#msg').onkeydown = e => { if (e.key === 'Enter') H.sendMsg() };
   H.tab('posts'); /* masuk aplikasi = langsung ke Postingan, bukan ke room */
-  setTimeout(() => showRatePop().catch(() => {}), 1500);
+  startEvents().catch(e => console.warn('Event web:', e)).finally(() => setTimeout(() => showRatePop().catch(() => {}), 1500));
 }
 /* ---------- 2B. Banyak room: daftar/buat/pengaturan ada di rooms.html (dibuka sebagai layar di dalam halaman ini) ---------- */
 function openRooms(mode, id) {
@@ -4472,7 +4616,7 @@ window.GameAPI = {
 let HAS_REV = null, revStars = 0;
 const REV_LABEL = ['', 'Buruk 😞', 'Kurang 😕', 'Cukup 🙂', 'Bagus 😃', 'Luar biasa 🤩'];
 async function showRatePop() {
-  if (!uid || HAS_REV === false || !$('#ratePop').classList.contains('hidden')) return;
+  if (!uid || HAS_REV === false || evOpen() || !$('#ratePop').classList.contains('hidden')) return;
   const { data, error } = await sb.from('app_reviews').select('stars').eq('user_id', uid).maybeSingle();
   if (error) { HAS_REV = false; return } /* tabel belum ada (jalankan rating.sql) → tidak menampilkan pop up */
   HAS_REV = true; if (data) return; /* sudah pernah memberi ulasan */
