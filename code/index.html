@@ -1247,28 +1247,79 @@ img.pi,.pvimg{cursor:zoom-in}
 .evquick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 </style>
 <style>
-/* ===== Kartu profil + Klan ===== */
-.pc{padding-top:6px}.pcTop{position:relative;margin-top:62px;padding:62px 10px 14px;text-align:center;border-radius:26px 26px 14px 14px;background:linear-gradient(#34176e,#7a3fd1 60%,#a164ec);box-shadow:inset 0 3px 0 #ff9bf0}
-.pcAv{position:absolute;left:50%;top:-62px;transform:translateX(-50%);cursor:zoom-in}.pcTop h2{margin:0 0 6px;font-size:21px}
-.pcTags,.pcBadges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.pcT{padding:3px 12px;border-radius:99px;font-size:12px;background:#2b3fd0;border:1px solid #ffffff55}.pcT.pp{background:#7a2bd0}.pcT.hs{background:#b8802a}
-.pcLv{font-style:normal;padding:3px 10px;border-radius:99px;font-size:12px;border:1px solid #fff6}.pcLv.w{background:linear-gradient(#ff6aa8,#c2269c)}.pcLv.c{background:linear-gradient(#a98bff,#6a4bff)}.pcLv.m{background:#0005}
-.pcRank{margin:14px auto;width:fit-content;padding:5px 28px;border-radius:99px;border:2px solid #d9b25a;background:linear-gradient(#1e2f7c,#0b1337);font-weight:900;box-shadow:0 0 12px #d9b25a66}
-.pcRels{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
-.pcRel{flex:0 0 118px;text-align:center;padding:6px 6px 8px;border-radius:16px;background:linear-gradient(var(--a),var(--b));color:#3a2057;cursor:pointer}.pcRel small{display:block;font-weight:900}.pcRel b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pcRa{display:flex;justify-content:center;align-items:center;margin:6px 0}.pcRa>img{width:34px;height:34px;border-radius:50%;object-fit:cover;margin-left:-8px;border:2px solid #fff}
-.pcClan{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:18px;background:#3a3744;cursor:pointer}.pcClan b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
-.pcClan i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px}.pcClan .cl{background:#1d6b4a}.pcClan .cr{background:#8a5a12}.pcBn{flex:none;width:34px}.pcBn svg{display:block;width:100%;height:42px}
-.pcBtns{display:flex;gap:10px;margin:12px 0}.pcB{flex:1;padding:14px;border-radius:99px;font-size:17px;font-weight:900;color:#fff}.pcB.pk{background:linear-gradient(90deg,#ff4fb0,#c64bff)}.pcB.pu{background:linear-gradient(90deg,#8a5bff,#5b4ff0)}
-.pcBar{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:6px}.pcBar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px}.pcBar .ms{font-size:28px}
-
-.pcTabs{display:flex;align-items:center;gap:22px;margin:18px 2px 8px}.pcTabs button{font-size:24px;color:#6f7bd8;padding-bottom:6px;border-bottom:4px solid transparent;white-space:nowrap}.pcTabs button.on{color:#8f9cff;border-color:#8f9cff}.pcTabs .pcMore{margin-left:-14px;padding:0 0 6px;border:0;color:#8f9cff}.pcTabs .pcMore .ms{font-size:28px}
-.pcGifts{display:flex;gap:10px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.pcGifts.wrap{flex-wrap:wrap}
-.pcG{position:relative;flex:0 0 150px;height:150px;border-radius:14px;background:#14111d;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 4px 8px;overflow:hidden}
-.pcG span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;font-size:54px;background:radial-gradient(circle at 50% 38%,#fff3c0,#ffc247 45%,#8a5a12 82%);box-shadow:0 0 18px #ffb52b88,inset 0 0 12px #fff8}
-.pcG small{font-size:19px;max-width:100%;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8e4f4}
-.pcG i{position:absolute;right:6px;top:4px;font-style:normal;font-weight:900;font-size:16px;padding:0 10px;border-radius:99px;background:linear-gradient(#8a6bff,#6a4bff)}
+/* ===== Kartu profil (tata letak aplikasi voice-chat) + Klan ===== */
+#sheet.pcs>div{background:transparent;border:0;border-radius:0;padding:0;max-width:440px;max-height:96dvh;scrollbar-width:none}
+.pc{position:relative;padding-top:88px;font-size:13px}
+#pfBox .pc{margin:0 -2px}
+.pcTop{position:relative;padding:46px 10px 8px;text-align:center;border-radius:22px 22px 0 0;background:linear-gradient(#b88af2 0,#8a55d6 18%,#4a3170 62%,#1b1d27)}
+.pcDeco{position:absolute;left:0;top:-14px;width:100%;height:34px;pointer-events:none}
+.pcAv{position:absolute;left:50%;top:32px;transform:translateX(-50%);z-index:2;cursor:zoom-in}
+.pcAv .av9w,.pcAv .pav{margin:0}
+.pcMenu{position:absolute;right:12px;top:30px;display:flex;gap:10px;z-index:3}.pcMenu button{font-size:22px;font-weight:900;color:#ffffffb0;line-height:1}
+.pcTop h2{margin:8px 0 4px;font-size:18px;color:#fff;overflow-wrap:anywhere}
+.pcTags,.pcBadges{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pcT{padding:2px 12px;border-radius:99px;font-size:11px;background:#2b3fd0;color:#fff}.pcT.pp{background:linear-gradient(90deg,#7a5bff,#e27bd8)}.pcT.hs{background:#b8802a}
+.pcLv{font-style:normal;font-weight:900;padding:2px 10px;border-radius:99px;font-size:12px;color:#fff;border:1px solid #fff7}
+.pcLv.v{background:linear-gradient(90deg,#c945e8,#ff6fd0)}.pcLv.w{background:linear-gradient(90deg,#ff5c8a,#ff9ab5)}.pcLv.c{background:linear-gradient(90deg,#b45cff,#e39bff)}
+.pcHex{display:grid;place-items:center;width:22px;height:24px;font-size:11px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#3c7a4a,#173a24);color:#ffe08a}
+.pcHex.b{background:linear-gradient(#aab4ff,#5a63c8);color:#fff}
+.pcLeb{padding:3px 10px;border-radius:99px;font-size:12px;background:#0005;color:#ccc}
+.pcBody{background:#1b1d27;padding:0 12px 6px;color:#fff}
+.pcMoreBox{margin:8px 0;padding:8px;border-radius:14px;background:#262835}
+.pcRank{margin:0 auto 12px;width:fit-content;min-width:150px;text-align:center;padding:3px 26px;border-radius:6px 18px;border:1.5px solid #d9a24a;background:linear-gradient(#2c3468,#121736);font-weight:900;font-size:14px}
+.pcRelWrap{display:flex;gap:6px;align-items:stretch}
+.pcRels{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:9px 0 4px;scrollbar-width:none}
+.pcRel{position:relative;flex:0 0 calc((100% - 24px)/4);min-width:0;text-align:center;padding:14px 3px 5px;border-radius:14px;background:linear-gradient(var(--a),var(--b));color:#7a3fd1;cursor:pointer}
+.pcRel small{position:absolute;left:50%;top:-8px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:900;color:#fff;padding:1px 7px;border-radius:99px;background:var(--t)}
+.pcRel b{display:block;font-size:11px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcRa{display:flex;justify-content:center;align-items:center;height:40px}
+.pcRa img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}
+.pcRa em{font-style:normal;display:grid;place-items:center;flex:none;width:24px;height:24px;margin-left:-8px;border-radius:50%;background:#ffffffd0;font-size:13px}
+.pcRel.no{opacity:.55}.pcRel.no .pcRa{font-size:26px;font-weight:900}
+.pcNext{flex:none;width:20px;margin:9px 0 4px;border-radius:8px;background:#0004;color:#fff;padding:0;display:grid;place-items:center}
+.pcClan{display:flex;align-items:center;gap:8px;margin:10px 0;padding:6px 10px;border-radius:16px;background:#454752;cursor:pointer;color:#fff}
+.pcClan b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.pcClan .sp{flex:1}
+.pcClan i{flex:none;font-style:normal;font-size:11px;font-weight:900;padding:1px 8px;border-radius:99px}.pcClan .cl{background:#5f9e45}.pcClan .cr{background:#e0a92e}
+.pcBn{flex:none;width:28px}.pcBn svg{display:block;width:100%;height:34px}
+.pcTabs{display:flex;align-items:center;gap:16px;margin:12px 4px 4px}
+.pcTabs button{font-size:14px;font-weight:900;color:#6f7bd8;padding:0 0 4px;border-bottom:3px solid transparent;white-space:nowrap}
+.pcTabs button.on{color:#9aa4ff;border-color:#9aa4ff}.pcTabs .pcMore{margin-left:-12px;border:0;color:#9aa4ff}
+.pcGifts{display:flex;gap:8px;overflow-x:auto;padding:6px 0;scrollbar-width:none}.pcGifts.wrap{flex-wrap:wrap}
+.pcG{position:relative;flex:0 0 calc((100% - 24px)/4.2);min-width:0;border-radius:10px;background:#14151d;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 3px 4px}
+.pcG span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:28px;background:radial-gradient(circle at 50% 38%,#fff3c0,#ffc247 45%,#8a5a12 82%);box-shadow:0 0 10px #ffb52b77}
+.pcG span img{width:44px;height:44px;object-fit:contain}
+.pcG small{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8e4f4}
+.pcG i{position:absolute;right:2px;top:2px;font-style:normal;font-weight:900;font-size:11px;padding:0 7px;border-radius:99px;background:#7a68f0;color:#fff}
+.pcG.no{opacity:.35}
+.pcFoot{position:sticky;bottom:0;z-index:4;background:#1b1d27;padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+.pcBtns{display:flex;gap:8px}.pcB{flex:1;min-width:0;padding:9px 6px;border-radius:99px;font-size:14px;font-weight:900;color:#fff;white-space:nowrap}
+.pcB.pk{background:linear-gradient(90deg,#ff4fb0,#c64bff)}.pcB.pu{flex:1.25;background:linear-gradient(90deg,#a55bff,#4a45b0)}
+.pcBar{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}.pcBar button{display:flex;flex-direction:column;align-items:center;gap:1px;color:#e8e4f4;font-size:12px}.pcBar .ms{font-size:24px}
 .pcLock{opacity:.7}
+/* ===== Latar profil bergerak: SVIP 7 ke atas ===== */
+.pc.live{--c1:#a855f7;--c2:#ff4fb0;--c3:#3fb4ff;--base:#1d1038}
+.pc.live.g2{--c1:#ffc247;--c2:#e0164f;--c3:#8a3dff;--base:#240c22}
+.pc.live.g3{--c1:#2fe6a0;--c2:#ffd76a;--c3:#7a6bff;--base:#06231f}
+.pc.live.g4{--c1:#ff3b4e;--c2:#ffd36e;--c3:#ff8a3c;--base:#23060a}
+.pc.live.g5{--c1:#ffe9a8;--c2:#4f6bff;--c3:#c8982f;--base:#070a1c}
+.pcBg{position:absolute;left:0;right:0;top:88px;bottom:0;overflow:hidden;border-radius:22px 22px 0 0;background:var(--base);pointer-events:none}
+.pcBg::before{content:'';position:absolute;inset:-35%;background:radial-gradient(circle at 25% 25%,var(--c1),transparent 34%),radial-gradient(circle at 75% 40%,var(--c2),transparent 32%),radial-gradient(circle at 35% 75%,var(--c3),transparent 34%),radial-gradient(circle at 80% 82%,var(--c1),transparent 28%);opacity:.8;animation:pcAur 9s ease-in-out var(--t,0s) infinite alternate;will-change:transform}
+.pcBg::after{content:'';position:absolute;top:-10%;bottom:-10%;width:45%;left:0;background:linear-gradient(90deg,transparent,#ffffff30,transparent);animation:pcSweep 4.5s linear var(--t,0s) infinite}
+.pcBg i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--c2);opacity:0;animation:pcRise 4s linear infinite}
+.pc.live .pcTop{z-index:1;background:linear-gradient(#ffffff38,transparent 45%)}
+.pc.live .pcBody{position:relative;z-index:1;background:linear-gradient(transparent,#0006 40%,#0008)}
+.pc.live .pcDeco{filter:drop-shadow(0 0 6px var(--c1))}
+.pc.live .pcFoot{background:#161222e8}
+.pc.live .pcG,.pc.live .pcClan,.pc.live .pcMoreBox{background:#0f0c1abf}
+@keyframes pcAur{0%{transform:translate(-9%,-5%) rotate(0) scale(1)}50%{transform:translate(6%,4%) rotate(25deg) scale(1.15)}100%{transform:translate(9%,-3%) rotate(-20deg) scale(1.05)}}
+@keyframes pcSweep{0%{transform:translateX(-130%) skewX(-18deg)}60%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes pcRise{0%{opacity:0;transform:translateY(30px) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-110px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pcBg::before,.pcBg::after,.pcBg i{animation:none}}
+/* Header halaman Profil: diberi jarak dari tepi atas, tidak boleh mengecil atau terpotong */
+#pgMe{overflow:hidden}
+#pgMe>.top{flex:none;position:relative;z-index:5;padding:max(22px,calc(10px + env(safe-area-inset-top) / 3)) 2px 10px;min-height:72px;border-bottom:1px solid #ffffff14}
+#pgMe>.top .ib{flex:none}
+#pgMe>.top .t b{font-size:20px;line-height:1.4}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1781,7 +1832,7 @@ const acceptedIds = new Set(), pinfo = {};
 try { nSound = localStorage.getItem('nt_snd') !== '0' } catch {}
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600) }
-function sheet(h, full) { const s = $('#sheet'); s.classList.toggle('full', !!full); s.innerHTML = `<div>${h}</div>`; s.classList.remove('hidden'); s.onclick = e => e.target === s && H.close() }
+function sheet(h, full) { const s = $('#sheet'); s.classList.remove('pcs'); s.classList.toggle('full', !!full); s.innerHTML = `<div>${h}</div>`; s.classList.remove('hidden'); s.onclick = e => e.target === s && H.close() }
 H.wa = msg => {
   const u = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}`;
   if (!window.open(u, '_blank')) {
@@ -3481,7 +3532,7 @@ H.tab = t => {
   if (t === 'room' && !inRm) { if (HAS_ROOMS) return openRooms('list'); return enterRoom(null).catch(e => toast(rmErr(e))) }
   Object.entries(PAGES).forEach(([k, sel]) => $(sel).classList.toggle('hidden', k !== t));
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  if (t === 'posts') { loadPosts(); loadStories(); } if (t === 'friends') { loadFriends(); gpTrack(); renderRadar(true) } if (t === 'me') { renderProf(); loadMyGifts(); refreshMySocialStats(); loadMyRelations(); if (pfTab === 'bd') loadMyBanner() } if (t === 'room') { const c = $('#chat'); c.scrollTop = c.scrollHeight }
+  if (t === 'posts') { loadPosts(); loadStories(); } if (t === 'friends') { loadFriends(); gpTrack(); renderRadar(true) } if (t === 'me') { renderProf(); loadMyClan(); loadMyGifts(); refreshMySocialStats(); loadMyRelations(); if (pfTab === 'bd') loadMyBanner() } if (t === 'room') { const c = $('#chat'); c.scrollTop = c.scrollHeight }
   nMarkTab(t); if (t === 'me') refreshMyBorders();
 };
 
@@ -4245,28 +4296,6 @@ async function refreshMySocialStats() {
   mySocialStats = { friends: x.friends ?? 0, followers: x.followers ?? 0, ready: true };
   renderProf();
 }
-/* Lihat profil orang lain (ketuk foto di postingan / chat / daftar pengirim) */
-H.view = async id => {
-  if (id === uid) { H.close(); return H.tab('me') }
-  const { data: u } = await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC() + TC()).eq('id', id).maybeSingle();
-  if (!u) return toast('Profil tidak ditemukan');
-  viewU = u;
-  const [rows, fr, ps, social, following, rels] = await Promise.all([getGifts(id),
-    sb.from('friends').select('friend_id').eq('user_id', uid).eq('friend_id', id).maybeSingle(),
-    sb.from('posts').select('id,body,image' + VC() + ',created_at').eq('user_id', id).order('created_at', { ascending: false }).limit(10),
-    socialStats(id),
-    sb.from('follows').select('follower_id').eq('follower_id', uid).eq('following_id', id).maybeSingle(),
-    HAS_REL ? loadRelations(id) : Promise.resolve(null)]);
-  const isFriend = !!fr.data, isFollowing = !!following.data, seated = Object.values(seats).some(x => x.user_id === id), on = isOn(id), list = (ps.data || []).map(unpackPost);
-  sheet(`<div class="pf" style="padding-top:0">${avatarHTML(u.avatar, u.points, 'pav', 112, '', u.avatar_border, u.is_host, u.id)}<h2>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${esc(u.name)}</h2>${titleHTML(u.points, u)}
-    <div class="stats" style="flex-wrap:wrap"><span class="chip">${seated ? ms('mic') + ' Di kursi' : on ? ms('circle', 'on') + ' Online' : ms('circle', 'o off') + ' Offline'}</span><span class="chip"><span class="ms">group</span> ${social.friends ?? '—'} Teman</span><span class="chip"><span class="ms">person</span> ${social.followers ?? '—'} Followers</span><span class="chip"><span class="ms">star</span> ${u.points ?? 0}</span><span class="chip"><span class="ms">redeem</span> ${u.gifts_sent ?? 0} dikirim</span><span class="chip"><span class="ms">edit_note</span> ${list.length}</span></div></div>
-    <div class="pfacts">${isFriend ? `<button onclick="H.openDM('${u.id}')"><i>${ms('chat')}</i>Chat</button>` : `<button onclick="H.requestFriend('${u.id}')"><i>${ms('add')}</i>Tambah Teman</button>`}
-      <button onclick="H.toggleFollow('${u.id}',${isFollowing})"><i>${ms(isFollowing ? 'check' : 'person_add')}</i>${isFollowing ? 'Mengikuti' : 'Follow'}</button>
-      <button onclick="H.giftView()"><i>${ms('redeem')}</i>Kirim Gift</button><button onclick="H.viewUserPhoto()"><i>${ms('account_circle')}</i>Lihat Foto</button>${HAS_REL ? `<button onclick="H.relPick('${u.id}')"><i>${ms('favorite')}</i>Hubungan</button>` : ''}</div>
-    ${me.is_host ? `<button class="btn" style="margin-bottom:6px;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
-    ${HAS_REL ? `<h3 class="sec"><span class="ms">favorite</span> Hubungan</h3>${(rels || []).map(r => relCardHTML(r, false)).join('') || '<p class="empty-t">Belum ada hubungan.</p>'}` : ''}<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(rows)}
-    <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`);
-};
 /* ---------- Kartu profil ala aplikasi voice-chat + Klan ---------- */
 const WEALTH_LV=[0,100,500,2000,5000,15000,40000,100000,250000,600000,1500000,4000000],PESONA_LV=[0,5,20,60,150,400,1000,2500,6000,15000],POP_MIN=50;
 const RANKS=[['Perunggu',0],['Perak',500],['Emas',3500],['Platinum',15000],['Berlian',60000],['Master',250000],['Grandmaster',1000000],['Legenda',5000000]];
@@ -4274,16 +4303,50 @@ const lvOf=(a,n)=>a.reduce((l,t,i)=>(n||0)>=t?i+1:l,1);
 const rankOf=p=>RANKS.reduce((r,x)=>(p||0)>=x[1]?x:r,RANKS[0])[0]+' S0';
 const RING=GIFTS.findIndex(g=>g.name==='Cincin');
 const RELCARD={pasangan:['CP','#ffd0e6','#ff8fc4'],sahabat:['Kawan','#d6e8ff','#8fb6ff'],saudara:['Saudara','#e4d6ff','#b48bff'],duet:['Duet','#ffe3c8','#ffb36b']};
+const RELTAB={pasangan:'#ff5fb0',sahabat:'#4fc3f7',saudara:'#b45cff',duet:'#ff9d3c'};
+const clanBar=c=>`<div class="pcClan" onclick="H.clan(${Number(c.id)})"><span class="pcBn">${clanEmb(c)}</span><b>${esc(c.name)}</b><i class="cl">Lv.${Number(c.level)}</i><i class="cr">${roleTxt(c.role)}</i><span class="sp"></span>${ms('chevron_right')}</div>`;
+const clanEmpty=(label,cls='')=>`<div class="pcClan${cls}" onclick="H.clanBrowse()"><span class="pcBn">${clanEmb({name:'klan'})}</span><b>${label}</b><span class="sp"></span>${ms('chevron_right')}</div>`;
+const clanErr=e=>/function|schema cache/i.test(e?.message||'')?'Fitur klan belum aktif. Jalankan klan.sql di Supabase.':(e?.message||'Gagal');
+const relMini=r=>{const [t,a,b]=RELCARD[r.kind]||RELCARD.sahabat,p=r.partner||{};return `<div class="pcRel" style="--a:${a};--b:${b};--t:${RELTAB[r.kind]||RELTAB.sahabat}" onclick="H.view('${p.id}')"><small>${t} Lv.${relLvl(r.score)}</small><div class="pcRa"><img src="${esc(p.avatar||'')}" alt=""><em>${REL[r.kind]?.e||'🤝'}</em></div><b>${esc(p.name||'')}</b></div>`};
+/* Selalu tampil 4 kotak hubungan: yang belum ada diisi kotak kosong */
+function relRow(rels,ownerId){
+  const L=[...(rels||[])].sort((a,b)=>(b.kind==='pasangan')-(a.kind==='pasangan')||b.score-a.score);
+  const free=['pasangan','sahabat','saudara','duet'].filter(k=>!L.some(r=>r.kind===k));
+  const empty=Array.from({length:Math.max(0,4-L.length)},(_,i)=>{const k=free[i]||'sahabat',[t,a,b]=RELCARD[k];
+    return `<div class="pcRel no" style="--a:${a};--b:${b};--t:${RELTAB[k]}" onclick="H.relEmpty('${ownerId}')"><small>${t}</small><div class="pcRa">＋</div><b>Kosong</b></div>`}).join('');
+  return `<div class="pcRelWrap"><div class="pcRels">${L.map(relMini).join('')}${empty}</div><button class="pcNext" onclick="H.relScroll(this)" title="Geser">${ms('chevron_right')}</button></div>`;
+}
+H.relScroll=b=>{const r=b.previousElementSibling,end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;r.scrollTo({left:end?0:r.scrollLeft+r.clientWidth,behavior:'smooth'})};
+H.relEmpty=id=>{if(id===uid)return toast('Buka profil temanmu lalu tekan "Semakin dekat" 💞');H.closer(id)};
+H.closer=id=>HAS_REL?H.relPick(id):toast('Jalankan gift_relation_migration.sql di Supabase dulu 🙏');
+function pcGifts(tab){const it=Object.entries(pcCnt).filter(([g])=>tab!=='ring'||+g===RING).sort((a,b)=>b[1]-a[1]);
+  const cell=([g,n])=>{const x=GIFTS[g]||{};return `<div class="pcG"><i>x${n}</i><span>${x.img?`<img src="${esc(x.img)}" alt="">`:x.e||'🎁'}</span><small>${esc(x.name||'Hadiah')}</small></div>`};
+  return it.map(cell).join('')||'<div class="pcG no"><span>🎁</span><small>Belum ada</small></div>'.repeat(4)}
+H.pcTab=(t,btn)=>{const pc=btn.closest('.pc');pc.querySelector('.pcGifts').innerHTML=pcGifts(t);pc.querySelectorAll('.pcTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+H.pcMore=b=>{const x=b.closest('.pc').querySelector('.pcMoreBox');x.classList.toggle('hidden')};
+const pcDeco=`<svg class="pcDeco" viewBox="0 0 360 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q10 20 34 15Q180 4 326 15Q350 20 360 4V34Q180 18 0 34Z" fill="#c79bff"/><path d="M0 4Q10 20 34 15Q180 4 326 15Q350 20 360 4" fill="none" stroke="#ff9bf0" stroke-width="3"/><g fill="#ff8ae0"><path d="M62 12c6 16 30 18 42 4-14 8-30 6-42-4z"/><path d="M298 12c-6 16-30 18-42 4 14 8 30 6 42-4z"/></g><g fill="#fff"><path d="M24 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM124 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM236 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM338 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
+const LIVE_LV=7;
+/* --t membuat animasi tetap menyambung saat kartu digambar ulang */
+function pcBg(){return `<div class="pcBg" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*53+7)%96}%;top:${8+(i*37)%88}%;animation-delay:${-(i*.43).toFixed(2)}s"></i>`).join('')}</div>`}
+/* Satu susunan kartu untuk profil sendiri maupun orang lain */
+function pcCard(o){
+  const u=o.u,L=lvl(u.points),wl=lvOf(WEALTH_LV,u.gifts_sent),pl=lvOf(PESONA_LV,(o.social.followers||0)*2+(o.social.friends||0));
+  const tags=(inRm&&curRoom?.owner_id===u.id?'<span class="pcT">Pembuat</span>':'')+(u.is_host?'<span class="pcT hs">👑 Host</span>':'')+((o.social.followers||0)>=POP_MIN?'<span class="pcT pp">Ⓥ POPStar</span>':'');
+  const svip=L>=10?badgeOf(L):`<i class="pcLv v">SVIP${L}</i>`;
+  const live=L>=LIVE_LV||!!u.is_host,grp=L>=16?5:L>=14?4:L>=12?3:L>=10?2:1;
+  return `<div class="pc${live?' live g'+grp:''}"${live?` style="--t:-${(Date.now()/1000%90).toFixed(2)}s"`:''}>${live?pcBg():''}<div class="pcAv" onclick="H.${o.photo}()">${avatarHTML(u.avatar,u.points,'pav',92,'',u.avatar_border,u.is_host,u.id)}</div>
+   <div class="pcTop">${pcDeco}${o.menu||''}<h2>${esc(u.name)}</h2><div class="pcTags">${tags}</div>
+    <div class="pcBadges">${svip}<i class="pcLv w" title="Level kekayaan">♥ Lv.${wl}</i><i class="pcLv c" title="Level pesona">◆ Lv.${pl}</i><span class="pcHex" title="Hadiah diterima">✦</span><span class="pcHex b" title="Teman">▲</span><button class="pcLeb" onclick="H.pcMore(this)">Lebih ›</button></div></div>
+   <div class="pcBody"><div class="pcMoreBox hidden">${o.more}</div>
+    <div class="pcRank">🏅 ${rankOf(u.points)}</div>
+    ${relRow(o.rels,u.id)}${o.clan}
+    <div class="pcTabs"><button class="on" data-t="all" onclick="H.pcTab('all',this)">Gift ${kfmt(o.total)}${o.total>=1000?'+':''}</button><button class="pcMore" onclick="H.pcAll()">${ms('chevron_right')}</button><button data-t="ring" onclick="H.pcTab('ring',this)">Cincin ${kfmt(pcCnt[RING]||0)}</button></div>
+    <div class="pcGifts">${pcGifts('all')}</div></div>${o.foot||''}</div>`;
+}
 let HAS_CLAN=null,pcCnt={};
 const CLAN_ROLE={kapten:['Kapten','👑'],wakil:['Wakil','⭐'],anggota:['Anggota','']};
 const roleTxt=r=>`${CLAN_ROLE[r]?.[1]||''} ${CLAN_ROLE[r]?.[0]||''}`;
 const clanEmb=c=>{const h=hash(String(c.name||c.id)),sy=['M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z','M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z','M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10z'][h%3];return `<svg viewBox="0 0 32 40"><path d="M2 2h28v26l-14 10L2 28z" fill="hsl(${h%360} 65% 42%)" stroke="#fff8"/><path transform="translate(4 6)" d="${sy}" fill="#fff" opacity=".92"/></svg>`};
-const clanBar=c=>`<div class="pcClan" onclick="H.clan(${Number(c.id)})"><span class="pcBn">${clanEmb(c)}</span><b>${esc(c.name)}</b><i class="cl">Lv.${c.level}</i><i class="cr">${roleTxt(c.role)}</i>${ms('chevron_right')}</div>`;
-const clanErr=e=>/function|schema cache/i.test(e?.message||'')?'Fitur klan belum aktif. Jalankan klan.sql di Supabase.':(e?.message||'Gagal');
-const relMini=(r,u)=>{const [t,a,b]=RELCARD[r.kind]||RELCARD.sahabat,p=r.partner||{};return `<div class="pcRel" style="--a:${a};--b:${b}" onclick="H.view('${p.id}')"><small>${t} Lv.${relLvl(r.score)}</small><div class="pcRa">${avatarHTML(u.avatar,0,'',44,'',u.avatar_border,u.is_host)}<img src="${esc(p.avatar||'')}"></div><b>${esc(p.name||'')}</b></div>`};
-function pcGifts(tab){const it=Object.entries(pcCnt).filter(([g])=>tab!=='ring'||+g===RING).sort((a,b)=>b[1]-a[1]);
-  return it.map(([g,n])=>`<div class="pcG"><i>x${n}</i><span>${GIFTS[g]?.e||'🎁'}</span><small>${esc(GIFTS[g]?.name||'Hadiah')}</small></div>`).join('')||'<p class="empty-t" style="width:100%">Belum ada.</p>'}
-H.pcTab=t=>{$('#pcG').innerHTML=pcGifts(t);document.querySelectorAll('.pcTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
 const FEAT={clanMake:3,clanJoin:1,subBase:3,subPerLv:2};
 const featOk=n=>!!me?.is_host||lvl(me?.points)>=n;
 const subMax=()=>3+FEAT.subPerLv*lvl(me?.points);
@@ -4304,23 +4367,23 @@ H.view = async id => {
     HAS_CLAN === false ? Promise.resolve({}) : sb.rpc('clan_of', { p_user: id })]);
   if (cl.error) HAS_CLAN = false; else if (HAS_CLAN === null) HAS_CLAN = true;
   const isF = !!fr.data, isFo = !!following.data, list = (ps.data || []).map(unpackPost), subbed = subs().includes(id);
+  const seated = Object.values(seats).some(x => x.user_id === id), on = isOn(id);
   pcCnt = {}; rows.forEach(r => pcCnt[r.gift] = (pcCnt[r.gift] || 0) + 1);
-  const fo = social.followers || 0, wl = lvOf(WEALTH_LV, u.gifts_sent), pl = lvOf(PESONA_LV, fo * 2 + (social.friends || 0)), L = lvl(u.points);
-  const tags = (inRm && curRoom?.owner_id === id ? '<span class="pcT">Pembuat</span>' : '') + (u.is_host ? '<span class="pcT hs">👑 Host</span>' : '') + (fo >= POP_MIN ? '<span class="pcT pp">★ POPStar</span>' : '');
-  sheet(`<div class="pc"><div class="pcTop"><div class="pcAv" onclick="H.viewUserPhoto()">${avatarHTML(u.avatar, u.points, 'pav', 112, '', u.avatar_border, u.is_host, u.id)}</div>
-   <h2>${esc(u.name)}</h2><div class="pcTags">${tags}</div>
-   <div class="pcBadges">${L ? badgeOf(L) : ''}<i class="pcLv w">♥ Lv.${wl}</i><i class="pcLv c">◆ Lv.${pl}</i><span class="pcLv m">${ms('group')} ${social.friends ?? '—'}</span><span class="pcLv m">${ms('person')} ${social.followers ?? '—'}</span></div></div>
-   <div class="pcRank">🏅 ${rankOf(u.points)}</div>
-   ${rels?.length ? `<div class="pcRels">${rels.map(r => relMini(r, u)).join('')}</div>` : ''}${cl.data ? clanBar(cl.data) : ''}
-   <div class="pcTabs"><button class="on" data-t="all" onclick="H.pcTab('all')">Gift ${kfmt(rows.length)}${rows.length >= 1000 ? '+' : ''}</button><button class="pcMore" onclick="H.pcAll()">${ms('chevron_right')}</button><button data-t="ring" onclick="H.pcTab('ring')">Cincin ${kfmt(pcCnt[RING] || 0)}</button></div>
-   <div class="pcGifts" id="pcG">${pcGifts('all')}</div>
-   <div class="pcBtns">${HAS_REL ? `<button class="pcB pk" onclick="H.relPick('${u.id}')">💞 Semakin dekat</button>` : ''}<button class="pcB pu" onclick="H.giftView()">Kirim Hadiah</button></div>
-   <div class="pcBar"><button onclick="H.pcSub('${u.id}')">${ms(subbed ? 'notifications_active' : 'notifications')}<small>${subbed ? 'Berlangganan' : 'Langganan'}</small></button>
-    <button onclick="${isF ? `H.openDM('${u.id}')` : `H.requestFriend('${u.id}')`}">${ms(isF ? 'chat' : 'person_add')}<small>${isF ? 'Percakapan' : 'Tambah Teman'}</small></button>
-    <button onclick="H.toggleFollow('${u.id}',${isFo})">${ms(isFo ? 'how_to_reg' : 'person_add_alt')}<small>${isFo ? 'Mengikuti' : 'Ikuti'}</small></button></div>
-   ${me.is_host ? `<button class="btn" style="margin-top:10px;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
-   <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}</div>`);
+  const more = `<div class="stats" style="flex-wrap:wrap"><span class="chip">${seated ? ms('mic') + ' Di kursi' : on ? ms('circle', 'on') + ' Online' : ms('circle', 'o off') + ' Offline'}</span><span class="chip">${ms('group')} ${social.friends ?? '—'} Teman</span><span class="chip">${ms('person')} ${social.followers ?? '—'} Followers</span><span class="chip">${ms('star')} ${u.points ?? 0}</span><span class="chip">${ms('redeem')} ${u.gifts_sent ?? 0} dikirim</span></div>${titleHTML(u.points, u)}
+    ${me.is_host ? `<button class="btn" style="margin:6px 0;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
+    <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`;
+  const foot = `<div class="pcFoot"><div class="pcBtns"><button class="pcB pk" onclick="H.closer('${u.id}')">💞 Semakin dekat</button><button class="pcB pu" onclick="H.giftView()">Kirim Hadiah</button></div>
+    <div class="pcBar"><button onclick="H.pcSub('${u.id}')">${ms(subbed ? 'notifications_active' : 'notifications')}<span>${subbed ? 'Berlangganan' : 'Langganan'}</span></button>
+     <button onclick="H.pcChat('${u.id}',${isF})">${ms('chat')}<span>Percakapan</span></button>
+     <button onclick="H.toggleFollow('${u.id}',${isFo})">${ms(isFo ? 'how_to_reg' : 'person_add')}<span>${isFo ? 'Mengikuti' : 'Ikuti'}</span></button></div></div>`;
+  sheet(pcCard({ u, social, rels, total: rows.length, more, foot, photo: 'viewUserPhoto',
+    clan: cl.data ? clanBar(cl.data) : clanEmpty('Belum bergabung klan'),
+    menu: `<div class="pcMenu"><button onclick="H.viewUserPhoto()" title="Lihat foto">•••</button><button onclick="H.pcTag()" title="Tag di room">@</button></div>` }));
+  const s = $('#sheet'), box = s.firstElementChild; s.classList.add('pcs');
+  box.onclick = e => { if (e.target === box || e.target.classList.contains('pc')) H.close() };
 };
+H.pcChat = (id, isFriend) => { if (isFriend) return H.openDM(id); if (confirm('Kalian belum berteman. Kirim permintaan pertemanan dulu?')) H.requestFriend(id) };
+H.pcTag = () => { const n = viewU?.name; if (!n) return; if (!inRm) return toast('Masuk room dulu untuk tag'); H.close(); H.tab('room'); const i = $('#msg'); i.value = `@${n} ${i.value}`.slice(0, 200); i.focus() };
 H.clan = async id => {
   if (id == null) { const r = await sb.rpc('clan_of', { p_user: uid }); if (r.error) return toast(clanErr(r.error)); id = r.data?.id }
   if (id == null) return clanBrowse();
@@ -4346,11 +4409,15 @@ H.clanJoin = id => !featOk(FEAT.clanJoin) ? toast(`Gabung klan butuh gelar ${tie
 H.clanLeave = () => confirm('Keluar dari klan?') && clanDo('leave_clan', {}, 'Kamu keluar dari klan', () => clanBrowse());
 H.clanKick = (u, c) => confirm('Keluarkan anggota ini?') && clanDo('kick_clan_member', { p_user: u }, 'Anggota dikeluarkan', () => H.clan(c));
 H.clanRole = (u, r, c) => clanDo('set_clan_role', { p_user: u, p_role: r }, 'Peran diubah', () => H.clan(c));
-H.seatMenu = id => {
-  const x = Object.values(seats).find(v => v.user_id === id); if (!x) return;
-  sheet(`<div class="dmhead"><img src="${esc(x.avatar)}"><div style="flex:1"><h3 style="margin:0">${esc(x.name)}</h3><p class="sub" style="margin:0">Sedang di kursi</p></div></div>
-    <div class="acts"><button class="btn" onclick="H.view('${id}')"><span class="ms">person</span> Lihat Profil</button><button class="btn" onclick="H.giftTo('${id}')"><span class="ms">redeem</span> Kirim Gift</button></div>`);
-};
+let myClan=null;
+async function loadMyClan(){if(HAS_CLAN===false||!uid)return;const r=await sb.rpc('clan_of',{p_user:uid});if(r.error){HAS_CLAN=false;return}HAS_CLAN=true;const a=JSON.stringify(myClan);myClan=r.data;if(a!==JSON.stringify(myClan))renderProf()}
+/* Kartu profil milikku: susunan sama dengan kartu profil orang lain */
+function ownCardHTML(){
+  pcCnt={};myGifts.forEach(r=>pcCnt[r.gift]=(pcCnt[r.gift]||0)+1);
+  const ok=featOk(FEAT.clanMake),clan=myClan?clanBar(myClan):clanEmpty(ok?'Buat atau gabung klan':'Klan 🔒 buat butuh '+tierName(FEAT.clanMake),ok?'':' pcLock');
+  const more=`<div class="stats" style="flex-wrap:wrap"><span class="chip">${ms('group')} ${mySocialStats.friends} Teman</span><span class="chip">${ms('person')} ${mySocialStats.followers} Followers</span><span class="chip">${ms('redeem')} ${me.gifts_sent??0} dikirim</span></div>`;
+  return pcCard({u:{...me,id:uid},social:mySocialStats,rels:myRel,total:myGifts.length,more,clan,photo:'viewMyPhoto'})}
+H.seatMenu = id => H.view(id); /* ketuk kursi orang lain: langsung buka kartu profil */
 /* Gift hadiah dari chat teman: setelah kirim atau batal, kembali ke chat yang sama */
 H.giftDM = () => {
   if (!dmPeer) return;
@@ -4377,8 +4444,7 @@ function renderProf() {
     : pfTab === 'gift' ? `<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(myGifts)}`
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
-  keepVids($('#pfBox'), () => $('#pfBox').innerHTML = `<div class="pf">${avatarHTML(me.avatar, me.points, 'pav', 112, '', me.avatar_border, me.is_host, uid)}
-    <h2>${me.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${esc(me.name)}</h2>${titleHTML(me.points, me, true)}</div>
+  keepVids($('#pfBox'), () => $('#pfBox').innerHTML = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
     <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), '🪙 Koin')}${stat(num(me.points ?? 0), '⭐ Poin')}</div>
     <div class="pfacts">${act('viewMyPhoto', ms('account_circle'), 'Lihat Foto')}${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('compose', ms('add'), 'Posting')}${act('checkin', '📅', 'Check-in')}${act('entMenu', '✨', 'Animasi')}${act('clan', ms('shield'), 'Klan')}</div>
     <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
