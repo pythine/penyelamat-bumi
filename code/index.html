@@ -1091,12 +1091,12 @@ img,video{max-width:100%;height:auto}
 /* Border avatar: tanpa glow, cukup cincin warna */
 .av9w,.bdx,.av9w::after,.ring.vip9::after{filter:none!important}
 .ring.vip9,.ring.vip9[class*="bd-"]{box-shadow:none!important;animation:none!important}
-.av9w,.bdx{animation:none!important;box-shadow:none!important}
+:not(.pcAv)>.av9w,:not(.pcAv)>.av9w>.bdx,.ring>.bdx{animation:none!important;box-shadow:none!important}
 .ring.talk,.ring.vip9.talk{animation:none!important;outline:3px solid #6be07a;outline-offset:2px}
 /* Hiasan SVG hanya bergerak di profil; di kursi, chat, dan daftar diam */
-:not(.pf)>.av9w>.bdx *,.ring>.bdx *{animation:none!important}
+:not(.pf):not(.pcAv)>.av9w>.bdx *,.ring>.bdx *{animation:none!important}
 /* Cincin berputar hanya di kursi dan profil */
-:not(.pf)>.av9w::before{animation:none!important}
+:not(.pf):not(.pcAv)>.av9w::before{animation:none!important}
 /* Banner gelar: kilau hanya pada ukuran besar */
 .svip:not(.big),.svip:not(.big) *,.svip:not(.big)::before{animation:none!important;filter:none!important;text-shadow:none!important}
 .svip:not(.big){box-shadow:none!important}
@@ -1250,7 +1250,7 @@ img.pi,.pvimg{cursor:zoom-in}
 /* ===== Kartu profil (tata letak aplikasi voice-chat) + Klan ===== */
 #sheet.pcs>div{background:transparent;border:0;border-radius:0;padding:0;max-width:440px;max-height:96dvh;scrollbar-width:none}
 .pc{position:relative;padding-top:88px;font-size:13px}
-#pfBox .pc{margin:0 -2px}
+#pfBox .pc{margin:0 -4px}
 .pcTop{position:relative;padding:46px 10px 8px;text-align:center;border-radius:22px 22px 0 0;background:linear-gradient(#b88af2 0,#8a55d6 18%,#4a3170 62%,#1b1d27)}
 .pcDeco{position:absolute;left:0;top:-14px;width:100%;height:34px;pointer-events:none}
 .pcAv{position:absolute;left:50%;top:32px;transform:translateX(-50%);z-index:2;cursor:zoom-in}
@@ -1296,30 +1296,33 @@ img.pi,.pvimg{cursor:zoom-in}
 .pcB.pk{background:linear-gradient(90deg,#ff4fb0,#c64bff)}.pcB.pu{flex:1.25;background:linear-gradient(90deg,#a55bff,#4a45b0)}
 .pcBar{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}.pcBar button{display:flex;flex-direction:column;align-items:center;gap:1px;color:#e8e4f4;font-size:12px}.pcBar .ms{font-size:24px}
 .pcLock{opacity:.7}
-/* ===== Latar profil bergerak: SVIP 7 ke atas ===== */
-.pc.live{--c1:#a855f7;--c2:#ff4fb0;--c3:#3fb4ff;--base:#1d1038}
-.pc.live.g2{--c1:#ffc247;--c2:#e0164f;--c3:#8a3dff;--base:#240c22}
-.pc.live.g3{--c1:#2fe6a0;--c2:#ffd76a;--c3:#7a6bff;--base:#06231f}
-.pc.live.g4{--c1:#ff3b4e;--c2:#ffd36e;--c3:#ff8a3c;--base:#23060a}
-.pc.live.g5{--c1:#ffe9a8;--c2:#4f6bff;--c3:#c8982f;--base:#070a1c}
-.pcBg{position:absolute;left:0;right:0;top:88px;bottom:0;overflow:hidden;border-radius:22px 22px 0 0;background:var(--base);pointer-events:none}
-.pcBg::before{content:'';position:absolute;inset:-35%;background:radial-gradient(circle at 25% 25%,var(--c1),transparent 34%),radial-gradient(circle at 75% 40%,var(--c2),transparent 32%),radial-gradient(circle at 35% 75%,var(--c3),transparent 34%),radial-gradient(circle at 80% 82%,var(--c1),transparent 28%);opacity:.8;animation:pcAur 9s ease-in-out var(--t,0s) infinite alternate;will-change:transform}
-.pcBg::after{content:'';position:absolute;top:-10%;bottom:-10%;width:45%;left:0;background:linear-gradient(90deg,transparent,#ffffff30,transparent);animation:pcSweep 4.5s linear var(--t,0s) infinite}
-.pcBg i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--c2);opacity:0;animation:pcRise 4s linear infinite}
-.pc.live .pcTop{z-index:1;background:linear-gradient(#ffffff38,transparent 45%)}
-.pc.live .pcBody{position:relative;z-index:1;background:linear-gradient(transparent,#0006 40%,#0008)}
-.pc.live .pcDeco{filter:drop-shadow(0 0 6px var(--c1))}
-.pc.live .pcFoot{background:#161222e8}
-.pc.live .pcG,.pc.live .pcClan,.pc.live .pcMoreBox{background:#0f0c1abf}
-@keyframes pcAur{0%{transform:translate(-9%,-5%) rotate(0) scale(1)}50%{transform:translate(6%,4%) rotate(25deg) scale(1.15)}100%{transform:translate(9%,-3%) rotate(-20deg) scale(1.05)}}
-@keyframes pcSweep{0%{transform:translateX(-130%) skewX(-18deg)}60%,100%{transform:translateX(330%) skewX(-18deg)}}
-@keyframes pcRise{0%{opacity:0;transform:translateY(30px) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-110px) scale(1)}}
-@media (prefers-reduced-motion:reduce){.pcBg::before,.pcBg::after,.pcBg i{animation:none}}
-/* Header halaman Profil: diberi jarak dari tepi atas, tidak boleh mengecil atau terpotong */
-#pgMe{overflow:hidden}
-#pgMe>.top{flex:none;position:relative;z-index:5;padding:max(22px,calc(10px + env(safe-area-inset-top) / 3)) 2px 10px;min-height:72px;border-bottom:1px solid #ffffff14}
-#pgMe>.top .ib{flex:none}
-#pgMe>.top .t b{font-size:20px;line-height:1.4}
+</style><style>
+/* ===== Profil penuh + latar profil ===== */
+#pfBox{margin:0 -12px;width:calc(100% + 24px);padding-left:0;padding-right:0}
+#pfBox>*{margin-left:10px;margin-right:10px}
+#pfBox>.pc{margin:0}
+#sheet.pcs>div{width:100%;max-width:520px}
+.pc{position:relative;isolation:isolate}
+.pc.plain .pcTop{background:#1b1d27}.pc.plain .pcDeco{display:none}
+.pc.hasbg{background:#0d0b18}
+.pc.hasbg .pcTop,.pc.hasbg .pcBody{background:transparent}
+.pc.hasbg .pcDeco{display:none}
+.pcBg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(var(--a),var(--b) 55%,#12101c)}
+.pcBg::before,.pcBg::after{content:'';position:absolute;pointer-events:none}
+.pcBg::before{inset:-30%;background:radial-gradient(circle at 30% 30%,var(--c),transparent 34%),radial-gradient(circle at 72% 45%,var(--d),transparent 30%);animation:bgDrift 9s ease-in-out infinite alternate}
+.pcBg i{position:absolute;top:-16px;font-style:normal;color:var(--p);text-shadow:0 0 8px var(--p);animation:bgFall linear infinite}
+.pcBg.t1 i{display:none}
+.pcBg.t4::after,.pcBg.t5::after,.pcBg.t6::after{left:-50%;top:-200px;width:200%;aspect-ratio:1;background:repeating-conic-gradient(var(--r) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(#000,transparent 62%);mask:radial-gradient(#000,transparent 62%);animation:bgSpin 30s linear infinite}
+.pcBg b{position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);animation:bgShine 4s ease-in-out infinite}
+@keyframes bgDrift{to{transform:translate(12%,9%) rotate(14deg) scale(1.15)}}
+@keyframes bgFall{0%{transform:translateY(0) rotate(0);opacity:0}10%,80%{opacity:1}100%{transform:translateY(640px) rotate(360deg);opacity:0}}
+@keyframes bgSpin{to{transform:rotate(360deg)}}
+@keyframes bgShine{0%,40%{transform:translateX(0)}100%{transform:translateX(500%)}}
+.bgGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.bgOpt{border-radius:14px;padding:6px;background:#ffffff10;text-align:center;border:1.5px solid transparent}
+.bgOpt.on{border-color:var(--gold)}
+.bgOpt .pv{position:relative;height:74px;border-radius:10px;overflow:hidden;isolation:isolate}
+.bgOpt b{display:block;font-size:13px;margin-top:4px}.bgOpt small{color:#a99d92}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1744,7 +1747,7 @@ async function syncPoints() {
 function repaintMine() { renderProf(); renderSeats(); renderTop(); repaintAvatars(uid) }
 function titleHTML(n, p, mine) {
   n = n || 0; const l = lvl(n), next = SVIP[l], base = SVIP[l - 1] || 0;
-  return `<div class="ttl"><div class="ttl-ban">${badgeOf(l, true) || '<span class="chip">Belum ada gelar</span>'}</div><small>${kfmt(n)} poin hadiah${next ? ` · ${kfmt(next - n)} poin lagi ke ${tierName(l + 1)}` : ' · gelar tertinggi 👑'}</small></div>`
+  return `<div class="ttl"><small>${kfmt(n)} poin hadiah${next ? ` · ${kfmt(next - n)} poin lagi ke ${tierName(l + 1)}` : ' · gelar tertinggi 👑'}</small></div>`
     + (next ? `<div class="prog"><i style="width:${Math.min(100, (n - base) / (next - base) * 100)}%"></i></div>` : '')
     + termHTML(l, p, mine);
 }
@@ -4325,16 +4328,56 @@ function pcGifts(tab){const it=Object.entries(pcCnt).filter(([g])=>tab!=='ring'|
 H.pcTab=(t,btn)=>{const pc=btn.closest('.pc');pc.querySelector('.pcGifts').innerHTML=pcGifts(t);pc.querySelectorAll('.pcTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
 H.pcMore=b=>{const x=b.closest('.pc').querySelector('.pcMoreBox');x.classList.toggle('hidden')};
 const pcDeco=`<svg class="pcDeco" viewBox="0 0 360 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q10 20 34 15Q180 4 326 15Q350 20 360 4V34Q180 18 0 34Z" fill="#c79bff"/><path d="M0 4Q10 20 34 15Q180 4 326 15Q350 20 360 4" fill="none" stroke="#ff9bf0" stroke-width="3"/><g fill="#ff8ae0"><path d="M62 12c6 16 30 18 42 4-14 8-30 6-42-4z"/><path d="M298 12c-6 16-30 18-42 4 14 8 30 6 42-4z"/></g><g fill="#fff"><path d="M24 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM124 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM236 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM338 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
-const LIVE_LV=7;
-/* --t membuat animasi tetap menyambung saat kartu digambar ulang */
-function pcBg(){return `<div class="pcBg" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*53+7)%96}%;top:${8+(i*37)%88}%;animation-delay:${-(i*.43).toFixed(2)}s"></i>`).join('')}</div>`}
+/* ---- Latar profil: terbuka mulai SVIP 7, dibeli pakai koin (server: latar_profil.sql) ---- */
+const PBG_MIN=7;
+const PBG=[
+ ['aurora','Aurora',7,500,'#06303a','#0b1b3a','#2bffc699','#4aa8ff99','#9ffff0','#7fffe018',0,'✦'],
+ ['galaxy','Galaksi',9,1000,'#1a0b45','#070726','#b15cff99','#ff5ccf77','#fff','#c9a0ff18',9,'✦'],
+ ['sakura','Hujan Sakura',11,2000,'#5a1740','#24102c','#ff8ac888','#ffc2e066','#ffc0dd','#ffb0d818',14,'❀'],
+ ['inferno','Api Abadi',13,4000,'#5c0b10','#240308','#ff5a1fbb','#ffc24788','#ffb347','#ff7a2b30',18,'✹'],
+ ['glory','Cahaya Glory',15,8000,'#7a5410','#2b1c05','#ffe27abb','#fff3c466','#ffe9a0','#fff0b038',24,'✧'],
+ ['sultan','Berlian Sultan',17,15000,'#4b1590','#1a0836','#ffd36ecc','#6fd8ffaa','#fff','#ffe9a84d',32,'◆']];
+let HAS_PBG=false;
+try{HAS_PBG=!(await sb.from('profiles').select('profile_bg,profile_bgs').limit(1)).error}catch{}
+const PGC=()=>HAS_PBG?',profile_bg':'';
+function pbgHTML(id){
+  const k=PBG.findIndex(x=>x[0]===id);if(k<0)return'';
+  const [,,,,a,b,c,d,pc,r,n,ch]=PBG[k];
+  let h='';for(let i=0;i<n;i++)h+=`<i style="left:${(i*37+7)%97}%;font-size:${7+i*5%11}px;animation-duration:${4+i*7%6}s;animation-delay:-${i*13%9}s">${ch}</i>`;
+  return `<div class="pcBg t${k+1}" style="--a:${a};--b:${b};--c:${c};--d:${d};--p:${pc};--r:${r}">${h}${k===5?'<b></b>':''}</div>`;
+}
+const pbgOf=u=>{const x=PBG.find(x=>x[0]===u.profile_bg);return x&&(u.is_host||lvl(u.points)>=x[2])?x[0]:''};
+function bgPickerHTML(){
+  const head='<h3 class="sec"><span class="ms">wallpaper</span> Latar Profil Bergerak</h3>',L=lvl(me.points);
+  if(!me.is_host&&L<PBG_MIN)return head+`<p class="sub">🔒 Terbuka saat ${tierName(PBG_MIN)}. Sekarang latarmu masih polos.</p>`;
+  if(!HAS_PBG)return head+'<p class="sub">Belum aktif. Jalankan latar_profil.sql di Supabase.</p>';
+  const own=me.profile_bgs||[],cur=me.profile_bg||'';
+  return head+`<p class="sub">Koinmu: 🪙 ${Number(me.gift_tickets||0).toLocaleString('id-ID')}</p><div class="bgGrid"><button class="bgOpt${cur?'':' on'}" onclick="H.pbg('')"><div class="pv" style="background:#1b1d27"></div><b>Polos</b><small>Gratis</small></button>`
+   +PBG.map(([id,nm,lv,price])=>{const ok=me.is_host||L>=lv;return `<button class="bgOpt${cur===id?' on':''}" onclick="H.pbg('${id}')"><div class="pv">${pbgHTML(id)}</div><b>${nm}</b><small>${!ok?'🔒 '+tierName(lv):cur===id?'Dipakai':own.includes(id)?'Pakai':'🪙 '+price.toLocaleString('id-ID')}</small></button>`}).join('')+'</div>';
+}
+let pbgBusy=false;
+H.pbg=async id=>{
+  if(pbgBusy)return;
+  const x=PBG.find(x=>x[0]===id),own=me.profile_bgs||[],buy=x&&!own.includes(id);
+  if(x&&!me.is_host&&lvl(me.points)<x[2])return toast(`Butuh ${tierName(x[2])} 🔒`);
+  if(buy){
+    if((me.gift_tickets||0)<x[3])return toast('Koin belum cukup 🪙');
+    if(!confirm(`Beli latar ${x[1]} seharga ${x[3].toLocaleString('id-ID')} koin?`))return;
+  }
+  pbgBusy=true;
+  const {error}=await sb.rpc('use_profile_bg',{p_id:id});
+  pbgBusy=false;
+  if(error)return toast(error.message||'Gagal mengganti latar');
+  if(buy){me.gift_tickets-=x[3];me.profile_bgs=[...own,id]}
+  me.profile_bg=id||null;renderProf();toast(buy?'Latar dibeli dan dipakai ✨':'Latar diganti ✨');
+};
 /* Satu susunan kartu untuk profil sendiri maupun orang lain */
 function pcCard(o){
   const u=o.u,L=lvl(u.points),wl=lvOf(WEALTH_LV,u.gifts_sent),pl=lvOf(PESONA_LV,(o.social.followers||0)*2+(o.social.friends||0));
   const tags=(inRm&&curRoom?.owner_id===u.id?'<span class="pcT">Pembuat</span>':'')+(u.is_host?'<span class="pcT hs">👑 Host</span>':'')+((o.social.followers||0)>=POP_MIN?'<span class="pcT pp">Ⓥ POPStar</span>':'');
   const svip=L>=10?badgeOf(L):`<i class="pcLv v">SVIP${L}</i>`;
-  const live=L>=LIVE_LV||!!u.is_host,grp=L>=16?5:L>=14?4:L>=12?3:L>=10?2:1;
-  return `<div class="pc${live?' live g'+grp:''}"${live?` style="--t:-${(Date.now()/1000%90).toFixed(2)}s"`:''}>${live?pcBg():''}<div class="pcAv" onclick="H.${o.photo}()">${avatarHTML(u.avatar,u.points,'pav',92,'',u.avatar_border,u.is_host,u.id)}</div>
+  const bg=pbgOf(u),cls=bg?' hasbg':(L<PBG_MIN&&!u.is_host?' plain':'');
+  return `<div class="pc${cls}">${pbgHTML(bg)}<div class="pcAv" onclick="H.${o.photo}()">${avatarHTML(u.avatar,u.points,'pav',92,'',u.avatar_border,u.is_host,u.id)}</div>
    <div class="pcTop">${pcDeco}${o.menu||''}<h2>${esc(u.name)}</h2><div class="pcTags">${tags}</div>
     <div class="pcBadges">${svip}<i class="pcLv w" title="Level kekayaan">♥ Lv.${wl}</i><i class="pcLv c" title="Level pesona">◆ Lv.${pl}</i><span class="pcHex" title="Hadiah diterima">✦</span><span class="pcHex b" title="Teman">▲</span><button class="pcLeb" onclick="H.pcMore(this)">Lebih ›</button></div></div>
    <div class="pcBody"><div class="pcMoreBox hidden">${o.more}</div>
@@ -4356,7 +4399,7 @@ H.pcSub=id=>{let s=subs();const on=s.includes(id);if(!on&&!me.is_host&&s.length>
 function subNotify(r,kind){if(!r||r.user_id===uid||!subs().includes(r.user_id))return;pushNotif({key:'sub:'+kind+':'+r.id,type:'like',icon:'🔔',from:r.user_id,text:kind==='story'?'menambahkan story baru':'membuat postingan baru',tab:'posts',act:{k:'user',id:r.user_id}})}
 H.view = async id => {
   if (id === uid) { H.close(); return H.tab('me') }
-  const { data: u } = await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC() + TC()).eq('id', id).maybeSingle();
+  const { data: u } = await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC() + TC() + PGC()).eq('id', id).maybeSingle();
   if (!u) return toast('Profil tidak ditemukan');
   viewU = u;
   const [rows, fr, ps, social, following, rels, cl] = await Promise.all([getGifts(id),
@@ -4380,7 +4423,7 @@ H.view = async id => {
     clan: cl.data ? clanBar(cl.data) : clanEmpty('Belum bergabung klan'),
     menu: `<div class="pcMenu"><button onclick="H.viewUserPhoto()" title="Lihat foto">•••</button><button onclick="H.pcTag()" title="Tag di room">@</button></div>` }));
   const s = $('#sheet'), box = s.firstElementChild; s.classList.add('pcs');
-  box.onclick = e => { if (e.target === box || e.target.classList.contains('pc')) H.close() };
+  box.onclick = e => { if (e.target === box || e.target.classList?.contains('pc')) H.close() };
 };
 H.pcChat = (id, isFriend) => { if (isFriend) return H.openDM(id); if (confirm('Kalian belum berteman. Kirim permintaan pertemanan dulu?')) H.requestFriend(id) };
 H.pcTag = () => { const n = viewU?.name; if (!n) return; if (!inRm) return toast('Masuk room dulu untuk tag'); H.close(); H.tab('room'); const i = $('#msg'); i.value = `@${n} ${i.value}`.slice(0, 200); i.focus() };
@@ -4440,7 +4483,7 @@ function renderProf() {
   const num = v => v == null ? '—' : Number(v).toLocaleString('id-ID', { notation: v >= 100000 ? 'compact' : 'standard' });
   const act = (fn, ic, l) => `<button onclick="H.${fn}()"><i>${ic}</i>${l}</button>`;
   const tabs = [['rel', 'favorite', 'Hubungan'], ['bd', 'image', 'Tampilan'], ['gift', 'redeem', 'Hadiah'], ['post', 'edit_note', 'Postingan']];
-  const body = pfTab === 'bd' ? bannerPickerHTML() + borderGridHTML()
+  const body = pfTab === 'bd' ? bgPickerHTML() + bannerPickerHTML() + borderGridHTML()
     : pfTab === 'gift' ? `<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(myGifts)}`
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
