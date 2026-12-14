@@ -961,6 +961,98 @@ input[type=range]{width:100%;accent-color:#f5c15a}
 .pmus .eq b:nth-child(2){animation-delay:.2s}.pmus .eq b:nth-child(3){animation-delay:.4s}
 .pmus.on .eq{display:flex}@keyframes eqA{from{height:3px}to{height:12px}}
 .rinfo .pmus{pointer-events:auto}
+
+/* ===== Banner "sedang datang" (9 animasi) + pil chat "sedang bergabung" ===== */
+#joinFX{position:fixed;left:0;right:0;top:calc(96px + env(safe-area-inset-top));z-index:56;display:flex;justify-content:center;pointer-events:none;perspective:700px}
+.jb{--j1:#ff8a1f;--j2:#ffb347;position:relative;display:flex;align-items:center;max-width:min(94vw,480px);min-height:44px;padding:5px 18px 5px 62px;border-radius:999px;background:linear-gradient(90deg,var(--j1),var(--j2));border:2px solid #ffffffb0;box-shadow:0 6px 22px #0009,0 0 18px var(--j1),inset 0 2px 6px #fff8;color:#fff;font-size:15px;font-weight:900;text-shadow:0 1px 3px #0008;animation-duration:var(--jd,4.6s);animation-timing-function:ease-out;animation-fill-mode:both;will-change:transform,opacity}
+.jb-sh{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.jb-sh::after,.bub.joinp::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-50%;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);transform:skewX(-20deg);animation:jbShine 1.5s ease-in-out .7s 3 both;pointer-events:none}
+@keyframes jbShine{to{left:125%}}
+.jb-av{position:absolute;left:-4px;top:50%;margin-top:-30px;width:60px;height:60px;display:grid;place-items:center;animation:jbAv 1.8s ease-in-out infinite}
+.jb-av>img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;box-shadow:0 0 12px var(--j1);background:#1c1410}
+@keyframes jbAv{50%{transform:scale(1.07) rotate(-3deg)}}
+.jb-tx{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.jb-tx b{max-width:34vw;overflow:hidden;text-overflow:ellipsis;font-weight:900}
+.jb-tx em{font-style:normal;font-weight:800;opacity:.96}
+.jb .svip,.bub.joinp .svip{margin:0;text-shadow:none}
+.jb-sp i{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--j2);opacity:0;animation:jbSp 1.3s ease-out var(--dl) 3 both}
+@keyframes jbSp{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+.jbv1{animation-name:jbV1}.jbv2{animation-name:jbV2}.jbv3{animation-name:jbV3}.jbv4{animation-name:jbV4}.jbv5{animation-name:jbV5}.jbv6{animation-name:jbV6;transform-origin:50% -26px}.jbv7{animation-name:jbV7}.jbv8{animation-name:jbV8}.jbv9{animation-name:jbV9}
+/* 1 geser dari kanan */
+@keyframes jbV1{0%{transform:translateX(110vw)}15%{transform:translateX(-14px)}21%{transform:none}84%{transform:none;opacity:1}100%{transform:translateX(-110vw);opacity:0}}
+/* 2 geser dari kiri */
+@keyframes jbV2{0%{transform:translateX(-110vw)}15%{transform:translateX(14px)}21%{transform:none}84%{transform:none;opacity:1}100%{transform:translateX(110vw);opacity:0}}
+/* 3 jatuh dari atas, memantul */
+@keyframes jbV3{0%{transform:translateY(-160px);opacity:0}14%{transform:translateY(12px);opacity:1}20%{transform:translateY(-6px)}26%{transform:translateY(0)}84%{transform:none;opacity:1}100%{transform:translateY(-160px);opacity:0}}
+/* 4 zoom membal */
+@keyframes jbV4{0%{transform:scale(0);opacity:0}15%{transform:scale(1.18);opacity:1}22%{transform:scale(.96)}28%{transform:scale(1)}84%{transform:none;opacity:1}100%{transform:scale(0);opacity:0}}
+/* 5 balik 3D */
+@keyframes jbV5{0%{transform:rotateX(90deg);opacity:0}16%{transform:rotateX(-14deg);opacity:1}24%{transform:rotateX(6deg)}30%{transform:none}84%{transform:none;opacity:1}100%{transform:rotateX(-90deg);opacity:0}}
+/* 6 berayun dari atas */
+@keyframes jbV6{0%{transform:rotate(-75deg) translateY(-70px);opacity:0}16%{transform:rotate(12deg);opacity:1}24%{transform:rotate(-6deg)}32%{transform:rotate(3deg)}40%{transform:none}84%{transform:none;opacity:1}100%{transform:rotate(70deg) translateY(-90px);opacity:0}}
+/* 7 glitch */
+@keyframes jbV7{0%{opacity:0}8%{opacity:1;transform:translateX(-16px) skewX(22deg);filter:hue-rotate(80deg)}11%{transform:translateX(18px) skewX(-20deg)}14%{transform:translateX(-9px) skewX(10deg);filter:hue-rotate(-60deg)}18%{transform:translateX(5px)}22%{transform:none;filter:none}84%{transform:none;opacity:1;filter:none}88%{transform:translateX(12px) skewX(-16deg);filter:hue-rotate(90deg)}94%{transform:translateX(-14px) skewX(14deg)}100%{opacity:0;transform:translateX(-30px)}}
+/* 8 melebar dari tengah */
+@keyframes jbV8{0%{transform:scaleX(0);opacity:0}16%{transform:scaleX(1.1);opacity:1}24%{transform:scaleX(1)}84%{transform:none;opacity:1}100%{transform:scaleX(0);opacity:0}}
+/* 9 menerjang dari dekat layar (blur ke tajam) */
+@keyframes jbV9{0%{transform:scale(3.2);opacity:0;filter:blur(14px)}16%{transform:scale(.94);opacity:1;filter:blur(0)}22%{transform:none}84%{transform:none;opacity:1}100%{transform:scale(.6) translateY(-34px);opacity:0;filter:blur(6px)}}
+/* pil di daftar chat */
+.bub.joinp{--j1:#ff8a1f;--j2:#ffb347;position:relative;overflow:hidden;display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;background:linear-gradient(90deg,var(--j1),var(--j2));border:1.5px solid #ffffffa0;border-radius:999px;padding:5px 15px;font-size:14px;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:0 0 12px var(--j1);animation:jpIn .65s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes jpIn{0%{opacity:0;transform:translateX(-40px) scale(.7)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jb{animation-name:jbFade!important}.jb-av,.jb-sp i,.jb-sh::after,.bub.joinp::after,.bub.joinp{animation:none}@keyframes jbFade{0%,100%{opacity:0}12%,85%{opacity:1}}}
+
+/* ===== Animasi hewan hidup ===== */
+#entranceFX .ent-art svg{overflow:visible}
+#entranceFX .ent7 .ent-art svg{width:clamp(280px,92vw,500px)}
+#entranceFX .ent5 .ent-art svg{width:clamp(220px,70vw,380px)}
+#entranceFX .ent6 .ent-art svg,#entranceFX .ent8 .ent-art svg,#entranceFX .ent9 .ent-art svg{width:clamp(260px,86vw,480px)}
+#entranceFX .ent5 .ent-art{animation:phBob 1.3s ease-in-out infinite}
+#entranceFX .ent6 .ent-art{animation:drFloat 2.2s ease-in-out infinite}
+#entranceFX .ent7 .ent-art{animation:stBob .72s ease-in-out infinite}
+@keyframes phBob{50%{transform:translateY(-2.5vh)}}
+@keyframes drFloat{50%{transform:translateY(-3vh) rotate(-2deg)}}
+@keyframes stBob{0%,100%{transform:translateY(0) rotate(.8deg)}50%{transform:translateY(-3vh) rotate(-1.6deg)}}
+.st-u,.st-l,.ph-wing,.ph-ft,.dr-claw,.dr-wing,.dr-mane,.st-head,.st-tail,.st-ant,.st-aura,.dr-halo,.dr-bolt,.ph-crest,.ph-embers,.st-trail,.an-tw,.dr-eye{transform-box:view-box}
+.st-u{animation:stU .72s ease-in-out infinite}
+.st-l{animation:stL .72s ease-in-out infinite}
+@keyframes stU{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(36deg)}}
+@keyframes stL{0%,100%{transform:rotate(8deg)}30%{transform:rotate(-4deg)}55%{transform:rotate(-64deg)}80%{transform:rotate(-22deg)}}
+.st-head{transform-origin:100px 70px;animation:stHead .72s ease-in-out infinite}
+@keyframes stHead{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-4deg)}}
+.st-tail{transform-origin:334px 150px;animation:stTail .36s ease-in-out infinite alternate}
+@keyframes stTail{to{transform:rotate(-14deg)}}
+.st-ant{animation:antGlow 1.4s ease-in-out infinite}
+@keyframes antGlow{50%{filter:drop-shadow(0 0 7px #fff6c9) drop-shadow(0 0 14px #ffc23c)}}
+.st-aura{transform-box:fill-box;transform-origin:50% 50%;animation:auraPulse 1.8s ease-in-out infinite}
+@keyframes auraPulse{50%{transform:scale(1.08);opacity:.75}}
+.st-trail circle{animation:trailFly 1s ease-out infinite}
+.st-trail circle:nth-child(2){animation-delay:.3s}.st-trail circle:nth-child(3){animation-delay:.6s}
+@keyframes trailFly{0%{opacity:.95;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(90px,-14px) scale(.2)}}
+.an-tw{animation:anTw 1.2s ease-in-out infinite}
+@keyframes anTw{0%,100%{opacity:.15;scale:.5}50%{opacity:1;scale:1.25}}
+.ph-wing.L{transform-origin:138px 128px;animation:phFlapL .55s ease-in-out infinite alternate}
+.ph-wing.R{transform-origin:162px 128px;animation:phFlapR .55s ease-in-out infinite alternate}
+@keyframes phFlapL{from{transform:rotate(-16deg)}to{transform:rotate(28deg)}}
+@keyframes phFlapR{from{transform:rotate(16deg)}to{transform:rotate(-28deg)}}
+.ph-ft{transform-box:fill-box;transform-origin:0% 50%;animation:phFt .55s ease-in-out infinite alternate}
+@keyframes phFt{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.ph-crest{transform-origin:150px 64px;animation:phCrest .5s ease-in-out infinite alternate}
+@keyframes phCrest{from{transform:rotate(-6deg) scaleY(.94)}to{transform:rotate(6deg) scaleY(1.08)}}
+.ph-embers circle{animation:emberUp 1.8s ease-out infinite}
+.ph-embers circle:nth-child(2n){animation-delay:.5s}.ph-embers circle:nth-child(3n){animation-delay:1s}
+@keyframes emberUp{0%{opacity:0;transform:translateY(20px)}30%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.dr-wing{transform-origin:186px 160px;animation:drWing .8s ease-in-out infinite alternate}
+@keyframes drWing{from{transform:rotate(-14deg) scaleY(.92)}to{transform:rotate(10deg) scaleY(1.04)}}
+.dr-claw{animation:drClaw 1.2s ease-in-out infinite alternate}.dr-claw.d2{animation-delay:-.6s}
+@keyframes drClaw{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+.dr-mane{transform-origin:296px 112px;animation:drMane .5s ease-in-out infinite alternate}
+@keyframes drMane{from{transform:rotate(-5deg) scale(.95)}to{transform:rotate(5deg) scale(1.07)}}
+.dr-eye{animation:drEye 1s ease-in-out infinite}
+@keyframes drEye{50%{filter:drop-shadow(0 0 5px #ff3030)}}
+.dr-halo{transform-origin:200px 135px;animation:svipSpin 14s linear infinite}
+.dr-bolt{animation:boltFlick .5s steps(2) infinite}
+@keyframes boltFlick{0%{opacity:1}50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.st-u,.st-l,.st-head,.st-tail,.st-ant,.st-aura,.ph-wing,.ph-ft,.ph-crest,.dr-wing,.dr-claw,.dr-mane,.dr-halo,.dr-bolt,.an-tw,.st-trail circle,.ph-embers circle{animation:none}}
 </style>
 <style>
 /* Reset dasar (pengganti Tailwind CDN) */
@@ -1154,7 +1246,30 @@ img.pi,.pvimg{cursor:zoom-in}
 .evprev{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#000;margin-bottom:8px}
 .evquick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 </style>
-</head>
+<style>
+/* ===== Kartu profil + Klan ===== */
+.pc{padding-top:6px}.pcTop{position:relative;margin-top:62px;padding:62px 10px 14px;text-align:center;border-radius:26px 26px 14px 14px;background:linear-gradient(#34176e,#7a3fd1 60%,#a164ec);box-shadow:inset 0 3px 0 #ff9bf0}
+.pcAv{position:absolute;left:50%;top:-62px;transform:translateX(-50%);cursor:zoom-in}.pcTop h2{margin:0 0 6px;font-size:21px}
+.pcTags,.pcBadges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pcT{padding:3px 12px;border-radius:99px;font-size:12px;background:#2b3fd0;border:1px solid #ffffff55}.pcT.pp{background:#7a2bd0}.pcT.hs{background:#b8802a}
+.pcLv{font-style:normal;padding:3px 10px;border-radius:99px;font-size:12px;border:1px solid #fff6}.pcLv.w{background:linear-gradient(#ff6aa8,#c2269c)}.pcLv.c{background:linear-gradient(#a98bff,#6a4bff)}.pcLv.m{background:#0005}
+.pcRank{margin:14px auto;width:fit-content;padding:5px 28px;border-radius:99px;border:2px solid #d9b25a;background:linear-gradient(#1e2f7c,#0b1337);font-weight:900;box-shadow:0 0 12px #d9b25a66}
+.pcRels{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.pcRel{flex:0 0 118px;text-align:center;padding:6px 6px 8px;border-radius:16px;background:linear-gradient(var(--a),var(--b));color:#3a2057;cursor:pointer}.pcRel small{display:block;font-weight:900}.pcRel b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcRa{display:flex;justify-content:center;align-items:center;margin:6px 0}.pcRa>img{width:34px;height:34px;border-radius:50%;object-fit:cover;margin-left:-8px;border:2px solid #fff}
+.pcClan{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:18px;background:#3a3744;cursor:pointer}.pcClan b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
+.pcClan i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px}.pcClan .cl{background:#1d6b4a}.pcClan .cr{background:#8a5a12}.pcBn{flex:none;width:34px}.pcBn svg{display:block;width:100%;height:42px}
+.pcBtns{display:flex;gap:10px;margin:12px 0}.pcB{flex:1;padding:14px;border-radius:99px;font-size:17px;font-weight:900;color:#fff}.pcB.pk{background:linear-gradient(90deg,#ff4fb0,#c64bff)}.pcB.pu{background:linear-gradient(90deg,#8a5bff,#5b4ff0)}
+.pcBar{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:6px}.pcBar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px}.pcBar .ms{font-size:28px}
+
+.pcTabs{display:flex;align-items:center;gap:22px;margin:18px 2px 8px}.pcTabs button{font-size:24px;color:#6f7bd8;padding-bottom:6px;border-bottom:4px solid transparent;white-space:nowrap}.pcTabs button.on{color:#8f9cff;border-color:#8f9cff}.pcTabs .pcMore{margin-left:-14px;padding:0 0 6px;border:0;color:#8f9cff}.pcTabs .pcMore .ms{font-size:28px}
+.pcGifts{display:flex;gap:10px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.pcGifts.wrap{flex-wrap:wrap}
+.pcG{position:relative;flex:0 0 150px;height:150px;border-radius:14px;background:#14111d;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 4px 8px;overflow:hidden}
+.pcG span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;font-size:54px;background:radial-gradient(circle at 50% 38%,#fff3c0,#ffc247 45%,#8a5a12 82%);box-shadow:0 0 18px #ffb52b88,inset 0 0 12px #fff8}
+.pcG small{font-size:19px;max-width:100%;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8e4f4}
+.pcG i{position:absolute;right:6px;top:4px;font-style:normal;font-weight:900;font-size:16px;padding:0 10px;border-radius:99px;background:linear-gradient(#8a6bff,#6a4bff)}
+.pcLock{opacity:.7}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gEmer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8ffe6"/><stop offset=".5" stop-color="#17c481"/><stop offset="1" stop-color="#04503a"/></linearGradient>
@@ -1707,7 +1822,7 @@ H.hideGiftFx = () => { clearTimeout(showFx.t); $('#fx').innerHTML = ''; showFx.u
 const ENTRANCE = {
   5: { img: '', t: 'PHOENIX RISE', c1: '#ffb347', c2: '#ff4d1f', dur: 4 },
   6: { img: '', t: 'GOLDEN DRAGON', c1: '#ffd36e', c2: '#c87918', dur: 4.4 },
-  7: { img: '', t: 'MYSTIC UNICORN', c1: '#ff9bf0', c2: '#6a4bff', dur: 4.4 },
+  7: { img: '', t: 'CELESTIAL STAG', c1: '#ff9bf0', c2: '#6a4bff', dur: 4.4 },
   8: { img: '', t: 'THUNDER DRAGON', c1: '#7fd6ff', c2: '#2b6dff', dur: 4.6 },
   9: { img: '', t: 'IMPERIAL CELESTIAL DRAGON', c1: '#fff1a8', c2: '#ff8a00', dur: 5.6 },
   10: { img: '', t: 'EXCLUSIVE ROYAL CROWN', c1: '#e6c8ff', c2: '#7a2fe0', dur: 6 },
@@ -1720,43 +1835,119 @@ const ENTRANCE = {
   17: { img: '', t: 'MILYADER · ISTANA EMAS', c1: '#ffe7a6', c2: '#b8862b', dur: 12 }};
 const SVG_DEFS = '<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><linearGradient id="eg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><linearGradient id="egm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7ab8"/><stop offset=".5" stop-color="#a259ff"/><stop offset="1" stop-color="#3fb4ff"/></linearGradient></defs>';
 const svgWrap = b => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${SVG_DEFS}${b}</svg>`;
+/* ===== Hewan entrance versi hidup: tiap bagian (kaki, sayap, ekor, pita, tanduk) bergerak sendiri ===== */
+const AN_DEFS = `<defs>
+<linearGradient id="anFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#eef2ff"/><stop offset="1" stop-color="#bfcaea"/></linearGradient>
+<linearGradient id="anFur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6f8"/><stop offset="1" stop-color="#9aa8d0"/></linearGradient>
+<linearGradient id="anGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset=".45" stop-color="#ffd36e"/><stop offset="1" stop-color="#b8760f"/></linearGradient>
+<radialGradient id="anGem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8fff6"/><stop offset=".5" stop-color="#2fd6b4"/><stop offset="1" stop-color="#0a7a66"/></radialGradient>
+<radialGradient id="anAura" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c1)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient>
+<linearGradient id="anFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7b0"/><stop offset=".35" stop-color="#ffc23c"/><stop offset=".7" stop-color="#ff5a1f"/><stop offset="1" stop-color="#b3001b"/></linearGradient>
+<linearGradient id="anFeath" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff7b0"/><stop offset=".3" stop-color="#ffc23c"/><stop offset=".7" stop-color="#ff5a1f"/><stop offset="1" stop-color="#c4001f"/></linearGradient>
+<linearGradient id="anDrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".55" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".85"/></linearGradient>
+<linearGradient id="anWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)" stop-opacity=".95"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".75"/></linearGradient>
+<filter id="anGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>`;
+const anSvg = (vb, b) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">${AN_DEFS}${b}</svg>`;
+const anAnim = (vals, dur, extra = '') => `<animate attributeName="d" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="${vals.join(';')}" ${extra}/>`;
+const anStars = (pts, cls = 'an-tw') => pts.map(([x, y, s, d], i) => `<path class="${cls}" style="animation-delay:${d}s;transform-origin:${x}px ${y}px" transform="translate(${x} ${y}) scale(${s})" d="M0-8L2-2L8 0L2 2L0 8L-2 2L-8 0L-2-2Z" fill="#fff8d0"/>`).join('');
+
+/* ---- Rusa putih bertanduk emas (seperti di screenshot): berlari, kaki menekuk di lutut, pita melambai ---- */
+function stagSVG() {
+  const leg = (px, py, kx, ky, far, delay, hind) => {
+    const fur = far ? 'url(#anFur2)' : 'url(#anFur)';
+    const up = hind ? `M${px - 12} ${py}L${px + 18} ${py - 2}L${kx + 6} ${ky}L${kx - 8} ${ky}Z` : `M${px - 11} ${py}L${px + 13} ${py}L${kx + 6} ${ky}L${kx - 6} ${ky}Z`;
+    return `<g class="st-u" style="transform-origin:${px}px ${py}px;animation-delay:${delay}s"><path d="${up}" fill="${fur}"/>
+      <g class="st-l" style="transform-origin:${kx}px ${ky}px;animation-delay:${delay - 0.14}s"><path d="M${kx - 6} ${ky}L${kx + 6} ${ky}L${kx + 4} ${ky + 52}L${kx - 3} ${ky + 52}Z" fill="${fur}"/>
+      <path d="M${kx - 4} ${ky + 50}L${kx + 5} ${ky + 50}L${kx + 8} ${ky + 63}L${kx - 7} ${ky + 63}Z" fill="${far ? '#a07a2a' : 'url(#anGold)'}"/></g></g>`;
+  };
+  const antler = (t, o) => `<g ${t} opacity="${o}"><g stroke="url(#anGold)" stroke-linecap="round" fill="none" filter="url(#anGlow)" class="st-ant">
+    <path d="M102 46C94 22 108 -2 138 -12C150 -16 160 -14 168 -8" stroke-width="5"/>
+    <path d="M100 32C86 26 80 12 82 -2" stroke-width="4"/><path d="M106 14C116 8 122 -4 120 -18" stroke-width="4"/>
+    <path d="M124 -2C124 -16 132 -26 144 -30" stroke-width="3.6"/><path d="M144 -12C148 -22 158 -28 170 -28" stroke-width="3.2"/></g>
+    <circle cx="82" cy="-2" r="2.6" fill="#fff"/><circle cx="120" cy="-18" r="2.6" fill="#fff"/><circle cx="144" cy="-30" r="2.6" fill="#fff"/><circle cx="170" cy="-28" r="2.6" fill="#fff"/></g>`;
+  const rib = (d1, d2, w, col, dur, delay) => `<path d="${d1}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".92">${anAnim([d1, d2, d1], dur, `begin="${delay}s"`)}</path>`;
+  return anSvg('0 -40 440 360', `
+    <ellipse cx="220" cy="150" rx="215" ry="150" fill="url(#anAura)" class="st-aura"/>
+    <g class="st-trail"><circle cx="360" cy="170" r="9" fill="#fff8d0" opacity=".0"/><circle cx="380" cy="150" r="6" fill="#ffe9a8" opacity="0"/><circle cx="350" cy="190" r="7" fill="#fff" opacity="0"/></g>
+    ${leg(132, 178, 126, 240, 1, -.36)}${leg(292, 176, 306, 236, 1, -.5, 1)}
+    <path d="M334 146C352 136 366 140 372 152C358 154 346 162 334 164Z" fill="url(#anFur)" class="st-tail"/>
+    <path d="M110 150C108 122 150 106 215 108C285 108 330 124 336 156C340 184 312 202 268 204C222 208 168 206 138 192C118 184 111 168 110 150Z" fill="url(#anFur)"/>
+    <path d="M150 190C190 204 250 206 300 196C270 214 200 218 150 204Z" fill="#aab7dd" opacity=".35"/>
+    <path d="M104 138C96 112 86 88 78 66L108 54C122 76 148 98 176 112L150 168C128 164 110 156 104 138Z" fill="url(#anFur)"/>
+    <path d="M116 70C130 84 150 100 172 112" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9" class="st-mane"/>
+    ${rib('M300 120C332 100 360 140 410 112', 'M300 120C334 134 364 96 410 130', 6, 'url(#anGold)', 1.1, 0)}
+    ${rib('M298 128C330 116 362 150 404 128', 'M298 128C332 150 366 112 404 142', 4, '#2fd6b4', 1.1, .15)}
+    <path d="M170 112C200 102 270 102 300 114L296 152C260 160 210 160 176 152Z" fill="url(#anGold)" stroke="#fff" stroke-opacity=".8"/>
+    <path d="M178 120C210 112 262 112 292 122" stroke="#fff6c9" stroke-width="2" fill="none" opacity=".8"/>
+    <circle cx="205" cy="136" r="7" fill="url(#anGem)" stroke="#fff6c9" stroke-width="2"/><circle cx="238" cy="138" r="8.5" fill="url(#anGem)" stroke="#fff6c9" stroke-width="2"/><circle cx="272" cy="136" r="7" fill="url(#anGem)" stroke="#fff6c9" stroke-width="2"/>
+    <path d="M112 140C116 166 140 180 166 178L172 150C152 152 128 148 112 140Z" fill="url(#anGold)" stroke="#fff" stroke-opacity=".8"/><circle cx="142" cy="162" r="7" fill="url(#anGem)" stroke="#fff6c9" stroke-width="2"/>
+    <path d="M94 94C112 106 134 116 152 118L148 134C128 132 106 122 88 108Z" fill="url(#anGold)" stroke="#fff" stroke-opacity=".7"/>
+    ${leg(150, 182, 160, 242, 0, 0)}${leg(312, 180, 296, 240, 0, -.14, 1)}
+    <g class="st-head"><path d="M96 46L98 20C110 28 114 42 110 52Z" fill="url(#anFur2)"/>
+    <path d="M112 50C96 44 74 52 58 70C46 82 36 90 34 96C34 102 42 104 50 102C66 98 84 92 100 82C112 74 118 62 112 50Z" fill="url(#anFur)"/>
+    <path d="M104 50L128 30C134 40 130 54 118 62Z" fill="url(#anFur)"/><path d="M110 50L124 38C126 44 124 50 118 56Z" fill="#f4b7c4" opacity=".8"/>
+    <path d="M60 80C74 82 88 78 100 70" stroke="#c9d3ee" stroke-width="2" fill="none"/>
+    <circle cx="37" cy="97" r="3.4" fill="#4a3550"/><circle cx="84" cy="63" r="4.4" fill="#2a1a2e"/><circle cx="85.4" cy="61.6" r="1.5" fill="#fff"/>
+    <path d="M74 56C82 52 92 54 98 60" stroke="#ffd36e" stroke-width="2" fill="none"/>
+    ${antler('transform="translate(14 -4) scale(.96)"', .65)}${antler('', 1)}</g>
+    ${anStars([[96, -20, 1, 0], [150, -34, .8, .5], [60, 60, .7, .9], [320, 90, 1, .3], [250, 70, .8, 1.1], [390, 160, .9, .7]])}`);
+}
+
+/* ---- Phoenix: sayap berbulu api mengepak, ekor melambai, jambul menyala ---- */
 function phoenixSVG() {
-  const wing = 'M100 95C70 60 30 50 8 70C30 72 40 82 48 95C30 92 18 98 10 112C34 108 48 114 60 126C48 128 40 136 38 148C62 138 84 128 100 112Z';
-  const tl = 'M96 134C70 150 62 176 66 194C80 176 92 160 100 138Z';
-  return svgWrap(`<g fill="url(#eg)" stroke="#fff" stroke-opacity=".5" stroke-width="1">
-    <path d="${wing}"/><path transform="matrix(-1 0 0 1 200 0)" d="${wing}"/>
-    <path d="${tl}"/><path transform="matrix(-1 0 0 1 200 0)" d="${tl}"/>
-    <path d="M100 138C90 160 96 180 100 198C104 180 110 160 100 138Z"/>
-    <path d="M100 70C86 78 82 100 90 122C94 134 100 140 100 140C100 140 106 134 110 122C118 100 114 78 100 70Z"/>
-    <path d="M100 54C95 42 99 30 106 20C106 34 113 42 105 56Z"/><path d="M94 56C86 46 84 36 88 26C92 36 98 44 100 54Z"/></g>
-    <circle cx="100" cy="64" r="13" fill="url(#eg2)"/><path d="M94 68L100 84L106 68Z" fill="#ffd36e"/>
-    <circle cx="95" cy="62" r="2.2" fill="#1a0f00"/><circle cx="105" cy="62" r="2.2" fill="#1a0f00"/>
-    <path d="M100 100C74 82 44 74 22 78M100 108C78 98 56 96 36 104" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>
-    <path transform="matrix(-1 0 0 1 200 0)" d="M100 100C74 82 44 74 22 78M100 108C78 98 56 96 36 104" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`);
+  const feather = 'M0 0C22-12 70-16 118-2C72 8 30 10 0 5Z';
+  const wing = side => {
+    const fs = []; const n = 9;
+    for (let i = 0; i < n; i++) { const a = -78 + i * 13, s = (0.55 + 0.1 * Math.sin(i / (n - 1) * 3.14) + i * 0.045).toFixed(2);
+      fs.push(`<g transform="rotate(${a}) scale(${s})"><path class="ph-ft" style="animation-delay:${(i * 0.05).toFixed(2)}s" d="${feather}" fill="url(#anFeath)" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></g>`) }
+    return `<g class="ph-wing ${side}"><g transform="translate(${side === 'L' ? 138 : 162} 128) scale(${side === 'L' ? -1 : 1} 1)">${fs.join('')}</g></g>`;
+  };
+  const tail = (d1, d2, delay, o = 1) => `<path fill="url(#anFire)" opacity="${o}" d="${d1}">${anAnim([d1, d2, d1], 1.5, `begin="${delay}s"`)}</path>`;
+  return anSvg('0 0 300 330', `
+    <circle cx="150" cy="140" r="140" fill="url(#anAura)" class="st-aura"/>
+    ${tail('M146 190C120 226 150 262 118 316C158 280 158 232 156 192Z', 'M146 190C150 226 118 262 150 318C168 276 140 232 156 192Z', 0, .9)}
+    ${tail('M154 190C180 226 150 262 182 316C142 280 142 232 144 192Z', 'M154 190C150 226 182 262 150 318C132 276 160 232 144 192Z', .2, .9)}
+    ${tail('M150 186C138 232 160 270 150 326C166 270 164 230 152 186Z', 'M150 186C164 232 138 270 150 326C142 270 160 230 152 186Z', .1)}
+    ${wing('L')}${wing('R')}
+    <path d="M150 90C122 104 118 150 132 188C140 208 160 208 168 188C182 150 178 104 150 90Z" fill="url(#anFire)" stroke="#fff" stroke-opacity=".5"/>
+    <path d="M150 120C140 138 140 168 150 192C160 168 160 138 150 120Z" fill="#fff7b0" opacity=".65"/>
+    <g class="ph-crest"><path d="M150 62C142 46 146 28 156 14C156 32 164 44 158 64Z" fill="url(#anFire)"/><path d="M142 66C132 54 130 40 134 28C140 40 146 50 148 62Z" fill="url(#anFire)"/><path d="M158 66C168 54 172 42 170 30C162 42 156 52 154 62Z" fill="url(#anFire)"/></g>
+    <circle cx="150" cy="80" r="18" fill="url(#anFire)" stroke="#fff" stroke-opacity=".6"/>
+    <path d="M142 90L150 108L158 90Z" fill="#ffd36e" stroke="#fff6c9"/>
+    <circle cx="143" cy="78" r="3" fill="#1a0f00"/><circle cx="157" cy="78" r="3" fill="#1a0f00"/><circle cx="144" cy="77" r="1" fill="#fff"/><circle cx="158" cy="77" r="1" fill="#fff"/>
+    <g class="ph-embers"><circle cx="90" cy="220" r="3.5" fill="#ffd36e"/><circle cx="210" cy="230" r="3" fill="#ff9a3c"/><circle cx="130" cy="260" r="2.6" fill="#fff6c9"/><circle cx="176" cy="270" r="3.2" fill="#ffb347"/><circle cx="60" cy="150" r="2.6" fill="#ff7a2c"/><circle cx="240" cy="160" r="3" fill="#ffd36e"/></g>
+    ${anStars([[40, 60, 1, 0], [262, 70, .9, .5], [150, 10, .8, .9], [30, 200, .7, .3], [270, 210, .8, .7]])}`);
 }
+
+/* ---- Naga: tubuh meliuk (bentuk berubah terus), kepala bertanduk, kumis & surai bergerak, cakar mengayun ---- */
 function dragonSVG(o = {}) {
-  const body = 'M8 150C38 84 70 196 106 134C126 98 136 82 154 76';
-  return svgWrap(`${o.halo ? '<circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--c1)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"/>' : ''}
-    ${o.wings ? '<path d="M104 128C96 76 66 46 26 40C48 58 54 78 54 100C40 88 24 86 10 92C36 104 52 122 62 146Z" fill="url(#eg2)" opacity=".9" stroke="#fff" stroke-opacity=".5"/>' : ''}
-    <path d="${body}" fill="none" stroke="url(#eg2)" stroke-width="17" stroke-linecap="round"/>
-    <path d="${body}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
-    <path d="M50 150l-9 15M58 152l-3 17M112 128l10 14" stroke="url(#eg2)" stroke-width="5" stroke-linecap="round"/>
-    <g transform="translate(4 24)"><path d="M148 38C146 22 136 14 124 12C134 20 138 30 140 42Z M156 34C158 18 150 8 140 4C148 14 150 24 150 38Z" fill="#ffe9a8"/>
-    <path d="M142 38C152 28 176 28 190 40C182 44 176 44 170 48C176 54 170 62 160 64C148 66 140 58 142 38Z" fill="url(#eg)" stroke="#fff" stroke-opacity=".6"/>
-    <circle cx="168" cy="40" r="3.4" fill="#1a0f00"/><circle cx="169" cy="39" r="1.1" fill="#fff"/>
-    <path d="M184 44C196 48 198 58 190 66M176 56C184 64 182 74 174 78" fill="none" style="stroke:var(--c1)" stroke-width="2.5" stroke-linecap="round"/>
-    ${o.crown ? '<path d="M138 30L140 10L151 22L162 6L173 22L184 10L186 30Z" fill="#ffd36e" stroke="#fff" stroke-opacity=".7"/><circle cx="162" cy="22" r="3.5" fill="#ff4d6a"/>' : ''}</g>
-    ${o.bolts ? '<path d="M26 14L10 54L28 50L16 92L48 40L30 44Z M178 112L166 142L178 140L170 170L194 130L182 132Z" fill="#fff" stroke="#bfe6ff"/>' : ''}`);
+  const A = 'M20 190C70 120 110 250 170 190S250 110 300 120', B = 'M20 190C70 250 110 130 170 190S250 250 300 120';
+  const body = (w, stroke, extra = '') => `<path d="${A}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" ${extra}>${anAnim([A, B, A], 2.4)}</path>`;
+  const wing = o.wings ? `<g class="dr-wing"><path d="M186 160C170 100 120 56 40 44C70 70 76 98 72 128C100 112 124 118 140 144C150 130 168 134 180 168Z" fill="url(#anWing)" stroke="#fff" stroke-opacity=".6"/><path d="M186 160C150 110 100 74 46 50M186 160C130 124 94 112 74 128M186 160C140 140 112 136 100 138" stroke="#fff" stroke-opacity=".5" fill="none"/></g>` : '';
+  const whisk = (d1, d2) => `<path d="${d1}" fill="none" style="stroke:var(--c1)" stroke-width="2.6" stroke-linecap="round">${anAnim([d1, d2, d1], 1.2)}</path>`;
+  return anSvg('0 0 400 270', `
+    ${o.halo ? '<circle class="dr-halo" cx="200" cy="135" r="128" fill="none" style="stroke:var(--c1)" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="6 10"/>' : ''}
+    <ellipse cx="200" cy="140" rx="200" ry="120" fill="url(#anAura)" class="st-aura"/>
+    ${wing}
+    ${body(34, 'rgba(0,0,0,.25)', 'transform="translate(0 4)"')}${body(28, 'url(#anDrg)')}${body(10, '#fff', 'stroke-opacity=".28"')}${body(28, '#fff', 'stroke-opacity=".5" stroke-dasharray="1.5 11"')}
+    <g class="dr-claw" style="transform-origin:170px 196px"><path d="M162 196L150 232L140 246M178 196L186 234L198 244" stroke="url(#anDrg)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M140 246l-8 4M140 246l-2 8M198 244l8 4M198 244l2 8" stroke="#fff6c9" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="dr-claw d2" style="transform-origin:296px 132px"><path d="M290 134L276 168L264 178M304 134L316 170L328 178" stroke="url(#anDrg)" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M264 178l-8 3M264 178l-3 7M328 178l8 3M328 178l3 7" stroke="#fff6c9" stroke-width="3" stroke-linecap="round"/></g>
+    <g transform="translate(296 112)">
+      <g class="dr-mane"><path d="M-8-4C-26-30-10-52 14-60C6-44 14-30 20-18Z" fill="#ff5a3c"/><path d="M-16 14C-44 2-48-22-30-40C-30-22-22-12-8-2Z" fill="#ffb347"/></g>
+      <path d="M2-14C-4-34 6-50 22-58C20-44 26-34 30-24Z M16-20C14-40 26-54 44-60C38-46 44-34 44-22Z" fill="url(#anGold)"/>
+      <path d="M-4 0C-6-18 14-26 44-22C70-20 96-10 104 4C108 12 100 18 90 18L60 20C70 28 56 40 36 38C10 36-2 22-4 0Z" fill="url(#anDrg)" stroke="#fff" stroke-opacity=".6"/>
+      <path d="M60 20C74 22 90 24 100 18" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M70 20l3 8l4-8M84 20l3 7l3-7" fill="#fff"/>
+      <circle cx="102" cy="8" r="2.4" fill="#2a1200"/><circle cx="40" cy="-4" r="6" fill="#fff6c9" class="dr-eye"/><circle cx="41" cy="-4" r="3" fill="#c4001f"/>
+      ${whisk('M98 12C120 8 134 22 150 18', 'M98 12C120 22 134 6 150 22')}${whisk('M96 16C112 28 126 24 138 38', 'M96 16C112 18 126 36 138 30')}
+      ${o.crown ? '<path d="M20-22L24-44L34-32L44-48L54-32L64-44L66-22Z" fill="url(#anGold)" stroke="#fff" stroke-opacity=".7"/><circle cx="44" cy="-34" r="4" fill="#ff4d6a"/>' : ''}
+      <path d="M-12 40C0 54 22 60 36 54" style="stroke:var(--c1)" stroke-width="3" fill="none" stroke-linecap="round">${anAnim(['M-12 40C0 54 22 60 36 54', 'M-12 40C0 62 22 50 36 62', 'M-12 40C0 54 22 60 36 54'], 1.4)}</path>
+    </g>
+    ${o.bolts ? '<g class="dr-bolt"><path d="M30 20L14 70L34 64L20 112L56 52L36 58Z M360 160L346 196L360 192L350 232L378 184L364 188Z" fill="#fff" stroke="#bfe6ff" stroke-width="1.5"/></g>' : ''}
+    ${anStars([[60, 90, 1, 0], [250, 60, .8, .6], [350, 100, .9, .2], [120, 230, .7, 1]])}`);
 }
-function unicornSVG() {
-  return svgWrap(`<path d="M100 44C130 40 150 60 156 90C160 120 152 150 164 196C140 168 144 126 132 100C124 82 112 66 100 44Z" fill="url(#egm)"/>
-    <path d="M44 98C40 88 48 78 60 72L78 50C84 44 92 42 100 44L152 70L160 196L96 196C100 160 96 136 80 120C70 112 60 112 52 108C46 106 44 102 44 98Z" fill="url(#eg)" stroke="#fff" stroke-opacity=".6"/>
-    <path d="M96 46L100 22L113 47Z" fill="url(#eg2)"/>
-    <path d="M71 57L84 46L56 4Z" fill="#fff6c9" stroke="#ffd36e"/><path d="M66 46L72 40M62 34L68 28M59 22L63 18" stroke="#ffb347" stroke-width="2"/>
-    <path d="M96 50C124 54 142 74 144 104C146 130 140 158 146 190C132 164 132 132 124 108C116 86 106 72 96 50Z" fill="url(#egm)" opacity=".85"/>
-    <circle cx="70" cy="78" r="3.6" fill="#1a0f00"/><circle cx="71.2" cy="76.8" r="1.2" fill="#fff"/>
-    <circle cx="50" cy="96" r="2" fill="#7a3a6a"/>`);
-}
+function unicornSVG() { return stagSVG() } /* nama lama dipertahankan: level 7 sekarang rusa */
+
 const GOLD_DEFS = '<defs><linearGradient id="egw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".4" stop-color="#ffd36e"/><stop offset="1" stop-color="#b8760f"/></linearGradient><linearGradient id="egw2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a86a0a"/></linearGradient></defs>';
 function crownG() {
   return `<path d="M44 146L34 74L68 104L100 56L132 104L166 74L156 146Z" fill="url(#egw)" stroke="#fff" stroke-opacity=".7"/>
@@ -1951,6 +2142,44 @@ async function playEntrance(name, level, avatarUrl, opts = {}) {
     const player = e.querySelector('video'); if (player) player.play().catch(() => H.entVideoFail());
   });
 }
+/* ===== Banner "sedang datang": 9 gaya animasi, warna mengikuti level SVIP, antre satu per satu ===== */
+const JB_MIN_LV = 0; /* level terendah yang dapat banner (0 = semua anggota). Naikkan jadi 1 atau 3 kalau mau khusus SVIP. */
+const JB_TH = l => l >= 13 ? ['#ff7ac0', '#7b5cff'] : l === 12 ? ['#12b97d', '#0a7a56'] : l >= 10 ? ['#8a3dff', '#d9a22a'] : l >= 8 ? ['#e8262f', '#ff9d2e'] : l >= 5 ? ['#e8409a', '#ff9a3c'] : l >= 1 ? ['#ff8a1f', '#ffb347'] : ['#4a6fb5', '#7fa3e0'];
+const jbStyle = l => { const t = JB_TH(l); return `--j1:${t[0]};--j2:${t[1]}` };
+const JB_POOL = l => l >= 8 ? [3, 5, 6, 7, 8, 9, 4] : l >= 3 ? [1, 2, 3, 4, 8, 9] : [1, 2, 4, 9];
+const jbQ = [], jbSeen = {}; let jbBusy = false;
+function jbHost() { let h = $('#joinFX'); if (!h) { h = document.createElement('div'); h.id = 'joinFX'; document.body.appendChild(h) } return h }
+async function showJoinBanner(id, name, avatarUrl, opts = {}) {
+  if (!opts.force) { if (!id || Date.now() - (jbSeen[id] || 0) < 15000) return; jbSeen[id] = Date.now() }
+  try { if (id) await ensureProf([id]) } catch {}
+  const level = opts.level ?? Math.min(MAX_LV, lvl(prof[id]?.points));
+  if (level < JB_MIN_LV) return;
+  jbQ.push({ id, name, avatarUrl, level, v: opts.v }); if (jbQ.length > 6) jbQ.shift();
+  pumpJoinBanner();
+}
+async function pumpJoinBanner() {
+  if (jbBusy) return; jbBusy = true;
+  try { while (jbQ.length) await playJoinBanner(jbQ.shift(), jbQ.length) } finally { jbBusy = false }
+}
+function playJoinBanner(it, waiting) {
+  return new Promise(res => {
+    const p = prof[it.id] || {}, pool = JB_POOL(it.level), v = it.v || pool[Math.floor(Math.random() * pool.length)];
+    const dur = waiting > 2 ? 3.2 : it.level >= 5 ? 5.2 : it.level >= 1 ? 4.6 : 3.8;
+    const el = document.createElement('div');
+    el.className = 'jb jbv' + v; el.style.cssText = jbStyle(it.level) + `;--jd:${dur}s`;
+    const av = it.avatarUrl ? avatarHTML(it.avatarUrl, p.points, '', 44, '', p.avatar_border, p.is_host, '') : '';
+    const nSp = it.level >= 5 ? 12 : it.level >= 1 ? 6 : 0;
+    const sp = Array.from({ length: nSp }, () => { const a = Math.random() * 6.283, d = 26 + Math.random() * 40;
+      return `<i style="--x:${Math.round(8 + Math.random() * 84)}%;--y:${Math.round(Math.random() * 100)}%;--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d)}px;--dl:${(0.5 + Math.random() * 1.6).toFixed(2)}s"></i>` }).join('');
+    el.innerHTML = `<div class="jb-sh"></div><div class="jb-sp">${sp}</div><div class="jb-av">${av}</div><div class="jb-tx">${badgeOf(it.level)}<b>${esc(it.name)}</b><em>sedang datang</em></div>`;
+    jbHost().appendChild(el);
+    setTimeout(() => { el.remove(); res() }, dur * 1000 + 150);
+  });
+}
+/* Uji coba dari console: H.testJoin(1..9, level) atau H.demoJoin() untuk melihat semua gaya berurutan */
+H.testJoin = (v, lv = 3) => showJoinBanner(uid, me?.name || 'Kamu', me?.avatar, { force: true, level: lv, v });
+H.demoJoin = () => [[1, 1], [2, 2], [3, 4], [4, 5], [5, 8], [6, 9], [7, 11], [8, 12], [9, 13]].forEach(([v, l]) => H.testJoin(v, l));
+
 /* Dipanggil untuk setiap anggota yang masuk (lewat broadcast, pesan [ENT], atau lokal). Level diverifikasi dari poin di database. */
 async function entranceFor(id, name, claimed) {
   if (!id || Date.now() - (entSeen[id] || 0) < 20000) return;
@@ -2650,8 +2879,8 @@ async function startRoom() {
   }).subscribe();
   dbChannel = sb.channel('db')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'seats' }, loadSeats)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => loadPosts(true))
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'stories' }, () => loadStories())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, p => { loadPosts(true); if (p.eventType === 'INSERT') subNotify(p.new, 'post') })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'stories' }, p => { loadStories(); subNotify(p.new, 'story') })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'post_likes' }, p => { loadPosts(true); if (p.eventType === 'INSERT' && p.new?.user_id !== uid) notifyLike(p.new) })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'gift_log', filter: `to_id=eq.${uid}` }, p => {
       onGiftReceived(p.new);
@@ -4038,6 +4267,85 @@ H.view = async id => {
     ${HAS_REL ? `<h3 class="sec"><span class="ms">favorite</span> Hubungan</h3>${(rels || []).map(r => relCardHTML(r, false)).join('') || '<p class="empty-t">Belum ada hubungan.</p>'}` : ''}<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(rows)}
     <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`);
 };
+/* ---------- Kartu profil ala aplikasi voice-chat + Klan ---------- */
+const WEALTH_LV=[0,100,500,2000,5000,15000,40000,100000,250000,600000,1500000,4000000],PESONA_LV=[0,5,20,60,150,400,1000,2500,6000,15000],POP_MIN=50;
+const RANKS=[['Perunggu',0],['Perak',500],['Emas',3500],['Platinum',15000],['Berlian',60000],['Master',250000],['Grandmaster',1000000],['Legenda',5000000]];
+const lvOf=(a,n)=>a.reduce((l,t,i)=>(n||0)>=t?i+1:l,1);
+const rankOf=p=>RANKS.reduce((r,x)=>(p||0)>=x[1]?x:r,RANKS[0])[0]+' S0';
+const RING=GIFTS.findIndex(g=>g.name==='Cincin');
+const RELCARD={pasangan:['CP','#ffd0e6','#ff8fc4'],sahabat:['Kawan','#d6e8ff','#8fb6ff'],saudara:['Saudara','#e4d6ff','#b48bff'],duet:['Duet','#ffe3c8','#ffb36b']};
+let HAS_CLAN=null,pcCnt={};
+const CLAN_ROLE={kapten:['Kapten','👑'],wakil:['Wakil','⭐'],anggota:['Anggota','']};
+const roleTxt=r=>`${CLAN_ROLE[r]?.[1]||''} ${CLAN_ROLE[r]?.[0]||''}`;
+const clanEmb=c=>{const h=hash(String(c.name||c.id)),sy=['M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z','M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z','M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10z'][h%3];return `<svg viewBox="0 0 32 40"><path d="M2 2h28v26l-14 10L2 28z" fill="hsl(${h%360} 65% 42%)" stroke="#fff8"/><path transform="translate(4 6)" d="${sy}" fill="#fff" opacity=".92"/></svg>`};
+const clanBar=c=>`<div class="pcClan" onclick="H.clan(${Number(c.id)})"><span class="pcBn">${clanEmb(c)}</span><b>${esc(c.name)}</b><i class="cl">Lv.${c.level}</i><i class="cr">${roleTxt(c.role)}</i>${ms('chevron_right')}</div>`;
+const clanErr=e=>/function|schema cache/i.test(e?.message||'')?'Fitur klan belum aktif. Jalankan klan.sql di Supabase.':(e?.message||'Gagal');
+const relMini=(r,u)=>{const [t,a,b]=RELCARD[r.kind]||RELCARD.sahabat,p=r.partner||{};return `<div class="pcRel" style="--a:${a};--b:${b}" onclick="H.view('${p.id}')"><small>${t} Lv.${relLvl(r.score)}</small><div class="pcRa">${avatarHTML(u.avatar,0,'',44,'',u.avatar_border,u.is_host)}<img src="${esc(p.avatar||'')}"></div><b>${esc(p.name||'')}</b></div>`};
+function pcGifts(tab){const it=Object.entries(pcCnt).filter(([g])=>tab!=='ring'||+g===RING).sort((a,b)=>b[1]-a[1]);
+  return it.map(([g,n])=>`<div class="pcG"><i>x${n}</i><span>${GIFTS[g]?.e||'🎁'}</span><small>${esc(GIFTS[g]?.name||'Hadiah')}</small></div>`).join('')||'<p class="empty-t" style="width:100%">Belum ada.</p>'}
+H.pcTab=t=>{$('#pcG').innerHTML=pcGifts(t);document.querySelectorAll('.pcTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+const FEAT={clanMake:3,clanJoin:1,subBase:3,subPerLv:2};
+const featOk=n=>!!me?.is_host||lvl(me?.points)>=n;
+const subMax=()=>3+FEAT.subPerLv*lvl(me?.points);
+H.pcAll=()=>sheet(`<h3>Koleksi Hadiah</h3><div class="pcGifts wrap">${pcGifts('all')}</div>`);
+const subs=()=>{try{return JSON.parse(localStorage.getItem('sub_'+uid)||'[]')}catch{return[]}};
+H.pcSub=id=>{let s=subs();const on=s.includes(id);if(!on&&!me.is_host&&s.length>=subMax())return toast(`Langganan penuh (${subMax()}). Naik SVIP untuk menambah slot 🔒`);s=on?s.filter(x=>x!==id):[...s,id].slice(-100);try{localStorage.setItem('sub_'+uid,JSON.stringify(s))}catch{}toast(on?'Langganan dibatalkan':'Kamu akan diberi tahu saat dia memposting 🔔');if(viewU?.id===id)H.view(id)};
+function subNotify(r,kind){if(!r||r.user_id===uid||!subs().includes(r.user_id))return;pushNotif({key:'sub:'+kind+':'+r.id,type:'like',icon:'🔔',from:r.user_id,text:kind==='story'?'menambahkan story baru':'membuat postingan baru',tab:'posts',act:{k:'user',id:r.user_id}})}
+H.view = async id => {
+  if (id === uid) { H.close(); return H.tab('me') }
+  const { data: u } = await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC() + TC()).eq('id', id).maybeSingle();
+  if (!u) return toast('Profil tidak ditemukan');
+  viewU = u;
+  const [rows, fr, ps, social, following, rels, cl] = await Promise.all([getGifts(id),
+    sb.from('friends').select('friend_id').eq('user_id', uid).eq('friend_id', id).maybeSingle(),
+    sb.from('posts').select('id,body,image' + VC() + ',created_at').eq('user_id', id).order('created_at', { ascending: false }).limit(10),
+    socialStats(id), sb.from('follows').select('follower_id').eq('follower_id', uid).eq('following_id', id).maybeSingle(),
+    HAS_REL ? loadRelations(id) : Promise.resolve(null),
+    HAS_CLAN === false ? Promise.resolve({}) : sb.rpc('clan_of', { p_user: id })]);
+  if (cl.error) HAS_CLAN = false; else if (HAS_CLAN === null) HAS_CLAN = true;
+  const isF = !!fr.data, isFo = !!following.data, list = (ps.data || []).map(unpackPost), subbed = subs().includes(id);
+  pcCnt = {}; rows.forEach(r => pcCnt[r.gift] = (pcCnt[r.gift] || 0) + 1);
+  const fo = social.followers || 0, wl = lvOf(WEALTH_LV, u.gifts_sent), pl = lvOf(PESONA_LV, fo * 2 + (social.friends || 0)), L = lvl(u.points);
+  const tags = (inRm && curRoom?.owner_id === id ? '<span class="pcT">Pembuat</span>' : '') + (u.is_host ? '<span class="pcT hs">👑 Host</span>' : '') + (fo >= POP_MIN ? '<span class="pcT pp">★ POPStar</span>' : '');
+  sheet(`<div class="pc"><div class="pcTop"><div class="pcAv" onclick="H.viewUserPhoto()">${avatarHTML(u.avatar, u.points, 'pav', 112, '', u.avatar_border, u.is_host, u.id)}</div>
+   <h2>${esc(u.name)}</h2><div class="pcTags">${tags}</div>
+   <div class="pcBadges">${L ? badgeOf(L) : ''}<i class="pcLv w">♥ Lv.${wl}</i><i class="pcLv c">◆ Lv.${pl}</i><span class="pcLv m">${ms('group')} ${social.friends ?? '—'}</span><span class="pcLv m">${ms('person')} ${social.followers ?? '—'}</span></div></div>
+   <div class="pcRank">🏅 ${rankOf(u.points)}</div>
+   ${rels?.length ? `<div class="pcRels">${rels.map(r => relMini(r, u)).join('')}</div>` : ''}${cl.data ? clanBar(cl.data) : ''}
+   <div class="pcTabs"><button class="on" data-t="all" onclick="H.pcTab('all')">Gift ${kfmt(rows.length)}${rows.length >= 1000 ? '+' : ''}</button><button class="pcMore" onclick="H.pcAll()">${ms('chevron_right')}</button><button data-t="ring" onclick="H.pcTab('ring')">Cincin ${kfmt(pcCnt[RING] || 0)}</button></div>
+   <div class="pcGifts" id="pcG">${pcGifts('all')}</div>
+   <div class="pcBtns">${HAS_REL ? `<button class="pcB pk" onclick="H.relPick('${u.id}')">💞 Semakin dekat</button>` : ''}<button class="pcB pu" onclick="H.giftView()">Kirim Hadiah</button></div>
+   <div class="pcBar"><button onclick="H.pcSub('${u.id}')">${ms(subbed ? 'notifications_active' : 'notifications')}<small>${subbed ? 'Berlangganan' : 'Langganan'}</small></button>
+    <button onclick="${isF ? `H.openDM('${u.id}')` : `H.requestFriend('${u.id}')`}">${ms(isF ? 'chat' : 'person_add')}<small>${isF ? 'Percakapan' : 'Tambah Teman'}</small></button>
+    <button onclick="H.toggleFollow('${u.id}',${isFo})">${ms(isFo ? 'how_to_reg' : 'person_add_alt')}<small>${isFo ? 'Mengikuti' : 'Ikuti'}</small></button></div>
+   ${me.is_host ? `<button class="btn" style="margin-top:10px;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
+   <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}</div>`);
+};
+H.clan = async id => {
+  if (id == null) { const r = await sb.rpc('clan_of', { p_user: uid }); if (r.error) return toast(clanErr(r.error)); id = r.data?.id }
+  if (id == null) return clanBrowse();
+  const { data: c, error } = await sb.rpc('clan_detail', { p_id: id });
+  if (error) return toast(clanErr(error)); if (!c) return clanBrowse();
+  const mine = c.members.find(m => m.user_id === uid), cap = mine?.role === 'kapten', pct = c.next ? Math.min(100, c.exp / c.next * 100) : 100;
+  sheet(`<div class="dmhead"><span class="pcBn">${clanEmb(c)}</span><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(c.name)}</h3><p class="sub" style="margin:0">Lv.${c.level} · ${c.members.length} anggota</p></div>${mine ? '<button class="sm o" onclick="H.clanLeave()">Keluar</button>' : `<button class="sm" onclick="H.clanJoin(${c.id})">Gabung</button>`}</div>
+   <div class="prog" style="width:100%"><i style="width:${pct}%"></i></div><p class="sub">${kfmt(c.exp)} EXP${c.next ? ' / ' + kfmt(c.next) : ' · level maksimal'} (total poin semua anggota)</p>
+   ${c.members.map(m => `<div class="mrow"><img src="${esc(m.avatar || '')}" onclick="H.view('${m.user_id}')"><span>${badge(m.points)}${esc(m.name)}<br><small style="color:#a99d92">${roleTxt(m.role)}</small></span>${cap && m.user_id !== uid ? `<div class="bt"><button class="sm o" onclick="H.clanRole('${m.user_id}','${m.role === 'wakil' ? 'anggota' : 'wakil'}',${c.id})">${m.role === 'wakil' ? 'Turunkan' : 'Jadikan Wakil'}</button><button class="sm o" onclick="H.clanKick('${m.user_id}',${c.id})">Keluarkan</button></div>` : ''}</div>`).join('')}
+   <button class="sm o" style="margin-top:10px" onclick="H.clanBrowse()">Semua klan</button>`);
+};
+async function clanBrowse() {
+  const [l, m] = await Promise.all([sb.rpc('list_clans'), sb.rpc('clan_of', { p_user: uid })]);
+  if (l.error) return toast(clanErr(l.error));
+  sheet(`<h3>Klan</h3><p class="sub">Level klan naik dari total poin semua anggotanya.</p>
+   ${m.data ? `<button class="btn" onclick="H.clan(${m.data.id})">Klanku: ${esc(m.data.name)}</button>` : (featOk(FEAT.clanMake) ? '<input id="clanNm" class="inp" maxlength="20" placeholder="Nama klan (3-20 karakter)" style="margin-bottom:8px"><button class="btn" onclick="H.clanCreate()">Buat Klan</button>' : `<button class="btn pcLock" onclick="H.clanCreate()">🔒 Buat Klan · butuh ${tierName(FEAT.clanMake)}</button>`)}
+   <h3 class="sec">Daftar Klan</h3>${(l.data || []).map(c => `<div class="mrow"><span class="pcBn">${clanEmb(c)}</span><span><b>${esc(c.name)}</b><br><small style="color:#a99d92">Lv.${c.level} · ${c.members} anggota</small></span><button class="sm o" onclick="H.clan(${c.id})">Lihat</button></div>`).join('') || '<p class="empty-t">Belum ada klan.</p>'}`);
+}
+H.clanBrowse = clanBrowse;
+const clanDo = async (fn, args, ok, then) => { const { error } = await sb.rpc(fn, args); if (error) return toast(clanErr(error)); toast(ok); then() };
+H.clanCreate = () => !featOk(FEAT.clanMake) ? toast(`Buat klan butuh gelar ${tierName(FEAT.clanMake)} 🔒`) : clanDo('create_clan', { p_name: ($('#clanNm')?.value || '').trim() }, 'Klan dibuat 🎉', () => H.clan());
+H.clanJoin = id => !featOk(FEAT.clanJoin) ? toast(`Gabung klan butuh gelar ${tierName(FEAT.clanJoin)} 🔒`) : clanDo('join_clan', { p_id: id }, 'Kamu bergabung ke klan ✅', () => H.clan(id));
+H.clanLeave = () => confirm('Keluar dari klan?') && clanDo('leave_clan', {}, 'Kamu keluar dari klan', () => clanBrowse());
+H.clanKick = (u, c) => confirm('Keluarkan anggota ini?') && clanDo('kick_clan_member', { p_user: u }, 'Anggota dikeluarkan', () => H.clan(c));
+H.clanRole = (u, r, c) => clanDo('set_clan_role', { p_user: u, p_role: r }, 'Peran diubah', () => H.clan(c));
 H.seatMenu = id => {
   const x = Object.values(seats).find(v => v.user_id === id); if (!x) return;
   sheet(`<div class="dmhead"><img src="${esc(x.avatar)}"><div style="flex:1"><h3 style="margin:0">${esc(x.name)}</h3><p class="sub" style="margin:0">Sedang di kursi</p></div></div>
@@ -4072,7 +4380,7 @@ function renderProf() {
   keepVids($('#pfBox'), () => $('#pfBox').innerHTML = `<div class="pf">${avatarHTML(me.avatar, me.points, 'pav', 112, '', me.avatar_border, me.is_host, uid)}
     <h2>${me.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${esc(me.name)}</h2>${titleHTML(me.points, me, true)}</div>
     <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), '🪙 Koin')}${stat(num(me.points ?? 0), '⭐ Poin')}</div>
-    <div class="pfacts">${act('viewMyPhoto', ms('account_circle'), 'Lihat Foto')}${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('compose', ms('add'), 'Posting')}${act('checkin', '📅', 'Check-in')}${act('entMenu', '✨', 'Animasi')}</div>
+    <div class="pfacts">${act('viewMyPhoto', ms('account_circle'), 'Lihat Foto')}${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('compose', ms('add'), 'Posting')}${act('checkin', '📅', 'Check-in')}${act('entMenu', '✨', 'Animasi')}${act('clan', ms('shield'), 'Klan')}</div>
     <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
     <div class="pfbody">${body}</div>`);
 }
@@ -4233,7 +4541,7 @@ function addMsg(m, live) {
   const head = avatarHTML(m.avatar, prof[m.user_id]?.points, 'av', 34, m.user_id ? ` onclick="H.view('${m.user_id}')" style="cursor:pointer"` : '', prof[m.user_id]?.avatar_border, m.is_host || prof[m.user_id]?.is_host, m.user_id), meta = `<div class="meta">${hb}${badge(prof[m.user_id]?.points)}${esc(m.name)}</div>`;
   d.className = 'row';
   if (m?.id != null) d.dataset.messageId = String(m.id);
-  if (m.type === 'join') d.innerHTML = `<div class="bub">${hb}<b>${esc(m.name)}</b> sedang bergabung</div>`;
+  if (m.type === 'join') { const jl = Math.min(MAX_LV, lvl(prof[m.user_id]?.points)); d.innerHTML = `<div class="bub joinp" style="${jbStyle(jl)}">${hb}${badgeOf(jl)}<b>${esc(m.name)}</b> sedang bergabung</div>`; if (live) showJoinBanner(m.user_id, m.name, m.avatar); }
   else if (m.type === 'leave') d.innerHTML = `<div class="bub sys">🚪 <b>${esc(m.name)}</b> keluar dari room</div>`;
   else if (m.type === 'entrance' || (m.type === 'chat' && String(m.body || '').startsWith('[ENT]'))) {
     const claimed = Math.min(MAX_LV, Number(String(m.body || '').replace('[ENT]', '')) || 0);
