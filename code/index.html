@@ -1094,7 +1094,7 @@ img,video{max-width:100%;height:auto}
 :not(.pcAv)>.av9w,:not(.pcAv)>.av9w>.bdx,.ring>.bdx{animation:none!important;box-shadow:none!important}
 .ring.talk,.ring.vip9.talk{animation:none!important;outline:3px solid #6be07a;outline-offset:2px}
 /* Hiasan SVG hanya bergerak di profil; di kursi, chat, dan daftar diam */
-:not(.pf):not(.pcAv)>.av9w>.bdx *,.ring>.bdx *{animation:none!important}
+:not(.pf):not(.pcAv)>.av9w>.bdx *:not(.gi.sel *):not(#sheet *),.ring>.bdx *{animation:none!important}
 /* Cincin berputar hanya di kursi dan profil */
 :not(.pf):not(.pcAv)>.av9w::before{animation:none!important}
 /* Banner gelar: kilau hanya pada ukuran besar */
@@ -1338,6 +1338,24 @@ img.pi,.pvimg{cursor:zoom-in}
 .bdx .sp2{transform-origin:90px 80px;animation:bdSpin 24s linear infinite}
 @keyframes bdTw{50%{opacity:.2;transform:scale(.55)}}@keyframes bdBob{50%{transform:translateY(-4px)}}
 @keyframes bdSw{50%{transform:rotate(7deg)}}@keyframes bdSpin{to{transform:rotate(360deg)}}
+</style><style>
+.bd-x-es{--bg:linear-gradient(#6fd0ff,#6fd0ff);--glow:#6fd0ff;--deco:''}
+.bd-x-kirmizi{--bg:linear-gradient(#ff4f6a,#ff4f6a);--glow:#ff4f6a;--deco:''}
+.bd-x-mentari{--bg:linear-gradient(#ffd54a,#ffd54a);--glow:#ffd54a;--deco:''}
+.bd-x-kapsul{--bg:linear-gradient(#7fe8ff,#7fe8ff);--glow:#7fe8ff;--deco:''}
+.bd-x-orbit{--bg:linear-gradient(#a86bff,#a86bff);--glow:#a86bff;--deco:''}
+.bd-x-mawar{--bg:linear-gradient(#ff4d7a,#ff4d7a);--glow:#ff4d7a;--deco:''}
+.bd-x-kelinci{--bg:linear-gradient(#ffb6d9,#ffb6d9);--glow:#ffb6d9;--deco:''}
+.bd-x-kastil{--bg:linear-gradient(#ff9fd8,#ff9fd8);--glow:#ff9fd8;--deco:''}
+.bd-x-permen{--bg:linear-gradient(#8fe8ff,#8fe8ff);--glow:#8fe8ff;--deco:''}
+.bd-x-lampu{--bg:linear-gradient(#ffcf6a,#ffcf6a);--glow:#ffcf6a;--deco:''}
+.bdx .sp3{transform-origin:90px 80px;animation:bdSpin 3.5s linear infinite}
+.bdx .pl{animation:bdPl 1.8s ease-in-out infinite}
+.bdx .ri{animation:bdRi 3.6s linear infinite}
+.bdx .fa{animation:bdFa 4.5s linear infinite}
+.bdx .dash{animation:bdDash 2.5s linear infinite}
+@keyframes bdPl{50%{opacity:.35}}@keyframes bdRi{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-105px)}}
+@keyframes bdFa{0%{opacity:0;transform:translateY(0)}20%,80%{opacity:1}100%{opacity:0;transform:translateY(130px)}}@keyframes bdDash{to{stroke-dashoffset:-176}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1529,7 +1547,17 @@ const BORDERS = [
   {id:'kucing',name:'Kucing Oren',desc:'Tudung kucing gemuk yang menggemaskan.'},
   {id:'istana',name:'Istana Cinta',desc:'Menara merah muda, awan, dan hati.'},
   {id:'eskrim',name:'Es Krim Manis',desc:'Krim stroberi, ceri, dan cone renyah.'},
-  {id:'surgawi',name:'Cahaya Surgawi',desc:'Lingkar emas, bunga cahaya, dan bintang.'}];
+  {id:'surgawi',name:'Cahaya Surgawi',desc:'Lingkar emas, bunga cahaya, dan bintang.'},
+  {id:'x-es',name:'Kerajaan Es',desc:'Mahkota es, sinar berputar, salju naik.'},
+  {id:'x-kirmizi',name:'Sayap Kirmizi',desc:'Sayap mutiara mengepak dengan mahkota rubi.'},
+  {id:'x-mentari',name:'Dewa Mentari',desc:'Sinar emas, sayap, dan percikan cahaya.'},
+  {id:'x-kapsul',name:'Kapsul Antariksa',desc:'Gelembung kaca, sirip roket, gelembung naik.'},
+  {id:'x-orbit',name:'Orbit Bintang',desc:'Dua orbit dan planet berputar.'},
+  {id:'x-mawar',name:'Mawar Merah',desc:'Mawar mekar dan kelopak beterbangan.'},
+  {id:'x-kelinci',name:'Tudung Kelinci',desc:'Telinga bergoyang dan hati melayang.'},
+  {id:'x-kastil',name:'Kastil Impian',desc:'Kastil merah muda berjendela menyala.'},
+  {id:'x-permen',name:'Pesta Permen',desc:'Lolipop, permen, dan taburan warna.'},
+  {id:'x-lampu',name:'Natal Berlampu',desc:'Karangan berlampu kedip dan salju turun.'}];
 /* Border eksklusif khusus Host (orisinal, efek CSS) */
 const HOST_BORDERS = [
   {id:'hx-flame',name:'Api Kaisar'},{id:'hx-crown',name:'Mahkota Emas'},
@@ -1712,6 +1740,40 @@ const BD_ART = (() => {
   let rays='';for(let a=0;a<360;a+=12)rays+=`<path d="M90 ${a%24?19:8}L92.5 25H87.5Z" fill="#ffd76a" transform="rotate(${a} 90 80)"/>`;
   const surgawi=`<g class="sp2">${rays}</g>`+ring('#ffd76a',5)+ring('#fff6c9',2,59)+[30,60,120,150,200].map((a,i)=>put(a,flower('#fff','#ffc247'),57,i%2?1:1.4)).join('')+put(-90,flower('#d9b8ff','#7a4bff'),56,1.9)+star(22,30,1,'#fff6c9')+star(160,26,1.2,'#fff',.5)+star(18,124,.8,'#fff',1)+star(164,122,1,'#fff6c9',1.4);
   Object.entries({frost,serafim,natal,permata,kucing,istana,eskrim,surgawi}).forEach(([k,v])=>BD_ART[k]=W(v));
+})();
+/* ---- 10 border efek megah (orisinal). Pusat (90,80), jari-jari avatar 50 ---- */
+(()=>{
+  const two=g=>`${g}<g transform="translate(180 0) scale(-1 1)">${g}</g>`;
+  const pos=(a,r)=>[+(90+r*Math.cos(a*Math.PI/180)).toFixed(1),+(80+r*Math.sin(a*Math.PI/180)).toFixed(1)];
+  const put=(a,g,r=56,k=1)=>{const[x,y]=pos(a,r);return `<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`};
+  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const C=(r,c,w,ex='')=>`<circle cx="90" cy="80" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+  const ring=g=>C(54,`url(#${g})`,8)+C(59.5,'#fff',1.2,'opacity=".8"')+`<g class="sp3">${C(54,'#fff',5,'stroke-dasharray="26 313" stroke-linecap="round" opacity=".75"')}</g>`;
+  const aura=c=>`<g class="pl">${C(60,c,9,'opacity=".28"')}${C(67,c,6,'opacity=".12"')}</g>`;
+  const rays=(g,n=20)=>`<g class="sp2">${many(n,i=>`<path d="M90 ${i%2?14:-2}L94 30H86Z" fill="url(#${g})" opacity=".85" transform="rotate(${i*360/n} 90 80)"/>`)}</g>`;
+  const star=(x,y,k,c,d)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="tw2" style="animation-delay:${d}s" d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="${c}"/></g>`;
+  const sparks=c=>[[20,24],[160,20],[10,96],[170,104],[44,138],[138,140],[90,-6]].map(([x,y],i)=>star(x,y,.6+i%3*.25,c,i*.23)).join('');
+  const rise=(shape,n=9)=>many(n,i=>`<g transform="translate(${18+i*47%146} ${128+i*13%18})"><g class="ri" style="animation-delay:-${(i*.41).toFixed(2)}s">${shape}</g></g>`);
+  const wing=(f,s,n=6)=>two(`<g class="sw">${many(n,i=>`<path d="M0 0C-10-10-32-13-50-5-35 4-15 9 0 0Z" fill="url(#${f})" stroke="${s}" stroke-width="1.2" transform="translate(45 82) rotate(${48-i*18}) scale(${.6+i*.13})"/>`)}</g>`);
+  const gem=(f,k=1)=>`<path transform="scale(${k})" d="M0-12L8-3 0 12-8-3Z" fill="url(#${f})" stroke="#fff" stroke-width="1.2"/><path transform="scale(${k})" d="M-8-3H8M0-12V12" stroke="#fff" stroke-width=".6" opacity=".7"/>`;
+  const crown=(f,g)=>`<g class="bob"><path d="M68 26L64 0 78 12 90-10 102 12 116 0 112 26Q90 18 68 26Z" fill="url(#${f})" stroke="#fff" stroke-width="1.2"/><g transform="translate(90 13)">${gem(g,.7)}</g></g>`;
+  const flower=(c,m)=>many(5,i=>`<ellipse cy="-5.5" rx="4.2" ry="6" fill="${c}" transform="rotate(${i*72})"/>`)+`<circle r="3" fill="${m}"/>`;
+  const rose=`<circle r="10" fill="url(#xRed)"/><path d="M-6 0C-4-7 6-7 6 0 6 5-3 5-3 0-3-3 2-3 2 0M-9 3Q0 12 9 3" fill="none" stroke="#ffb3bd" stroke-width="1.3"/>`;
+  const art={
+    'x-es': aura('#6fd0ff')+rays('xIce',16)+ring('xIce')+[-160,-130,-50,-20,20,55,125,160].map((a,i)=>put(a,`<g transform="rotate(${a+90})">${gem('xIce',i%2?1:1.5)}</g>`,61)).join('')+crown('xIce','xBlue')+rise('<path d="M-4 0H4M0-4V4M-3-3L3 3M-3 3L3-3" stroke="#e8fbff" stroke-width="1.2"/>')+sparks('#dff6ff'),
+    'x-kirmizi': aura('#ff3355')+wing('xPearl','#d5102f',7)+ring('xRed')+crown('xGold','xRed')+put(90,gem('xRed',1.3),60)+two('<path d="M62 130Q40 148 26 140Q46 138 52 122Z" fill="url(#xRed)"/>')+sparks('#ffe2a0'),
+    'x-mentari': aura('#ffd54a')+rays('xGold',28)+wing('xGold','#fff6c9')+ring('xGold')+crown('xGold','xViolet')+[35,90,145].map(a=>put(a,gem('xViolet',.9),58)).join('')+rise('<circle r="2" fill="#fff3a8"/>',12)+sparks('#fff'),
+    'x-kapsul': aura('#7fe8ff')+C(62,'url(#xBlue)',3)+`<circle cx="90" cy="80" r="62" fill="#9fe8ff" opacity=".12"/><path d="M48 52Q62 28 88 24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`+two('<path d="M32 94L2 112 6 90 30 76Z" fill="url(#xBlue)" stroke="#fff"/>')+`<g class="pl"><path d="M76 140L90 164 104 140Z" fill="url(#xGold)"/></g>`+`<rect x="62" y="132" width="56" height="12" rx="6" fill="url(#xBlue)" stroke="#fff"/>`+rise('<circle r="4" fill="none" stroke="#d8f8ff" stroke-width="1.2"/>')+sparks('#aef'),
+    'x-orbit': aura('#a86bff')+ring('xViolet')+[-18,22].map((t,i)=>`<g transform="rotate(${t} 90 80)"><ellipse class="dash" cx="90" cy="80" rx="76" ry="${22+i*6}" fill="none" stroke="url(#xViolet)" stroke-width="2.4" stroke-dasharray="60 12 4 12"/></g>`).join('')+`<g class="sp3">${put(0,'<circle r="7" fill="url(#xGold)"/><ellipse rx="12" ry="3" fill="none" stroke="#fff"/>',68)}${put(180,'<circle r="5" fill="url(#xBlue)"/>',68)}</g>`+sparks('#fff'),
+    'x-mawar': aura('#ff4d7a')+ring('xRed')+[-150,-120,25,50,75,140].map((a,i)=>put(a,'<ellipse rx="14" ry="5" fill="#2f8f55" transform="rotate(30)"/>'+rose,57,i%3?.85:1.2)).join('')+rise('<path d="M0-4C5-3 5 3 0 5-4 2-4-2 0-4Z" fill="#ff5c78"/>',11)+sparks('#ffd0da'),
+    'x-kelinci': aura('#ffb6d9')+two('<g class="sw"><ellipse cx="56" cy="16" rx="13" ry="30" fill="#fff" stroke="#f08ac0" stroke-width="2" transform="rotate(-18 56 16)"/><ellipse cx="56" cy="16" rx="6" ry="21" fill="url(#xPink)" transform="rotate(-18 56 16)"/></g>')+C(57,'#fff',14)+C(50,'url(#xPink)',3)+two('<ellipse cx="62" cy="130" rx="13" ry="9" fill="#fff" stroke="#f08ac0" stroke-width="1.5"/>')+put(-90,flower('#ff8cc6','#ffe27a'),59,1.2)+rise('<path d="M0 4C-7-1-6-6-2-6L0-4 2-6C6-6 7-1 0 4Z" fill="#ff7fb8"/>',8)+sparks('#fff'),
+    'x-kastil': aura('#ff9fd8')+rays('xPink',18)+ring('xPink')+two([[30,70,58],[45,102,34]].map(([x,y,h])=>`<rect x="${x-8}" y="${y}" width="16" height="${h}" fill="url(#xPearl)" stroke="#e08ab8"/><path d="M${x-12} ${y}L${x} ${y-24}L${x+12} ${y}Z" fill="url(#xPink)" stroke="url(#xGold)" stroke-width="1.5"/><rect class="pl" x="${x-3}" y="${y+8}" width="6" height="10" rx="3" fill="#ffd86a"/>`).join(''))+many(7,i=>`<circle cx="${48+i*14}" cy="${136+i%2*4}" r="11" fill="#fff0fa"/>`)+crown('xGold','xPink')+sparks('#fff1b8'),
+    'x-permen': aura('#8fe8ff')+ring('xPink')+C(54,'#fff',8,'stroke-dasharray="9 12"')+two('<g transform="translate(34 40) rotate(-25)"><path d="M0 10V40" stroke="#fff" stroke-width="3"/><circle r="14" fill="url(#xPink)"/><path d="M0 0C3-3 7 1 3 5-3 9-9 3-7-3-4-11 7-11 10-3" fill="none" stroke="#fff" stroke-width="2.2"/></g>')+[60,90,120].map((a,i)=>put(a,`<path d="M-7 0L-16-6V6ZM7 0L16-6V6Z" fill="url(#${['xBlue','xGold','xViolet'][i]})"/><circle r="8" fill="url(#${['xBlue','xGold','xViolet'][i]})"/>`,60)).join('')+rise('<rect x="-4" y="-1.5" width="8" height="3" rx="1.5" fill="#ffe36e"/>',12)+sparks('#fff'),
+    'x-lampu': aura('#ffcf6a')+many(24,i=>put(i*15,`<ellipse rx="5.5" ry="12" fill="${i%2?'#1d6e3d':'#31a05c'}" transform="rotate(${i*15+35})"/>`))+many(12,i=>put(i*30+8,`<circle class="tw2" style="animation-delay:${(i%4*.4).toFixed(1)}s" r="4.5" fill="${['#ff3b52','#ffe36e','#6fd8ff','#fff'][i%4]}"/>`,57))+put(-90,'<path d="M0-16L5-5 17-4 8 4 11 16 0 9-11 16-8 4-17-4-5-5Z" fill="url(#xGold)" stroke="#fff"/>',60)+put(90,'<path d="M0 0L-20-10V10ZM0 0L20-10V10ZM0 0L-10 20M0 0L10 20" fill="url(#xRed)" stroke="#d5102f" stroke-width="4" stroke-linejoin="round"/><circle r="5" fill="url(#xGold)"/>',57)+many(10,i=>`<g transform="translate(${12+i*53%158} ${-6+i*17%30})"><g class="fa" style="animation-delay:-${(i*.5).toFixed(1)}s"><circle r="2.2" fill="#fff"/></g></g>`)
+  };
+  for(const k in art)BD_ART[k]=`<svg viewBox="0 0 180 154" aria-hidden="true">${art[k]}</svg>`;
+  const G=(id,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`;
+  document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${G('xIce',['#fff','#8fd8ff','#2f6fe0'])}${G('xBlue',['#d8fbff','#37b6ff','#5a4bd8'])}${G('xRed',['#ff8a98','#e0123a','#7a0020'])}${G('xPearl',['#fff','#fff0f2','#ffb3c0'])}${G('xGold',['#fffbe0','#ffcf4a','#b97a0c'])}${G('xViolet',['#f1dcff','#a45cff','#3d1c9a'])}${G('xPink',['#ffe3f3','#ff7ac0','#c43a8e'])}</defs></svg>`);
 })();
 const bdImg = b => b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
