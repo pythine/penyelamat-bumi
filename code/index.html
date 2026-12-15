@@ -1804,16 +1804,17 @@ const BD_ART = (() => {
 /* ---- BORDER GAMBAR (PNG transparan 512x512, lubang avatar di tengah). Tambah satu baris per gambar ----
    sc: skala gambar (default 1.28; 1.5 = ruang hiasan lebih luas)
    fx: glow (cahaya berdenyut) | shine (kilau lewat) | float (melayang) | pulse (membesar-mengecil) | spin (berputar) | rainbow (warna berganti) | none */
+const BD_IMG_DIR = 'borders/';  // folder gambar; kalau gambar sejajar index.html (tanpa folder) otomatis dicoba juga
 const BD_IMG = {
-  'img-emas': {name: 'Cincin Emas (Gambar)', desc: 'Cincin emas berhias rubi, efek kilau.', src: 'borders/emas.png', fx: 'shine'},
-  'img-sulur': {name: 'Taman Sulur', desc: 'Sulur hijau, lili, dan kunang-kunang.', src: 'borders/sulur.png', fx: 'float', sc: 1.5},
-  'img-merak': {name: 'Merak Agung', desc: 'Kipas bulu merak berhias permata zamrud.', src: 'borders/merak.png', fx: 'shine', sc: 1.5},
-  'img-kupu': {name: 'Kupu-Kupu Surga', desc: 'Sayap kupu-kupu di cincin emas berdaun.', src: 'borders/kupu.png', fx: 'float', sc: 1.5},
-  'img-rusa': {name: 'Rusa Hutan Cahaya', desc: 'Tanduk berdaun, bunga, dan cahaya hutan.', src: 'borders/rusa.png', fx: 'glow', sc: 1.5},
-  'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'borders/cyber.png', fx: 'rainbow', sc: 1.5}
+  'img-emas': {name: 'Cincin Emas (Gambar)', desc: 'Cincin emas berhias rubi, efek kilau.', src: 'emas.png', fx: 'shine'},
+  'img-sulur': {name: 'Taman Sulur', desc: 'Sulur hijau, lili, dan kunang-kunang.', src: 'sulur.png', fx: 'float', sc: 1.5},
+  'img-merak': {name: 'Merak Agung', desc: 'Kipas bulu merak berhias permata zamrud.', src: 'merak.png', fx: 'shine', sc: 1.5},
+  'img-kupu': {name: 'Kupu-Kupu Surga', desc: 'Sayap kupu-kupu di cincin emas berdaun.', src: 'kupu.png', fx: 'float', sc: 1.5},
+  'img-rusa': {name: 'Rusa Hutan Cahaya', desc: 'Tanduk berdaun, bunga, dan cahaya hutan.', src: 'rusa.png', fx: 'glow', sc: 1.5},
+  'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'cyber.png', fx: 'rainbow', sc: 1.5}
 };
 BORDERS.push(...Object.entries(BD_IMG).map(([id, v]) => ({id, name: v.name, desc: v.desc})));
-const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${esc(BD_IMG[b].src)}" alt="" draggable="false">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
+const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
   const tag = who ? ` data-au="${esc(who)}" data-sz="${size}"` : '';
   const im = `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${tag}${attrs || ''}>`, b = bdOf(points, border, host);
