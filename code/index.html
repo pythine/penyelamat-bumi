@@ -355,6 +355,16 @@ textarea.inp{resize:none;display:block}
 .post p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;font-size:15px;font-weight:700}
 .pi{width:100%;border-radius:14px;max-height:380px;object-fit:cover;display:block;background:#1c1410}
 .del{color:#e0646b;font-size:18px;padding:4px}
+/* ===== Hubungan level MAX: eksklusif & mewah ===== */
+.relcard.rl12{position:relative;overflow:hidden;border:2px solid #ffd36e;background:radial-gradient(circle at 20% 0%,#5a3a10,#1d0f1f 55%,#0f0a08);box-shadow:0 0 22px #ffcf6e88,inset 0 0 22px #ffcf6e33;animation:rlMax 3.2s ease-in-out infinite}
+.relcard.rl12::before{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(105deg,transparent 42%,#fff6c8aa 50%,transparent 58%);animation:rlShine 3.6s linear infinite;pointer-events:none}
+.relcard.rl12::after{content:"👑 MAX";position:absolute;top:8px;right:48px;font:900 10px inherit;letter-spacing:1px;padding:2px 8px;border-radius:999px;background:linear-gradient(#ffe9a8,#d9962f);color:#3a2200}
+.relcard.rl12 .rh img{border:3px solid #ffd36e;box-shadow:0 0 14px #ffd36e}
+.relcard.rl12 .relk{background:linear-gradient(90deg,#ffe9a8,#ff9fd8,#ffe9a8);background-size:200% 100%;animation:rlTxt 4s linear infinite}
+.relcard.rl12 .prog i{background:linear-gradient(90deg,#ffd36e,#fff3c0,#ff9fd8)}
+@keyframes rlMax{0%,100%{box-shadow:0 0 16px #ffcf6e77,inset 0 0 18px #ffcf6e22}50%{box-shadow:0 0 30px #ffcf6ecc,inset 0 0 28px #ffcf6e44}}
+@keyframes rlShine{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+@keyframes rlTxt{to{background-position:200% 0}}
 /* ===== Carousel foto banyak (geser ke samping) ===== */
 .mcar{position:relative;border-radius:14px;overflow:hidden;background:#1c1410;margin:0 0 4px}
 .mcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
@@ -4703,7 +4713,27 @@ H.clan = async id => {
   sheet(`<div class="dmhead"><span class="pcBn">${clanEmb(c)}</span><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(c.name)}</h3><p class="sub" style="margin:0">Lv.${c.level} · ${c.members.length} anggota</p></div>${mine ? '<button class="sm o" onclick="H.clanLeave()">Keluar</button>' : `<button class="sm" onclick="H.clanJoin(${c.id})">Gabung</button>`}</div>
    <div class="prog" style="width:100%"><i style="width:${pct}%"></i></div><p class="sub">${kfmt(c.exp)} EXP${c.next ? ' / ' + kfmt(c.next) : ' · level maksimal'} (total poin semua anggota)</p>
    ${c.members.map(m => `<div class="mrow"><img src="${esc(m.avatar || '')}" onclick="H.view('${m.user_id}')"><span>${badge(m.points)}${esc(m.name)}<br><small style="color:#a99d92">${roleTxt(m.role)}</small></span>${cap && m.user_id !== uid ? `<div class="bt"><button class="sm o" onclick="H.clanRole('${m.user_id}','${m.role === 'wakil' ? 'anggota' : 'wakil'}',${c.id})">${m.role === 'wakil' ? 'Turunkan' : 'Jadikan Wakil'}</button><button class="sm o" onclick="H.clanKick('${m.user_id}',${c.id})">Keluarkan</button></div>` : ''}</div>`).join('')}
+   <div class="relcard" style="--rc:#5f9e45"><b>🎁 Perk Klan Lv.${c.level}</b><br><small>Diskon beli border ${Math.min(40, c.level * 5)}% untuk semua anggota. Makin tinggi level klan, makin besar diskonnya (maks 40%).</small></div>
+   ${mine ? '<button class="btn" style="margin-top:10px" onclick="H.clanChat()">💬 Obrolan Klan</button>' : ''}
    <button class="sm o" style="margin-top:10px" onclick="H.clanBrowse()">Semua klan</button>`);
+};
+H.clanChat = async () => {
+  const bad = e => toast(/function|schema cache|clan_msgs/i.test(e.message || '') ? 'Jalankan border_coin.sql di Supabase dulu.' : (e.message || 'Gagal'));
+  const draw = async force => {
+    const r = await sb.rpc('clan_msg_list'); if (r.error) return bad(r.error);
+    const box = $('#ccList'); if (!box) return; const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    box.innerHTML = (r.data || []).map(m => `<div class="dmline" style="${m.user_id === uid ? 'align-self:flex-end;background:#f5c15a30' : ''}"><small style="color:#e8c98e">${esc(m.name || 'Anggota')}</small><br>${esc(m.body)}</div>`).join('') || '<p class="empty-t">Belum ada obrolan. Sapa klanmu!</p>';
+    if (force || near) box.scrollTop = box.scrollHeight;
+  };
+  sheet(`<h3>💬 Obrolan Klan</h3><div id="ccList" style="max-height:46dvh;overflow:auto;display:flex;flex-direction:column;gap:6px"></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><input id="ccIn" class="inp" maxlength="300" placeholder="Tulis pesan…" onkeydown="if(event.key==='Enter')H.clanSay()"><button class="sm" onclick="H.clanSay()">Kirim</button></div>`);
+  H._ccDraw = draw; await draw(true);
+  const t = setInterval(() => { if (!$('#ccList')) return clearInterval(t); draw() }, 4000);
+};
+H.clanSay = async () => {
+  const i = $('#ccIn'), v = i?.value.trim(); if (!v) return; i.value = '';
+  const r = await sb.rpc('clan_msg_send', { p_body: v }); if (r.error) return toast(r.error.message);
+  H._ccDraw?.(true);
 };
 async function clanBrowse() {
   const [l, m] = await Promise.all([sb.rpc('list_clans'), sb.rpc('clan_of', { p_user: uid })]);
@@ -4756,7 +4786,7 @@ function renderProf() {
     : relSectionHTML();
   keepVids($('#pfBox'), () => $('#pfBox').innerHTML = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
     <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), 'Koin')}${stat(num(me.points ?? 0), 'Poin')}</div>
-    <div class="pfacts">${act('viewMyPhoto', ms('account_circle'), 'Lihat Foto')}${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('compose', ms('add'), 'Posting')}${act('checkin', ms('event_available'), 'Check-in')}${act('entMenu', ms('auto_awesome'), 'Animasi')}${act('clan', ms('shield'), 'Klan')}</div>
+    <div class="pfacts">${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('checkin', ms('event_available'), 'Check-in')}${act('entMenu', ms('auto_awesome'), 'Animasi')}</div>
     <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
     <div class="pfbody">${body}</div>`);
 }
@@ -4803,11 +4833,16 @@ H.setTheme = async id => {
 };
 
 /* ---------- 7B. Border avatar koleksi ---------- */
-const ownsBorder = id => me.is_host || (me.borders || []).includes(id);
+const BORDER_DAYS = 7, borderBase = id => String(id).startsWith('lux-') ? 3000 : 1000;
+const clanDisc = () => Math.min(40, (Number(myClan?.level) || 0) * 5);
+const borderCost = id => Math.max(1, Math.round(borderBase(id) * (100 - clanDisc()) / 100));
+const bdExpMs = id => { const t = me.border_exp?.[id]; return t ? new Date(t).getTime() : 0 };
+const bdDaysLeft = id => { const e = bdExpMs(id); return e ? Math.max(1, Math.ceil((e - Date.now()) / 864e5)) : 0 };
+const ownsBorder = id => me.is_host || ((me.borders || []).includes(id) && (!bdExpMs(id) || bdExpMs(id) > Date.now()));
 function borderGridHTML() {
   if (!HAS_BORDER) return '<h3 class="sec"><span class="ms">image</span> Border Avatar</h3><p class="sub">Fitur border belum aktif. Jalankan border_migration.sql di Supabase.</p>';
   const cur = me.avatar_border || '';
-  return `<h3 class="sec"><span class="ms">image</span> Border Avatar</h3><p class="sub">${me.is_host ? '👑 Host: semua border terbuka' : '🔒 Semua border terkunci. Chat host untuk membuka; setiap konfirmasi host membuka 1 border.'}</p>
+  return `<h3 class="sec"><span class="ms">image</span> Border Avatar</h3><p class="sub">${me.is_host ? '👑 Host: semua border terbuka' : '🪙 Beli border pakai koin. Setiap pembelian aktif 7 hari; beli lagi untuk memperpanjang.'}</p>
    <div class="gg"><button class="gi ${!cur ? 'sel' : ''}" onclick="H.useBorder('')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, me.points, 'bp', 52, '', '', me.is_host)}</div><small>${me.is_host ? 'Bawaan Host 👑' : lvl(me.points) >= 9 ? 'Bawaan ' + tierName(lvl(me.points)) : 'Tanpa border'}</small></button>
    ${TITLE_BORDERS.map(b => { const o = titleBdOk(b.id, me.points, me.is_host);
      return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.titleBdLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, SVIP[b.lv - 1], 'bp', 52, '', b.id)}</div><small>${b.name}</small><small style="display:block;color:#d7b6ff">✦ GELAR</small></button>` }).join('')}
@@ -4854,14 +4889,16 @@ H.useBorder = async id => {
     trackRoom(); repaintMine(); return toast('Gagal memakai border: ' + error.message);
   }
   bdLock = Date.now() + 4000; /* beri waktu event realtime lama lewat sebelum polling boleh membaca lagi */
-  toast(id ? 'Border dipakai ✨' : 'Border dilepas');
+  toast(id ? 'Border dipakai ✨' + (bdDaysLeft(id) ? ` · sisa ${bdDaysLeft(id)} hari` : '') : 'Border dilepas');
 };
 /* Ambil ulang border & daftar border terbuka milikku (dipanggil oleh broadcast Host, polling ringan, dan saat tab aktif lagi) */
 async function refreshMyBorders() {
   if (!HAS_BORDER || !me || !uid || bdBusy || Date.now() < bdLock) return;
-  const { data } = await sb.from('profiles').select('avatar_border,borders').eq('id', uid).maybeSingle();
+  if (Object.values(me.border_exp || {}).some(t => new Date(t).getTime() < Date.now())) await sb.rpc('sweep_borders');
+  const { data } = await sb.from('profiles').select('avatar_border,borders' + (me.border_exp !== undefined ? ',border_exp' : '')).eq('id', uid).maybeSingle();
   if (!data || bdBusy || Date.now() < bdLock) return;
   const nb = data.borders || [], ob = me.borders || [];
+  if (data.border_exp !== undefined) me = { ...me, border_exp: data.border_exp };
   if (JSON.stringify(nb) === JSON.stringify(ob) && (data.avatar_border || null) === (me.avatar_border || null)) return;
   const more = nb.length > ob.length;
   me = { ...me, borders: nb, avatar_border: data.avatar_border }; prof[uid] = { ...prof[uid], avatar_border: data.avatar_border };
@@ -4877,8 +4914,16 @@ H.borderLocked = id => {
   const b = BORDERS.find(x => x.id === id); if (!b) return;
   sheet(`<h3><span class="ms">lock</span> ${b.name}</h3><p class="sub">${b.desc}</p>
    <div style="display:grid;place-items:center;padding:22px 0">${avatarHTML(me.avatar, 0, 'bp', 96, '', b.id)}</div>
-   <p class="sub" style="text-align:center">Border ini masih terkunci. Chat host, dan setelah dikonfirmasi 1 border terbuka untukmu.</p>
-   <button class="btn" onclick="H.askBorder('${b.id}')">Buka Border (Chat Host)</button>`);
+   <p class="sub" style="text-align:center">Aktif ${BORDER_DAYS} hari setelah dibeli.<br>Harga: <b>🪙 ${borderCost(b.id).toLocaleString('id-ID')}</b>${clanDisc() ? ` <small>(diskon klan ${clanDisc()}%)</small>` : ''} · Koinmu: 🪙 ${num(me.gift_tickets ?? 0)}</p>
+   <button class="btn" onclick="H.buyBorder('${b.id}')">Beli 🪙 ${borderCost(b.id).toLocaleString('id-ID')} · ${BORDER_DAYS} hari</button>`);
+};
+H.buyBorder = async id => {
+  const b = BORDERS.find(x => x.id === id); if (!b) return;
+  const { error } = await sb.rpc('buy_border', { b: id });
+  if (error) return toast(/function|schema cache/i.test(error.message || '') ? 'Jalankan border_coin.sql di Supabase dulu.' : error.message);
+  const { data } = await sb.from('profiles').select('gift_tickets,borders,border_exp').eq('id', uid).maybeSingle();
+  if (data) { me = { ...me, ...data }; prof[uid] = { ...prof[uid], borders: data.borders } }
+  toast(`${b.name} aktif ${BORDER_DAYS} hari 🎉`); H.close(); repaintMine(); H.useBorder(id);
 };
 H.askBorder = id => { const b = BORDERS.find(x => x.id === id); if (b) H.wa(`Hay Host, mau buka border avatar "${b.name}" dong! Nama saya: ${me.name}`) };
 H.hostBorder = async id => {
@@ -5038,7 +5083,7 @@ function relCardHTML(r, mine) {
   const ann = days > 1 && days % 365 === 0 ? `🎉 Anniversary ${days / 365} tahun!` : days > 1 && days % 100 === 0 ? `🎉 ${days} hari bersama!` : '';
   return `<div class="relcard rl${l}"><div class="rh"><img src="${esc(p.avatar || '')}"${p.id ? ` onclick="H.view('${p.id}')" style="cursor:pointer"` : ''}><div><b>${esc(p.name || 'Anggota')}</b><br><i class="relk">${k.e} ${k.name} · Lv.${l} ${REL_TITLES[l - 1]}</i></div>${mine ? `<button class="sm o" onclick="H.endRel(${Number(r.id)})">Akhiri</button>` : ''}</div>
     <div class="prog"><i style="width:${pct}%"></i></div>
-    <small>${next ? `${Number(r.score).toLocaleString('id-ID')} / ${next.toLocaleString('id-ID')} poin hubungan` : 'Level tertinggi 👑'} · Hari ke-${days}${ann ? ' · ' + ann : ''}</small>${coupleRewardHTML(r, mine, l)}</div>`;
+    <small>${next ? `${Number(r.score).toLocaleString('id-ID')} / ${next.toLocaleString('id-ID')} poin hubungan` : '✦ Level Tertinggi · Hubungan Abadi ✦'} · Hari ke-${days}${ann ? ' · ' + ann : ''}</small>${coupleRewardHTML(r, mine, l)}</div>`;
 }
 /* Kotak hadiah di kartu hubungan: pratinjau sebelum Lv. tertinggi, tombol pakai sesudahnya */
 function coupleRewardHTML(r, mine, l) {
