@@ -1483,6 +1483,44 @@ img.pi,.pvimg{cursor:zoom-in}
 #setup h1.wel.wel-glow{text-shadow:0 0 8px var(--welc,var(--gold)),0 0 22px var(--welc,var(--gold))}
 #entranceFX .ent-video-wrap:after{display:none!important}
 #entranceFX .ent-video{animation:none!important;transform:translateZ(0);backface-visibility:hidden}
+/* ===== Studio Desain ===== */
+[class*="bd-cb-"]{--bg:linear-gradient(transparent,transparent);--glow:transparent;--deco:''}
+.sbn-custom i{display:none}
+.sbn-custom img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;max-width:none}
+#studio{position:fixed;inset:0;z-index:80;background:#0b0806;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);color:#f4e9dc}
+.st-top{display:flex;gap:8px;align-items:center;padding:8px 10px}
+.st-top input{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;padding:0 10px;font:700 14px Nunito,system-ui,sans-serif}
+.st-x,.st-ok{height:38px;border-radius:10px;padding:0 14px;font-weight:900}
+.st-x{background:#ffffff14;color:#fff}.st-ok{background:linear-gradient(#ffd76a,#e0a52c);color:#2a1a00}
+.st-ok:disabled{opacity:.5}
+.st-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.st-box{position:relative;border-radius:12px;overflow:hidden;background:conic-gradient(#2c2622 25%,#1d1916 0 50%,#2c2622 0 75%,#1d1916 0) 0 0/24px 24px;box-shadow:0 0 0 1px #ffffff22}
+.st-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.st-prev{position:absolute;right:10px;top:10px;pointer-events:none;background:#000a;border:1px solid #ffffff22;border-radius:12px;padding:6px}
+.stp-av{position:relative;width:76px;height:76px}
+.stp-a{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;max-width:none}
+.stp-b{position:absolute;max-width:none;height:auto}
+.stp-bn{position:relative;width:46px;height:101px}
+.stp-bi{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.stp-a2{position:absolute;left:5px;top:12px;width:36px;height:36px;border-radius:50%;object-fit:cover;max-width:none}
+.st-tools{display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+.st-tools button{flex:0 0 auto;min-width:54px;display:grid;justify-items:center;gap:2px;padding:6px;border-radius:12px;background:#ffffff0f;border:1px solid #ffffff18;font-size:10px;font-weight:800;color:#e9dcc8}
+.st-tools button.on{border-color:#ffd886;background:#ffd88626;color:#fff}
+.st-tools .ms{font-size:22px}
+.st-opts{padding:2px 10px 10px;display:grid;gap:8px;max-height:34vh;overflow-y:auto}
+.st-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st-row label{font-size:12px;font-weight:800;color:#cbb89a;display:flex;align-items:center;gap:6px}
+.st-row input[type=color]{width:42px;height:34px;padding:2px;border-radius:8px;background:#0006;border:1px solid #ffffff2a}
+.st-row input[type=range]{flex:1;min-width:90px}
+.st-row select,.st-row input[type=text]{height:34px;border-radius:8px;background:#1c1613;border:1px solid #ffffff2a;color:#fff;padding:0 8px;font:700 13px Nunito,system-ui,sans-serif}
+.st-sw{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+.st-sw button{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #ffffff66;padding:0}
+.st-emo{display:none;gap:4px;overflow-x:auto;padding-bottom:2px}
+.st-emo button{flex:0 0 38px;height:38px;font-size:22px;border-radius:10px;background:#ffffff0f}
+.st-emo button.on{background:#ffd88633;outline:1px solid #ffd886}
+.st-textrow,.st-imgrow{display:none}
+#studio[data-tool=emoji] .st-emo{display:flex}
+#studio[data-tool=text] .st-textrow,#studio[data-tool=image] .st-imgrow{display:flex}
 .welprev{position:relative;border-radius:14px;overflow:hidden;min-height:112px;display:grid;place-content:center;gap:6px;padding:16px 10px;text-align:center;border:1px solid #ffffff22;background-size:cover;background-position:center;background-repeat:no-repeat}
 .welprev b{font-size:clamp(17px,5.4vw,24px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}
 .welprev small{font-size:12px}
@@ -1939,7 +1977,27 @@ const BD_IMG = {
   'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'cyber.png', fx: 'rainbow', sc: 1.5}
 };
 BORDERS.push(...Object.entries(BD_IMG).map(([id, v]) => ({id, name: v.name, desc: v.desc})));
-const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
+const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
+/* ===== Desain buatan Host (border & banner gambar sendiri dari Studio) ===== */
+const CUSTOM = { border: {}, banner: {} };
+const customList = k => Object.values(CUSTOM[k]);
+const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow'];
+async function loadCustomDesigns() {
+  const { data, error } = await sb.from('custom_designs').select('id,kind,name,url,sc,fx').order('created_at');
+  if (error || !data) return false; /* tabel belum dibuat: fitur diam saja */
+  const sig = JSON.stringify(data.map(d => d.id + d.url + d.name));
+  if (sig === loadCustomDesigns.sig) return true; loadCustomDesigns.sig = sig;
+  Object.keys(CUSTOM.border).forEach(id => { delete BD_IMG[id]; const i = BORDERS.findIndex(b => b.id === id); if (i >= 0) BORDERS.splice(i, 1) });
+  CUSTOM.border = {}; CUSTOM.banner = {};
+  data.forEach(d => {
+    if (!ownMediaUrl(d.url)) return;
+    const id = 'cb-' + d.id, o = { id, name: String(d.name || '').slice(0, 30), url: new URL(d.url).href, sc: Math.min(2.2, Math.max(1, Number(d.sc) || 1.5)), fx: CUSTOM_FX.includes(d.fx) ? d.fx : 'none' };
+    if (d.kind === 'border') { CUSTOM.border[id] = o; BD_IMG[id] = { name: o.name, desc: 'Desain buatan Host', src: o.url, fx: o.fx, sc: o.sc }; BORDERS.push({ id, name: o.name, desc: 'Desain buatan Host', custom: true }) }
+    else if (d.kind === 'banner') CUSTOM.banner[id] = o;
+  });
+  try { renderSeats(); renderTop(); new Set([...document.querySelectorAll('[data-au]')].map(e => e.dataset.au)).forEach(x => repaintAvatars(x)); if (me) renderProf() } catch {}
+  return true;
+}
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
   const tag = who ? ` data-au="${esc(who)}" data-sz="${size}"` : '';
   const im = `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${tag}${attrs || ''}>`, b = bdOf(points, border, host);
@@ -2937,6 +2995,8 @@ H.panel = async () => {
    <button class="btn" style="margin:6px 0 14px" onclick="H.evAdmin()"><span class="ms">celebration</span> Upload &amp; Kelola Event</button>
    <button class="btn" style="margin:0 0 14px" onclick="H.evThemeAdmin()"><span class="ms">palette</span> Tema Event (Background &amp; Hiasan)</button>
    <button class="btn" style="margin:0 0 14px" onclick="H.welcomeAdmin()"><span class="ms">edit</span> Atur Welcome Penyelamat Bumi</button>
+    <button class="btn" style="margin:0 0 8px" onclick="H.stu.open('border')"><span class="ms">brush</span> Studio: gambar Border sendiri</button>
+    <button class="btn" style="margin:0 0 14px" onclick="H.stu.open('banner')"><span class="ms">brush</span> Studio: gambar Banner sendiri</button>
    <p class="sub">Jumlah kursi</p>
    <div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc" style="font-size:24px">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div>
    <h3 class="sec"><span class="ms">movie</span> Video Entrance SVIP</h3>
@@ -3253,7 +3313,7 @@ async function startRoom() {
     clearInterval(startRoom.tt); startRoom.tt = setInterval(() => { if (!document.hidden) syncTitle() }, 60000);
   }
   HAS_ROOMS = !(await sb.from('rooms').select('id').limit(1)).error; /* tabel rooms ada = mode banyak room */
-  await loadEntranceVideos(); warmEntVideos();
+  await loadEntranceVideos(); warmEntVideos(); loadCustomDesigns();
   await loadGiftVideos();
   await loadGiftCatalog();
   HAS_REL = !(await sb.from('relations').select('id').limit(1)).error;
@@ -3817,6 +3877,7 @@ const SEAT_BANNERS = [
 /* Banner yang tampil: pilihan sendiri bila masih berhak, kalau belum memilih dipakai bawaan gelarnya */
 function seatBannerOf(p) {
   if (!p || p.seat_banner === 'off') return '';
+  if (CUSTOM.banner[p.seat_banner]) return p.seat_banner; /* banner gambar buatan Host (hanya Host yang bisa memasangnya) */
   const l = lvl(p.points), pick = SEAT_BANNERS.find(b => b.id === p.seat_banner);
   if (pick && (p.is_host || l >= pick.lv)) return pick.id;
   return l >= 17 ? 'onyx' : l === 16 ? 'safir' : '';
@@ -3824,6 +3885,7 @@ function seatBannerOf(p) {
 const SBN_GEM = '<path d="M-5-6H5L10-1 0 10-10-1Z" fill="#eaf6ff" stroke="#fff" stroke-width=".6"/><path d="M-10-1H10M-5-6L-2-1 0 10 2-1 5-6" fill="none" stroke="#6f9cc4" stroke-width=".6"/>';
 function seatBannerHTML(id) {
   if (!id) return '';
+  if (CUSTOM.banner[id]) return `<span class="sbn sbn-custom" aria-hidden="true"><img src="${esc(CUSTOM.banner[id].url)}" alt="" draggable="false"></span>`;
   const m = `url(#${['safir', 'aurora'].includes(id) ? 'lxPt' : 'lxAu'})`;
   return `<span class="sbn sbn-${id}" aria-hidden="true"><i></i>
     <svg class="sbn-top" viewBox="-30 -12 60 24"><path d="M-28 8C-18 6-14-2-8-2C-4-2-3-6 0-11C3-6 4-2 8-2C14-2 18 6 28 8C16 8 10 5 0 5C-10 5-16 8-28 8Z" fill="${m}"/><circle cy="-1" r="2.6" fill="#fff"/></svg>
@@ -5005,7 +5067,7 @@ function borderGridHTML() {
      return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.titleBdLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, SVIP[b.lv - 1], 'bp', 52, '', b.id)}</div><small>${b.name}</small><small style="display:block;color:#d7b6ff">✦ GELAR</small></button>` }).join('')}
    ${Object.entries(COUPLE_BD).map(([k, c]) => { const id = 'cpl-' + k, o = coupleOk(id);
      return `<button class="gi ${o ? '' : 'lk'} ${cur === id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${id}')` : `H.couplePreview('${k}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', id)}</div><small>${c.name}</small><small style="display:block;color:#ff9fcf">${REL[k].e} COUPLE</small></button>` }).join('')}
-   ${BORDERS.map(b => { const o = ownsBorder(b.id);
+   ${BORDERS.filter(b => !b.custom).map(b => { const o = ownsBorder(b.id);
      return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.borderLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:${b.lux ? '22px 0 14px' : '14px 0 6px'}">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id)}</div><small>${b.name}</small>${b.lux ? '<small style="display:block;color:#ffd886">✦ MEWAH</small>' : ''}</button>` }).join('')}</div>${me.is_host ? `<h3 class="sec"><span class="ms">workspace_premium</span> Eksklusif Host</h3><div class="gg">${HOST_BORDERS.map(b => `<button class="gi ${cur === b.id ? 'sel' : ''}" onclick="H.useBorder('${b.id}')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id, true)}</div><small>${b.name}</small></button>`).join('')}</div>` : ''}`;
 }
 /* Langsung tampil di layar (optimistis), server menyusul; jika gagal dikembalikan lagi */
@@ -6557,6 +6619,216 @@ H.openLink = el => {
 };
 H.linkGo = () => { const a = document.createElement('a'); a.href = H.linkUrl; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; document.body.append(a); a.click(); a.remove(); H.close() };
 H.linkCopy = async () => { try { await navigator.clipboard.writeText(H.linkUrl); toast('Link disalin') } catch { toast('Gagal menyalin link') } };
+
+/* ===================== STUDIO DESAIN: gambar border & banner sendiri ===================== */
+const ST_SW = ['#ffffff','#000000','#ffd76a','#f5c15a','#ff6b8b','#e8262f','#ff9f43','#9dff9d','#2fbf71','#7fe8ff','#3b82f6','#a86bff','#ff9fd8','#c0c8d8'];
+const ST_EMO = ['✨','⭐','🌟','💫','🌸','🌹','🌺','🌻','🍃','🍀','🦋','👑','💎','🔥','❄️','🌙','☀️','💖','🎀','🪽','🕊️','🦚','🐉','🦄','🌈','⚡','🔱','⚜️','🏵️','💠','🔮','🍒','🎵','👼','😈','🐱','🦅','🪐','🍓','🌿'];
+const ST_TOOLS = [['pen','brush','Pena'],['eraser','ink_eraser','Hapus'],['line','show_chart','Garis'],['rect','crop_square','Kotak'],['ellipse','circle','Lingkaran'],['text','title','Teks'],['emoji','add_reaction','Emoji'],['image','image','Gambar']];
+const ST_SIZE = { pen: 10, eraser: 26, line: 8, rect: 8, ellipse: 8, text: 16, emoji: 20, image: 20 };
+H.stu = (() => {
+  let kind = 'border', cv, cx, gd, gx, CW = 640, CH = 640, tool = 'pen', hist = [], redo = [], drawing = false, last, start, base, img = null, emo = '✨', fitFn = null, dirty = false;
+  const g = id => document.getElementById(id);
+  const val = id => g(id)?.value;
+  const curSc = () => Number(val('stSc')) || 1.5;
+  const symList = () => {
+    const sym = val('stSym') || 'off';
+    if (sym === 'mir') return [{ r: 0, m: 0 }, { r: 0, m: 1 }];
+    const n = { r4: 4, r6: 6, r8: 8, r12: 12 }[sym];
+    return n ? Array.from({ length: n }, (_, i) => ({ r: i * 2 * Math.PI / n, m: 0 })) : [{ r: 0, m: 0 }];
+  };
+  const withSym = fn => symList().forEach(s => { cx.save(); cx.translate(CW / 2, CH / 2); if (s.m) cx.scale(-1, 1); cx.rotate(s.r); cx.translate(-CW / 2, -CH / 2); fn(); cx.restore() });
+  const style = erase => {
+    const c = val('stColor') || '#ffffff', size = Number(val('stSize')) || 10;
+    cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.lineWidth = size; cx.strokeStyle = cx.fillStyle = c;
+    cx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
+    cx.shadowColor = c; cx.shadowBlur = (!erase && g('stGlow')?.checked) ? size * 1.4 + 6 : 0;
+  };
+  const seg = (a, b) => withSym(() => { style(tool === 'eraser'); cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x + .01, b.y); cx.stroke() });
+  const shape = (a, b) => withSym(() => {
+    style(false); cx.beginPath();
+    if (tool === 'line') { cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y) }
+    else if (tool === 'rect') cx.rect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    else cx.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2 || .5, Math.abs(b.y - a.y) / 2 || .5, 0, 0, Math.PI * 2);
+    if (tool !== 'line' && g('stFill')?.checked) cx.fill(); else cx.stroke();
+  });
+  const stamp = p => {
+    const sym = val('stSym') || 'off', size = Number(val('stSize')) || 20, radial = !['off', 'mir'].includes(sym);
+    symList().forEach(s => {
+      const q = new DOMMatrix().translate(CW / 2, CH / 2).scale(s.m ? -1 : 1, 1).rotate(s.r * 180 / Math.PI).translate(-CW / 2, -CH / 2).transformPoint(new DOMPoint(p.x, p.y));
+      cx.save(); cx.translate(q.x, q.y); if (radial) cx.rotate(s.r); style(false); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      if (tool === 'emoji') { cx.font = `${size * 3}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; cx.fillText(emo, 0, 0) }
+      else if (tool === 'text') { cx.font = `900 ${size * 3}px Nunito,system-ui,sans-serif`; cx.fillText(val('stText') || '', 0, 0) }
+      else if (tool === 'image' && img) { const w = size * 8, h = w * img.height / img.width; cx.shadowBlur = 0; cx.drawImage(img, -w / 2, -h / 2, w, h) }
+      cx.restore();
+    });
+  };
+  const guide = () => {
+    gx.clearRect(0, 0, CW, CH); gx.lineWidth = 3; gx.setLineDash([10, 8]); gx.strokeStyle = '#ffffffaa'; gx.fillStyle = '#ffffff14'; gx.font = '900 20px Nunito,system-ui,sans-serif'; gx.textAlign = 'center';
+    if (kind === 'border') {
+      const d = CW / curSc(); gx.beginPath(); gx.arc(CW / 2, CH / 2, d / 2, 0, Math.PI * 2); gx.fill(); gx.stroke();
+      gx.fillStyle = '#ffffff99'; gx.fillText('area foto', CW / 2, CH / 2 + 7);
+    } else {
+      gx.strokeRect(2, 2, CW - 4, CH - 4);
+      gx.beginPath(); gx.arc(CW / 2, CH * .22, CW * .37, 0, Math.PI * 2); gx.fill(); gx.stroke();
+      gx.fillStyle = '#ffffff99'; gx.fillText('foto', CW / 2, CH * .22 + 7);
+      [['nama', .53], ['gelar', .63], ['poin', .76]].forEach(([t, y]) => { gx.strokeRect(CW * .14, CH * y - 16, CW * .72, 32); gx.fillText(t, CW / 2, CH * y + 7) });
+    }
+  };
+  const prev = () => {
+    const p = g('stPrev'); if (!p || !cv) return; const url = cv.toDataURL('image/png'), av = esc(me.avatar);
+    if (kind === 'border') { const sc = curSc(); p.innerHTML = `<div class="stp-av"><img class="stp-a" src="${av}"><img class="stp-b" src="${url}" style="width:${sc * 100}%;left:${(1 - sc) * 50}%;top:${(1 - sc) * 50}%"></div>` }
+    else p.innerHTML = `<div class="stp-bn"><img class="stp-bi" src="${url}"><img class="stp-a2" src="${av}"></div>`;
+  };
+  const commit = () => { hist.push(cx.getImageData(0, 0, CW, CH)); if (hist.length > 26) hist.shift(); redo = []; dirty = true; prev() };
+  const blank = () => { const d = cx.getImageData(0, 0, CW, CH).data; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) return false; return true };
+  const fit = () => {
+    const st = g('stStage'), box = g('stBox'); if (!st || !box) return;
+    const r = st.getBoundingClientRect(), k = Math.min((r.width - 16) / CW, (r.height - 16) / CH);
+    box.style.width = Math.max(40, CW * k) + 'px'; box.style.height = Math.max(40, CH * k) + 'px';
+  };
+  const pt = e => { const r = gd.getBoundingClientRect(); return { x: (e.clientX - r.left) * CW / r.width, y: (e.clientY - r.top) * CH / r.height } };
+  const api = {
+    open(k) {
+      if (!me?.is_host) return toast('Studio hanya untuk Host 👑');
+      try { H.close() } catch {}
+      document.getElementById('studio')?.remove();
+      kind = k === 'banner' ? 'banner' : 'border'; CW = kind === 'border' ? 640 : 300; CH = kind === 'border' ? 640 : 660;
+      tool = 'pen'; hist = []; redo = []; img = null; dirty = false;
+      const root = document.createElement('div'); root.id = 'studio'; root.dataset.tool = 'pen';
+      root.innerHTML = `<div class="st-top"><button class="st-x" onclick="H.stu.close()">✕</button><input id="stName" maxlength="30" placeholder="Nama ${kind}"><button class="st-ok" id="stOk" onclick="H.stu.save()">Simpan</button></div>
+        <div class="st-stage" id="stStage"><div class="st-box" id="stBox"><canvas id="stCv" width="${CW}" height="${CH}"></canvas><canvas id="stGd" width="${CW}" height="${CH}"></canvas></div><div class="st-prev" id="stPrev"></div></div>
+        <div class="st-tools" id="stTools">${ST_TOOLS.map(([t, ic, lb]) => `<button data-t="${t}" class="${t === 'pen' ? 'on' : ''}" onclick="H.stu.tool('${t}')">${ms(ic)}${lb}</button>`).join('')}
+          <button onclick="H.stu.undo()">${ms('undo')}Batal</button><button onclick="H.stu.redo()">${ms('redo')}Ulang</button><button onclick="H.stu.clear()">${ms('delete')}Bersih</button></div>
+        <div class="st-opts">
+          <div class="st-row"><input id="stColor" type="color" value="#ffd76a"><div class="st-sw">${ST_SW.map(c => `<button type="button" style="background:${c}" onclick="H.stu.color('${c}')"></button>`).join('')}</div></div>
+          <div class="st-row"><label style="flex:1">Ukuran <input id="stSize" type="range" min="1" max="80" value="10"></label><label><input id="stFill" type="checkbox"> Isi</label><label><input id="stGlow" type="checkbox"> Cahaya</label></div>
+          <div class="st-row"><label>Simetri <select id="stSym" onchange="H.stu.guide()"><option value="off">Mati</option><option value="mir" selected>Kiri-kanan</option><option value="r4">4 arah</option><option value="r6">6 arah</option><option value="r8">8 arah</option><option value="r12">12 arah</option></select></label>
+            ${kind === 'border' ? `<label>Area hias <select id="stSc" onchange="H.stu.guide()"><option value="1.28">Sempit</option><option value="1.5" selected>Lega</option></select></label><label>Efek <select id="stFx"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select></label>` : ''}</div>
+          <div class="st-row st-textrow"><input id="stText" type="text" maxlength="30" placeholder="Ketik tulisan lalu ketuk kanvas" style="flex:1"></div>
+          <div class="st-row st-imgrow"><button class="sm o" type="button" onclick="H.stu.pickImg()">${ms('add_photo_alternate')} Pilih gambar</button><small class="sub" id="stImgS">Lalu ketuk kanvas untuk menempel.</small></div>
+          <div class="st-emo" id="stEmo">${ST_EMO.map(e => `<button type="button" class="${e === '✨' ? 'on' : ''}" onclick="H.stu.emo('${e}',this)">${e}</button>`).join('')}</div>
+        </div>`;
+      document.body.append(root);
+      cv = g('stCv'); cx = cv.getContext('2d', { willReadFrequently: true }); gd = g('stGd'); gx = gd.getContext('2d');
+      hist = [cx.getImageData(0, 0, CW, CH)];
+      gd.onpointerdown = e => {
+        e.preventDefault(); try { gd.setPointerCapture(e.pointerId) } catch {} const p = pt(e);
+        if (['text', 'emoji', 'image'].includes(tool)) {
+          if (tool === 'text' && !(val('stText') || '').trim()) return toast('Ketik tulisannya dulu');
+          if (tool === 'image' && !img) return toast('Pilih gambar dulu');
+          stamp(p); commit(); return;
+        }
+        drawing = true; last = start = p; base = ['line', 'rect', 'ellipse'].includes(tool) ? cx.getImageData(0, 0, CW, CH) : null;
+        if (tool === 'pen' || tool === 'eraser') seg(p, p);
+      };
+      gd.onpointermove = e => {
+        if (!drawing) return;
+        for (const ev of (e.getCoalescedEvents?.() || [e])) {
+          const p = pt(ev);
+          if (tool === 'pen' || tool === 'eraser') { seg(last, p); last = p } else { cx.putImageData(base, 0, 0); shape(start, p) }
+        }
+      };
+      gd.onpointerup = gd.onpointercancel = () => { if (!drawing) return; drawing = false; commit() };
+      fitFn = () => fit(); addEventListener('resize', fitFn);
+      requestAnimationFrame(() => { fit(); guide(); prev() });
+      api.tool('pen');
+    },
+    guide, 
+    tool(t) {
+      tool = t; const r = g('studio'); if (!r) return; r.dataset.tool = t;
+      r.querySelectorAll('#stTools [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+      g('stSize').value = ST_SIZE[t] || 10;
+      if (t === 'image' && !img) api.pickImg();
+    },
+    color(c) { g('stColor').value = c },
+    emo(e, el) { emo = e; document.querySelectorAll('#stEmo button').forEach(b => b.classList.toggle('on', b === el)) },
+    pickImg() { pick(async f => { try { img = await createImageBitmap(f); const s = g('stImgS'); if (s) s.textContent = 'Gambar siap. Ketuk kanvas untuk menempel.' } catch { toast('Gambar tidak bisa dibuka. Pakai JPG, PNG, atau WebP.') } }) },
+    undo() { if (hist.length > 1) { redo.push(hist.pop()); cx.putImageData(hist[hist.length - 1], 0, 0); prev() } },
+    redo() { const s = redo.pop(); if (s) { hist.push(s); cx.putImageData(s, 0, 0); prev() } },
+    clear() { if (!blank() && !confirm('Hapus semua gambar?')) return; cx.clearRect(0, 0, CW, CH); commit() },
+    close(force) {
+      if (force !== true && dirty && !confirm('Keluar tanpa menyimpan gambar ini?')) return;
+      if (fitFn) removeEventListener('resize', fitFn); fitFn = null; g('studio')?.remove(); cv = cx = gd = gx = null;
+    },
+    async save() {
+      const name = (val('stName') || '').trim(); if (!name) return toast('Beri nama dulu');
+      if (blank()) return toast('Gambar masih kosong');
+      const ok = g('stOk'); ok.disabled = true; toast('Menyimpan…');
+      let url = '';
+      try {
+        const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+        const path = `${uid}/designs/${kind}-${Date.now()}.png`;
+        const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/png' }); if (up.error) throw up.error;
+        url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+        const r = await sb.rpc('save_custom_design', { k: kind, n: name, u: url, s: kind === 'border' ? curSc() : 1, f: kind === 'border' ? (val('stFx') || 'none') : 'none' });
+        if (r.error) throw r.error;
+        loadCustomDesigns.sig = ''; await loadCustomDesigns();
+        toast(kind === 'border' ? 'Border baru siap: cek di Profil › Border ✨' : 'Banner baru siap: cek di Profil › Border ✨');
+        api.close(true);
+      } catch (e) {
+        if (url) evDropImg(url); ok.disabled = false;
+        const m = String(e?.message || e);
+        toast(/function|schema cache|custom_designs/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : /row-level|policy|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Gagal menyimpan: ' + m);
+      }
+    }
+  };
+  return api;
+})();
+
+/* Daftar & pemasangan desain buatan Host (khusus Host) */
+function customSectionHTML(k) {
+  if (!me?.is_host) return '';
+  const list = customList(k), cur = k === 'border' ? me.avatar_border : me.seat_banner, label = k === 'border' ? 'Border' : 'Banner';
+  const items = list.map(d => k === 'border'
+    ? `<button class="gi ${cur === d.id ? 'sel' : ''}" onclick="H.useBorder('${d.id}')"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', d.id)}</div><small>${esc(d.name)}</small></button>`
+    : `<button class="${cur === d.id ? 'sel' : ''}" onclick="H.setBanner('${d.id}')"><span class="sbprev">${seatBannerHTML(d.id)}<img src="${esc(me.avatar)}" alt=""></span><small>${esc(d.name)}</small><em>${cur === d.id ? 'Dipakai ✓' : 'Buatanku'}</em></button>`).join('');
+  return `<h3 class="sec"><span class="ms">palette</span> ${label} Buatanku</h3><p class="sub">Gambar sendiri di Studio. Hasilnya muncul di sini, dan hanya Host yang bisa memakainya.</p>
+    ${list.length ? `<div class="${k === 'border' ? 'gg' : 'sbg'}">${items}</div>` : '<p class="sub">Belum ada desain.</p>'}
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>`;
+}
+{ const _bg = borderGridHTML, _bn = bannerPickerHTML; borderGridHTML = () => _bg() + customSectionHTML('border'); bannerPickerHTML = () => _bn() + customSectionHTML('banner'); }
+H.stuManage = k => {
+  sheet(`<h3>Kelola ${k === 'border' ? 'border' : 'banner'} buatanku</h3>${customList(k).map(d => `<div class="mrow"><img src="${esc(d.url)}" alt="" style="width:46px;height:46px;object-fit:contain;background:#ffffff14;border-radius:8px"><span style="flex:1"><b>${esc(d.name)}</b></span><button class="sm o" onclick="H.stuDel('${d.id}','${k}')">Hapus</button></div>`).join('') || '<p class="sub">Belum ada.</p>'}`);
+};
+H.stuDel = async (id, k) => {
+  const d = CUSTOM.border[id] || CUSTOM.banner[id]; if (!d || !me?.is_host) return;
+  if (!confirm(`Hapus "${d.name}"? Yang sedang memakainya akan kembali ke bawaan.`)) return;
+  const r = await sb.rpc('delete_custom_design', { i: id.slice(3) });
+  if (r.error) return toast(/function|schema cache/i.test(r.error.message || '') ? 'Jalankan custom_designs.sql di Supabase dulu.' : r.error.message);
+  evDropImg(d.url);
+  if (me.avatar_border === id) { me = { ...me, avatar_border: null }; prof[uid] = { ...prof[uid], avatar_border: null } }
+  if (me.seat_banner === id) { me = { ...me, seat_banner: null }; prof[uid] = { ...prof[uid], seat_banner: null } }
+  loadCustomDesigns.sig = ''; await loadCustomDesigns(); trackRoom(); toast('Desain dihapus');
+  if (customList(k).length) H.stuManage(k); else H.close();
+};
+/* Memakai desain buatan Host: lewat fungsi server khusus (set_custom_border / set_custom_banner) */
+{
+  const _use = H.useBorder;
+  H.useBorder = async id => {
+    if (!String(id || '').startsWith('cb-')) return _use(id);
+    if (!me?.is_host || !CUSTOM.border[id]) return toast('Border ini khusus Host 👑');
+    const prev = me.avatar_border || null;
+    bdBusy++; bdLock = Date.now() + 10000;
+    me = { ...me, avatar_border: id }; prof[uid] = { ...prof[uid], avatar_border: id }; trackRoom(); repaintMine();
+    let error = null; try { error = (await sb.rpc('set_custom_border', { b: id })).error } catch (e) { error = e }
+    bdBusy--;
+    if (error) {
+      bdLock = 0; me = { ...me, avatar_border: prev }; prof[uid] = { ...prof[uid], avatar_border: prev }; trackRoom(); repaintMine();
+      return toast(/function|schema cache/i.test(error.message || '') ? 'Jalankan custom_designs.sql di Supabase dulu.' : 'Gagal memakai border: ' + error.message);
+    }
+    bdLock = Date.now() + 4000; toast('Border dipakai ✨');
+  };
+  const _sb = H.setBanner;
+  H.setBanner = async id => {
+    if (!String(id || '').startsWith('cb-')) return _sb(id);
+    if (!me?.is_host || !CUSTOM.banner[id]) return toast('Banner ini khusus Host 👑');
+    const { error } = await sb.rpc('set_custom_banner', { b: id });
+    if (error) return toast(/function|schema cache/i.test(error.message || '') ? 'Jalankan custom_designs.sql di Supabase dulu.' : 'Gagal memasang banner: ' + error.message);
+    me = { ...me, seat_banner: id }; prof[uid] = { ...prof[uid], seat_banner: id }; renderProf(); renderSeats(); toast('Banner dipakai ✨');
+  };
+}
+loadCustomDesigns().catch(() => {});
+sb.channel('custom-designs').on('postgres_changes', { event: '*', schema: 'public', table: 'custom_designs' }, () => { loadCustomDesigns.sig = ''; loadCustomDesigns() }).subscribe();
 </script>
 </body>
 </html>
