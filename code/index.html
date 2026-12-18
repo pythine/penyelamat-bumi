@@ -355,6 +355,16 @@ textarea.inp{resize:none;display:block}
 .post p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;font-size:15px;font-weight:700}
 .pi{width:100%;border-radius:14px;max-height:380px;object-fit:cover;display:block;background:#1c1410}
 .del{color:#e0646b;font-size:18px;padding:4px}
+/* ===== Banner klan: makin tinggi level makin eksklusif (maks Lv.14 = MAX) ===== */
+.cT2{background:linear-gradient(90deg,#3f6b3a,#454752)!important}
+.cT3{background:linear-gradient(90deg,#2b5f9e,#3a3f5c)!important;box-shadow:0 0 10px #4da3ff55}
+.cT4{background:linear-gradient(90deg,#6a3fb0,#3a2a5c)!important;box-shadow:0 0 14px #b48bff77}
+.cT5{position:relative;overflow:hidden;background:linear-gradient(90deg,#b03a6a,#6a3fb0,#b8862a)!important;box-shadow:0 0 18px #ff8ad8aa;border:1.5px solid #ffc4e8}
+.cT6{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 0%,#6b4710,#1d0f1f 60%,#0f0a08)!important;border:2px solid #ffd36e;box-shadow:0 0 24px #ffcf6ecc,inset 0 0 18px #ffcf6e33;animation:rlMax 3.2s ease-in-out infinite}
+.cT5::before,.cT6::before{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(105deg,transparent 42%,#fff6c8aa 50%,transparent 58%);animation:rlShine 3.6s linear infinite;pointer-events:none}
+.cT6 .cl{background:linear-gradient(#ffe9a8,#d9962f)!important;color:#3a2200!important;font-weight:900;letter-spacing:1px}
+.cT6 b{background:linear-gradient(90deg,#ffe9a8,#ff9fd8,#ffe9a8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rlTxt 4s linear infinite}
+.clHead{padding:10px;border-radius:16px;margin-bottom:6px}
 /* ===== Hubungan level MAX: eksklusif & mewah ===== */
 .relcard.rl12{position:relative;overflow:hidden;border:2px solid #ffd36e;background:radial-gradient(circle at 20% 0%,#5a3a10,#1d0f1f 55%,#0f0a08);box-shadow:0 0 22px #ffcf6e88,inset 0 0 22px #ffcf6e33;animation:rlMax 3.2s ease-in-out infinite}
 .relcard.rl12::before{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(105deg,transparent 42%,#fff6c8aa 50%,transparent 58%);animation:rlShine 3.6s linear infinite;pointer-events:none}
@@ -4584,7 +4594,9 @@ const rankOf=p=>RANKS.reduce((r,x)=>(p||0)>=x[1]?x:r,RANKS[0])[0]+' S0';
 const RING=GIFTS.findIndex(g=>g.name==='Cincin');
 const RELCARD={pasangan:['CP','#ffd0e6','#ff8fc4'],sahabat:['Kawan','#d6e8ff','#8fb6ff'],saudara:['Saudara','#e4d6ff','#b48bff'],duet:['Duet','#ffe3c8','#ffb36b']};
 const RELTAB={pasangan:'#ff5fb0',sahabat:'#4fc3f7',saudara:'#b45cff',duet:'#ff9d3c'};
-const clanBar=c=>`<div class="pcClan" onclick="H.clan(${Number(c.id)})"><span class="pcBn">${clanEmb(c)}</span><b>${esc(c.name)}</b><i class="cl">Lv.${Number(c.level)}</i><i class="cr">${roleTxt(c.role)}</i><span class="sp"></span>${ms('chevron_right')}</div>`;
+const CLAN_MAX = 14, clanLv = c => Math.max(1, Math.min(CLAN_MAX, Number(c?.level) || 1)), clanLvTxt = c => clanLv(c) >= CLAN_MAX ? 'MAX' : 'Lv.' + clanLv(c);
+const clanTier = c => { const l = clanLv(c); return l >= 14 ? 6 : l >= 12 ? 5 : l >= 9 ? 4 : l >= 6 ? 3 : l >= 3 ? 2 : 1 };
+const clanBar=c=>`<div class="pcClan cT${clanTier(c)}" onclick="H.clan(${Number(c.id)})"><span class="pcBn">${clanEmb(c)}</span><b>${esc(c.name)}</b><i class="cl">${clanLvTxt(c)}</i><i class="cr">${roleTxt(c.role)}</i><span class="sp"></span>${ms('chevron_right')}</div>`;
 const clanEmpty=(label,cls='')=>`<div class="pcClan${cls}" onclick="H.clanBrowse()"><span class="pcBn">${clanEmb({name:'klan'})}</span><b>${label}</b><span class="sp"></span>${ms('chevron_right')}</div>`;
 const clanErr=e=>/function|schema cache/i.test(e?.message||'')?'Fitur klan belum aktif. Jalankan klan.sql di Supabase.':(e?.message||'Gagal');
 const relMini=r=>{const [t,a,b]=RELCARD[r.kind]||RELCARD.sahabat,p=r.partner||{};return `<div class="pcRel" style="--a:${a};--b:${b};--t:${RELTAB[r.kind]||RELTAB.sahabat}" onclick="H.view('${p.id}')"><small>${t} Lv.${relLvl(r.score)}</small><div class="pcRa"><img src="${esc(p.avatar||'')}" alt=""><em>${REL[r.kind]?.e||'🤝'}</em></div><b>${esc(p.name||'')}</b></div>`};
@@ -4709,11 +4721,11 @@ H.clan = async id => {
   if (id == null) return clanBrowse();
   const { data: c, error } = await sb.rpc('clan_detail', { p_id: id });
   if (error) return toast(clanErr(error)); if (!c) return clanBrowse();
-  const mine = c.members.find(m => m.user_id === uid), cap = mine?.role === 'kapten', pct = c.next ? Math.min(100, c.exp / c.next * 100) : 100;
-  sheet(`<div class="dmhead"><span class="pcBn">${clanEmb(c)}</span><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(c.name)}</h3><p class="sub" style="margin:0">Lv.${c.level} · ${c.members.length} anggota</p></div>${mine ? '<button class="sm o" onclick="H.clanLeave()">Keluar</button>' : `<button class="sm" onclick="H.clanJoin(${c.id})">Gabung</button>`}</div>
-   <div class="prog" style="width:100%"><i style="width:${pct}%"></i></div><p class="sub">${kfmt(c.exp)} EXP${c.next ? ' / ' + kfmt(c.next) : ' · level maksimal'} (total poin semua anggota)</p>
+  const mine = c.members.find(m => m.user_id === uid), cap = mine?.role === 'kapten', maxed = clanLv(c) >= CLAN_MAX, pct = c.next && !maxed ? Math.min(100, c.exp / c.next * 100) : 100;
+  sheet(`<div class="dmhead clHead cT${clanTier(c)}"><span class="pcBn">${clanEmb(c)}</span><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(c.name)}</h3><p class="sub" style="margin:0">${clanLvTxt(c)} · ${c.members.length} anggota</p></div>${mine ? '<button class="sm o" onclick="H.clanLeave()">Keluar</button>' : `<button class="sm" onclick="H.clanJoin(${c.id})">Gabung</button>`}</div>
+   <div class="prog" style="width:100%"><i style="width:${pct}%"></i></div><p class="sub">${kfmt(c.exp)} EXP${c.next && !maxed ? ' / ' + kfmt(c.next) : ' · ✦ MAX ✦ level tertinggi'} (total poin semua anggota)</p>
    ${c.members.map(m => `<div class="mrow"><img src="${esc(m.avatar || '')}" onclick="H.view('${m.user_id}')"><span>${badge(m.points)}${esc(m.name)}<br><small style="color:#a99d92">${roleTxt(m.role)}</small></span>${cap && m.user_id !== uid ? `<div class="bt"><button class="sm o" onclick="H.clanRole('${m.user_id}','${m.role === 'wakil' ? 'anggota' : 'wakil'}',${c.id})">${m.role === 'wakil' ? 'Turunkan' : 'Jadikan Wakil'}</button><button class="sm o" onclick="H.clanKick('${m.user_id}',${c.id})">Keluarkan</button></div>` : ''}</div>`).join('')}
-   <div class="relcard" style="--rc:#5f9e45"><b>🎁 Perk Klan Lv.${c.level}</b><br><small>Diskon beli border ${Math.min(40, c.level * 5)}% untuk semua anggota. Makin tinggi level klan, makin besar diskonnya (maks 40%).</small></div>
+   <div class="relcard" style="--rc:#5f9e45"><b>🎁 Perk Klan ${clanLvTxt(c)}</b><br><small>Diskon beli border ${Math.min(40, clanLv(c) * 5)}% untuk semua anggota. Makin tinggi level klan, makin besar diskonnya (maks 40%).</small></div>
    ${mine ? '<button class="btn" style="margin-top:10px" onclick="H.clanChat()">💬 Obrolan Klan</button>' : ''}
    <button class="sm o" style="margin-top:10px" onclick="H.clanBrowse()">Semua klan</button>`);
 };
@@ -4740,7 +4752,7 @@ async function clanBrowse() {
   if (l.error) return toast(clanErr(l.error));
   sheet(`<h3>Klan</h3><p class="sub">Level klan naik dari total poin semua anggotanya.</p>
    ${m.data ? `<button class="btn" onclick="H.clan(${m.data.id})">Klanku: ${esc(m.data.name)}</button>` : (featOk(FEAT.clanMake) ? '<input id="clanNm" class="inp" maxlength="20" placeholder="Nama klan (3-20 karakter)" style="margin-bottom:8px"><button class="btn" onclick="H.clanCreate()">Buat Klan</button>' : `<button class="btn pcLock" onclick="H.clanCreate()">🔒 Buat Klan · butuh ${tierName(FEAT.clanMake)}</button>`)}
-   <h3 class="sec">Daftar Klan</h3>${(l.data || []).map(c => `<div class="mrow"><span class="pcBn">${clanEmb(c)}</span><span><b>${esc(c.name)}</b><br><small style="color:#a99d92">Lv.${c.level} · ${c.members} anggota</small></span><button class="sm o" onclick="H.clan(${c.id})">Lihat</button></div>`).join('') || '<p class="empty-t">Belum ada klan.</p>'}`);
+   <h3 class="sec">Daftar Klan</h3>${(l.data || []).map(c => `<div class="mrow"><span class="pcBn">${clanEmb(c)}</span><span><b>${esc(c.name)}</b><br><small style="color:#a99d92">${clanLvTxt(c)} · ${c.members} anggota</small></span><button class="sm o" onclick="H.clan(${c.id})">Lihat</button></div>`).join('') || '<p class="empty-t">Belum ada klan.</p>'}`);
 }
 H.clanBrowse = clanBrowse;
 const clanDo = async (fn, args, ok, then) => { const { error } = await sb.rpc(fn, args); if (error) return toast(clanErr(error)); toast(ok); then() };
@@ -4834,7 +4846,7 @@ H.setTheme = async id => {
 
 /* ---------- 7B. Border avatar koleksi ---------- */
 const BORDER_DAYS = 7, borderBase = id => String(id).startsWith('lux-') ? 3000 : 1000;
-const clanDisc = () => Math.min(40, (Number(myClan?.level) || 0) * 5);
+const clanDisc = () => Math.min(40, (myClan ? clanLv(myClan) : 0) * 5);
 const borderCost = id => Math.max(1, Math.round(borderBase(id) * (100 - clanDisc()) / 100));
 const bdExpMs = id => { const t = me.border_exp?.[id]; return t ? new Date(t).getTime() : 0 };
 const bdDaysLeft = id => { const e = bdExpMs(id); return e ? Math.max(1, Math.ceil((e - Date.now()) / 864e5)) : 0 };
