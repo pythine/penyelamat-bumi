@@ -4228,7 +4228,7 @@ let draftVid = null, draftPoster = null, pvBusy = false, pvSeq = 0, draftImgs = 
    POSTINGAN: pengaturan foto/video (ukuran, potong) + musik latar ala status WhatsApp
    Musik disimpan sebagai penanda kecil di akhir isi postingan (tanpa ubah database).
    ===================================================================== */
-const MAX_PHOTOS = 5, IMG_RE = /\n?\u200b🖼\|([^\n]+?)\s*$/;
+const MAX_PHOTOS = 5, MEDIA_BASE = new URL(SUPABASE_URL).origin + '/storage/v1/object/public/media/';
 const MUS_RE = /\n?​♪\|([^|\n]+)\|([^|\n]*)\|([01])\s*$/;
 const ownMediaUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.host === new URL(SUPABASE_URL).host && x.pathname.startsWith('/storage/v1/object/public/media/') } catch { return false } };
 function unpackPost(p) {
@@ -4236,9 +4236,11 @@ function unpackPost(p) {
   const m = String(p.body || '').match(MUS_RE);
   if (m) { p.body = p.body.replace(MUS_RE, '').trim(); if (ownMediaUrl(m[1])) p.music = { url: m[1], title: m[2], mute: m[3] === '1' } }
   /* foto tambahan (maks 5 total): disimpan di akhir isi postingan, foto pertama tetap di kolom image */
-  const mi = String(p.body || '').match(IMG_RE);
-  if (mi) { p.body = p.body.replace(IMG_RE, '').trim(); p.images = [p.image, ...mi[1].split('|').filter(ownMediaUrl)].filter(Boolean).slice(0, MAX_PHOTOS) }
-  else p.images = p.image ? [p.image] : [];
+  const parts = String(p.image || '').split('\n').map(x => x.trim()).filter(Boolean);
+  if (parts.length > 1) {
+    p.image = parts[0];
+    p.images = [parts[0], ...parts.slice(1).map(x => /^https:/.test(x) ? x : MEDIA_BASE + x).filter(ownMediaUrl)].slice(0, MAX_PHOTOS);
+  } else p.images = p.image ? [p.image] : [];
   return p;
 }
 const musChip = p => p?.music ? `<button class="pmus" data-url="${esc(p.music.url)}" onclick="event.stopPropagation();H.pMus(this)" title="Putar musik"><span class="ms">music_note</span><i class="eq"><b></b><b></b><b></b></i><span class="mt">${esc(p.music.title || 'Musik')}</span></button>` : '';
@@ -4496,9 +4498,8 @@ H.doPost = async () => {
   if (H.doPost.busy) return; H.doPost.busy = true; setTimeout(() => H.doPost.busy = false, 1500);
   let body = ($('#pbody').value || '').trim();
   if (!body && !draftImgs.length && !draftVid) return toast('Tulis sesuatu atau tambah foto/video dulu');
-  if (!draftVid && draftImgs.length > 1) body += `\n\u200b🖼|${draftImgs.slice(1).join('|')}`;
   if (draftMusic) body += `\n​♪|${draftMusic.url}|${draftMusic.title.replace(/[|\n]/g, ' ')}|${draftMusic.mute ? 1 : 0}`;
-  const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImgs[0] || null });
+  const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImgs.length ? [draftImgs[0], ...draftImgs.slice(1).map(u => u.startsWith(MEDIA_BASE) ? u.slice(MEDIA_BASE.length) : u)].join('\n') : null });
   if (error) return toast(error.message);
   draftMusic = null; draftSrc = null; H.close(); toast('Terposting ✅'); loadPosts();
 };
