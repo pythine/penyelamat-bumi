@@ -1386,6 +1386,8 @@ img.pi,.pvimg{cursor:zoom-in}
 .seat.bn .ring .bdx{left:-40%;right:-40%;top:-30%;bottom:-24%}
 .seat{position:relative}.ring{flex:none}#grid{overflow:visible}
 .ring>.bdx .ri,.ring>.bdx .fa,:not(.pf):not(.pcAv)>.av9w>.bdx .ri,:not(.pf):not(.pcAv)>.av9w>.bdx .fa{display:none}
+/* ===== Di dalam room: hanya speaker, keluar, dan koin ===== */
+#room .top>.ib:not([onclick*="leaveRoom"]):not(#spkb){display:none}
 /* ===== Chip koin di pojok atas ===== */
 .coinchip{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 8px;border-radius:999px;background:linear-gradient(#3a2a10,#1f1608);border:1px solid #f5c15a88;color:#ffe9a8;font:900 13px/1 Nunito,system-ui,sans-serif;white-space:nowrap;box-shadow:0 0 10px #f5c15a33}
 .coinchip .ci{font-size:15px;line-height:1}
@@ -3434,7 +3436,7 @@ async function leaveRoomCore(noRpc) {
   inRm = false; RID = null; curRoom = null; msgReady = false;
   $('#chat').innerHTML = ''; renderedMessageIds.clear(); renderRoomBtns(); gpTrack();
 }
-H.leaveRoom = async () => { if (!inRm) return; await leaveRoomCore(); H.tab('posts'); toast('Kamu keluar dari room') };
+H.leaveRoom = async () => { if (!inRm) return; await leaveRoomCore(); H.tab('posts'); if (HAS_ROOMS) openRooms('list'); /* tetap di menu Room: tampilkan daftar room */ toast('Kamu keluar dari room') };
 H.roomSettings = () => { if (HAS_ROOMS && RID && canEditRoom()) openRooms('edit', RID) };
 /* Jembatan untuk rooms.html (satu origin, dipanggil lewat window.parent.RoomsAPI) */
 window.RoomsAPI = {
