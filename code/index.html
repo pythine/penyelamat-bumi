@@ -6419,7 +6419,7 @@ H.welcomeAdmin = async keepDraft => {
     <label style="display:block;margin-top:10px">Warna background</label>
     <input id="welBgInput" class="welcol" type="color" value="${d.bg}" oninput="H.welLive()">
     <label style="display:block;margin-top:10px">Foto background (opsional)</label>
-    <input id="welImgInput" class="inp" type="file" accept="image/*" onchange="H.welcomeImageSelected(this)">
+    <button type="button" class="btn" style="margin-top:2px" onclick="H.welcomePick()"><span class="ms">add_photo_alternate</span> Pilih foto dari galeri</button>
     <small id="welImgStatus" class="sub">${d.image ? 'Foto background terpasang.' : 'Pilih foto dari perangkat (JPG, PNG, atau WebP).'}</small><br>
     <button class="sm o" style="margin-top:6px" onclick="H.welcomeRemoveImage()">Hapus foto background</button>
     <div id="welDimRow" style="${d.image ? '' : 'display:none;'}margin-top:10px"><label>Gelapkan foto (supaya tulisan jelas): <b id="welDimV">${d.dim}</b>%</label>
@@ -6443,12 +6443,14 @@ H.welcomeAdmin = async keepDraft => {
     <button class="sm o" style="margin-top:10px" onclick="H.welcomeReset()">Kembalikan ke bawaan</button>`);
   welPrevDraw();
 };
-H.welcomeImageSelected = input => {
-  if (!me?.is_host) { input.value=''; return toast('Hanya Host yang dapat mengubah welcome 👑'); }
-  const file = input.files?.[0]; if (!file) return;
-  if (!file.type.startsWith('image/')) { input.value=''; return toast('Pilih file gambar yang valid.'); }
-  if (file.size > 15 * 1024 * 1024) { input.value=''; return toast('Ukuran foto maksimal 15 MB.'); }
-  const status = document.getElementById('welImgStatus'), setS = t => { const s = document.getElementById('welImgStatus'); if (s) s.textContent = t };
+H.welcomePick = () => {
+  if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
+  pick(file => welUpload(file)); /* pemilih foto yang sama dengan upload foto lain di aplikasi */
+};
+function welUpload(file) {
+  if (!file.type.startsWith('image/')) return toast('Pilih file gambar yang valid.');
+  if (file.size > 15 * 1024 * 1024) return toast('Ukuran foto maksimal 15 MB.');
+  const setS = t => { const e = document.getElementById('welImgStatus'); if (e) e.textContent = t };
   setS('Mengunggah foto…'); welBusy = true;
   welcomeImageReady = (async () => {
     try {
@@ -6458,11 +6460,10 @@ H.welcomeImageSelected = input => {
     } catch (e) {
       const m = String(e?.message || e);
       setS(/decode|could not|InvalidState/i.test(m) ? 'Format foto tidak didukung. Pakai JPG, PNG, atau WebP.' : /row-level|policy|permission|not allowed|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Upload gagal: ' + m);
-      input.value = '';
     } finally { welBusy = false }
     return welDraft.image;
   })();
-};
+}
 H.welcomeRemoveImage = () => {
   if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
   welDropTemp(); welDraft = { ...welDraft, image: '' };
