@@ -355,6 +355,19 @@ textarea.inp{resize:none;display:block}
 .post p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;font-size:15px;font-weight:700}
 .pi{width:100%;border-radius:14px;max-height:380px;object-fit:cover;display:block;background:#1c1410}
 .del{color:#e0646b;font-size:18px;padding:4px}
+/* ===== Tema event: background + hiasan ===== */
+#evtDeco{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.evtp{position:absolute;top:0;animation:evtFall linear infinite;opacity:0;filter:drop-shadow(0 0 4px #0006)}
+.evtc{position:absolute;font-size:46px;filter:drop-shadow(0 2px 6px #0008);animation:evtSway 4s ease-in-out infinite;transform-origin:top center}
+.evtc.a{top:calc(env(safe-area-inset-top) + 40px);left:2px}.evtc.b{top:calc(env(safe-area-inset-top) + 40px);right:2px;animation-delay:-2s}
+.evtc.c{bottom:74px;left:4px;font-size:34px}.evtc.d{bottom:74px;right:4px;font-size:34px}
+.evtb{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translateX(-50%);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;font:900 12px inherit;padding:4px 14px;border-radius:999px;background:#000b;border:1.5px solid var(--gold);color:var(--gold);box-shadow:0 0 14px var(--gold);animation:evtBan 7s ease forwards}
+@keyframes evtFall{0%{transform:translateY(-12vh) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.7}100%{transform:translateY(112vh) rotate(360deg);opacity:0}}
+@keyframes evtSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes evtBan{0%{opacity:0;transform:translateX(-50%) translateY(-14px)}8%,85%{opacity:1;transform:translateX(-50%)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.evtp,.evtc{animation:none}.evtp{display:none}}
+.evtgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.evtgrid button{padding:8px 2px;border-radius:12px;background:#ffffff12;border:1.5px solid transparent;font-size:11px}.evtgrid button.on{border-color:var(--gold);background:#f5c15a22}.evtgrid button span{display:block;font-size:22px}
+.evtrow{display:flex;gap:8px;align-items:center;margin:6px 0}.evtrow label{flex:1;font-size:12px}.evtrow input[type=color]{width:44px;height:34px;padding:0;border:0;background:none}
 /* ===== Banner klan: makin tinggi level makin eksklusif (maks Lv.14 = MAX) ===== */
 .cT2{background:linear-gradient(90deg,#3f6b3a,#454752)!important}
 .cT3{background:linear-gradient(90deg,#2b5f9e,#3a3f5c)!important;box-shadow:0 0 10px #4da3ff55}
@@ -1428,6 +1441,22 @@ img.pi,.pvimg{cursor:zoom-in}
 #setup h1.wel span.on{opacity:1}
 #setup h1.wel.out span{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#setup h1.wel span{opacity:1!important;transition:none}}
+
+/* ===== Pengaturan Welcome Penyelamat Bumi ===== */
+#setup{position:relative;isolation:isolate}
+#setup .wel-tools{position:absolute;right:14px;top:calc(58px + env(safe-area-inset-top));z-index:4}
+#setup .wel-tools button{width:38px;height:38px;border-radius:50%;background:#0008;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center}
+#setup h1.wel{position:relative;z-index:1;white-space:normal;overflow-wrap:anywhere}
+#setup h1.wel.wel-fade span{transition:opacity .65s,transform .65s}
+#setup h1.wel.wel-fade span:not(.on){transform:translateY(10px)}
+#setup h1.wel.wel-bounce span{display:inline-block;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+#setup h1.wel.wel-bounce span.on{animation:welBounce .55s both}
+#setup h1.wel.wel-glow{ text-shadow:0 0 8px var(--gold),0 0 22px var(--gold)}
+#setup h1.wel.wel-none span{opacity:1!important;transition:none!important}
+@keyframes welBounce{0%{transform:translateY(14px) scale(.7)}70%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
+#setup.wel-custom-bg{background-position:center;background-size:cover;background-repeat:no-repeat}
+#setup .wel-tools{display:block}
+
 /* ===== Border: ukuran proporsional di kursi room ===== */
 /* penyebab utama: aturan global img{max-width:100%} memaksa border gambar tidak boleh lebih besar dari foto -> kecil & geser */
 .bdimg,.ring img.bdimg,.av9w>img.bdimg{max-width:none!important;margin:0}
@@ -2866,6 +2895,8 @@ H.panel = async () => {
   const { data } = ids.length ? await sb.from('profiles').select('id,name,avatar,gift_tickets,theme_ok' + (HAS_BORDER ? ',borders' : '')).in('id', ids) : { data: [] };
   sheet(`<h3>Panel Host</h3>
    <button class="btn" style="margin:6px 0 14px" onclick="H.evAdmin()"><span class="ms">celebration</span> Upload &amp; Kelola Event</button>
+   <button class="btn" style="margin:0 0 14px" onclick="H.evThemeAdmin()"><span class="ms">palette</span> Tema Event (Background &amp; Hiasan)</button>
+   <button class="btn" style="margin:0 0 14px" onclick="H.welcomeAdmin()"><span class="ms">edit</span> Atur Welcome Penyelamat Bumi</button>
    <p class="sub">Jumlah kursi</p>
    <div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc" style="font-size:24px">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div>
    <h3 class="sec"><span class="ms">movie</span> Video Entrance SVIP</h3>
@@ -2999,6 +3030,7 @@ H.evGo = d => { evIdx = (evIdx + d + evList.length) % evList.length; renderEvent
 H.evNext = () => evIdx < evList.length - 1 ? H.evGo(1) : H.evClose();
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
 async function startEvents() {
+  startEvTheme();
   const { error } = await loadEvents(); if (error) return;
   if (evList.length) openEvents();
   if (startEvents.sub) return; startEvents.sub = true;
@@ -3012,6 +3044,79 @@ async function startEvents() {
     else openEvents(Math.max(0, evList.findIndex(x => x.id === p.new.id)));
   }).subscribe();
 }
+
+/* ---------- Tema Event: background web + hiasan, diatur Host, tampil ke semua anggota ---------- */
+const EVT = {
+  ramadan:  { n: 'Ramadan', i: '🌙', bg: ['#071f24', '#14403a'], acc: '#f5d76e', em: '🌙 ⭐ ✨', deco: '🕌 🏮', ban: 'Marhaban ya Ramadan 🌙' },
+  lebaran:  { n: 'Lebaran', i: '🕌', bg: ['#0e2a1a', '#2a5a2a'], acc: '#ffe08a', em: '✨ ⭐ 🌟', deco: '🕌 🏮', ban: 'Selamat Idul Fitri 🕌 Mohon maaf lahir & batin' },
+  natal:    { n: 'Natal', i: '🎄', bg: ['#1a0b0b', '#0f3d24'], acc: '#ff8a8a', em: '❄️ ⭐ 🎁', deco: '🎄 🎅', ban: 'Selamat Natal 🎄' },
+  tahunbaru:{ n: 'Tahun Baru', i: '🎆', bg: ['#0a0a1f', '#2a1250'], acc: '#ffd36e', em: '✨ 🎉 🥳', deco: '🎆 🎇', ban: 'Selamat Tahun Baru 🎆' },
+  merdeka:  { n: '17 Agustus', i: '🇮🇩', bg: ['#3a0808', '#7a1414'], acc: '#ffffff', em: '🇮🇩 ⭐ 🎉', deco: '🇮🇩 🎋', ban: 'Dirgahayu Indonesia 🇮🇩' },
+  halloween:{ n: 'Halloween', i: '🎃', bg: ['#1a0d00', '#2a0a3a'], acc: '#ff9a2b', em: '🦇 👻 🕸️', deco: '🎃 🦇', ban: 'Happy Halloween 🎃' },
+  valentine:{ n: 'Valentine', i: '💖', bg: ['#2a0a1a', '#5a1236'], acc: '#ff8fc4', em: '💖 💕 🌹', deco: '💝 🌹', ban: 'Happy Valentine 💖' },
+  imlek:    { n: 'Imlek', i: '🧧', bg: ['#3a0808', '#6a1010'], acc: '#ffd36e', em: '🧧 🏮 ✨', deco: '🏮 🐉', ban: 'Gong Xi Fa Cai 🧧' },
+  custom:   { n: 'Kustom', i: '🎨', bg: ['#120a1f', '#2a1250'], acc: '#f5c15a', em: '✨ ⭐', deco: '', ban: '' }
+};
+let evTh = null, evThTimer = null;
+const evColor = (c, d) => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : d;
+function applyEvTheme(t) {
+  $('#evtStyle')?.remove(); $('#evtDeco')?.remove(); document.body.classList.remove('evt'); clearTimeout(evThTimer);
+  if (!t || !t.enabled || (t.expires_at && Date.parse(t.expires_at) <= Date.now())) { evTh = null; return }
+  evTh = t; const P = EVT[t.preset] || EVT.custom;
+  const c1 = evColor(t.bg1, P.bg[0]), c2 = evColor(t.bg2, P.bg[1]), acc = evColor(t.accent, P.acc);
+  const list = (v, d) => String(v ?? d ?? '').split(/\s+/).filter(Boolean);
+  const em = list(t.emojis, P.em).slice(0, 8), deco = list(t.deco, P.deco).slice(0, 4), ban = (t.banner ?? P.ban) || '';
+  const bg = t.bg_image && ownMediaUrl(t.bg_image) ? `linear-gradient(#0006,#000a),url("${t.bg_image}") center/cover no-repeat fixed` : `linear-gradient(180deg,${c1},${c2}) fixed`;
+  const st = document.createElement('style'); st.id = 'evtStyle'; st.textContent = `body.evt{background:${bg}!important}:root{--gold:${acc}}`; document.head.appendChild(st);
+  document.body.classList.add('evt');
+  const d = document.createElement('div'); d.id = 'evtDeco';
+  if (em.length) d.innerHTML = Array.from({ length: 14 }, (_, i) => `<span class="evtp" style="left:${Math.random() * 96}%;font-size:${14 + Math.random() * 14 | 0}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 14}s">${esc(em[i % em.length])}</span>`).join('');
+  d.innerHTML += deco.map((x, i) => `<span class="evtc ${'abcd'[i]}">${esc(x)}</span>`).join('') + (ban ? `<div class="evtb">${esc(ban)}</div>` : '');
+  document.body.appendChild(d);
+  if (t.expires_at) evThTimer = setTimeout(() => applyEvTheme(t), Math.min(2147e6, Date.parse(t.expires_at) - Date.now() + 500));
+}
+async function loadEvTheme() { const { data, error } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle(); if (!error) applyEvTheme(data) }
+function startEvTheme() {
+  loadEvTheme(); if (startEvTheme.sub) return; startEvTheme.sub = true;
+  sb.channel('sitetheme').on('postgres_changes', { event: '*', schema: 'public', table: 'site_theme' }, p => applyEvTheme(p.new)).subscribe();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadEvTheme() });
+}
+let evtD = null;
+H.evThemeAdmin = () => {
+  if (!me?.is_host) return H.hostLogin();
+  const o = evTh || {}, exp = o.expires_at ? evLocal(o.expires_at) : evLocal(Date.now() + 7 * 864e5);
+  evtD = { preset: o.preset || 'ramadan', bg_image: o.bg_image || '' };
+  const P = EVT[evtD.preset];
+  sheet(`<h3>🎨 Tema Event</h3><p class="sub">Ubah background &amp; hiasan seluruh web untuk event besar. Berlaku untuk semua anggota sampai batas waktu.</p>
+   <div class="evtgrid">${Object.entries(EVT).map(([k, v]) => `<button data-k="${k}" class="${k === evtD.preset ? 'on' : ''}" onclick="H.evtPreset('${k}')"><span>${v.i}</span>${v.n}</button>`).join('')}</div>
+   <input id="etBan" class="inp" maxlength="80" placeholder="Tulisan banner (muncul sebentar saat web dibuka)" value="${esc(o.banner ?? P.ban)}">
+   <input id="etEm" class="inp" style="margin-top:8px" maxlength="40" placeholder="Hiasan jatuh (emoji, pisah spasi)" value="${esc(o.emojis ?? P.em)}">
+   <input id="etDe" class="inp" style="margin-top:8px" maxlength="20" placeholder="Hiasan sudut (maks 4 emoji)" value="${esc(o.deco ?? P.deco)}">
+   <div class="evtrow"><label>Warna atas</label><input id="etC1" type="color" value="${evColor(o.bg1, P.bg[0])}"><label>Warna bawah</label><input id="etC2" type="color" value="${evColor(o.bg2, P.bg[1])}"><label>Aksen</label><input id="etAc" type="color" value="${evColor(o.accent, P.acc)}"></div>
+   <div class="evtrow"><button class="sm o" onclick="H.evtImg()">${ms('image')} Background foto</button><button class="sm o" id="etImgX" style="${evtD.bg_image ? '' : 'display:none'}" onclick="H.evtImg(1)">Hapus foto</button><small id="etImgT" style="color:#a99d92">${evtD.bg_image ? 'Foto terpasang' : 'Pakai warna'}</small></div>
+   <label for="etExp" class="sub">Berakhir pada</label><input id="etExp" type="datetime-local" class="inp" value="${exp}">
+   <div style="display:flex;gap:8px;margin-top:12px"><button class="sm o" onclick="H.evtSave(0,1)">Pratinjau</button><button class="btn" style="flex:1" onclick="H.evtSave(1)">Simpan &amp; Aktifkan</button></div>
+   <button class="sm o" style="margin-top:10px" onclick="H.evtSave(0)">Matikan tema (kembali normal)</button>`);
+};
+H.evtPreset = k => {
+  evtD.preset = k; const P = EVT[k];
+  document.querySelectorAll('.evtgrid button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  $('#etBan').value = P.ban; $('#etEm').value = P.em; $('#etDe').value = P.deco; $('#etC1').value = P.bg[0]; $('#etC2').value = P.bg[1]; $('#etAc').value = P.acc;
+};
+H.evtImg = rm => {
+  const set = u => { evtD.bg_image = u; $('#etImgT').textContent = u ? 'Foto terpasang' : 'Pakai warna'; $('#etImgX').style.display = u ? '' : 'none' };
+  if (rm) return set('');
+  pick(async f => { toast('Mengunggah background…'); try { set(await upImg(f, 1280)); toast('Foto siap ✅') } catch (e) { toast(e.message || 'Upload gagal') } });
+};
+H.evtSave = async (on, preview) => {
+  const exp = $('#etExp').value ? new Date($('#etExp').value).toISOString() : null;
+  const t = { enabled: !!on, preset: evtD.preset, banner: $('#etBan').value.trim(), emojis: $('#etEm').value.trim(), deco: $('#etDe').value.trim(), bg1: $('#etC1').value, bg2: $('#etC2').value, accent: $('#etAc').value, bg_image: evtD.bg_image || null, expires_at: exp };
+  if (preview) { applyEvTheme({ ...t, enabled: true }); return toast('Pratinjau aktif. Simpan agar dilihat semua anggota') }
+  if (on && exp && Date.parse(exp) <= Date.now()) return toast('Waktu berakhir harus di masa depan');
+  const { error } = await sb.rpc('set_site_theme', { p: t });
+  if (error) return toast(/function|schema cache|site_theme/i.test(error.message || '') ? 'Jalankan event_theme.sql di Supabase dulu.' : error.message);
+  applyEvTheme(t); toast(on ? 'Tema event aktif untuk semua 🎉' : 'Tema event dimatikan'); H.close();
+};
 
 /* Kelola event (khusus Host) */
 const evLocal = t => { const d = new Date(t); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) };
@@ -6168,23 +6273,176 @@ function syncPeers() {
 }
 
 
-/* ---------- Welcome: huruf muncul satu-satu -> hilang -> ulang ---------- */
-(() => {
+/* ---------- Welcome: nama dari Supabase + gaya tampilan ---------- */
+const WELCOME_PREF_KEY = 'welcome_appearance_v1';
+const WELCOME_DEFAULTS = { bg:'#07060a', image:'', font:'Nunito', animation:'type', color:'#f5c15a' };
+let welcomePref = { ...WELCOME_DEFAULTS };
+try { welcomePref = { ...WELCOME_DEFAULTS, ...JSON.parse(localStorage.getItem(WELCOME_PREF_KEY) || '{}') } } catch {}
+let welcomeTitleText = 'Welcome Penyelamat Bumi';
+let welcomeAnimTimer = null;
+let welcomeUploadedImage = '';
+let welcomeImageReady = Promise.resolve('');
+function applyWelcomeAppearance() {
+  const setup = document.getElementById('setup'), h = document.getElementById('welTitle');
+  if (!setup || !h) return;
+  setup.style.backgroundColor = welcomePref.bg;
+  setup.style.backgroundImage = welcomePref.image
+    ? `linear-gradient(#0006,#0008),url(${JSON.stringify(welcomePref.image)})`
+    : '';
+  setup.style.backgroundSize = 'cover';
+  h.style.fontFamily = welcomePref.font === 'serif' ? 'Georgia,serif' :
+    welcomePref.font === 'mono' ? 'ui-monospace,monospace' :
+    welcomePref.font === 'poppins' ? 'Poppins,Nunito,sans-serif' : 'Nunito,system-ui,sans-serif';
+  h.style.color = welcomePref.color || '#f5c15a';
+  h.classList.remove('wel-fade','wel-bounce','wel-glow','wel-none');
+  if (welcomePref.animation === 'fade') h.classList.add('wel-fade');
+  if (welcomePref.animation === 'bounce') h.classList.add('wel-bounce');
+  if (welcomePref.animation === 'glow') h.classList.add('wel-glow');
+  if (welcomePref.animation === 'none') h.classList.add('wel-none');
+  renderWelcomeTitle();
+}
+function renderWelcomeTitle() {
   const h = document.getElementById('welTitle'); if (!h) return;
-  const txt = 'Welcome Penyelamat Bumi';
-  h.innerHTML = [...txt].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-  const sp = [...h.children];
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { sp.forEach(s => s.classList.add('on')); return }
+  if (welcomeAnimTimer) clearTimeout(welcomeAnimTimer);
+  h.textContent = '';
+  const chars = [...welcomeTitleText];
+  chars.forEach(ch => {
+    const span = document.createElement('span');
+    span.setAttribute('aria-hidden','true');
+    span.innerHTML = ch === ' ' ? '&nbsp;' : '';
+    if (ch !== ' ') span.textContent = ch;
+    h.appendChild(span);
+  });
+  const spans = [...h.children], mode = welcomePref.animation || 'type';
+  if (mode === 'none' || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    spans.forEach(x => x.classList.add('on')); return;
+  }
   let i = 0;
   const step = () => {
-    if (!h.offsetParent) return void setTimeout(step, 600);
-    if (i < sp.length) { h.classList.remove('out'); sp[i++].classList.add('on'); setTimeout(step, 95) }
-    else if (i === sp.length) { i++; setTimeout(step, 1800) }
-    else if (i === sp.length + 1) { h.classList.add('out'); i++; setTimeout(step, 700) }
-    else { sp.forEach(s => s.classList.remove('on')); h.classList.remove('out'); i = 0; setTimeout(step, 350) }
+    if (!h.offsetParent) { welcomeAnimTimer = setTimeout(step,500); return; }
+    if (i < spans.length) {
+      h.classList.remove('out'); spans[i++].classList.add('on');
+      welcomeAnimTimer = setTimeout(step, mode === 'bounce' ? 125 : 85);
+    } else if (i === spans.length) {
+      i++; welcomeAnimTimer = setTimeout(step, 1800);
+    } else if (i === spans.length + 1) {
+      h.classList.add('out'); i++; welcomeAnimTimer = setTimeout(step, 650);
+    } else {
+      spans.forEach(x => x.classList.remove('on')); h.classList.remove('out'); i=0;
+      welcomeAnimTimer = setTimeout(step,300);
+    }
   };
   step();
-})();
+}
+async function loadWelcomeTitle() {
+  const { data, error } = await sb.from('site_theme').select('welcome').eq('id',1).maybeSingle();
+  if (!error && data?.welcome) {
+    welcomeTitleText = data.welcome;
+    renderWelcomeTitle();
+  }
+}
+H.welcomeAdmin = async () => {
+  if (!me?.is_host) return toast('Pengaturan welcome hanya bisa diakses Host 👑');
+  await loadWelcomeTitle();
+  const safe = v => esc(v || '');
+  sheet(`<h3>🌍 Atur Tampilan Welcome</h3>
+    <p class="sub">Nama welcome disimpan ke Supabase dan tampil untuk semua pengunjung. Background, font, dan animasi disimpan pada browser ini.</p>
+    <label>Nama / tulisan welcome (maksimal 24 karakter)</label>
+    <input id="welNameInput" class="inp" maxlength="24" value="${safe(welcomeTitleText)}" placeholder="Welcome Penyelamat Bumi">
+    <label style="display:block;margin-top:10px">Warna background</label>
+    <input id="welBgInput" type="color" value="${welcomePref.bg}">
+    <label style="display:block;margin-top:10px">Upload foto background (opsional)</label>
+    <input id="welImgInput" class="inp" type="file" accept="image/*" onchange="H.welcomeImageSelected(this)">
+    <small id="welImgStatus" class="sub">${welcomePref.image ? 'Foto background tersimpan di browser ini.' : 'Pilih foto dari perangkat (JPG, PNG, atau WebP).'}</small>
+    <button class="sm o" style="margin-top:6px" onclick="H.welcomeRemoveImage()">Hapus foto background</button>
+    <label style="display:block;margin-top:10px">Model tulisan</label>
+    <select id="welFontInput" class="inp">
+      <option value="Nunito" ${welcomePref.font==='Nunito'?'selected':''}>Nunito – modern</option>
+      <option value="poppins" ${welcomePref.font==='poppins'?'selected':''}>Poppins – minimalis</option>
+      <option value="serif" ${welcomePref.font==='serif'?'selected':''}>Serif – klasik</option>
+      <option value="mono" ${welcomePref.font==='mono'?'selected':''}>Monospace – programmer</option>
+    </select>
+    <label style="display:block;margin-top:10px">Animasi tulisan</label>
+    <select id="welAnimInput" class="inp">
+      <option value="type" ${welcomePref.animation==='type'?'selected':''}>Ketik satu per satu</option>
+      <option value="fade" ${welcomePref.animation==='fade'?'selected':''}>Fade / muncul lembut</option>
+      <option value="bounce" ${welcomePref.animation==='bounce'?'selected':''}>Bounce / memantul</option>
+      <option value="glow" ${welcomePref.animation==='glow'?'selected':''}>Glow / bercahaya</option>
+      <option value="none" ${welcomePref.animation==='none'?'selected':''}>Tanpa animasi</option>
+    </select>
+    <label style="display:block;margin-top:10px">Warna tulisan</label>
+    <input id="welColorInput" type="color" value="${welcomePref.color}">
+    <button class="btn" style="margin-top:14px" onclick="H.welcomePreview()">Pratinjau</button>
+    <button class="btn" style="margin-top:8px" onclick="H.welcomeSave()">Simpan Pengaturan</button>
+    <button class="sm o" style="margin-top:10px" onclick="H.welcomeReset()">Reset tampilan browser</button>`);
+};
+function readWelcomeForm() {
+  return {
+    name: ($('#welNameInput')?.value || '').trim().slice(0,24),
+    bg: $('#welBgInput')?.value || WELCOME_DEFAULTS.bg,
+    image: welcomeUploadedImage || welcomePref.image || '',
+    font: $('#welFontInput')?.value || 'Nunito',
+    animation: $('#welAnimInput')?.value || 'type',
+    color: $('#welColorInput')?.value || WELCOME_DEFAULTS.color
+  };
+}
+H.welcomeImageSelected = input => {
+  if (!me?.is_host) { input.value=''; return toast('Hanya Host yang dapat mengubah welcome 👑'); }
+  const file = input.files?.[0]; if (!file) return;
+  if (!file.type.startsWith('image/')) { input.value=''; return toast('Pilih file gambar yang valid.'); }
+  if (file.size > 12 * 1024 * 1024) { input.value=''; return toast('Ukuran foto maksimal 12 MB.'); }
+  const status = $('#welImgStatus'); if (status) status.textContent = 'Memproses foto...';
+  welcomeImageReady = new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onerror = () => { toast('Foto gagal dibaca.'); resolve(''); };
+    reader.onload = () => {
+      const img = new Image(); img.onerror = () => { toast('File gambar tidak dapat dibuka.'); resolve(''); };
+      img.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        welcomeUploadedImage = canvas.toDataURL('image/webp', .82);
+        if (status) status.textContent = 'Foto siap digunakan. Tekan Pratinjau atau Simpan.';
+        resolve(welcomeUploadedImage);
+      }; img.src = reader.result;
+    }; reader.readAsDataURL(file);
+  });
+};
+H.welcomeRemoveImage = () => { if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑'); welcomeUploadedImage = ''; welcomePref.image = ''; const f=$('#welImgInput'); if(f) f.value=''; const st=$('#welImgStatus'); if(st) st.textContent='Foto background dihapus. Simpan untuk menerapkan.'; };
+H.welcomePreview = async () => {
+  if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
+  await welcomeImageReady;
+  const v = readWelcomeForm();
+  if (v.name) welcomeTitleText = v.name;
+  welcomePref = { bg:v.bg, image:v.image, font:v.font, animation:v.animation, color:v.color };
+  applyWelcomeAppearance();
+  toast('Pratinjau welcome aktif');
+};
+H.welcomeSave = async () => {
+  if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
+  await welcomeImageReady;
+  const v = readWelcomeForm();
+  if (!v.name) return toast('Tulisan welcome tidak boleh kosong');
+  const { error } = await sb.rpc('set_site_welcome', { t:v.name });
+  if (error) return toast(/function|schema cache/i.test(error.message || '') ? 'Pastikan site_welcome.sql sudah dijalankan.' : error.message);
+  welcomeTitleText = v.name;
+  welcomePref = { bg:v.bg, image:v.image, font:v.font, animation:v.animation, color:v.color };
+  try { localStorage.setItem(WELCOME_PREF_KEY, JSON.stringify(welcomePref)); } catch {}
+  applyWelcomeAppearance();
+  toast('Nama welcome berhasil disimpan untuk semua pengunjung. Tampilan disimpan di browser ini.');
+  H.close();
+};
+H.welcomeReset = () => {
+  if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
+  welcomePref = { ...WELCOME_DEFAULTS }; welcomeUploadedImage = ''; welcomeImageReady = Promise.resolve('');
+  try { localStorage.removeItem(WELCOME_PREF_KEY); } catch {}
+  applyWelcomeAppearance(); toast('Tampilan welcome browser direset');
+};
+applyWelcomeAppearance();
+loadWelcomeTitle().catch(() => {});
+sb.channel('welcome-title').on('postgres_changes',{event:'*',schema:'public',table:'site_theme'},p=>{
+  if (p.new?.welcome) { welcomeTitleText = p.new.welcome; renderWelcomeTitle(); }
+}).subscribe();
 
 /* ---------- Koin di pojok atas (semua tab) ---------- */
 const coinTxt = n => n >= 100000 ? n.toLocaleString('id-ID', { notation: 'compact', maximumFractionDigits: 1 }) : n.toLocaleString('id-ID');
