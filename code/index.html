@@ -1481,6 +1481,8 @@ img.pi,.pvimg{cursor:zoom-in}
 .pftabs{margin-top:2px}
 </style><style id="patch-wel">
 #setup h1.wel.wel-glow{text-shadow:0 0 8px var(--welc,var(--gold)),0 0 22px var(--welc,var(--gold))}
+#entranceFX .ent-video-wrap:after{display:none!important}
+#entranceFX .ent-video{animation:none!important;transform:translateZ(0);backface-visibility:hidden}
 .welprev{position:relative;border-radius:14px;overflow:hidden;min-height:112px;display:grid;place-content:center;gap:6px;padding:16px 10px;text-align:center;border:1px solid #ffffff22;background-size:cover;background-position:center;background-repeat:no-repeat}
 .welprev b{font-size:clamp(17px,5.4vw,24px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}
 .welprev small{font-size:12px}
@@ -2447,13 +2449,42 @@ function entLayers(lv) {
   }
   return `<div class="ent-bg"></div><div class="ent-rays"></div><div class="ent-burst"></div><div class="ent-sparks">${sp}</div>${extra}`;
 }
+/* ===== Video entrance: unduh penuh dulu, baru diputar (tidak patah-patah karena jaringan) ===== */
+const entVidCache = new Map(); /* url -> blobURL (maks 4 video, maks 20 MB per video) */
+async function prefetchEntVideo(url) {
+  if (!/^https:\/\//i.test(url || '')) return '';
+  if (entVidCache.has(url)) return entVidCache.get(url);
+  const job = (async () => {
+    try {
+      const r = await fetch(url, { cache: 'force-cache' });
+      if (!r.ok || Number(r.headers.get('content-length') || 0) > 20 * 1024 * 1024) return '';
+      const b = await r.blob(); if (b.size > 20 * 1024 * 1024) return '';
+      return URL.createObjectURL(b);
+    } catch { return '' }
+  })();
+  entVidCache.set(url, job);
+  const out = await job;
+  if (!out) entVidCache.delete(url);
+  else { entVidCache.set(url, out); while (entVidCache.size > 4) { const k = entVidCache.keys().next().value, v = entVidCache.get(k); entVidCache.delete(k); if (typeof v === 'string') URL.revokeObjectURL(v) } }
+  return out;
+}
+async function entVideoSrc(url) {
+  const got = entVidCache.get(url); if (typeof got === 'string') return got;
+  const out = await Promise.race([prefetchEntVideo(url), new Promise(r => setTimeout(() => r(''), 3000))]);
+  return out || url; /* gagal/lambat: putar langsung dari jaringan seperti biasa */
+}
+async function warmEntVideos() {
+  try { const r = (await loadMyEnt(uid)).row; if (r?.video_url) prefetchEntVideo(r.video_url) } catch {}
+  Object.values(entranceVideos || {}).slice(0, 3).forEach(x => x?.url && prefetchEntVideo(x.url));
+}
 async function playEntrance(name, level, avatarUrl, opts = {}) {
   const lv = Math.min(MAX_LV, Math.max(5, Number(level) || 5)), v = ENTRANCE[lv];
   const L = opts.title ?? lv; /* gelar ASLI pemilik: animasi boleh bebas, banner gelar tidak */
   if (!opts.video && !entranceVideos?.[lv]?.url && Date.now() - entLoadedAt > 30000) { entLoadedAt = Date.now(); await loadEntranceVideos(); }
   const video = opts.video || entranceVideos?.[lv]?.url || '', ok = /^https:\/\//i.test(video), alpha = /\.webm(\?|$)/i.test(video);
+  const vsrc = ok ? await entVideoSrc(video) : '';
   const visual = ok
-    ? `<div class="ent-video-wrap"><video class="ent-video${alpha ? ' alpha' : ''}${opts.video ? ' own' : ''}" src="${esc(video)}" autoplay muted playsinline preload="auto" onended="H.hideEntranceFx()" onerror="H.entVideoFail()"></video></div>`
+    ? `<div class="ent-video-wrap"><video class="ent-video${alpha ? ' alpha' : ''}${opts.video ? ' own' : ''}" src="${esc(vsrc)}" autoplay muted playsinline preload="auto" onended="H.hideEntranceFx()" onerror="H.entVideoFail()"></video></div>`
     : `<div class="ent-move"><div class="ent-art">${artHTML(lv)}</div></div>`;
   const e = $('#entranceFX');
   await new Promise(res => {
@@ -3222,7 +3253,7 @@ async function startRoom() {
     clearInterval(startRoom.tt); startRoom.tt = setInterval(() => { if (!document.hidden) syncTitle() }, 60000);
   }
   HAS_ROOMS = !(await sb.from('rooms').select('id').limit(1)).error; /* tabel rooms ada = mode banyak room */
-  await loadEntranceVideos();
+  await loadEntranceVideos(); warmEntVideos();
   await loadGiftVideos();
   await loadGiftCatalog();
   HAS_REL = !(await sb.from('relations').select('id').limit(1)).error;
@@ -6331,6 +6362,8 @@ function renderWelcomeTitle() {
   if (welcomeAnimTimer) clearTimeout(welcomeAnimTimer);
   h.textContent = '';
   const chars = [...welcomeTitleText];
+  /* teks panjang: ukuran huruf otomatis mengecil agar tetap rapi */
+  h.style.fontSize = chars.length > 40 ? 'clamp(16px,4.8vw,22px)' : chars.length > 24 ? 'clamp(18px,5.6vw,26px)' : '';
   chars.forEach(ch => {
     const span = document.createElement('span');
     span.setAttribute('aria-hidden','true');
@@ -6389,7 +6422,7 @@ function welPrevDraw() {
 function readWelcomeForm() {
   const g = id => document.getElementById(id), sub = g('welSubInput');
   return {
-    name: (g('welNameInput')?.value || '').trim().slice(0,24),
+    name: (g('welNameInput')?.value || '').trim().slice(0,60),
     style: {
       bg: g('welBgInput')?.value, image: welDraft.image || '',
       font: g('welFontInput')?.value, animation: g('welAnimInput')?.value,
@@ -6410,8 +6443,8 @@ H.welcomeAdmin = async keepDraft => {
   sheet(`<h3>🌍 Atur Tampilan Welcome</h3>
     <p class="sub">Tulisan, foto, warna, font, dan animasi disimpan ke Supabase dan tampil untuk semua pengunjung.</p>
     <div id="welPrev" class="welprev"><b></b><small class="sub">Upload foto profil dari HP-mu dan isi nama panggilan.</small></div>
-    <label style="display:block;margin-top:12px">Nama / tulisan welcome (maksimal 24 karakter)</label>
-    <input id="welNameInput" class="inp" maxlength="24" value="${safe(name)}" placeholder="Welcome Penyelamat Bumi" oninput="H.welLive()">
+    <label style="display:block;margin-top:12px">Nama / tulisan welcome (maksimal 60 karakter)</label>
+    <input id="welNameInput" class="inp" maxlength="60" value="${safe(name)}" placeholder="Welcome Penyelamat Bumi" oninput="H.welLive()">
     <label style="display:block;margin-top:10px">Warna tulisan welcome</label>
     <input id="welColorInput" class="welcol" type="color" value="${d.color}" oninput="H.welLive()">${sw('welColorInput')}
     <label style="display:block;margin-top:10px">Warna tulisan kecil di bawahnya</label>
