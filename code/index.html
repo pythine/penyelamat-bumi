@@ -1373,6 +1373,33 @@ img.pi,.pvimg{cursor:zoom-in}
 @keyframes ifPulse{50%{transform:scale(1.06)}}
 @keyframes ifSpin{to{transform:rotate(360deg)}}
 @keyframes ifRb{to{filter:hue-rotate(360deg) drop-shadow(0 0 6px #fff8)}}
+</style><style id="patch-ui">
+/* ===== Welcome: rata tengah + huruf muncul satu-satu, hilang, ulang ===== */
+#setup h1.wel{font-size:clamp(20px,6.6vw,30px);white-space:nowrap;margin:0;min-height:1.3em;text-align:center;color:var(--gold)}
+#setup h1.wel span{opacity:0;transition:opacity .12s}
+#setup h1.wel span.on{opacity:1}
+#setup h1.wel.out span{opacity:0;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){#setup h1.wel span{opacity:1!important;transition:none}}
+/* ===== Border: ukuran proporsional di kursi room ===== */
+/* penyebab utama: aturan global img{max-width:100%} memaksa border gambar tidak boleh lebih besar dari foto -> kecil & geser */
+.bdimg,.ring img.bdimg,.av9w>img.bdimg{max-width:none!important;margin:0}
+.seat.bn .ring .bdx{left:-40%;right:-40%;top:-30%;bottom:-24%}
+.seat{position:relative}.ring{flex:none}#grid{overflow:visible}
+.ring>.bdx .ri,.ring>.bdx .fa,:not(.pf):not(.pcAv)>.av9w>.bdx .ri,:not(.pf):not(.pcAv)>.av9w>.bdx .fa{display:none}
+/* ===== Chip koin di pojok atas ===== */
+.coinchip{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 8px;border-radius:999px;background:linear-gradient(#3a2a10,#1f1608);border:1px solid #f5c15a88;color:#ffe9a8;font:900 13px/1 Nunito,system-ui,sans-serif;white-space:nowrap;box-shadow:0 0 10px #f5c15a33}
+.coinchip .ci{font-size:15px;line-height:1}
+.coinchip:active{transform:scale(.96)}
+@media (max-width:380px){.top .ib{width:34px;height:34px}.coinchip{height:30px;padding:0 8px 0 6px;font-size:12px}}
+/* ===== Menu profil lebih rapi ===== */
+.pfstats{padding:11px 0;margin:12px 0}
+.pfstats b{font-size:17px;line-height:1.2;color:#fff1c2}
+.pfstats>div:nth-child(3) b{color:var(--gold)}
+.pfstats small{margin-top:2px}
+.pfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+.pfacts button{flex:0 0 calc(25% - 6px);min-height:64px;justify-content:center;padding:8px 2px;background:linear-gradient(#ffffff16,#ffffff08)}
+.pfacts i{height:24px}.pfacts i .ms{font-size:23px}
+.pftabs{margin-top:2px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1395,8 +1422,8 @@ img.pi,.pvimg{cursor:zoom-in}
 <!-- ================= SETUP PROFIL ================= -->
 <section id="setup" class="scr" style="display:flex;flex-direction:column;justify-content:center">
   <button class="ib" style="position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top))" onclick="H.hostLogin()" title="Login Host"><span class="ms">admin_panel_settings</span></button>
-  <h1 style="font-size:30px;margin:0;color:var(--gold)">Welcome Penyelamat Bumi</h1>
-  <p class="sub" style="margin-top:4px">Upload foto profil dari HP-mu dan isi nama panggilan.</p>
+  <h1 id="welTitle" class="wel" aria-label="Welcome Penyelamat Bumi">Welcome Penyelamat Bumi</h1>
+  <p class="sub" style="margin-top:4px;text-align:center">Upload foto profil dari HP-mu dan isi nama panggilan.</p>
   <div class="avsel" id="avs"></div>
   <input id="nm" class="inp" maxlength="16" placeholder="Nama panggilan">
   <button class="btn" style="margin-top:16px" onclick="H.enter()">Masuk</button>
@@ -1406,6 +1433,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="room" class="scr hn hidden" style="flex-direction:column">
   <div class="top">
     <div class="t"><b id="ttl"></b><small id="sub"></small></div>
+    <button class="coinchip" onclick="H.coinInfo()" title="Koin Emas"><span class="ci">🪙</span><b class="cv">0</b></button>
     <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" id="spkb" onclick="H.spk()" title="Speaker (dengar suara)"><span class="ms">volume_up</span></button>
     <button class="ib" onclick="H.panel()" title="Panel Host"><span class="ms">admin_panel_settings</span></button>
@@ -1437,6 +1465,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="pgPosts" class="scr hn col hidden">
   <div class="top">
     <div class="t"><b>Postingan</b><small>Dari semua anggota room</small></div>
+    <button class="coinchip" onclick="H.coinInfo()" title="Koin Emas"><span class="ci">🪙</span><b class="cv">0</b></button>
     <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.events()" title="Event"><span class="ms">celebration</span></button>
     <button class="ib" onclick="H.games()" title="Game koin"><span class="ms">sports_esports</span></button>
@@ -1448,6 +1477,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <!-- ================= TEMAN ================= -->
 <section id="pgFriends" class="scr hn col hidden">
   <div class="top"><div class="t"><b>Teman</b><small>Tambah teman dan mulai percakapan pribadi</small></div>
+    <button class="coinchip" onclick="H.coinInfo()" title="Koin Emas"><span class="ci">🪙</span><b class="cv">0</b></button>
     <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib plus" onclick="H.findFriends()" title="Tambah teman"><span class="ms">add</span></button></div>
   <div class="pg"><div id="radarBox"></div><div id="friendBox"></div></div>
@@ -1457,6 +1487,7 @@ img.pi,.pvimg{cursor:zoom-in}
 <section id="pgMe" class="scr hn col hidden">
   <div class="top">
     <div class="t"><b>Profil</b><small>Kelola akunmu</small></div>
+    <button class="coinchip" onclick="H.coinInfo()" title="Koin Emas"><span class="ci">🪙</span><b class="cv">0</b></button>
     <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.panel()" title="Panel Host"><span class="ms">admin_panel_settings</span></button>
   </div>
@@ -3245,6 +3276,7 @@ async function enterRoom(rid, pass) {
   /* Presence = pengganti onDisconnect: saat tab ditutup, kursi otomatis kosong + muncul keterangan keluar */
     openRoomChannel();
     closeRooms(); H.tab('room'); renderTop(); gpTrack(); musicStart();
+    requestAnimationFrame(() => { if (inRm) renderSeats() }); /* ulangi setelah room tampil */
     chest = { level: 1, progress: 0 }; renderChest(); loadChestSoon(150); /* peti tiap room berdiri sendiri: tampil Lv.1 dulu sampai data room ini dimuat */
   } finally { enterRoom.busy = false }
 }
@@ -4639,8 +4671,8 @@ function renderProf() {
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
   keepVids($('#pfBox'), () => $('#pfBox').innerHTML = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
-    <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), '🪙 Koin')}${stat(num(me.points ?? 0), '⭐ Poin')}</div>
-    <div class="pfacts">${act('viewMyPhoto', ms('account_circle'), 'Lihat Foto')}${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('compose', ms('add'), 'Posting')}${act('checkin', '📅', 'Check-in')}${act('entMenu', '✨', 'Animasi')}${act('clan', ms('shield'), 'Klan')}</div>
+    <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), 'Koin')}${stat(num(me.points ?? 0), 'Poin')}</div>
+    <div class="pfacts">${act('viewMyPhoto', ms('account_circle'), 'Lihat Foto')}${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('compose', ms('add'), 'Posting')}${act('checkin', ms('event_available'), 'Check-in')}${act('entMenu', ms('auto_awesome'), 'Animasi')}${act('clan', ms('shield'), 'Klan')}</div>
     <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
     <div class="pfbody">${body}</div>`);
 }
@@ -5994,6 +6026,35 @@ function syncPeers() {
   });
 }
 
+
+/* ---------- Welcome: huruf muncul satu-satu -> hilang -> ulang ---------- */
+(() => {
+  const h = document.getElementById('welTitle'); if (!h) return;
+  const txt = 'Welcome Penyelamat Bumi';
+  h.innerHTML = [...txt].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  const sp = [...h.children];
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { sp.forEach(s => s.classList.add('on')); return }
+  let i = 0;
+  const step = () => {
+    if (!h.offsetParent) return void setTimeout(step, 600);
+    if (i < sp.length) { h.classList.remove('out'); sp[i++].classList.add('on'); setTimeout(step, 95) }
+    else if (i === sp.length) { i++; setTimeout(step, 1800) }
+    else if (i === sp.length + 1) { h.classList.add('out'); i++; setTimeout(step, 700) }
+    else { sp.forEach(s => s.classList.remove('on')); h.classList.remove('out'); i = 0; setTimeout(step, 350) }
+  };
+  step();
+})();
+
+/* ---------- Koin di pojok atas (semua tab) ---------- */
+const coinTxt = n => n >= 100000 ? n.toLocaleString('id-ID', { notation: 'compact', maximumFractionDigits: 1 }) : n.toLocaleString('id-ID');
+let lastCoin = null;
+function renderCoins() {
+  const n = Number(me?.gift_tickets || 0); if (n === lastCoin) return; lastCoin = n;
+  document.querySelectorAll('.coinchip .cv').forEach(e => e.textContent = coinTxt(n));
+  document.querySelectorAll('.coinchip').forEach(e => e.title = 'Koin Emas: ' + kfmt(n));
+}
+setInterval(renderCoins, 700); renderCoins();
+H.coinInfo = () => toast('🪙 Koin Emas kamu: ' + kfmt(me?.gift_tickets || 0));
 </script>
 </body>
 </html>
