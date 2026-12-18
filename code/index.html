@@ -1479,6 +1479,15 @@ img.pi,.pvimg{cursor:zoom-in}
 .pfacts button{flex:0 0 calc(25% - 6px);min-height:64px;justify-content:center;padding:8px 2px;background:linear-gradient(#ffffff16,#ffffff08)}
 .pfacts i{height:24px}.pfacts i .ms{font-size:23px}
 .pftabs{margin-top:2px}
+</style><style id="patch-wel">
+#setup h1.wel.wel-glow{text-shadow:0 0 8px var(--welc,var(--gold)),0 0 22px var(--welc,var(--gold))}
+.welprev{position:relative;border-radius:14px;overflow:hidden;min-height:112px;display:grid;place-content:center;gap:6px;padding:16px 10px;text-align:center;border:1px solid #ffffff22;background-size:cover;background-position:center;background-repeat:no-repeat}
+.welprev b{font-size:clamp(17px,5.4vw,24px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.welprev small{font-size:12px}
+.welcol{display:block;width:100%;height:42px;padding:3px;border-radius:10px;background:#0006;border:1px solid #ffffff2a;cursor:pointer}
+.wel-sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.wel-sw button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff66;padding:0}
+.wel-sw button:active{transform:scale(.9)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -6273,32 +6282,48 @@ function syncPeers() {
 }
 
 
-/* ---------- Welcome: nama dari Supabase + gaya tampilan ---------- */
-const WELCOME_PREF_KEY = 'welcome_appearance_v1';
-const WELCOME_DEFAULTS = { bg:'#07060a', image:'', font:'Nunito', animation:'type', color:'#f5c15a' };
+/* ---------- Welcome: nama + gaya tampilan (dibagikan ke semua pengunjung lewat Supabase) ---------- */
+const WELCOME_PREF_KEY = 'welcome_appearance_v2';
+try { localStorage.removeItem('welcome_appearance_v1') } catch {} /* versi lama menyimpan foto sebagai teks base64 (membengkak & gagal tersimpan) */
+const WELCOME_DEFAULTS = { bg:'#07060a', image:'', font:'Nunito', animation:'type', color:'#f5c15a', subColor:'', dim:40 };
+const WEL_FONTS = ['Nunito','poppins','serif','mono'], WEL_ANIMS = ['type','fade','bounce','glow','none'];
+const WEL_HEX = /^#[0-9a-f]{6}$/i;
+const WEL_SWATCH = ['#f5c15a','#ffffff','#ff6b8b','#7fe8ff','#9dff9d','#c79bff','#ff9f43'];
+/* semua nilai dari database/browser dibersihkan dulu sebelum dipakai (warna, font, animasi, dan foto harus dari storage sendiri) */
+function cleanWelcome(s) {
+  s = s || {}; const o = { ...WELCOME_DEFAULTS };
+  if (WEL_HEX.test(s.bg)) o.bg = s.bg;
+  if (WEL_HEX.test(s.color)) o.color = s.color;
+  o.subColor = WEL_HEX.test(s.subColor) ? s.subColor : '';
+  if (WEL_FONTS.includes(s.font)) o.font = s.font;
+  if (WEL_ANIMS.includes(s.animation)) o.animation = s.animation;
+  const d = Number(s.dim); if (Number.isFinite(d)) o.dim = Math.max(0, Math.min(80, Math.round(d)));
+  if (s.image && ownMediaUrl(s.image)) o.image = new URL(s.image).href;
+  return o;
+}
+const welFontCss = f => f === 'serif' ? 'Georgia,serif' : f === 'mono' ? 'ui-monospace,monospace' : f === 'poppins' ? 'Poppins,Nunito,sans-serif' : 'Nunito,system-ui,sans-serif';
+const welBgCss = d => d.image ? `linear-gradient(rgba(0,0,0,${d.dim / 100}),rgba(0,0,0,${d.dim / 100})),url("${d.image}")` : 'none';
 let welcomePref = { ...WELCOME_DEFAULTS };
-try { welcomePref = { ...WELCOME_DEFAULTS, ...JSON.parse(localStorage.getItem(WELCOME_PREF_KEY) || '{}') } } catch {}
+try { welcomePref = cleanWelcome(JSON.parse(localStorage.getItem(WELCOME_PREF_KEY) || '{}')) } catch {}
 let welcomeTitleText = 'Welcome Penyelamat Bumi';
 let welcomeAnimTimer = null;
-let welcomeUploadedImage = '';
+let welDraft = { ...welcomePref }, welTemp = '', welBusy = false;
 let welcomeImageReady = Promise.resolve('');
 function applyWelcomeAppearance() {
   const setup = document.getElementById('setup'), h = document.getElementById('welTitle');
   if (!setup || !h) return;
-  setup.style.backgroundColor = welcomePref.bg;
-  setup.style.backgroundImage = welcomePref.image
-    ? `linear-gradient(#0006,#0008),url(${JSON.stringify(welcomePref.image)})`
-    : '';
-  setup.style.backgroundSize = 'cover';
-  h.style.fontFamily = welcomePref.font === 'serif' ? 'Georgia,serif' :
-    welcomePref.font === 'mono' ? 'ui-monospace,monospace' :
-    welcomePref.font === 'poppins' ? 'Poppins,Nunito,sans-serif' : 'Nunito,system-ui,sans-serif';
-  h.style.color = welcomePref.color || '#f5c15a';
+  const p = welcomePref;
+  setup.style.backgroundColor = p.bg;
+  setup.style.backgroundImage = welBgCss(p);
+  setup.classList.toggle('wel-custom-bg', !!p.image);
+  h.style.fontFamily = welFontCss(p.font);
+  h.style.color = p.color; h.style.setProperty('--welc', p.color);
+  const sub = setup.querySelector('p.sub'); if (sub) sub.style.color = p.subColor || '';
   h.classList.remove('wel-fade','wel-bounce','wel-glow','wel-none');
-  if (welcomePref.animation === 'fade') h.classList.add('wel-fade');
-  if (welcomePref.animation === 'bounce') h.classList.add('wel-bounce');
-  if (welcomePref.animation === 'glow') h.classList.add('wel-glow');
-  if (welcomePref.animation === 'none') h.classList.add('wel-none');
+  if (p.animation === 'fade') h.classList.add('wel-fade');
+  if (p.animation === 'bounce') h.classList.add('wel-bounce');
+  if (p.animation === 'glow') h.classList.add('wel-glow');
+  if (p.animation === 'none') h.classList.add('wel-none');
   renderWelcomeTitle();
 }
 function renderWelcomeTitle() {
@@ -6334,115 +6359,144 @@ function renderWelcomeTitle() {
   };
   step();
 }
-async function loadWelcomeTitle() {
-  const { data, error } = await sb.from('site_theme').select('welcome').eq('id',1).maybeSingle();
-  if (!error && data?.welcome) {
-    welcomeTitleText = data.welcome;
-    renderWelcomeTitle();
+function setWelcomeFrom(row) {
+  if (!row) return;
+  if (row.welcome) welcomeTitleText = row.welcome;
+  const st = row.welcome_style;
+  if (st && typeof st === 'object' && Object.keys(st).length) {
+    welcomePref = cleanWelcome(st);
+    try { localStorage.setItem(WELCOME_PREF_KEY, JSON.stringify(welcomePref)) } catch {}
   }
+  applyWelcomeAppearance();
 }
-H.welcomeAdmin = async () => {
-  if (!me?.is_host) return toast('Pengaturan welcome hanya bisa diakses Host 👑');
-  await loadWelcomeTitle();
-  const safe = v => esc(v || '');
-  sheet(`<h3>🌍 Atur Tampilan Welcome</h3>
-    <p class="sub">Nama welcome disimpan ke Supabase dan tampil untuk semua pengunjung. Background, font, dan animasi disimpan pada browser ini.</p>
-    <label>Nama / tulisan welcome (maksimal 24 karakter)</label>
-    <input id="welNameInput" class="inp" maxlength="24" value="${safe(welcomeTitleText)}" placeholder="Welcome Penyelamat Bumi">
-    <label style="display:block;margin-top:10px">Warna background</label>
-    <input id="welBgInput" type="color" value="${welcomePref.bg}">
-    <label style="display:block;margin-top:10px">Upload foto background (opsional)</label>
-    <input id="welImgInput" class="inp" type="file" accept="image/*" onchange="H.welcomeImageSelected(this)">
-    <small id="welImgStatus" class="sub">${welcomePref.image ? 'Foto background tersimpan di browser ini.' : 'Pilih foto dari perangkat (JPG, PNG, atau WebP).'}</small>
-    <button class="sm o" style="margin-top:6px" onclick="H.welcomeRemoveImage()">Hapus foto background</button>
-    <label style="display:block;margin-top:10px">Model tulisan</label>
-    <select id="welFontInput" class="inp">
-      <option value="Nunito" ${welcomePref.font==='Nunito'?'selected':''}>Nunito – modern</option>
-      <option value="poppins" ${welcomePref.font==='poppins'?'selected':''}>Poppins – minimalis</option>
-      <option value="serif" ${welcomePref.font==='serif'?'selected':''}>Serif – klasik</option>
-      <option value="mono" ${welcomePref.font==='mono'?'selected':''}>Monospace – programmer</option>
-    </select>
-    <label style="display:block;margin-top:10px">Animasi tulisan</label>
-    <select id="welAnimInput" class="inp">
-      <option value="type" ${welcomePref.animation==='type'?'selected':''}>Ketik satu per satu</option>
-      <option value="fade" ${welcomePref.animation==='fade'?'selected':''}>Fade / muncul lembut</option>
-      <option value="bounce" ${welcomePref.animation==='bounce'?'selected':''}>Bounce / memantul</option>
-      <option value="glow" ${welcomePref.animation==='glow'?'selected':''}>Glow / bercahaya</option>
-      <option value="none" ${welcomePref.animation==='none'?'selected':''}>Tanpa animasi</option>
-    </select>
-    <label style="display:block;margin-top:10px">Warna tulisan</label>
-    <input id="welColorInput" type="color" value="${welcomePref.color}">
-    <button class="btn" style="margin-top:14px" onclick="H.welcomePreview()">Pratinjau</button>
-    <button class="btn" style="margin-top:8px" onclick="H.welcomeSave()">Simpan Pengaturan</button>
-    <button class="sm o" style="margin-top:10px" onclick="H.welcomeReset()">Reset tampilan browser</button>`);
-};
+async function loadWelcomeTitle() {
+  let r = await sb.from('site_theme').select('welcome,welcome_style').eq('id',1).maybeSingle();
+  if (r.error) r = await sb.from('site_theme').select('welcome').eq('id',1).maybeSingle(); /* kolom welcome_style belum dibuat */
+  if (!r.error) setWelcomeFrom(r.data);
+}
+/* sampah foto yang sudah diunggah tapi tidak jadi disimpan */
+function welDropTemp() { if (welTemp && welTemp !== welcomePref.image) evDropImg(welTemp); welTemp = '' }
+function welPrevDraw() {
+  const p = document.getElementById('welPrev'); if (!p) return; const d = welDraft;
+  p.style.backgroundColor = d.bg; p.style.backgroundImage = welBgCss(d);
+  const t = p.querySelector('b'), s = p.querySelector('small');
+  t.textContent = (document.getElementById('welNameInput')?.value || '').trim() || welcomeTitleText;
+  t.style.color = d.color; t.style.fontFamily = welFontCss(d.font);
+  t.style.textShadow = d.animation === 'glow' ? `0 0 8px ${d.color},0 0 22px ${d.color}` : 'none';
+  s.style.color = d.subColor || '';
+  const row = document.getElementById('welDimRow'); if (row) row.style.display = d.image ? '' : 'none';
+}
 function readWelcomeForm() {
+  const g = id => document.getElementById(id), sub = g('welSubInput');
   return {
-    name: ($('#welNameInput')?.value || '').trim().slice(0,24),
-    bg: $('#welBgInput')?.value || WELCOME_DEFAULTS.bg,
-    image: welcomeUploadedImage || welcomePref.image || '',
-    font: $('#welFontInput')?.value || 'Nunito',
-    animation: $('#welAnimInput')?.value || 'type',
-    color: $('#welColorInput')?.value || WELCOME_DEFAULTS.color
+    name: (g('welNameInput')?.value || '').trim().slice(0,24),
+    style: {
+      bg: g('welBgInput')?.value, image: welDraft.image || '',
+      font: g('welFontInput')?.value, animation: g('welAnimInput')?.value,
+      color: g('welColorInput')?.value,
+      subColor: sub?.dataset.set ? sub.value : (welDraft.subColor || ''),
+      dim: g('welDimInput')?.value
+    }
   };
 }
+H.welLive = () => { welDraft = cleanWelcome(readWelcomeForm().style); welPrevDraw() };
+H.welSwatch = (id, c) => { const e = document.getElementById(id); if (e) { e.value = c; if (id === 'welSubInput') e.dataset.set = 1; H.welLive() } };
+H.welcomeAdmin = async keepDraft => {
+  if (!me?.is_host) return toast('Pengaturan welcome hanya bisa diakses Host 👑');
+  const typed = document.getElementById('welNameInput')?.value;
+  if (keepDraft !== true) { await loadWelcomeTitle(); welDraft = { ...welcomePref }; welDropTemp() }
+  const d = welDraft, safe = v => esc(v || ''), name = keepDraft === true && typed != null ? typed : welcomeTitleText;
+  const sw = id => `<div class="wel-sw">${WEL_SWATCH.map(c => `<button type="button" style="background:${c}" onclick="H.welSwatch('${id}','${c}')" title="${c}"></button>`).join('')}</div>`;
+  sheet(`<h3>🌍 Atur Tampilan Welcome</h3>
+    <p class="sub">Tulisan, foto, warna, font, dan animasi disimpan ke Supabase dan tampil untuk semua pengunjung.</p>
+    <div id="welPrev" class="welprev"><b></b><small class="sub">Upload foto profil dari HP-mu dan isi nama panggilan.</small></div>
+    <label style="display:block;margin-top:12px">Nama / tulisan welcome (maksimal 24 karakter)</label>
+    <input id="welNameInput" class="inp" maxlength="24" value="${safe(name)}" placeholder="Welcome Penyelamat Bumi" oninput="H.welLive()">
+    <label style="display:block;margin-top:10px">Warna tulisan welcome</label>
+    <input id="welColorInput" class="welcol" type="color" value="${d.color}" oninput="H.welLive()">${sw('welColorInput')}
+    <label style="display:block;margin-top:10px">Warna tulisan kecil di bawahnya</label>
+    <input id="welSubInput" class="welcol" type="color" value="${d.subColor || '#c9b99f'}" oninput="this.dataset.set=1;H.welLive()">${sw('welSubInput')}
+    <label style="display:block;margin-top:10px">Warna background</label>
+    <input id="welBgInput" class="welcol" type="color" value="${d.bg}" oninput="H.welLive()">
+    <label style="display:block;margin-top:10px">Foto background (opsional)</label>
+    <input id="welImgInput" class="inp" type="file" accept="image/*" onchange="H.welcomeImageSelected(this)">
+    <small id="welImgStatus" class="sub">${d.image ? 'Foto background terpasang.' : 'Pilih foto dari perangkat (JPG, PNG, atau WebP).'}</small><br>
+    <button class="sm o" style="margin-top:6px" onclick="H.welcomeRemoveImage()">Hapus foto background</button>
+    <div id="welDimRow" style="${d.image ? '' : 'display:none;'}margin-top:10px"><label>Gelapkan foto (supaya tulisan jelas): <b id="welDimV">${d.dim}</b>%</label>
+      <input id="welDimInput" type="range" min="0" max="80" value="${d.dim}" style="width:100%" oninput="document.getElementById('welDimV').textContent=this.value;H.welLive()"></div>
+    <label style="display:block;margin-top:10px">Model tulisan</label>
+    <select id="welFontInput" class="inp" onchange="H.welLive()">
+      <option value="Nunito" ${d.font==='Nunito'?'selected':''}>Nunito – modern</option>
+      <option value="poppins" ${d.font==='poppins'?'selected':''}>Poppins – minimalis</option>
+      <option value="serif" ${d.font==='serif'?'selected':''}>Serif – klasik</option>
+      <option value="mono" ${d.font==='mono'?'selected':''}>Monospace – programmer</option>
+    </select>
+    <label style="display:block;margin-top:10px">Animasi tulisan</label>
+    <select id="welAnimInput" class="inp" onchange="H.welLive()">
+      <option value="type" ${d.animation==='type'?'selected':''}>Ketik satu per satu</option>
+      <option value="fade" ${d.animation==='fade'?'selected':''}>Fade / muncul lembut</option>
+      <option value="bounce" ${d.animation==='bounce'?'selected':''}>Bounce / memantul</option>
+      <option value="glow" ${d.animation==='glow'?'selected':''}>Glow / bercahaya (mengikuti warna tulisan)</option>
+      <option value="none" ${d.animation==='none'?'selected':''}>Tanpa animasi</option>
+    </select>
+    <button id="welSaveBtn" class="btn" style="margin-top:14px" onclick="H.welcomeSave()">Simpan Pengaturan</button>
+    <button class="sm o" style="margin-top:10px" onclick="H.welcomeReset()">Kembalikan ke bawaan</button>`);
+  welPrevDraw();
+};
 H.welcomeImageSelected = input => {
   if (!me?.is_host) { input.value=''; return toast('Hanya Host yang dapat mengubah welcome 👑'); }
   const file = input.files?.[0]; if (!file) return;
   if (!file.type.startsWith('image/')) { input.value=''; return toast('Pilih file gambar yang valid.'); }
-  if (file.size > 12 * 1024 * 1024) { input.value=''; return toast('Ukuran foto maksimal 12 MB.'); }
-  const status = $('#welImgStatus'); if (status) status.textContent = 'Memproses foto...';
-  welcomeImageReady = new Promise(resolve => {
-    const reader = new FileReader();
-    reader.onerror = () => { toast('Foto gagal dibaca.'); resolve(''); };
-    reader.onload = () => {
-      const img = new Image(); img.onerror = () => { toast('File gambar tidak dapat dibuka.'); resolve(''); };
-      img.onload = () => {
-        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        welcomeUploadedImage = canvas.toDataURL('image/webp', .82);
-        if (status) status.textContent = 'Foto siap digunakan. Tekan Pratinjau atau Simpan.';
-        resolve(welcomeUploadedImage);
-      }; img.src = reader.result;
-    }; reader.readAsDataURL(file);
-  });
+  if (file.size > 15 * 1024 * 1024) { input.value=''; return toast('Ukuran foto maksimal 15 MB.'); }
+  const status = document.getElementById('welImgStatus'), setS = t => { const s = document.getElementById('welImgStatus'); if (s) s.textContent = t };
+  setS('Mengunggah foto…'); welBusy = true;
+  welcomeImageReady = (async () => {
+    try {
+      const url = await upImg(file, 1600); /* diunggah ke storage Supabase (bukan disimpan sebagai teks di browser) */
+      welDropTemp(); welTemp = url; welDraft = { ...welDraft, image: new URL(url).href };
+      setS('Foto siap ✅ Tekan Simpan Pengaturan agar tampil untuk semua pengunjung.'); welPrevDraw();
+    } catch (e) {
+      const m = String(e?.message || e);
+      setS(/decode|could not|InvalidState/i.test(m) ? 'Format foto tidak didukung. Pakai JPG, PNG, atau WebP.' : /row-level|policy|permission|not allowed|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Upload gagal: ' + m);
+      input.value = '';
+    } finally { welBusy = false }
+    return welDraft.image;
+  })();
 };
-H.welcomeRemoveImage = () => { if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑'); welcomeUploadedImage = ''; welcomePref.image = ''; const f=$('#welImgInput'); if(f) f.value=''; const st=$('#welImgStatus'); if(st) st.textContent='Foto background dihapus. Simpan untuk menerapkan.'; };
-H.welcomePreview = async () => {
+H.welcomeRemoveImage = () => {
   if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
-  await welcomeImageReady;
-  const v = readWelcomeForm();
-  if (v.name) welcomeTitleText = v.name;
-  welcomePref = { bg:v.bg, image:v.image, font:v.font, animation:v.animation, color:v.color };
-  applyWelcomeAppearance();
-  toast('Pratinjau welcome aktif');
+  welDropTemp(); welDraft = { ...welDraft, image: '' };
+  const f = document.getElementById('welImgInput'); if (f) f.value = '';
+  const st = document.getElementById('welImgStatus'); if (st) st.textContent = 'Foto background dihapus. Simpan untuk menerapkan.';
+  welPrevDraw();
 };
 H.welcomeSave = async () => {
   if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
   await welcomeImageReady;
   const v = readWelcomeForm();
   if (!v.name) return toast('Tulisan welcome tidak boleh kosong');
-  const { error } = await sb.rpc('set_site_welcome', { t:v.name });
-  if (error) return toast(/function|schema cache/i.test(error.message || '') ? 'Pastikan site_welcome.sql sudah dijalankan.' : error.message);
-  welcomeTitleText = v.name;
-  welcomePref = { bg:v.bg, image:v.image, font:v.font, animation:v.animation, color:v.color };
-  try { localStorage.setItem(WELCOME_PREF_KEY, JSON.stringify(welcomePref)); } catch {}
+  const btn = document.getElementById('welSaveBtn'); if (btn) btn.disabled = true;
+  const fail = m => { if (btn) btn.disabled = false; toast(m) };
+  const r1 = await sb.rpc('set_site_welcome', { t:v.name });
+  if (r1.error) return fail(/function|schema cache/i.test(r1.error.message || '') ? 'Pastikan site_welcome.sql sudah dijalankan.' : r1.error.message);
+  const style = cleanWelcome(v.style);
+  const r2 = await sb.rpc('set_site_welcome_style', { s: style });
+  const shared = !r2.error, old = welcomePref.image;
+  welcomeTitleText = v.name; welcomePref = style; welTemp = '';
+  try { localStorage.setItem(WELCOME_PREF_KEY, JSON.stringify(welcomePref)) } catch {}
+  if (shared && old && old !== style.image) evDropImg(old); /* hapus foto lama dari storage */
   applyWelcomeAppearance();
-  toast('Nama welcome berhasil disimpan untuk semua pengunjung. Tampilan disimpan di browser ini.');
+  toast(shared ? 'Welcome tersimpan untuk semua pengunjung ✅' : 'Nama tersimpan. Tampilan baru hanya di browser ini: jalankan site_welcome_style.sql di Supabase agar tampil untuk semua.');
   H.close();
 };
 H.welcomeReset = () => {
   if (!me?.is_host) return toast('Hanya Host yang dapat mengubah welcome 👑');
-  welcomePref = { ...WELCOME_DEFAULTS }; welcomeUploadedImage = ''; welcomeImageReady = Promise.resolve('');
-  try { localStorage.removeItem(WELCOME_PREF_KEY); } catch {}
-  applyWelcomeAppearance(); toast('Tampilan welcome browser direset');
+  welDropTemp(); welDraft = { ...WELCOME_DEFAULTS };
+  H.welcomeAdmin(true); toast('Dikembalikan ke bawaan. Tekan Simpan untuk menerapkan.');
 };
 applyWelcomeAppearance();
 loadWelcomeTitle().catch(() => {});
-sb.channel('welcome-title').on('postgres_changes',{event:'*',schema:'public',table:'site_theme'},p=>{
-  if (p.new?.welcome) { welcomeTitleText = p.new.welcome; renderWelcomeTitle(); }
-}).subscribe();
+sb.channel('welcome-title').on('postgres_changes',{event:'*',schema:'public',table:'site_theme'},p=>setWelcomeFrom(p.new)).subscribe();
 
 /* ---------- Koin di pojok atas (semua tab) ---------- */
 const coinTxt = n => n >= 100000 ? n.toLocaleString('id-ID', { notation: 'compact', maximumFractionDigits: 1 }) : n.toLocaleString('id-ID');
