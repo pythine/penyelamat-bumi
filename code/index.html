@@ -1618,13 +1618,17 @@ const $ = s => document.querySelector(s);
 const ms = (n, c = '') => `<span class="ms ${c}">${n}</span>`; /* ikon Google */
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* Teks chat/komentar: aman (di-escape), tautan http(s)/www bisa diketuk (buka tab baru), @tag tetap disorot */
-const TAGRE = /(@[\w.-]+)/g, URLRE = /((?:https?:\/\/|www\.)[^\s<>"']+)/gi;
+const TAGRE = /(@[\w.-]+)/g;
+const URLRE = /((?:https?:\/\/|www\.)[^\s<>"']+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|id|io|me|tv|gg|app|xyz|info|link|ly|be|dev|co|ai|shop|site|online|store|cc|ws)\b(?:\/[^\s<>"']*)?)/gi;
 function rich(t) {
-  return String(t ?? '').split(URLRE).map((part, i) => {
+  const parts = String(t ?? '').split(URLRE);
+  return parts.map((part, i) => {
+    /* bagian ganjil = hasil cocok URL; alamat email (didahului @) dibiarkan teks biasa */
+    if (i % 2 === 1 && (parts[i - 1] || '').slice(-1) === '@') return esc(part);
     if (i % 2 === 0) return esc(part).replace(TAGRE, '<span class="tagged">$1</span>');
     let u = part, tail = ''; const m = u.match(/[.,;:!?)\]]+$/); if (m) { tail = m[0]; u = u.slice(0, -tail.length) }
-    const href = /^www\./i.test(u) ? 'https://' + u : u;
-    return `<a class="lnk" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow" onclick="event.stopPropagation()">${esc(u)}</a>${esc(tail)}`;
+    const href = /^https?:\/\//i.test(u) ? u : 'https://' + u;
+    return `<a class="lnk" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow" onclick="event.stopPropagation();return H.openLink(this)">${esc(u)}</a>${esc(tail)}`;
   }).join('');
 }
 const hash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -6057,6 +6061,21 @@ function renderCoins() {
 }
 setInterval(renderCoins, 700); renderCoins();
 H.coinInfo = () => toast('🪙 Koin Emas kamu: ' + kfmt(me?.gift_tickets || 0));
+
+/* ---------- Buka link dari chat: konfirmasi dulu (tampilkan domain asli), hanya http/https ---------- */
+H.openLink = el => {
+  let u; try { u = new URL(el.href) } catch { return false }
+  if (!/^https?:$/.test(u.protocol)) return false;
+  const risky = !!(u.username || u.password) || /(^|\.)xn--/i.test(u.hostname); /* user@ di alamat / domain punycode = sering dipakai penipuan */
+  H.linkUrl = u.href;
+  sheet(`<h3>Buka link?</h3><p class="sub">Link ini membuka situs di luar aplikasi. Jangan masukkan sandi atau data pribadi kalau kamu tidak mengenal situsnya.</p>
+   <div class="tcard${risky ? ' warn' : ''}"><b>${esc(u.hostname)}</b><br><small style="word-break:break-all">${esc(u.href.length > 160 ? u.href.slice(0, 160) + '…' : u.href)}</small></div>
+   ${risky ? '<p class="sub" style="color:#ff9a9a">⚠️ Alamat ini mencurigakan (bisa menyamar sebagai situs lain). Sebaiknya jangan dibuka.</p>' : ''}
+   <button class="btn" onclick="H.linkGo()">Buka link</button><button class="btn" style="margin-top:8px;background:#ffffff16;color:#f4e9dc" onclick="H.linkCopy()">Salin link</button>`);
+  return false;
+};
+H.linkGo = () => { const a = document.createElement('a'); a.href = H.linkUrl; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; document.body.append(a); a.click(); a.remove(); H.close() };
+H.linkCopy = async () => { try { await navigator.clipboard.writeText(H.linkUrl); toast('Link disalin') } catch { toast('Gagal menyalin link') } };
 </script>
 </body>
 </html>
