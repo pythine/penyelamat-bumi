@@ -355,6 +355,34 @@ textarea.inp{resize:none;display:block}
 .post p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;font-size:15px;font-weight:700}
 .pi{width:100%;border-radius:14px;max-height:380px;object-fit:cover;display:block;background:#1c1410}
 .del{color:#e0646b;font-size:18px;padding:4px}
+/* ===== Carousel foto banyak (geser ke samping) ===== */
+.mcar{position:relative;border-radius:14px;overflow:hidden;background:#1c1410;margin:0 0 4px}
+.mcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+.mcs::-webkit-scrollbar{display:none}
+.mcs>img{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;border-radius:0}
+.mcn{position:absolute;top:8px;right:8px;background:#000a;color:#fff;font:800 12px inherit;padding:3px 9px;border-radius:999px;pointer-events:none;z-index:2}
+.mcd{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none;z-index:2}
+.mcd i{width:6px;height:6px;border-radius:50%;background:#fff6;transition:.2s}
+.mcd i.on{background:var(--gold,#f5c15a);width:16px;border-radius:4px}
+.mcb{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#000a;color:#fff;display:none;place-items:center;z-index:3;padding:0}
+.mcb.l{left:6px}.mcb.r{right:6px}.mcb .ms{font-size:22px}
+@media (hover:hover) and (pointer:fine){.mcar .mcb{display:grid}.mcar[data-i="0"] .mcb.l,.mcar.last .mcb.r{display:none}}
+#postView .mcs>img.pvimg{margin:0;border-radius:0;height:auto;max-height:70dvh;object-fit:contain}
+#postView .mcar{margin:6px 0 10px}
+#postView .mcs{align-items:center}
+#reel .mcar{position:absolute;inset:0;border-radius:0;margin:0;background:#000}
+#reel .mcs{height:100%}
+#reel .mcs>img{height:100%;object-fit:contain;max-height:none}
+#reel .mcn{top:calc(62px + env(safe-area-inset-top))}
+#reel .mcd{bottom:calc(8px + env(safe-area-inset-bottom));z-index:1}
+#reel .mcar .mcb{display:none!important}
+/* pratinjau foto di formulir postingan */
+.dthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.dthumbs .dt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1c1410;border:1px solid #f5c15a40}
+.dthumbs .dt img{width:100%;height:100%;object-fit:cover;display:block;max-height:none;border-radius:0}
+.dthumbs .dt button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:#000b;color:#fff;display:grid;place-items:center;padding:0}
+.dthumbs .dt button .ms{font-size:16px}
+.dthumbs .dt b{position:absolute;left:4px;bottom:4px;background:#000b;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px}
 .pf{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 6px}
 .pf .pav{display:block;margin:0 auto}
 .svip{font-style:normal;font-size:9px;border-radius:7px;padding:1px 6px;margin-right:4px;color:#fff;white-space:nowrap;vertical-align:middle}
@@ -3977,7 +4005,31 @@ function postHTML(p) {
 /* Video tidak diunduh sebelum ditekan (hemat kuota & HP kentang). Foto sampul disimpan di kolom image. */
 function mediaHTML(p) {
   if (p.video) return `<div class="pvid" data-vid="${p.id}" data-src="${esc(p.video)}"${p.music ? ` data-mus="${esc(p.music.url)}"${p.music.mute ? ' data-mm="1"' : ''}` : ''}>${p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="">` : ''}<button onclick="H.playVid(this)" title="Putar video"><span class="ms">play_arrow</span></button></div>`;
+  if (p.images?.length > 1) return carHTML(p.images, 'pi');
   return p.image ? `<img class="pi" loading="lazy" src="${esc(p.image)}">` : '';
+}
+/* Carousel: foto digeser ke samping (swipe), ada penghitung 1/N, titik, dan panah untuk mouse */
+function carHTML(imgs, cls) {
+  const n = imgs.length;
+  return `<div class="mcar" data-i="0" data-n="${n}"><div class="mcs">${imgs.map(u => `<img class="${cls}" loading="lazy" src="${esc(u)}" alt="">`).join('')}</div>
+    <span class="mcn">1/${n}</span><div class="mcd">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+    <button class="mcb l" onclick="event.stopPropagation();H.carGo(this,-1)" title="Sebelumnya"><span class="ms">chevron_left</span></button><button class="mcb r" onclick="event.stopPropagation();H.carGo(this,1)" title="Berikutnya"><span class="ms">chevron_right</span></button></div>`;
+}
+function carUpd(t) {
+  const w = t.closest('.mcar'); if (!w) return;
+  const n = +w.dataset.n || 1, i = Math.max(0, Math.min(n - 1, Math.round(t.scrollLeft / (t.clientWidth || 1))));
+  w.dataset.i = i; w.classList.toggle('last', i === n - 1);
+  const c = w.querySelector('.mcn'); if (c) c.textContent = (i + 1) + '/' + n;
+  w.querySelectorAll('.mcd i').forEach((d, k) => d.classList.toggle('on', k === i));
+}
+document.addEventListener('scroll', e => { if (e.target?.classList?.contains('mcs')) carUpd(e.target) }, true);
+H.carGo = (b, d) => { const t = b.closest('.mcar').querySelector('.mcs'); t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' }) };
+/* Digambar ulang (like/komentar): posisi geser setiap carousel dipertahankan */
+function carKeep(root, draw) {
+  const key = el => (el.closest('[data-pid]')?.dataset.pid ?? el.closest('[data-rid]')?.dataset.rid ?? (el.closest('#postView') ? 'pv' : '')) + '/' + (el.closest('#pfBox') ? 'pf' : '');
+  const old = new Map([...root.querySelectorAll('.mcs')].map(e => [key(e), e.scrollLeft]));
+  draw();
+  root.querySelectorAll('.mcs').forEach(e => { const v = old.get(key(e)); if (v) { e.style.scrollBehavior = 'auto'; e.scrollLeft = v; carUpd(e) } });
 }
 H.playVid = b => {
   const box = b.parentNode, v = document.createElement('video');
@@ -3994,7 +4046,7 @@ function keepVids(el, draw) {
   draw();
   if (old.size) el.querySelectorAll('.pvid').forEach(x => { const o = old.get(x.dataset.vid); if (o) x.replaceWith(o) });
 }
-function renderPosts() { keepVids($('#plist'), () => $('#plist').innerHTML = posts.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan. Jadilah yang pertama! 📝</p>'); observePosts(); renderPostView(); reelSync() }
+function renderPosts() { carKeep($('#plist'), () => keepVids($('#plist'), () => $('#plist').innerHTML = posts.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan. Jadilah yang pertama! 📝</p>')); observePosts(); renderPostView(); reelSync() }
 /* ---------- Postingan: ketuk untuk memperbesar, isi bisa di-scroll ---------- */
 let openPostId = null;
 function postViewHTML(p) {
@@ -4003,7 +4055,7 @@ function postViewHTML(p) {
     <div class="pvh"><button class="ib" onclick="H.closePost()" title="Tutup"><span class="ms">arrow_back</span></button><b>Postingan</b></div>
     <div class="pvs" id="pvScroll">
       <div class="hd">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.closePost();H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}<div><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name)}</b><small>${ago(p.created_at)}</small></div></div>
-      ${p.video ? mediaHTML(p) : p.image ? `<img class="pvimg" src="${esc(p.image)}" alt="">` : ''}${p.body ? `<p class="pvtxt">${esc(p.body)}</p>` : ''}${musChip(p)}
+      ${p.video ? mediaHTML(p) : p.images?.length > 1 ? carHTML(p.images, 'pvimg') : p.image ? `<img class="pvimg" src="${esc(p.image)}" alt="">` : ''}${p.body ? `<p class="pvtxt">${esc(p.body)}</p>` : ''}${musChip(p)}
       <div class="postbar"><button class="likebtn ${liked ? 'on' : ''}" onclick="H.like(${p.id})">${ms('favorite', liked ? '' : 'o')} ${n}</button><button class="likebtn" onclick="H.closePost();H.comments(${p.id})">${ms('chat_bubble', 'o')} ${cmtCount[p.id] || 0}</button>${HAS_PV === false ? '' : `<span class="viewchip" title="Penonton">${ms('visibility', 'o')} <b>${kfmt(pvCount[p.id] || 0)}</b></span>`}</div>
     </div></div>`;
 }
@@ -4012,7 +4064,7 @@ function renderPostView() {
   const p = posts.find(x => String(x.id) === String(openPostId));
   if (!p) return H.closePost(); /* postingan sudah dihapus */
   const old = $('#pvScroll'), top = old ? old.scrollTop : 0;
-  keepVids(box, () => box.innerHTML = postViewHTML(p));
+  carKeep(box, () => keepVids(box, () => box.innerHTML = postViewHTML(p)));
   const s = $('#pvScroll'); if (s) s.scrollTop = top;
 }
 H.openPost = id => { pauseVids(); openPostId = id; $('#postView').classList.remove('hidden'); renderPostView(); const s = $('#pvScroll'); if (s) s.scrollTop = 0 };
@@ -4061,7 +4113,7 @@ function reelSideHTML(p) {
 function reelSlideHTML(p) {
   const u = p.profiles || {};
   return `<section class="rs" data-rid="${p.id}">
-    ${p.video ? `${p.image ? `<img class="rm rposter" loading="lazy" src="${esc(p.image)}" alt="">` : ''}<div class="rplay">${ms('play_arrow')}</div>` : `<img class="rm" loading="lazy" src="${esc(p.image)}" alt="">`}
+    ${p.video ? `${p.image ? `<img class="rm rposter" loading="lazy" src="${esc(p.image)}" alt="">` : ''}<div class="rplay">${ms('play_arrow')}</div>` : p.images?.length > 1 ? carHTML(p.images, 'rmi') : `<img class="rm" loading="lazy" src="${esc(p.image)}" alt="">`}
     <div class="rinfo"><div class="rwho" data-user="${p.user_id}">${avatarHTML(u.avatar, u.points, '', 40, '', u.avatar_border, u.is_host, p.user_id)}<div><b>${esc(u.name)}</b><small>${ago(p.created_at)}</small></div></div>
       ${p.body ? `<p class="rtxt">${esc(p.body)}</p>` : ''}${musChip(p)}</div>
     <div class="rside">${reelSideHTML(p)}</div>${p.video ? '<i class="rbar"></i>' : ''}</section>`;
@@ -4171,17 +4223,22 @@ H.delPost = async id => {
   if (p?.video || p?.music) sb.storage.from('media').remove([p.video, p.image, p.music?.url].map(mediaPath).filter(Boolean)).then(() => {}, () => {}); /* kosongkan penyimpanan */
   loadPosts();
 };
-let draftVid = null, draftPoster = null, pvBusy = false, pvSeq = 0;
+let draftVid = null, draftPoster = null, pvBusy = false, pvSeq = 0, draftImgs = [];
 /* =====================================================================
    POSTINGAN: pengaturan foto/video (ukuran, potong) + musik latar ala status WhatsApp
    Musik disimpan sebagai penanda kecil di akhir isi postingan (tanpa ubah database).
    ===================================================================== */
+const MAX_PHOTOS = 5, IMG_RE = /\n?\u200b🖼\|([^\n]+?)\s*$/;
 const MUS_RE = /\n?​♪\|([^|\n]+)\|([^|\n]*)\|([01])\s*$/;
 const ownMediaUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.host === new URL(SUPABASE_URL).host && x.pathname.startsWith('/storage/v1/object/public/media/') } catch { return false } };
 function unpackPost(p) {
   if (!p || p._u) return p; p._u = 1;
   const m = String(p.body || '').match(MUS_RE);
   if (m) { p.body = p.body.replace(MUS_RE, '').trim(); if (ownMediaUrl(m[1])) p.music = { url: m[1], title: m[2], mute: m[3] === '1' } }
+  /* foto tambahan (maks 5 total): disimpan di akhir isi postingan, foto pertama tetap di kolom image */
+  const mi = String(p.body || '').match(IMG_RE);
+  if (mi) { p.body = p.body.replace(IMG_RE, '').trim(); p.images = [p.image, ...mi[1].split('|').filter(ownMediaUrl)].filter(Boolean).slice(0, MAX_PHOTOS) }
+  else p.images = p.image ? [p.image] : [];
   return p;
 }
 const musChip = p => p?.music ? `<button class="pmus" data-url="${esc(p.music.url)}" onclick="event.stopPropagation();H.pMus(this)" title="Putar musik"><span class="ms">music_note</span><i class="eq"><b></b><b></b><b></b></i><span class="mt">${esc(p.music.title || 'Musik')}</span></button>` : '';
@@ -4289,7 +4346,9 @@ H.pedDone = async () => {
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .87)), path = `${uid}/${Date.now()}.jpg`;
       stat('Mengunggah foto…');
       const { error } = await sb.storage.from('media').upload(path, blob, { contentType: 'image/jpeg' }); if (error) throw error;
-      draftImg = sb.storage.from('media').getPublicUrl(path).data.publicUrl; draftVid = draftPoster = null;
+      const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+      if (draftImgs.length >= MAX_PHOTOS) throw new Error(`Maksimal ${MAX_PHOTOS} foto`);
+      draftImgs.push(url); draftImg = draftImgs[0]; draftVid = draftPoster = null;
     } else {
       const untouched = !ped.ratio && ped.zoom === 1 && ped.start < .05 && ped.end >= ped.dur - .05 && ped.file.size <= POST_VID_MB * 1048576 && /^video\/(mp4|webm)$/.test(ped.file.type);
       let blob = ped.file, ext = ped.file.type === 'video/webm' ? 'webm' : 'mp4', poster = null;
@@ -4299,7 +4358,7 @@ H.pedDone = async () => {
       stat('Mengunggah video…');
       const base = `${uid}/post-${Date.now()}`, up = async (path, body, type) => { const { error } = await sb.storage.from('media').upload(path, body, { contentType: type }); if (error) throw error; return sb.storage.from('media').getPublicUrl(path).data.publicUrl };
       draftVid = await up(`${base}.${ext}`, blob, 'video/' + ext);
-      draftPoster = poster ? await up(`${base}.jpg`, poster, 'image/jpeg').catch(() => null) : null; draftImg = null;
+      draftPoster = poster ? await up(`${base}.jpg`, poster, 'image/jpeg').catch(() => null) : null; draftImg = null; draftImgs = [];
     }
     pedCleanup(); H.compose(true); toast('Siap ✅');
   } catch (e) { stat(''); toast(e.message || 'Gagal memproses'); const b = $('#pedOk'); if (b) b.disabled = false }
@@ -4396,19 +4455,36 @@ H.musRemove = () => { dropDraftMusic(); H.compose(true) };
 
 /* ----- formulir postingan ----- */
 H.compose = keep => {
-  if (keep !== true) { draftImg = null; draftVid = null; draftPoster = null; draftMusic = null; draftText = ''; draftSrc = null; pvBusy = false; pvSeq++; pedCleanup(); musStop2() }
+  if (keep !== true) { draftImg = null; draftImgs = []; draftVid = null; draftPoster = null; draftMusic = null; draftText = ''; draftSrc = null; pvBusy = false; pvSeq++; pedCleanup(); musStop2() }
   const prev = draftVid ? `<video class="pi" style="margin-top:10px;max-height:40dvh" src="${esc(draftVid)}"${draftPoster ? ` poster="${esc(draftPoster)}"` : ''} controls ${draftMusic?.mute ? 'muted' : ''} playsinline preload="metadata"></video>`
-    : draftImg ? `<img class="pi" style="margin-top:10px" src="${esc(draftImg)}">` : '';
+    : draftImgs.length ? `<div class="dthumbs">${draftImgs.map((u, i) => `<div class="dt"><img src="${esc(u)}" alt=""><b>${i ? i + 1 : 'Sampul'}</b><button onclick="H.rmPhoto(${i})" title="Hapus foto"><span class="ms">close</span></button></div>`).join('')}</div><p class="sub" style="margin:6px 0 0">${draftImgs.length}/${MAX_PHOTOS} foto${draftImgs.length > 1 ? ' · pembaca bisa geser ke samping' : ''}</p>` : '';
   sheet(`<h3>Postingan Baru</h3><p class="sub">Semua anggota bisa melihatnya.</p>
    <textarea id="pbody" class="inp" rows="4" maxlength="500" placeholder="Apa yang ingin kamu bagikan?">${esc(draftText)}</textarea>
    <div id="pprev">${prev}</div>
    ${draftMusic ? `<div class="musbox" style="margin-top:10px"><span class="ms big">music_note</span><div style="flex:1;min-width:0"><b class="mtt">${esc(draftMusic.title)}</b><small>${Math.round(draftMusic.len)} detik${draftMusic.mute ? ' · suara video dimatikan' : ''}</small></div><button class="ib" onclick="H.musRemove()" title="Hapus musik"><span class="ms">close</span></button></div>` : ''}
-   <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px"><button class="sm o" onclick="H.pickPost()"><span class="ms">image</span> ${draftImg ? 'Ganti' : 'Tambah'} Foto</button>${HAS_PVID ? `<button class="sm o" onclick="H.pickPostVideo()"><span class="ms">videocam</span> ${draftVid ? 'Ganti' : 'Tambah'} Video</button>` : ''}${draftSrc ? `<button class="sm o" onclick="H.pedReopen()"><span class="ms">tune</span> Atur ulang</button>` : ''}<button class="sm o" onclick="H.pMusPick()"><span class="ms">music_note</span> ${draftMusic ? 'Ganti' : 'Tambah'} Musik</button></div>
+   <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px"><button class="sm o" onclick="H.pickPost()"><span class="ms">image</span> ${draftImgs.length ? 'Tambah' : 'Tambah'} Foto${draftImgs.length ? ` (${draftImgs.length}/${MAX_PHOTOS})` : ` (maks ${MAX_PHOTOS})`}</button>${HAS_PVID ? `<button class="sm o" onclick="H.pickPostVideo()"><span class="ms">videocam</span> ${draftVid ? 'Ganti' : 'Tambah'} Video</button>` : ''}${draftSrc?.kind === 'video' ? `<button class="sm o" onclick="H.pedReopen()"><span class="ms">tune</span> Atur ulang</button>` : ''}<button class="sm o" onclick="H.pMusPick()"><span class="ms">music_note</span> ${draftMusic ? 'Ganti' : 'Tambah'} Musik</button></div>
    ${HAS_PVID ? '<p class="sub" style="margin:8px 0 0">Video MP4/WebM, maksimal 60 detik dan 20 MB (setelah dipotong).</p>' : ''}
    <button class="btn" style="margin-top:14px" onclick="H.doPost()">Kirim</button>`);
 };
 H.pedReopen = () => draftSrc && pedOpen(draftSrc.file, draftSrc.kind);
-H.pickPost = () => pick(f => { draftSrc = { file: f, kind: 'image' }; pedOpen(f, 'image') });
+H.rmPhoto = i => { draftImgs.splice(i, 1); draftImg = draftImgs[0] || null; if (!draftImgs.length) draftSrc = null; draftText = $('#pbody')?.value ?? draftText; H.compose(true) };
+/* pilih sampai 5 foto sekaligus: 1 foto -> buka editor potong; lebih dari 1 -> langsung diunggah (diperkecil otomatis) */
+H.pickPost = () => {
+  const room = MAX_PHOTOS - draftImgs.length; if (room <= 0) return toast(`Maksimal ${MAX_PHOTOS} foto per postingan`);
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
+  i.onchange = async () => {
+    let fs = [...(i.files || [])]; if (!fs.length) return;
+    if (fs.length > room) { toast(`Maksimal ${MAX_PHOTOS} foto, hanya ${room} foto pertama yang dipakai`); fs = fs.slice(0, room) }
+    if (fs.length === 1) { draftSrc = { file: fs[0], kind: 'image' }; pedOpen(fs[0], 'image'); return }
+    if (pvBusy) return; pvBusy = true; draftText = $('#pbody')?.value ?? draftText; draftSrc = null;
+    try {
+      for (let k = 0; k < fs.length; k++) { toast(`Mengunggah foto ${k + 1}/${fs.length}…`); draftImgs.push(await upImg(fs[k], 1080)) }
+      draftImg = draftImgs[0]; draftVid = draftPoster = null; toast('Foto siap ✅');
+    } catch (e) { toast(e.message || 'Upload foto gagal') }
+    finally { pvBusy = false; H.compose(true) }
+  };
+  i.click();
+};
 H.pickPostVideo = () => pickVideo(f => {
   const ok = /^video\/(mp4|webm)$/.test(f.type) || /\.(mp4|webm)$/i.test(f.name);
   if (!ok) return toast('Format harus MP4 atau WebM.');
@@ -4419,9 +4495,10 @@ H.doPost = async () => {
   if (pvBusy) return toast('Tunggu, masih diproses…');
   if (H.doPost.busy) return; H.doPost.busy = true; setTimeout(() => H.doPost.busy = false, 1500);
   let body = ($('#pbody').value || '').trim();
-  if (!body && !draftImg && !draftVid) return toast('Tulis sesuatu atau tambah foto/video dulu');
+  if (!body && !draftImgs.length && !draftVid) return toast('Tulis sesuatu atau tambah foto/video dulu');
+  if (!draftVid && draftImgs.length > 1) body += `\n\u200b🖼|${draftImgs.slice(1).join('|')}`;
   if (draftMusic) body += `\n​♪|${draftMusic.url}|${draftMusic.title.replace(/[|\n]/g, ' ')}|${draftMusic.mute ? 1 : 0}`;
-  const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImg });
+  const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImgs[0] || null });
   if (error) return toast(error.message);
   draftMusic = null; draftSrc = null; H.close(); toast('Terposting ✅'); loadPosts();
 };
