@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&display=block" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<script>/* Mode Ringan: aktif otomatis di HP/tablet; pilihan manual tersimpan */try{var _l=localStorage.getItem("lite");document.documentElement.classList.toggle("lite",_l?_l==="1":matchMedia("(pointer:coarse)").matches)}catch(e){}</script>
 <style>
 :root{--gold:#f5c15a;--gold2:#b8802a;--ink:#07060a;--glass:rgba(20,14,12,.62);--cy:#3fb4ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1283,23 +1284,13 @@ body.reel-open #sheet{z-index:90}
 img.pi,.pvimg{cursor:zoom-in}
 
 /* ---------- Pop up Event (muncul setiap masuk web) ---------- */
-#evPop{position:fixed;inset:0;z-index:78;background:#000d;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
-#evPop .evc{position:relative;width:100%;max-width:480px;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#2a1c10,#120c08);border:2px solid var(--gold);border-radius:22px;box-shadow:0 0 46px #f5c15a55;animation:evIn .35s cubic-bezier(.2,1.3,.5,1)}
-@keyframes evIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
-#evPop .evhd{flex:none;text-align:center;padding:11px 48px;border-radius:20px 20px 0 0;background:linear-gradient(#ffd886,#d9962f);color:#2a1700;font-weight:900;font-size:17px;letter-spacing:.12em}
-#evPop .evx{position:absolute;right:-4px;top:-8px;width:42px;height:42px;border-radius:50%;background:#150f0b;border:2px solid var(--gold);color:#fff;display:grid;place-items:center;z-index:2}
-#evPop .evbody{flex:1;min-height:0;overflow-y:auto;padding:12px}
-#evPop .evimg{width:100%;max-height:50dvh;object-fit:contain;border-radius:14px;background:#000}
-#evPop h3{margin:10px 0 4px;font-size:21px;color:var(--gold);overflow-wrap:anywhere}
-#evPop .evdesc{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;font-weight:700;line-height:1.5;color:#eadfd2}
-#evPop .evtime{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:5px 12px;border-radius:99px;background:#e0123f33;border:1px solid #ff6a80;font-size:13px}
-#evPop .evtime .ms{font-size:17px}
-#evPop .evft{flex:none;padding:0 12px 12px}
-#evPop .evnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#evPop .evnav button{width:38px;height:38px;border-radius:50%;background:#ffffff14;border:1px solid #f5c15a66;display:grid;place-items:center}
-#evPop .evdots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-#evPop .evdots i{width:8px;height:8px;border-radius:99px;background:#ffffff40}
-#evPop .evdots i.on{width:22px;background:var(--gold)}
+#evPop{position:fixed;inset:0;z-index:78;background:#000;display:block;padding:0;margin:0}
+#evPop .evc{position:absolute;inset:0;background:#000;overflow:hidden;animation:evFade .3s ease}
+@keyframes evFade{from{opacity:0}to{opacity:1}}
+#evPop .evimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+#evPop .evtxt{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--gold);font-size:24px;font-weight:900;overflow-wrap:anywhere}
+#evPop .evskip{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));right:12px;padding:9px 18px;border-radius:99px;background:#0008;border:0;color:#fff;font-weight:800;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .2s}
+#evPop .evskip:disabled{opacity:.55;pointer-events:none}
 .evform .inp{width:100%;margin-bottom:8px}
 .evform textarea.inp{min-height:84px;resize:vertical}
 .evform label{display:block;font-size:13px;color:#ffd886;margin:4px 0}
@@ -1657,6 +1648,119 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
 #rgInv{position:fixed;inset:0;z-index:48;background:#000a;display:grid;place-items:center;padding:20px}#rgInv.hidden{display:none!important}
 .rgic{background:#150f0b;border:1.5px solid var(--gold);border-radius:22px;padding:22px 20px;text-align:center;max-width:320px;width:100%;line-height:1.5}
 .rgem{font-size:46px}.rgia{display:flex;gap:10px;margin-top:16px}.rgia .btn{margin:0;flex:1}
+
+/* ===== RINGAN: menu & HP ===== */
+/* menu border/profil: hanya yang terpilih yang bergerak (sebelumnya ~60 border beranimasi sekaligus) */
+.gg .gi:not(.sel) .bdimg,.gg .gi:not(.sel) .bdx,.gg .gi:not(.sel) .bdx *{animation:none!important;filter:none!important}
+.gi.lk>*{filter:none}
+.bdimg{will-change:auto}
+/* bagian layar yang belum terlihat tidak digambar */
+.gg .gi{content-visibility:auto;contain-intrinsic-size:auto 118px}
+#sheet .mrow{content-visibility:auto;contain-intrinsic-size:auto 58px}
+/* Mode Ringan */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite svg *{filter:none!important}
+html.lite .bdimg{animation:none!important;filter:none!important}
+html.lite .gi:not(.sel) *,html.lite #sheet .bdx *{animation:none!important}
+html.lite #entranceFX .ent10 .ent-art,
+html.lite #entranceFX .ent11 .ent-art,
+html.lite #entranceFX .ent12 .ent-art,
+html.lite #entranceFX .ent13 .ent-art,
+html.lite #entranceFX .ent14 .ent-art,
+html.lite #entranceFX .ent15 .ent-art,
+html.lite #entranceFX .ent9 .ent-art,
+html.lite #sheet .fx-glow,
+html.lite #sheet .fx-rainbow,
+html.lite #sheet .fx-shine,
+html.lite .av9w.bd-host,
+html.lite .av9w[class*="bd-hx-"],
+html.lite .bdx-lux-galaksi,
+html.lite .bdx-lux-kaisar,
+html.lite .bdx-lux-phoenix,
+html.lite .bdx-nagaapi,
+html.lite .bdx-sayap,
+html.lite .cT6,
+html.lite .dr-eye,
+html.lite .gi.sel .fx-glow,
+html.lite .gi.sel .fx-rainbow,
+html.lite .gi.sel .fx-shine,
+html.lite .pcAv .fx-glow,
+html.lite .pcAv .fx-rainbow,
+html.lite .pcAv .fx-shine,
+html.lite .relcard.rl12,
+html.lite .ring.vip9.bd-host,
+html.lite .ring.vip9.bd-svip13,
+html.lite .ring.vip9.bd-svip14,
+html.lite .ring.vip9.bd-svip15,
+html.lite .ring.vip9[class*="bd-hx-"],
+html.lite .st-ant,
+html.lite .svip.s14{animation:none!important}
+#liteBtn.on .ms,html.lite #liteBtn .ms{color:#7be07b}
+#setup h1.wel.wel-wait{visibility:hidden}
+#chatTools{flex-wrap:wrap}#chatTools button{flex:1 1 30%}
+
+/* ===== Panel Host: rapi & kecil ===== */
+.hp h3{font-size:17px;margin:0 0 6px}
+.hp h3.sec{display:flex;align-items:center;gap:6px;font-size:14px;margin:18px 0 4px;color:#ffd886}
+.hp h3.sec .ms{font-size:19px}
+.hp p.sub{font-size:12px;margin:3px 0 8px;line-height:1.45}
+.hp .ms{vertical-align:middle}
+/* menu cepat: 3 kolom, ikon di atas */
+.hp .hq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.hp .hq button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:8px 4px;border-radius:16px;background:#ffffff10;border:1px solid #f5c15a40;color:#fff;font-size:12px;font-weight:900;line-height:1.15;text-align:center}
+.hp .hq button .ms{font-size:24px;color:#ffd886}
+.hp .hq button:active{transform:scale(.96)}
+.hp .hseat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:14px;background:#ffffff0a;font-size:13px;font-weight:900}
+.hp .hseat .ms{font-size:18px;color:#ffd886}
+.hp .cnt{gap:10px;margin:0}
+.hp .cnt button{width:32px;height:32px;font-size:18px}
+.hp .cnt b{font-size:18px;min-width:26px;text-align:center}
+/* bagian yang bisa dilipat */
+.hp details.hd{margin:10px 0;border:1px solid #f5c15a33;border-radius:16px;background:#ffffff08;overflow:hidden}
+.hp details.hd>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:14px;font-weight:900;cursor:pointer}
+.hp details.hd>summary::-webkit-details-marker{display:none}
+.hp details.hd>summary .ms{font-size:20px;color:#ffd886}
+.hp details.hd>summary small{margin-left:auto;font-size:11px;font-weight:700;color:#a99d92}
+.hp details.hd>summary::after{content:'expand_more';font-family:'Material Symbols Rounded';font-feature-settings:'liga';flex:none;width:22px;height:22px;overflow:hidden;white-space:nowrap;font-size:22px;line-height:1;color:#a99d92;transition:transform .2s}
+.hp details.hd[open]>summary::after{transform:rotate(180deg);color:#ffd886}
+.hp .hdb{padding:0 12px 8px}
+/* baris upload/preview/hapus: tombol bulat ikon, selalu sejajar */
+.hp .hrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #ffffff12}
+.hp .hn{flex:1;min-width:0;display:block}
+.hp .hn b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp .hn small{display:block;font-size:11px;color:#a99d92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp .hbt{display:flex;gap:6px;flex:none}
+.hp .ib2{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff18;color:#fff;flex:none;margin:0;padding:0}
+.hp .ib2 .ms{font-size:19px;margin:0}
+.hp .ib2.pr{background:var(--gold);color:#2a1700}
+.hp .ib2.dg{background:#e0646b30;color:#ff9aa0}
+.hp .ib2.ph{visibility:hidden}
+.hp .ib2:active{transform:scale(.92)}
+/* tes animasi: kotak seragam */
+.hp .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.hp .hc{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:32px;padding:5px 10px;border-radius:999px;background:#ffffff18;color:#fff;font-size:11.5px;font-weight:900;line-height:1.1;margin:0;white-space:nowrap}
+.hp .hc .ms{font-size:15px;margin:0}
+.hp .hc.g{background:var(--gold);color:#2a1700}
+.hp .hgrid .hc{white-space:normal;text-align:center;min-height:34px}
+.hp .hc:active{transform:scale(.95)}
+/* tes gift: kotak emoji sama besar */
+.hp .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-bottom:6px}
+.hp .hg{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:22px;line-height:1;border-radius:14px;background:#ffffff12;border:1px solid #ffffff1c;margin:0;padding:0}
+.hp .hg i{position:absolute;right:4px;bottom:2px;font-size:9px;font-style:normal;font-weight:900;color:#ffffff88}
+.hp .hg:active{transform:scale(.93);border-color:var(--gold)}
+/* anggota online: nama di atas, tombol kecil di bawah */
+.hp .hu{padding:8px 0;border-top:1px solid #ffffff12}
+.hp .hu1{display:flex;align-items:center;gap:10px}
+.hp .hu1 img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.hp .hub{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hp .hfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.hp .hfoot .hc{min-height:36px}
+.hp .hout{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:10px;border-radius:999px;background:linear-gradient(#e0646b,#9c2a33);color:#fff;font-size:13px;font-weight:900}
+.hp .hout .ms{font-size:19px}
+/* isi lain di panel (pengunjung, ulasan) dibuat padat */
+.hp .mrow{padding:6px 0;margin:0;border:0;border-top:1px solid #ffffff12;border-radius:0;background:none}
+.hp .sm{margin-top:0;padding:6px 12px;font-size:12px}
+.hp details.hd>summary{white-space:nowrap}.hp details.hd>summary small{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1680,7 +1784,7 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
 <!-- ================= SETUP PROFIL ================= -->
 <section id="setup" class="scr" style="display:flex;flex-direction:column;justify-content:center">
   <button class="ib" style="position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top))" onclick="H.hostLogin()" title="Login Host"><span class="ms">admin_panel_settings</span></button>
-  <h1 id="welTitle" class="wel" aria-label="Welcome Penyelamat Bumi">Welcome Penyelamat Bumi</h1>
+  <h1 id="welTitle" class="wel wel-wait" aria-live="polite"></h1>
   <p class="sub" style="margin-top:4px;text-align:center">Upload foto profil dari HP-mu dan isi nama panggilan.</p>
   <div class="avsel" id="avs"></div>
   <input id="nm" class="inp" maxlength="16" placeholder="Nama panggilan">
@@ -1710,6 +1814,7 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
     <button onclick="H.chatTools(false);H.onceRoom()"><span class="ms">photo_camera</span>Foto 1x</button>
     <button onclick="H.chatTools(false);H.themes()" title="Tema chat"><span class="ms">palette</span>Tema Balon</button>
     <button onclick="H.chatTools(false);H.rgOpen()" title="Main Ludo King / Catur"><span class="ms">casino</span>Game</button>
+    <button id="liteBtn" onclick="H.chatTools(false);H.lite()" title="Matikan animasi berat agar HP tidak lag"><span class="ms">bolt</span>Mode Ringan</button>
   </div>
   <div class="bar">
     <button class="ib" id="toolb" onclick="H.chatTools()" title="Tag, foto, tema balon"><span class="ms">add</span></button>
@@ -2189,7 +2294,7 @@ const BD_IMG = {
   'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'cyber.png', fx: 'rainbow', sc: 1.5}
 };
 BORDERS.push(...Object.entries(BD_IMG).map(([id, v]) => ({id, name: v.name, desc: v.desc})));
-const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
+const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false" loading="lazy" decoding="async">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
 /* ===== Desain buatan Host (border & banner gambar sendiri dari Studio) ===== */
 const CUSTOM = { border: {}, banner: {} };
 const customList = k => Object.values(CUSTOM[k]);
@@ -2212,7 +2317,7 @@ async function loadCustomDesigns() {
 }
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
   const tag = who ? ` data-au="${esc(who)}" data-sz="${size}"` : '';
-  const im = `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${tag}${attrs || ''}>`, b = bdOf(points, border, host);
+  const im = `<img decoding="async"${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${tag}${attrs || ''}>`, b = bdOf(points, border, host);
   return b ? `<span class="av9w bd-${b}" style="--sz:${size + 8}px">${im}${bdImg(b)}</span>` : im;
 }
 /* Perbarui border semua avatar milik satu user yang SUDAH tampil di layar (chat, postingan, profil) tanpa refresh halaman */
@@ -3203,32 +3308,37 @@ H.panel = async () => {
   if (!me.is_host) return H.hostLogin();
   const ids = Object.keys(online);
   const { data } = ids.length ? await sb.from('profiles').select('id,name,avatar,gift_tickets,theme_ok' + (HAS_BORDER ? ',borders' : '')).in('id', ids) : { data: [] };
-  sheet(`<h3>Panel Host</h3>
-   <button class="btn" style="margin:6px 0 14px" onclick="H.evAdmin()"><span class="ms">celebration</span> Upload &amp; Kelola Event</button>
-   <button class="btn" style="margin:0 0 14px" onclick="H.evThemeAdmin()"><span class="ms">palette</span> Tema Event (Background &amp; Hiasan)</button>
-   <button class="btn" style="margin:0 0 14px" onclick="H.misAdmin()"><span class="ms">inventory_2</span> Kelola Misi Peti (Hari Spesial)</button>
-   <button class="btn" style="margin:0 0 14px" onclick="H.welcomeAdmin()"><span class="ms">edit</span> Atur Welcome Penyelamat Bumi</button>
-    <button class="btn" style="margin:0 0 8px" onclick="H.stu.open('border')"><span class="ms">brush</span> Studio: gambar Border sendiri</button>
-    <button class="btn" style="margin:0 0 14px" onclick="H.stu.open('banner')"><span class="ms">brush</span> Studio: gambar Banner sendiri</button>
-   <p class="sub">Jumlah kursi</p>
-   <div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc" style="font-size:24px">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div>
-   <h3 class="sec"><span class="ms">movie</span> Video Entrance SVIP</h3>
-   <p class="sub">Upload MP4/WebM maksimal 30 MB per level. Video akan diputar untuk semua anggota saat pemilik level bergabung.</p>
-   ${Object.keys(ENTRANCE).map(Number).map(n => `<div class="mrow" style="align-items:flex-start"><span style="flex:1"><b>${tierName(n)} · ${esc(ENTRANCE[n].t)}</b><small style="display:block;color:#a99d92;overflow-wrap:anywhere">${esc(entranceVideos[n]?.name) || (entranceVideos[n]?.url ? 'Video tersimpan' : 'Belum ada video — memakai animasi bawaan')}</small></span><div class="bt"><button class="sm" onclick="H.uploadEntrance(${n})"><span class="ms">upload</span> Upload</button><button class="sm o" onclick="H.previewEnt(${n})"><span class="ms">play_arrow</span> Preview</button>${entranceVideos[n]?.url ? `<button class="sm o" onclick="H.removeEntrance(${n})">Hapus</button>` : ''}</div></div>`).join('')}
-   <p class="sub" style="margin-top:12px">Tes animasi masuk SVIP (hanya kamu yang melihat)</p>
-   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${Object.keys(ENTRANCE).map(Number).map(n => `<button class="sm o" onclick="H.previewEnt(${n})">${tierName(n)}</button>`).join('')}</div>
+  sheet(`<div class="hp"><h3>Panel Host</h3>
+   <div class="hq">
+    <button onclick="H.evAdmin()"><span class="ms">celebration</span>Event</button>
+    <button onclick="H.evThemeAdmin()"><span class="ms">palette</span>Tema Event</button>
+    <button onclick="H.misAdmin()"><span class="ms">inventory_2</span>Misi Peti</button>
+    <button onclick="H.welcomeAdmin()"><span class="ms">edit</span>Welcome</button>
+    <button onclick="H.stu.open('border')"><span class="ms">brush</span>Studio Border</button>
+    <button onclick="H.stu.open('banner')"><span class="ms">brush</span>Studio Banner</button>
+   </div>
+   <div class="hseat"><span><span class="ms">event_seat</span> Jumlah kursi</span><div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div></div>
+   <details class="hd"><summary><span class="ms">movie</span>Video Entrance SVIP<small>maks 30 MB</small></summary><div class="hdb">
+    <p class="sub">Satu video per level. Diputar untuk semua anggota saat pemilik level bergabung.</p>
+    ${Object.keys(ENTRANCE).map(Number).map(n => `<div class="hrow"><span class="hn"><b>${tierName(n)} · ${esc(ENTRANCE[n].t)}</b><small>${esc(entranceVideos[n]?.name) || (entranceVideos[n]?.url ? 'Video tersimpan' : 'Belum ada video, memakai animasi bawaan')}</small></span><div class="hbt"><button class="ib2 pr" title="Upload video" onclick="H.uploadEntrance(${n})"><span class="ms">upload</span></button><button class="ib2" title="Preview" onclick="H.previewEnt(${n})"><span class="ms">play_arrow</span></button>${entranceVideos[n]?.url ? `<button class="ib2 dg" title="Hapus video" onclick="H.removeEntrance(${n})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
+   </div></details>
+   <h3 class="sec"><span class="ms">play_circle</span> Tes Animasi Masuk SVIP</h3>
+   <p class="sub">Ketuk untuk melihat animasinya (hanya kamu yang melihat).</p>
+   <div class="hgrid">${Object.keys(ENTRANCE).map(Number).map(n => `<button class="hc" onclick="H.previewEnt(${n})">${tierName(n)}</button>`).join('')}</div>
+   <h3 class="sec"><span class="ms">auto_awesome</span> Tes Efek Gift</h3>
+   <p class="sub">Ketuk gift untuk melihat efeknya (hanya kamu yang melihat). Angka kecil = nomor gift, makin besar makin megah.</p>
+   <div class="ggrid">${GIFTS.map((g, i) => `<button class="hg" onclick="H.previewGift(${i})" title="${esc(g.name)} · ${g.points} poin">${g.e}<i>${i + 1}</i></button>`).join('')}</div>
+   <details class="hd"><summary><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small></summary><div class="hdb">
+    <p class="sub">Video MP4/WebM maks 30 MB. Saat gift dikirim, video diputar di room semua anggota.</p>
+    ${GIFTS.slice(EXCLUSIVE_GIFT_START).map((g,j)=>{const i=j+EXCLUSIVE_GIFT_START;return `<div class="hrow"><span class="hn"><b>${g.e} ${esc(g.name)}</b><small>${esc(giftVideos[i]?.name) || (giftVideos[i]?.url ? 'Video tersimpan' : 'Belum ada video')}</small></span><div class="hbt"><button class="ib2 pr" title="Upload video" onclick="H.uploadGiftVideo(${i})"><span class="ms">upload</span></button>${giftVideos[i]?.url ? `<button class="ib2" title="Preview" onclick="H.previewGift(${i})"><span class="ms">play_arrow</span></button><button class="ib2 dg" title="Hapus video" onclick="H.removeGiftVideo(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span><span class="ib2 ph"></span>'}</div></div>`}).join('')}
+   </div></details>
    <h3 class="sec"><span class="ms">schedule</span> Pengunjung Terakhir <small style="color:#a99d92;font-weight:400">(hanya Host)</small></h3><div id="visBox"><p class="sub">Memuat…</p></div>
    <h3 class="sec"><span class="ms">star</span> Ulasan Aplikasi</h3><button class="sm o" onclick="H.reviews()">Lihat ulasan & rating</button>
-   <h3 class="sec"><span class="ms">auto_awesome</span> Tes Efek Gift</h3><p class="sub">Ketuk gift untuk melihat efeknya (hanya kamu yang melihat). Makin besar poin, makin megah.</p>
-   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${GIFTS.map((g, i) => `<button class="sm o" onclick="H.previewGift(${i})" title="${esc(g.name)} · ${g.points} poin">${g.e}</button>`).join('')}</div>
-   <h3 class="sec"><span class="ms">movie</span> Video Gift Eksklusif</h3>
-   <p class="sub">Pilih video MP4/WebM maksimal 30 MB untuk hadiah eksklusif nomor 16–30. Saat gift dikirim, video diputar di room semua anggota.</p>
-   ${GIFTS.slice(EXCLUSIVE_GIFT_START).map((g,j)=>{const i=j+EXCLUSIVE_GIFT_START;return `<div class="mrow" style="align-items:flex-start"><span style="flex:1"><b>${g.e} ${esc(g.name)}</b><small style="display:block;color:#a99d92">${esc(giftVideos[i]?.name) || (giftVideos[i]?.url ? 'Video tersimpan' : 'Belum ada video')}</small></span><div class="bt"><button class="sm" onclick="H.uploadGiftVideo(${i})"><span class="ms">upload</span> Video</button>${giftVideos[i]?.url ? `<button class="sm o" onclick="H.previewGift(${i})"><span class="ms">play_arrow</span></button><button class="sm o" onclick="H.removeGiftVideo(${i})">Hapus</button>` : ''}</div></div>`}).join('')}
-   <p class="sub">Anggota online</p>
-   ${(data || []).map(u => `<div class="mrow"><img src="${esc(u.avatar)}"><span>${esc(u.name)} <small style="color:#a99d92">🪙${Number(u.gift_tickets || 0).toLocaleString('id-ID')} ${u.theme_ok ? '🎨✔' : ''}</small></span>
-     <div class="bt"><button class="sm" onclick="H.tix('${u.id}',100)">+100 🪙</button><button class="sm" onclick="H.tix('${u.id}',1000)">+1rb</button><button class="sm" onclick="H.tix('${u.id}',10000)">+10rb</button><button class="sm" onclick="H.tix('${u.id}',50000)">+50rb</button><button class="sm" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Border</button><button class="sm o" onclick="H.hostDelEnt('${u.id}')">Hapus video masuk</button>${u.theme_ok ? '' : `<button class="sm" onclick="H.thm('${u.id}')"><span class="ms">palette</span> Buka Tema</button>`}</div></div>`).join('')}
-   <div style="display:flex;gap:8px;margin-top:14px"><button class="sm o" onclick="H.reset()">Kosongkan kursi</button><button class="sm o" onclick="H.clear()">Bersihkan chat</button></div>
-   <button class="btn" style="margin-top:16px;background:linear-gradient(#e0646b,#9c2a33);color:#fff" onclick="H.unhost()"><span class="ms">logout</span> Keluar Host</button>`);
+   <h3 class="sec"><span class="ms">group</span> Anggota online</h3>
+   ${(data || []).map(u => `<div class="hu"><div class="hu1"><img src="${esc(u.avatar)}"><span class="hn"><b>${esc(u.name)}</b><small>🪙 ${Number(u.gift_tickets || 0).toLocaleString('id-ID')}${u.theme_ok ? ' · 🎨 tema terbuka' : ''}</small></span></div>
+     <div class="hub"><button class="hc g" onclick="H.tix('${u.id}',100)">+100</button><button class="hc g" onclick="H.tix('${u.id}',1000)">+1rb</button><button class="hc g" onclick="H.tix('${u.id}',10000)">+10rb</button><button class="hc g" onclick="H.tix('${u.id}',50000)">+50rb</button><button class="hc" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span>Border</button><button class="hc" onclick="H.hostDelEnt('${u.id}')"><span class="ms">delete</span>Video masuk</button>${u.theme_ok ? '' : `<button class="hc" onclick="H.thm('${u.id}')"><span class="ms">palette</span>Buka Tema</button>`}</div></div>`).join('') || '<p class="sub">Belum ada anggota lain di room.</p>'}
+   <div class="hfoot"><button class="hc" onclick="H.reset()"><span class="ms">event_seat</span>Kosongkan kursi</button><button class="hc" onclick="H.clear()"><span class="ms">cleaning_services</span>Bersihkan chat</button></div>
+   <button class="hout" onclick="H.unhost()"><span class="ms">logout</span> Keluar Host</button></div>`);
   loadVisitors();
 };
 H.previewEnt = n => { H.close(); showEntranceFx(me.name, n, me.avatar) };
@@ -3314,21 +3424,25 @@ async function loadEvents() {
   if (error) { console.warn('Event web:', error.message); return { error } }
   evList = (data || []).filter(evAlive); return {};
 }
+const EV_SKIP_DELAY = 3; /* detik sebelum tombol Lewati bisa diklik */
+let evUnlockAt = 0;
+const evSkipLeft = () => Math.max(0, Math.ceil((evUnlockAt - Date.now()) / 1000));
+function evSkipUpd() {
+  const b = $('#evSkip'); if (!b) return;
+  const n = evSkipLeft();
+  b.disabled = n > 0;
+  b.textContent = n > 0 ? `Lewati (${n})` : 'Lewati ✕';
+}
 function renderEvent() {
   const e = evList[evIdx]; if (!e) return H.evClose();
-  const many = evList.length > 1;
-  $('#evPop').innerHTML = `<div class="evc"><button class="evx" onclick="H.evClose()" title="Tutup">${ms('close')}</button>
-    <div class="evhd">EVENT TERBARU</div>
-    <div class="evbody">${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="">` : ''}
-      <h3>${esc(e.title)}</h3>${e.body ? `<p class="evdesc">${esc(e.body)}</p>` : ''}
-      <div class="evtime">${ms('schedule')}<span>Berakhir dalam <b id="evCd">${evLeft(e.expires_at)}</b></span></div>
-      <p class="sub" style="margin:6px 0 0;font-size:12px">Sampai ${evDate(e.expires_at)}</p></div>
-    <div class="evft">${many ? `<div class="evnav"><button onclick="H.evGo(-1)" title="Sebelumnya">${ms('chevron_left')}</button><div class="evdots">${evList.map((_, i) => `<i class="${i === evIdx ? 'on' : ''}"></i>`).join('')}</div><button onclick="H.evGo(1)" title="Berikutnya">${ms('chevron_right')}</button></div>` : ''}
-      <button class="btn" onclick="H.evNext()">${evIdx < evList.length - 1 ? 'Event Berikutnya' : 'Tutup'}</button></div></div>`;
+  $('#evPop').innerHTML = `<div class="evc">${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="">` : `<div class="evtxt">${esc(e.title)}</div>`}
+    <button class="evskip" id="evSkip" onclick="H.evNext()" disabled>Lewati (${EV_SKIP_DELAY})</button></div>`;
+  evSkipUpd();
 }
 function openEvents(i = 0) {
-  evIdx = i; $('#evPop').classList.remove('hidden'); renderEvent();
+  evIdx = i; evUnlockAt = Date.now() + EV_SKIP_DELAY * 1000; $('#evPop').classList.remove('hidden'); renderEvent();
   clearInterval(evTick); evTick = setInterval(() => {
+    evSkipUpd();
     const cur = evList[evIdx];
     if (cur && evAlive(cur)) { const c = $('#evCd'); if (c) c.textContent = evLeft(cur.expires_at); return }
     evList = evList.filter(evAlive); evIdx = Math.min(evIdx, Math.max(0, evList.length - 1)); renderEvent(); /* kadaluarsa saat sedang dibuka */
@@ -3339,7 +3453,7 @@ H.evClose = () => {
   clearInterval(evTick); $('#evPop').classList.add('hidden'); $('#evPop').innerHTML = '';
   setTimeout(() => showRatePop().catch(() => {}), 800);
 };
-H.evGo = d => { evIdx = (evIdx + d + evList.length) % evList.length; renderEvent() };
+H.evGo = d => { evIdx = (evIdx + d + evList.length) % evList.length; evUnlockAt = Date.now() + EV_SKIP_DELAY * 1000; renderEvent() };
 H.evNext = () => evIdx < evList.length - 1 ? H.evGo(1) : H.evClose();
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
 async function startEvents() {
@@ -3754,6 +3868,12 @@ async function enterRoom(rid, pass) {
     chest = { level: 1, progress: 0 }; renderChest(); loadChestSoon(150); /* peti tiap room berdiri sendiri: tampil Lv.1 dulu sampai data room ini dimuat */
   } finally { enterRoom.busy = false }
 }
+H.lite = () => {
+  const on = !document.documentElement.classList.contains('lite');
+  document.documentElement.classList.toggle('lite', on);
+  try { localStorage.setItem('lite', on ? '1' : '0') } catch {}
+  toast(on ? '⚡ Mode Ringan AKTIF: animasi berat dimatikan, web lebih lancar' : 'Mode Ringan mati: semua efek tampil');
+};
 /* ===== mesin game (diuji dengan perft catur & simulasi Ludo) ===== */
 /* ===== ENGINE LUDO ===== */
 const LD_COL = ['#e53935', '#43a047', '#fdd835', '#1e88e5'], LD_NAME = ['Merah', 'Hijau', 'Kuning', 'Biru'];
@@ -7359,7 +7479,7 @@ function syncPeers() {
 /* ---------- Welcome: nama + gaya tampilan (dibagikan ke semua pengunjung lewat Supabase) ---------- */
 const WELCOME_PREF_KEY = 'welcome_appearance_v2';
 try { localStorage.removeItem('welcome_appearance_v1') } catch {} /* versi lama menyimpan foto sebagai teks base64 (membengkak & gagal tersimpan) */
-const WELCOME_DEFAULTS = { bg:'#07060a', image:'', font:'Nunito', animation:'type', color:'#f5c15a', subColor:'', dim:40 };
+const WELCOME_DEFAULTS = { bg:'#07060a', image:'', font:'Nunito', animation:'type', color:'#f5c15a', subColor:'', dim:40, size:100 };
 const WEL_FONTS = ['Nunito','poppins','serif','mono'], WEL_ANIMS = ['type','fade','bounce','glow','none'];
 const WEL_HEX = /^#[0-9a-f]{6}$/i;
 const WEL_SWATCH = ['#f5c15a','#ffffff','#ff6b8b','#7fe8ff','#9dff9d','#c79bff','#ff9f43'];
@@ -7372,6 +7492,7 @@ function cleanWelcome(s) {
   if (WEL_FONTS.includes(s.font)) o.font = s.font;
   if (WEL_ANIMS.includes(s.animation)) o.animation = s.animation;
   const d = Number(s.dim); if (Number.isFinite(d)) o.dim = Math.max(0, Math.min(80, Math.round(d)));
+  const z = Number(s.size); if (Number.isFinite(z) && z > 0) o.size = Math.max(60, Math.min(220, Math.round(z))); /* ukuran tulisan welcome, persen */
   if (s.image && ownMediaUrl(s.image)) o.image = new URL(s.image).href;
   return o;
 }
@@ -7379,7 +7500,16 @@ const welFontCss = f => f === 'serif' ? 'Georgia,serif' : f === 'mono' ? 'ui-mon
 const welBgCss = d => d.image ? `linear-gradient(rgba(0,0,0,${d.dim / 100}),rgba(0,0,0,${d.dim / 100})),url("${d.image}")` : 'none';
 let welcomePref = { ...WELCOME_DEFAULTS };
 try { welcomePref = cleanWelcome(JSON.parse(localStorage.getItem(WELCOME_PREF_KEY) || '{}')) } catch {}
-let welcomeTitleText = 'Welcome Penyelamat Bumi';
+const WELCOME_TEXT_KEY = 'welcome_text_v1', WELCOME_DEFAULT_TEXT = 'Welcome Penyelamat Bumi';
+let welcomeTitleText = WELCOME_DEFAULT_TEXT, welcomeReady = false;
+/* tulisan terakhir yang dipakai disimpan di browser, jadi pembukaan berikutnya langsung tampil benar tanpa menunggu server */
+try { const t = localStorage.getItem(WELCOME_TEXT_KEY); if (t) { welcomeTitleText = t.slice(0, 60); welcomeReady = true } } catch {}
+const welCacheText = t => { try { localStorage.setItem(WELCOME_TEXT_KEY, t) } catch {} };
+/* dipanggil begitu tulisan dari server sudah diketahui (atau gagal/lama): baru tampilkan */
+function welcomeDone() {
+  if (welcomeReady && !document.getElementById('welTitle')?.classList.contains('wel-wait')) return;
+  welcomeReady = true; applyWelcomeAppearance();
+}
 let welcomeAnimTimer = null;
 let welDraft = { ...welcomePref }, welTemp = '', welBusy = false;
 let welcomeImageReady = Promise.resolve('');
@@ -7394,6 +7524,7 @@ function applyWelcomeAppearance() {
   h.style.color = p.color; h.style.setProperty('--welc', p.color);
   const sub = setup.querySelector('p.sub'); if (sub) sub.style.color = p.subColor || '';
   h.classList.remove('wel-fade','wel-bounce','wel-glow','wel-none');
+  h.classList.toggle('wel-wait', !welcomeReady);
   if (p.animation === 'fade') h.classList.add('wel-fade');
   if (p.animation === 'bounce') h.classList.add('wel-bounce');
   if (p.animation === 'glow') h.classList.add('wel-glow');
@@ -7401,12 +7532,14 @@ function applyWelcomeAppearance() {
   renderWelcomeTitle();
 }
 function renderWelcomeTitle() {
-  const h = document.getElementById('welTitle'); if (!h) return;
+  const h = document.getElementById('welTitle'); if (!h || !welcomeReady) return;
+  h.setAttribute('aria-label', welcomeTitleText);
   if (welcomeAnimTimer) clearTimeout(welcomeAnimTimer);
   h.textContent = '';
   const chars = [...welcomeTitleText];
   /* teks panjang: ukuran huruf otomatis mengecil agar tetap rapi */
-  h.style.fontSize = chars.length > 40 ? 'clamp(16px,4.8vw,22px)' : chars.length > 24 ? 'clamp(18px,5.6vw,26px)' : '';
+  const base = chars.length > 40 ? 'clamp(16px,4.8vw,22px)' : chars.length > 24 ? 'clamp(18px,5.6vw,26px)' : 'clamp(20px,6.6vw,30px)', k = (welcomePref.size || 100) / 100;
+  h.style.fontSize = k === 1 ? (chars.length > 24 ? base : '') : `calc(${base} * ${k})`;
   chars.forEach(ch => {
     const span = document.createElement('span');
     span.setAttribute('aria-hidden','true');
@@ -7437,10 +7570,12 @@ function renderWelcomeTitle() {
 }
 function setWelcomeFrom(row) {
   if (!row) return;
-  if (row.welcome) welcomeTitleText = row.welcome;
+  if (row.welcome) { welcomeTitleText = row.welcome; welCacheText(row.welcome) }
+  welcomeReady = true;
   const st = row.welcome_style;
   if (st && typeof st === 'object' && Object.keys(st).length) {
-    welcomePref = cleanWelcome(st);
+    const keepSize = welcomePref.size; welcomePref = cleanWelcome(st);
+    if (st.size === undefined) welcomePref.size = keepSize; /* server lama belum menyimpan ukuran: pakai yang tersimpan di browser */
     try { localStorage.setItem(WELCOME_PREF_KEY, JSON.stringify(welcomePref)) } catch {}
   }
   applyWelcomeAppearance();
@@ -7458,6 +7593,7 @@ function welPrevDraw() {
   const t = p.querySelector('b'), s = p.querySelector('small');
   t.textContent = (document.getElementById('welNameInput')?.value || '').trim() || welcomeTitleText;
   t.style.color = d.color; t.style.fontFamily = welFontCss(d.font);
+  t.style.fontSize = `calc(clamp(17px,5.4vw,24px) * ${(d.size || 100) / 100})`;
   t.style.textShadow = d.animation === 'glow' ? `0 0 8px ${d.color},0 0 22px ${d.color}` : 'none';
   s.style.color = d.subColor || '';
   const row = document.getElementById('welDimRow'); if (row) row.style.display = d.image ? '' : 'none';
@@ -7471,7 +7607,7 @@ function readWelcomeForm() {
       font: g('welFontInput')?.value, animation: g('welAnimInput')?.value,
       color: g('welColorInput')?.value,
       subColor: sub?.dataset.set ? sub.value : (welDraft.subColor || ''),
-      dim: g('welDimInput')?.value
+      dim: g('welDimInput')?.value, size: g('welSizeInput')?.value
     }
   };
 }
@@ -7507,6 +7643,9 @@ H.welcomeAdmin = async keepDraft => {
       <option value="serif" ${d.font==='serif'?'selected':''}>Serif – klasik</option>
       <option value="mono" ${d.font==='mono'?'selected':''}>Monospace – programmer</option>
     </select>
+    <div style="margin-top:10px"><label>Ukuran tulisan welcome: <b id="welSizeV">${d.size || 100}</b>%</label>
+      <input id="welSizeInput" type="range" min="60" max="220" step="5" value="${d.size || 100}" style="width:100%" oninput="document.getElementById('welSizeV').textContent=this.value;H.welLive()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#a99d92"><span>Kecil</span><span>Normal 100%</span><span>Besar</span></div></div>
     <label style="display:block;margin-top:10px">Animasi tulisan</label>
     <select id="welAnimInput" class="inp" onchange="H.welLive()">
       <option value="type" ${d.animation==='type'?'selected':''}>Ketik satu per satu</option>
@@ -7559,7 +7698,7 @@ H.welcomeSave = async () => {
   const style = cleanWelcome(v.style);
   const r2 = await sb.rpc('set_site_welcome_style', { s: style });
   const shared = !r2.error, old = welcomePref.image;
-  welcomeTitleText = v.name; welcomePref = style; welTemp = '';
+  welcomeTitleText = v.name; welCacheText(v.name); welcomeReady = true; welcomePref = style; welTemp = '';
   try { localStorage.setItem(WELCOME_PREF_KEY, JSON.stringify(welcomePref)) } catch {}
   if (shared && old && old !== style.image) evDropImg(old); /* hapus foto lama dari storage */
   applyWelcomeAppearance();
@@ -7572,7 +7711,8 @@ H.welcomeReset = () => {
   H.welcomeAdmin(true); toast('Dikembalikan ke bawaan. Tekan Simpan untuk menerapkan.');
 };
 applyWelcomeAppearance();
-loadWelcomeTitle().catch(() => {});
+loadWelcomeTitle().catch(() => {}).finally(welcomeDone);
+setTimeout(welcomeDone, 2500); /* server lambat/offline: jangan biarkan kosong, pakai tulisan tersimpan atau bawaan */
 sb.channel('welcome-title').on('postgres_changes',{event:'*',schema:'public',table:'site_theme'},p=>setWelcomeFrom(p.new)).subscribe();
 
 /* ---------- Koin di pojok atas (semua tab) ---------- */
@@ -7583,7 +7723,7 @@ function renderCoins() {
   document.querySelectorAll('.coinchip .cv').forEach(e => e.textContent = coinTxt(n));
   document.querySelectorAll('.coinchip').forEach(e => e.title = 'Koin Emas: ' + kfmt(n));
 }
-setInterval(renderCoins, 700); renderCoins();
+setInterval(() => { if (!document.hidden) renderCoins() }, 1500); renderCoins();
 H.coinInfo = () => toast('🪙 Koin Emas kamu: ' + kfmt(me?.gift_tickets || 0));
 
 /* ---------- Buka link dari chat: konfirmasi dulu (tampilkan domain asli), hanya http/https ---------- */
