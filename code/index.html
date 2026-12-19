@@ -3276,7 +3276,7 @@ function applyEvTheme(t) {
   const em = list(t.emojis, P.em).slice(0, 8), deco = list(t.deco, P.deco).slice(0, 4), ban = (t.banner ?? P.ban) || '';
   const bg = t.bg_image && ownMediaUrl(t.bg_image) ? `linear-gradient(#0006,#000a),url("${t.bg_image}") center/cover no-repeat` : `linear-gradient(180deg,${c1},${c2})`;
   /* PERF: background-attachment:fixed memaksa seluruh layar digambar ulang tiap frame di HP. Pakai lapisan fixed sendiri (di-GPU) */
-  const st = document.createElement('style'); st.id = 'evtStyle'; st.textContent = `body.evt{background:${c2}!important}body.evt::before{content:"";position:fixed;inset:0;z-index:-1;background:${bg};transform:translateZ(0);pointer-events:none}:root{--gold:${acc}}`; document.head.appendChild(st);
+  const st = document.createElement('style'); st.id = 'evtStyle'; st.textContent = `html:has(body.evt){background:${c2}!important}body.evt{background:transparent!important}body.evt::before{content:"";position:fixed;inset:0;z-index:-1;background:${bg};transform:translateZ(0);pointer-events:none}:root{--gold:${acc}}`; document.head.appendChild(st);
   document.body.classList.add('evt');
   const d = document.createElement('div'); d.id = 'evtDeco';
   if (em.length) d.innerHTML = Array.from({ length: 8 }, (_, i) => `<span class="evtp" style="left:${Math.random() * 96}%;font-size:${14 + Math.random() * 14 | 0}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 14}s">${esc(em[i % em.length])}</span>`).join('');
