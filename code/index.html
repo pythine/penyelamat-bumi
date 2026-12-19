@@ -7474,16 +7474,16 @@ const WK = {};
 /* ---- Suara keluar: satu AudioContext bersama (Chrome membatasi jumlah AudioContext, banyak kursi = context habis = suara mati)
    Suara lawan bicara DIKUATKAN lewat GainNode + kompresor, karena saat mikrofon aktif HP memutar suara WebRTC sangat pelan. ---- */
 const VOICE_GAIN = 3;
-let VC = null; const VG = {};
+let VCTX = null; const VGN = {};
 function vctx() {
   try {
-    if (!VC || VC.state === 'closed') { VC = new (window.AudioContext || window.webkitAudioContext)(); VC.onstatechange = () => outApplyAll() }
-    if (VC.state === 'suspended') VC.resume().catch(() => {});
+    if (!VCTX || VCTX.state === 'closed') { VCTX = new (window.AudioContext || window.webkitAudioContext)(); VCTX.onstatechange = () => outApplyAll() }
+    if (VCTX.state === 'suspended') VCTX.resume().catch(() => {});
   } catch {}
-  return VC;
+  return VCTX;
 }
 function vgStop(id) {
-  const v = VG[id]; if (!v) return; delete VG[id];
+  const v = VGN[id]; if (!v) return; delete VGN[id];
   try { v.src.disconnect(); v.g.disconnect(); v.comp.disconnect() } catch {}
 }
 function boostAudio(id, st) {
@@ -7494,12 +7494,12 @@ function boostAudio(id, st) {
     comp.threshold.value = -20; comp.knee.value = 24; comp.ratio.value = 6; comp.attack.value = .003; comp.release.value = .25;
     g.gain.value = spk ? VOICE_GAIN : 0;
     src.connect(g); g.connect(comp); comp.connect(c.destination);
-    VG[id] = { src, g, comp };
+    VGN[id] = { src, g, comp };
   } catch {}
 }
 /* Jalur WebAudio aktif -> elemen <audio> dibisukan (hanya untuk menjaga aliran). Jalur gagal/tertahan -> elemen <audio> yang bersuara. */
 function outApply(id) {
-  const a = document.getElementById('a' + id), v = VG[id], live = !!VC && VC.state === 'running';
+  const a = document.getElementById('a' + id), v = VGN[id], live = !!VCTX && VCTX.state === 'running';
   if (v) v.g.gain.value = spk ? VOICE_GAIN : 0;
   if (a) a.muted = !spk || (!!v && live);
 }
