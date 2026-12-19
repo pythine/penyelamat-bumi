@@ -1613,6 +1613,50 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
 .mad .mrow.off{opacity:.45}.mad .mrow .mr button{padding:7px 12px}
 .mad .inp{width:100%}.mad select.inp{padding:10px}.mad code{background:#ffffff14;padding:1px 6px;border-radius:6px;font-size:11px}
 .mad .evtrow{display:flex;gap:8px;align-items:center;margin:8px 0}.mad .evtrow label{flex:none;font-size:12px}.mad .evtrow .inp{flex:1;min-width:0}
+
+/* ===== Game room: Ludo King & Catur ===== */
+#rgOv{position:fixed;inset:0;z-index:44;background:#0c0806;display:flex;flex-direction:column}#rgOv.hidden{display:none!important}
+.rgw{display:flex;flex-direction:column;height:100%;max-width:560px;width:100%;margin:0 auto}
+.rgh{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid #f5c15a33}
+.rgt{flex:1;min-width:0;line-height:1.25}.rgt b{display:block;font-size:18px;color:var(--gold)}.rgt small{color:#a99d92;font-size:12px}
+.rgb{flex:1;overflow:auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.rgb h4{margin:14px 0 6px;color:var(--gold);font-size:14px}
+.rgrow{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:5px 0;border-radius:14px;background:rgba(255,255,255,.06)}
+.rgrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.rgrow em{font-style:normal;font-size:11px;color:var(--gold)}.rgrow.empty{opacity:.4}
+.rga{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #f5c15a55;background:#2a1f18;flex:none}span.rga{display:inline-block}
+.rgact{margin-top:16px}
+.rgpick{display:grid;gap:12px;margin-top:20px}
+.rgpick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 12px;border-radius:20px;background:linear-gradient(145deg,#2a1a45,#3a1630);border:1.5px solid var(--gold2);color:#fff}
+.rgpick i{font-style:normal;font-size:44px}.rgpick b{font-size:19px;color:var(--gold)}.rgpick small{color:#c9bdb2}
+.rgpl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.rgp{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);border:2px solid transparent;font-size:12px;max-width:48%}
+.rgp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rgp .rga{width:26px;height:26px}.rgp i{font-style:normal}
+.rgp.on{border-color:var(--c);box-shadow:0 0 12px var(--c);background:rgba(255,255,255,.14)}.rgp.out{opacity:.4}
+.ldbd{display:block;width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:14px;background:#fffaf0;touch-action:manipulation}
+.ldt.can{cursor:pointer}.ldt .ldr{animation:ldp .6s ease-in-out infinite alternate}@keyframes ldp{from{opacity:1}to{opacity:.15}}
+.ldctl{display:flex;align-items:center;gap:14px;margin-top:12px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.07)}
+.ldice{flex:none;width:64px;height:64px}.ldice.rolling{animation:ldroll .5s ease-out}
+@keyframes ldroll{0%{transform:rotate(0) scale(.6)}60%{transform:rotate(300deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+.ldm{flex:1;display:flex;flex-direction:column;gap:8px;font-size:14px;align-items:flex-start;min-width:0}.ldm .btn{margin:0;padding:10px 18px;width:auto}
+.rgend{margin-top:14px;text-align:center;padding:16px;border-radius:18px;background:linear-gradient(120deg,#3a2a0a,#2a1a45);border:1px solid var(--gold2);display:flex;flex-direction:column;gap:10px;align-items:center}
+.rgend b{font-size:18px;color:var(--gold)}.rgend small{color:#e9ddd0;font-size:13px}.rgend .btn{margin:0 4px;width:auto;padding:10px 20px}
+.btn.sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid #fff3}
+.chbd{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,520px);aspect-ratio:1;margin:0 auto;border-radius:8px;overflow:hidden;border:3px solid #5a3a1a;font-size:min(calc((100vw - 24px) / 8 * .78),50px)}
+.chs{position:relative;display:grid;place-items:center;aspect-ratio:1;user-select:none;-webkit-tap-highlight-color:transparent}
+.chs.l{background:#f0d9b5}.chs.d{background:#b58863}
+.chs.lm{box-shadow:inset 0 0 0 100px rgba(255,235,59,.38)}.chs.sel{box-shadow:inset 0 0 0 100px rgba(80,200,120,.55)}.chs.chk{box-shadow:inset 0 0 0 100px rgba(255,60,60,.55)}
+.chs.mv::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(40,120,60,.55)}
+.chs.cap::after{content:'';position:absolute;inset:4%;border-radius:50%;border:4px solid rgba(220,50,50,.75)}
+.chp{line-height:1;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',serif}
+.chp.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 1px #000}.chp.b{color:#1b1b1b;text-shadow:0 0 1px #fff6}
+.chpr{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:13px;background:#000a;border-radius:14px;padding:6px}
+.chpr button{background:#b58863;border-radius:10px;width:52px;height:52px;font-size:34px;display:grid;place-items:center}
+#rgBar{flex:none;display:flex;align-items:center;gap:8px;margin:4px 0;padding:6px 10px;border-radius:16px;background:linear-gradient(120deg,#12351fcc,#1a2b45cc);border:1px solid #5effc055;min-width:0}
+#rgBar.hidden{display:none!important}#rgBar .rge{font-size:22px}#rgBar .mt{flex:1;min-width:0;line-height:1.2}#rgBar .mt b{display:block;font-size:14px}#rgBar .mt small{color:#c9d8cf;font-size:12px}
+#rgInv{position:fixed;inset:0;z-index:48;background:#000a;display:grid;place-items:center;padding:20px}#rgInv.hidden{display:none!important}
+.rgic{background:#150f0b;border:1.5px solid var(--gold);border-radius:22px;padding:22px 20px;text-align:center;max-width:320px;width:100%;line-height:1.5}
+.rgem{font-size:46px}.rgia{display:flex;gap:10px;margin-top:16px}.rgia .btn{margin:0;flex:1}
 </style>
 </head>
 <body>
@@ -1658,12 +1702,14 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
   <div id="grid"></div>
   <div class="listen" id="listen"></div>
   <div id="musicBar" class="hidden"></div>
+  <div id="rgBar" class="hidden"></div>
   <div id="chatw"><div id="chat"></div></div>
   <div id="roomReplyHint"></div>
   <div id="chatTools" class="hidden">
     <button onclick="H.chatTools(false);H.tagRoom()"><span class="ms">alternate_email</span>Tag</button>
     <button onclick="H.chatTools(false);H.onceRoom()"><span class="ms">photo_camera</span>Foto 1x</button>
     <button onclick="H.chatTools(false);H.themes()" title="Tema chat"><span class="ms">palette</span>Tema Balon</button>
+    <button onclick="H.chatTools(false);H.rgOpen()" title="Main Ludo King / Catur"><span class="ms">casino</span>Game</button>
   </div>
   <div class="bar">
     <button class="ib" id="toolb" onclick="H.chatTools()" title="Tag, foto, tema balon"><span class="ms">add</span></button>
@@ -1720,7 +1766,7 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -3702,12 +3748,460 @@ async function enterRoom(rid, pass) {
       if (error && /tidak ditemukan|dihapus|penuh/i.test(error.message)) { toast(error.message); H.leaveRoom() }
     }, 30000);
   /* Presence = pengganti onDisconnect: saat tab ditutup, kursi otomatis kosong + muncul keterangan keluar */
-    openRoomChannel();
+    openRoomChannel(); rgStart();
     closeRooms(); H.tab('room'); renderTop(); gpTrack(); musicStart();
     requestAnimationFrame(() => { if (inRm) renderSeats() }); /* ulangi setelah room tampil */
     chest = { level: 1, progress: 0 }; renderChest(); loadChestSoon(150); /* peti tiap room berdiri sendiri: tampil Lv.1 dulu sampai data room ini dimuat */
   } finally { enterRoom.busy = false }
 }
+/* ===== mesin game (diuji dengan perft catur & simulasi Ludo) ===== */
+/* ===== ENGINE LUDO ===== */
+const LD_COL = ['#e53935', '#43a047', '#fdd835', '#1e88e5'], LD_NAME = ['Merah', 'Hijau', 'Kuning', 'Biru'];
+const LD_START = [0, 13, 26, 39], LD_SAFE = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+const LD_RING = (() => {
+  const r = [], P = (c, y) => r.push([c, y]);
+  for (let c = 1; c <= 5; c++) P(c, 6);
+  for (let y = 5; y >= 0; y--) P(6, y);
+  P(7, 0); P(8, 0);
+  for (let y = 1; y <= 5; y++) P(8, y);
+  for (let c = 9; c <= 14; c++) P(c, 6);
+  P(14, 7); P(14, 8);
+  for (let c = 13; c >= 9; c--) P(c, 8);
+  for (let y = 9; y <= 14; y++) P(8, y);
+  P(7, 14); P(6, 14);
+  for (let y = 13; y >= 9; y--) P(6, y);
+  for (let c = 5; c >= 0; c--) P(c, 8);
+  P(0, 7); P(0, 6);
+  return r;
+})();
+const LD_HOME = [
+  [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]],
+  [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]],
+  [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]],
+  [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]]
+];
+/* posisi bidak: -1 = di markas, 0..50 = jalur utama, 51..55 = jalur rumah, 56 = sudah sampai */
+function ldXY(col, pos, ti) {
+  if (pos < 0) return [[0, 9, 9, 0][col] + (ti % 2 ? 4 : 2), [0, 0, 9, 9][col] + (ti > 1 ? 4 : 2)];
+  if (pos <= 50) { const c = LD_RING[(LD_START[col] + pos) % 52]; return [c[0] + .5, c[1] + .5] }
+  if (pos <= 55) { const c = LD_HOME[col][pos - 51]; return [c[0] + .5, c[1] + .5] }
+  const f = [[6.6, 7.5], [7.5, 6.6], [8.4, 7.5], [7.5, 8.4]][col], o = (ti - 1.5) * .2;
+  return col % 2 ? [f[0] + o, f[1]] : [f[0], f[1] + o];
+}
+const ldActive = (s, i) => !s.players[i].out && !s.rank.includes(s.players[i].uid);
+function ldMovable(s, pi, d) {
+  const r = []; s.toks[pi].forEach((p, i) => { if (p === -1 ? d === 6 : p + d <= 56) r.push(i) }); return r;
+}
+/* jalankan satu bidak; mengembalikan true jika pemain dapat giliran tambahan */
+function ldApply(s, pi, ti, d) {
+  const col = s.players[pi].color, p = s.toks[pi][ti], np = p === -1 ? 0 : p + d;
+  s.toks[pi][ti] = np;
+  let extra = d === 6;
+  if (np <= 50) {
+    const abs = (LD_START[col] + np) % 52;
+    if (!LD_SAFE.has(abs)) {
+      s.players.forEach((pl, qi) => {
+        if (qi === pi) return;
+        s.toks[qi].forEach((q, k) => {
+          if (q >= 0 && q <= 50 && (LD_START[pl.color] + q) % 52 === abs) { s.toks[qi][k] = -1; extra = true; s.msg = s.players[pi].name + ' memakan bidak ' + pl.name + '!' }
+        });
+      });
+    }
+  }
+  if (np === 56) extra = true;
+  return extra;
+}
+function ldNext(s) {
+  s.sixes = 0; s.dice = null; s.mv = []; s.msg = '';
+  const n = s.players.length;
+  for (let k = 1; k <= n; k++) { const i = (s.turn + k) % n; if (ldActive(s, i)) { s.turn = i; break } }
+  s.phase = 'roll';
+}
+function ldCheckEnd(s) {
+  const act = s.players.filter((_, i) => ldActive(s, i));
+  if (act.length <= 1) { act.forEach(p => s.rank.push(p.uid)); s.status = 'end'; s.phase = 'end'; return true }
+  return false;
+}
+function ldInit(s) {
+  const seq = [0, 2, 1, 3].slice(0, s.players.length);
+  s.players = s.players.filter(p => !p.out).map((p, i) => ({ uid: p.uid, name: p.name, avatar: p.avatar, color: seq[i] })).sort((a, b) => a.color - b.color);
+  s.toks = s.players.map(() => [-1, -1, -1, -1]);
+  Object.assign(s, { status: 'play', turn: 0, phase: 'roll', dice: null, sixes: 0, rank: [], mv: [], rid: 0, msg: '' });
+}
+
+/* ===== ENGINE CATUR ===== */
+const CH_KN = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+const CH_KG = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+const CH_RK = [[-1, 0], [1, 0], [0, -1], [0, 1]], CH_BS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+function chInit() {
+  const b = Array(64).fill(null), back = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'];
+  for (let c = 0; c < 8; c++) { b[c] = 'b' + back[c]; b[8 + c] = 'bP'; b[48 + c] = 'wP'; b[56 + c] = 'w' + back[c] }
+  return { board: b, turn: 'w', cast: { wK: 1, wQ: 1, bK: 1, bQ: 1 }, ep: -1, last: null, n: 0, chk: false };
+}
+function chAtt(b, sq, by) {
+  const r = sq >> 3, c = sq & 7, pr = by === 'w' ? r + 1 : r - 1;
+  for (const dc of [-1, 1]) { const cc = c + dc; if (pr >= 0 && pr < 8 && cc >= 0 && cc < 8 && b[pr * 8 + cc] === by + 'P') return true }
+  for (const [dr, dc] of CH_KN) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === by + 'N') return true }
+  for (const [dr, dc] of CH_KG) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === by + 'K') return true }
+  for (const [dr, dc] of CH_RK) { let rr = r + dr, cc = c + dc; while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const x = b[rr * 8 + cc]; if (x) { if (x === by + 'R' || x === by + 'Q') return true; break } rr += dr; cc += dc } }
+  for (const [dr, dc] of CH_BS) { let rr = r + dr, cc = c + dc; while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const x = b[rr * 8 + cc]; if (x) { if (x === by + 'B' || x === by + 'Q') return true; break } rr += dr; cc += dc } }
+  return false;
+}
+function chPseudo(st, sq) {
+  const b = st.board, p = b[sq]; if (!p) return [];
+  const col = p[0], t = p[1], en = col === 'w' ? 'b' : 'w', r = sq >> 3, c = sq & 7, out = [];
+  const add = (to, f) => out.push({ from: sq, to, ...f });
+  if (t === 'P') {
+    const d = col === 'w' ? -1 : 1, sr = col === 'w' ? 6 : 1, lr = col === 'w' ? 0 : 7, r1 = r + d;
+    if (r1 >= 0 && r1 < 8) {
+      if (!b[r1 * 8 + c]) { add(r1 * 8 + c, r1 === lr ? { promo: 1 } : {}); if (r === sr && !b[(r + 2 * d) * 8 + c]) add((r + 2 * d) * 8 + c, { dbl: 1 }) }
+      for (const dc of [-1, 1]) {
+        const cc = c + dc; if (cc < 0 || cc > 7) continue;
+        const to = r1 * 8 + cc;
+        if (b[to] && b[to][0] === en) add(to, r1 === lr ? { promo: 1 } : {});
+        else if (!b[to] && to === st.ep) add(to, { ep: 1 });
+      }
+    }
+  } else if (t === 'N' || t === 'K') {
+    for (const [dr, dc] of t === 'N' ? CH_KN : CH_KG) { const rr = r + dr, cc = c + dc; if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue; const x = b[rr * 8 + cc]; if (!x || x[0] === en) add(rr * 8 + cc, {}) }
+    if (t === 'K') {
+      const row = col === 'w' ? 56 : 0;
+      if (sq === row + 4 && !chAtt(b, sq, en)) {
+        if (st.cast[col + 'K'] && b[row + 7] === col + 'R' && !b[row + 5] && !b[row + 6] && !chAtt(b, row + 5, en) && !chAtt(b, row + 6, en)) add(row + 6, { cs: 'K' });
+        if (st.cast[col + 'Q'] && b[row] === col + 'R' && !b[row + 1] && !b[row + 2] && !b[row + 3] && !chAtt(b, row + 2, en) && !chAtt(b, row + 3, en)) add(row + 2, { cs: 'Q' });
+      }
+    }
+  } else {
+    const dirs = t === 'R' ? CH_RK : t === 'B' ? CH_BS : CH_RK.concat(CH_BS);
+    for (const [dr, dc] of dirs) { let rr = r + dr, cc = c + dc; while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const x = b[rr * 8 + cc]; if (!x) add(rr * 8 + cc, {}); else { if (x[0] === en) add(rr * 8 + cc, {}); break } rr += dr; cc += dc } }
+  }
+  return out;
+}
+function chMake(st, m, promo) {
+  const b = st.board.slice(), p = b[m.from], col = p[0], cast = { ...st.cast };
+  b[m.to] = p; b[m.from] = null;
+  if (m.ep) b[m.to + (col === 'w' ? 8 : -8)] = null;
+  if (m.cs) { const row = col === 'w' ? 56 : 0; if (m.cs === 'K') { b[row + 5] = b[row + 7]; b[row + 7] = null } else { b[row + 3] = b[row]; b[row] = null } }
+  if (m.promo) b[m.to] = col + (promo || 'Q');
+  if (p[1] === 'K') { cast[col + 'K'] = 0; cast[col + 'Q'] = 0 }
+  for (const [sq, k] of [[63, 'wK'], [56, 'wQ'], [7, 'bK'], [0, 'bQ']]) if (m.from === sq || m.to === sq) cast[k] = 0;
+  return { board: b, turn: col === 'w' ? 'b' : 'w', cast, ep: m.dbl ? (m.from + m.to) / 2 : -1, last: [m.from, m.to], n: (st.n || 0) + 1, chk: false };
+}
+function chLegal(st, sq) {
+  const p = st.board[sq]; if (!p) return [];
+  const en = p[0] === 'w' ? 'b' : 'w';
+  return chPseudo(st, sq).filter(m => { const s2 = chMake(st, m), k = s2.board.indexOf(p[0] + 'K'); return !chAtt(s2.board, k, en) });
+}
+function chOutcome(st) {
+  const col = st.turn, en = col === 'w' ? 'b' : 'w';
+  let any = false;
+  for (let s = 0; s < 64; s++) if (st.board[s] && st.board[s][0] === col && chLegal(st, s).length) { any = true; break }
+  const chk = chAtt(st.board, st.board.indexOf(col + 'K'), en);
+  if (!any) return chk ? { over: 1, check: 1, res: en, why: 'Skakmat' } : { over: 1, check: 0, res: 'd', why: 'Remis (pat / stalemate)' };
+  const rest = st.board.filter(x => x && x[1] !== 'K');
+  if (!rest.length || (rest.length === 1 && (rest[0][1] === 'N' || rest[0][1] === 'B'))) return { over: 1, check: 0, res: 'd', why: 'Remis (bidak tidak cukup)' };
+  return { over: 0, check: chk };
+}
+
+/* ---------- 2D. Game dalam room: Ludo King (2-4 pemain + banyak penonton) dan Catur (2 pemain) ----------
+   Hanya PEMBUAT ROOM yang bisa membuka game dan mengajak orang. Yang diajak bisa menerima atau menolak; anggota lain boleh menonton.
+   Pembuat room = wasit: dia memegang keadaan game, memeriksa setiap langkah, lalu menyiarkannya lewat saluran Realtime 'rgame:<room>'.
+   Tidak butuh tabel database baru. Kalau pembuat room keluar, game berakhir. */
+let rgCh = null, rgS = null, rgT = null, rgSel = null, rgPromo = null, rgShown = false, rgSeenRid = -1;
+const rgRand = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n };
+const rgIsOwner = () => !!(inRm && (RID ? curRoom?.owner_id === uid : me?.is_host));
+const rgMeP = () => rgS?.players.find(p => p.uid === uid);
+const rgTitle = g => g === 'ludo' ? 'Ludo King' : 'Catur';
+const rgSend = (ev, payload) => { try { rgCh?.send({ type: 'broadcast', event: ev, payload }) } catch {} };
+function rgStart() {
+  rgStop();
+  const ch = rgCh = sb.channel('rgame:' + (RID || 'main'), { config: { presence: { key: uid }, broadcast: { self: false } } });
+  ch.on('broadcast', { event: 'st' }, ({ payload }) => rgOnState(payload))
+    .on('broadcast', { event: 'act' }, ({ payload }) => rgHostAct(payload))
+    .on('broadcast', { event: 'inv' }, ({ payload }) => rgOnInv(payload))
+    .on('broadcast', { event: 'hello' }, () => { if (rgS && rgS.hostId === uid) rgSend('st', rgS) })
+    .on('presence', { event: 'leave' }, ({ key }) => rgOnLeave(key))
+    .subscribe(async s => {
+      if (ch !== rgCh || s !== 'SUBSCRIBED') return;
+      try { await ch.track({ uid }) } catch {}
+      rgSend('hello', { uid }); /* gabung belakangan: minta keadaan game yang sedang berjalan */
+    });
+}
+function rgStop() {
+  clearTimeout(rgT);
+  if (rgCh) { const c = rgCh; rgCh = null; try { sb.removeChannel(c) } catch {} }
+  rgS = null; rgSel = null; rgPromo = null; rgHide(); rgBar(); $('#rgInv')?.classList.add('hidden');
+}
+function rgOnState(p) {
+  if (!p || !inRm) return;
+  if (RID && curRoom?.owner_id && p.hostId !== curRoom.owner_id) return; /* hanya pembuat room yang boleh menyiarkan game */
+  if (p.closed) { if (rgS && rgS.id === p.id) { rgS = null; rgSel = null; rgPromo = null; rgHide(); rgBar(); toast('Game ditutup') } return }
+  if (rgS && rgS.id === p.id && p.v < rgS.v) return;
+  rgS = p; rgBar(); if (rgShown) rgRender();
+}
+function rgOnLeave(key) {
+  if (!rgS || key === uid) return;
+  if (rgS.hostId === key) { rgS = null; rgSel = null; rgPromo = null; rgHide(); rgBar(); toast('Pembuat room keluar, game berakhir'); return }
+  if (rgS.hostId === uid && rgS.players.some(p => p.uid === key)) { rgGone(key); rgCommit() }
+}
+function rgCommit() { if (!rgS) return; rgS.v = (rgS.v || 0) + 1; rgSend('st', rgS); rgBar(); if (rgShown) rgRender() }
+function rgLater(fn, ms) {
+  clearTimeout(rgT); const s = rgS;
+  rgT = setTimeout(() => { if (rgS === s && s.hostId === uid) { fn(s); rgCommit() } }, ms);
+}
+/* kirim aksi: pembuat room memproses sendiri, pemain lain mengirimnya ke pembuat room */
+function rgDo(a) { a.uid = uid; if (rgS?.hostId === uid) rgHostAct(a); else rgSend('act', a) }
+function rgPlayerInfo(u) { const v = u === uid ? me : pmeta(online[u]) || prof[u] || {}; return { name: String(v?.name || 'Pemain').slice(0, 16), avatar: String(v?.avatar || '') } }
+
+/* ====== PEMBUAT ROOM = WASIT ====== */
+function rgHostAct(a) {
+  const s = rgS; if (!s || s.hostId !== uid || !a || !a.uid) return;
+  const pi = s.players.findIndex(p => p.uid === a.uid), max = s.game === 'ludo' ? 4 : 2;
+  switch (a.type) {
+    case 'join':
+      if (s.status !== 'lobby' || pi >= 0 || !s.invited.includes(a.uid) || s.players.length >= max) return;
+      s.players.push({ uid: a.uid, ...rgPlayerInfo(a.uid) });
+      if (s.game === 'chess' && s.players.length === 2) rgBegin(s);
+      break;
+    case 'decline': s.invited = s.invited.filter(x => x !== a.uid); toast(rgPlayerInfo(a.uid).name + ' menolak ajakan'); break;
+    case 'leave': if (pi < 0 || a.uid === uid) return; rgGone(a.uid); break;
+    case 'roll':
+      if (s.game !== 'ludo' || s.status !== 'play' || s.phase !== 'roll' || pi !== s.turn) return;
+      rgRoll(s); break;
+    case 'move':
+      if (s.game !== 'ludo' || s.status !== 'play' || s.phase !== 'move' || pi !== s.turn || !s.mv.includes(a.tok)) return;
+      rgLudoMove(s, a.tok); break;
+    case 'cmove': {
+      if (s.game !== 'chess' || s.status !== 'play' || pi < 0 || s.players[pi].side !== s.ch.turn) return;
+      const from = a.from >>> 0, to = a.to >>> 0; if (from > 63 || to > 63 || s.ch.board[from]?.[0] !== s.ch.turn) return;
+      const m = chLegal(s.ch, from).find(x => x.to === to); if (!m) return;
+      s.ch = chMake(s.ch, m, ['Q', 'R', 'B', 'N'].includes(a.promo) ? a.promo : 'Q');
+      const o = chOutcome(s.ch); s.ch.chk = !!o.check;
+      if (o.over) { s.status = 'end'; s.res = o.res; s.why = o.why }
+      break;
+    }
+    case 'resign':
+      if (s.game !== 'chess' || s.status !== 'play' || pi < 0) return;
+      s.status = 'end'; s.res = s.players[pi].side === 'w' ? 'b' : 'w'; s.why = s.players[pi].name + ' menyerah'; break;
+    default: return;
+  }
+  rgCommit();
+}
+function rgBegin(s) {
+  clearTimeout(rgT);
+  if (s.game === 'ludo') { ldInit(s); s.msg = 'Giliran ' + s.players[0].name }
+  else {
+    const o = s.players.filter(p => !p.out);
+    o.forEach((p, i) => p.side = ['w', 'b'][(i + (s.flip ? 1 : 0)) % 2]);
+    s.ch = chInit(); s.status = 'play'; s.res = null; s.why = '';
+  }
+}
+function rgGone(u) {
+  const s = rgS, i = s.players.findIndex(p => p.uid === u); if (i < 0) return;
+  if (s.status === 'lobby') { s.players.splice(i, 1); s.invited = s.invited.filter(x => x !== u); return }
+  if (s.status !== 'play') return;
+  const nm = s.players[i].name;
+  if (s.game === 'chess') { s.status = 'end'; s.res = s.players[i].side === 'w' ? 'b' : 'w'; s.why = nm + ' keluar'; return }
+  s.players[i].out = true; s.msg = nm + ' keluar dari game';
+  if (!ldCheckEnd(s) && s.turn === i) { clearTimeout(rgT); ldNext(s) }
+}
+function rgRoll(s) {
+  const d = 1 + rgRand(6);
+  s.dice = d; s.rid++; s.sixes = d === 6 ? s.sixes + 1 : 0; s.mv = []; s.msg = '';
+  if (s.sixes >= 3) { s.msg = 'Tiga kali angka 6 beruntun, giliran hangus'; s.phase = 'wait'; rgLater(ldNext, 1600); return }
+  const mv = ldMovable(s, s.turn, d);
+  if (!mv.length) { s.msg = 'Tidak ada bidak yang bisa jalan'; s.phase = 'wait'; rgLater(ldNext, 1300); return }
+  s.mv = mv;
+  const uniq = new Set(mv.map(i => s.toks[s.turn][i]));
+  if (uniq.size === 1) { s.phase = 'wait'; rgLater(t => rgLudoMove(t, mv[0]), 800) } /* pilihan tunggal: jalan otomatis */
+  else s.phase = 'move';
+}
+function rgLudoMove(s, ti) {
+  const pi = s.turn; s.msg = '';
+  const extra = ldApply(s, pi, ti, s.dice);
+  const done = s.toks[pi].every(p => p === 56);
+  if (done) { s.rank.push(s.players[pi].uid); s.msg = s.players[pi].name + ' sudah sampai semua!' }
+  if (ldCheckEnd(s)) return;
+  if (extra && !done) { s.dice = null; s.mv = []; s.phase = 'roll' } else { const m = s.msg; ldNext(s); s.msg = m }
+}
+
+/* ====== LANGKAH PEMAIN (dipanggil dari tombol) ====== */
+H.rgOpen = () => {
+  if (!inRm) return;
+  if (!rgS && !rgIsOwner()) { toast('Hanya pembuat room yang bisa mengajak main game'); return }
+  rgShow();
+};
+H.rgNew = g => {
+  if (!rgIsOwner() || rgS) return;
+  const info = rgPlayerInfo(uid);
+  rgS = { id: Date.now().toString(36) + rgRand(1e6).toString(36), v: 0, game: g, hostId: uid, status: 'lobby', players: [{ uid, ...info }], invited: [], flip: false };
+  rgCommit();
+};
+H.rgInvite = k => {
+  const s = rgS; if (!s || s.hostId !== uid || s.status !== 'lobby' || s.invited.includes(k)) return;
+  if (s.players.length + s.invited.filter(x => !s.players.some(p => p.uid === x)).length >= (s.game === 'ludo' ? 4 : 2)) { toast('Slot sudah penuh. Tunggu jawaban yang diajak.'); return }
+  s.invited.push(k);
+  rgSend('inv', { to: k, id: s.id, game: s.game, hostId: uid, name: me.name });
+  rgCommit(); toast('Ajakan dikirim ke ' + rgPlayerInfo(k).name);
+};
+H.rgUninvite = k => { const s = rgS; if (!s || s.hostId !== uid || s.status !== 'lobby') return; s.invited = s.invited.filter(x => x !== k); rgCommit() };
+H.rgGo = () => { const s = rgS; if (!s || s.hostId !== uid || s.status !== 'lobby' || s.players.length < 2) return; rgBegin(s); rgCommit() };
+H.rgAgain = () => {
+  const s = rgS; if (!s || s.hostId !== uid || s.status !== 'end') return;
+  const alive = s.players.filter(p => !p.out); if (alive.length < 2) { toast('Pemain tidak cukup. Tutup game lalu buat baru.'); return }
+  s.players = alive; s.flip = !s.flip; rgBegin(s); rgCommit();
+};
+H.rgClose = () => {
+  const s = rgS; if (!s || s.hostId !== uid) return;
+  clearTimeout(rgT); rgSend('st', { id: s.id, hostId: uid, closed: 1, v: 1e9 }); rgS = null; rgSel = null; rgPromo = null; rgHide(); rgBar();
+};
+H.rgLeave = () => { if (!rgS || rgS.hostId === uid) return; if (rgMeP()) rgDo({ type: 'leave' }); rgHide() };
+H.rgBack = () => rgHide();
+H.rgRoll = () => rgDo({ type: 'roll' });
+H.rgMove = i => rgDo({ type: 'move', tok: i });
+H.rgResign = () => { if (confirm('Menyerah dan kalah?')) rgDo({ type: 'resign' }) };
+H.rgSq = sq => {
+  const s = rgS, p = rgMeP(); if (!s || s.game !== 'chess' || s.status !== 'play' || !p || p.side !== s.ch.turn || rgPromo) return;
+  if (rgSel !== null && rgSel !== sq) {
+    const m = chLegal(s.ch, rgSel).find(x => x.to === sq);
+    if (m) { if (m.promo) { rgPromo = { from: rgSel, to: sq }; rgRender(); return } rgSendMove(rgSel, sq); return }
+  }
+  const pc = s.ch.board[sq]; rgSel = pc && pc[0] === p.side && rgSel !== sq ? sq : null; rgRender();
+};
+H.rgPromo = pr => { if (!rgPromo) return; const m = rgPromo; rgPromo = null; rgSendMove(m.from, m.to, pr) };
+function rgSendMove(from, to, promo) { rgSel = null; rgDo({ type: 'cmove', from, to, promo }); rgRender() }
+
+/* ====== UNDANGAN ====== */
+let rgInvData = null;
+function rgOnInv(p) {
+  if (!p || p.to !== uid || !inRm) return;
+  if (RID && curRoom?.owner_id && p.hostId !== curRoom.owner_id) return;
+  rgInvData = p;
+  const e = $('#rgInv'); if (!e) return;
+  e.innerHTML = `<div class="rgic"><div class="rgem">${p.game === 'ludo' ? '🎲' : '♞'}</div><b>${esc(String(p.name || 'Pembuat room').slice(0, 16))}</b> mengajakmu main <b>${rgTitle(p.game)}</b><div class="rgia"><button class="btn" onclick="H.rgAccept()">Gabung</button><button class="btn sec" onclick="H.rgDecline()">Tolak</button></div></div>`;
+  e.classList.remove('hidden');
+}
+H.rgAccept = () => { const p = rgInvData; $('#rgInv').classList.add('hidden'); if (!p) return; rgInvData = null; rgDo({ type: 'join' }); rgShow() };
+H.rgDecline = () => { const p = rgInvData; $('#rgInv').classList.add('hidden'); if (!p) return; rgInvData = null; rgDo({ type: 'decline' }) };
+
+/* ====== TAMPILAN ====== */
+function rgBar() {
+  const e = $('#rgBar'); if (!e) return;
+  const s = rgS; if (!s || !inRm) { e.classList.add('hidden'); e.innerHTML = ''; return }
+  const st = s.status === 'lobby' ? 'menunggu pemain' : s.status === 'play' ? 'sedang main' : 'selesai';
+  e.innerHTML = `<span class="rge">${s.game === 'ludo' ? '🎲' : '♞'}</span><div class="mt"><b>${rgTitle(s.game)}</b><small>${st} · ${s.players.length} pemain</small></div><button class="sm" onclick="H.rgOpen()">${rgMeP() ? 'Buka' : 'Tonton'}</button>`;
+  e.classList.remove('hidden');
+}
+function rgShow() { rgShown = true; $('#rgOv').classList.remove('hidden'); rgRender() }
+function rgHide() { rgShown = false; $('#rgOv')?.classList.add('hidden') }
+const rgAv = (p, c) => `<img class="rga" ${c ? `style="border-color:${c}"` : ''} src="${esc(p.avatar)}" alt="">`;
+function rgRender() {
+  const s = rgS, ov = $('#rgOv'); if (!ov || !rgShown) return;
+  const owner = s && s.hostId === uid, mine = rgMeP();
+  let head = `<button class="ib" onclick="H.rgBack()" title="Kembali ke room"><span class="ms">arrow_back</span></button><div class="rgt"><b>${s ? rgTitle(s.game) : 'Pilih Game'}</b><small>${!s ? 'Ajak anggota room main bareng' : mine ? 'Kamu bermain' : 'Kamu menonton'}</small></div>`;
+  if (owner) head += `<button class="sm o" onclick="if(confirm('Akhiri game untuk semua orang?'))H.rgClose()">Akhiri</button>`;
+  else if (mine) head += `<button class="sm o" onclick="if(confirm('Keluar dari game?'))H.rgLeave()">Keluar</button>`;
+  let body;
+  if (!s) body = rgPicker();
+  else if (s.status === 'lobby') body = rgLobby(s, owner);
+  else body = s.game === 'ludo' ? rgLudo(s, mine, owner) : rgChess(s, mine, owner);
+  ov.innerHTML = `<div class="rgw"><div class="rgh">${head}</div><div class="rgb">${body}</div></div>`;
+  if (s?.game === 'ludo') rgSeenRid = s.rid;
+}
+function rgPicker() {
+  if (!rgIsOwner()) return '<p class="sub" style="text-align:center;margin-top:40px">Belum ada game. Pembuat room bisa memulai.</p>';
+  return `<div class="rgpick"><button onclick="H.rgNew('ludo')"><i>🎲</i><b>Ludo King</b><small>2–4 pemain · penonton tidak terbatas</small></button><button onclick="H.rgNew('chess')"><i>♞</i><b>Catur</b><small>2 pemain · lainnya menonton</small></button></div>
+  <p class="sub" style="text-align:center;margin-top:14px">Hanya kamu sebagai pembuat room yang bisa mengajak. Yang diajak bisa menerima atau menolak.</p>`;
+}
+function rgLobby(s, owner) {
+  const max = s.game === 'ludo' ? 4 : 2;
+  const joined = s.players.map(p => `<div class="rgrow">${rgAv(p)}<b>${esc(p.name)}</b>${p.uid === s.hostId ? '<em>Pembuat room</em>' : ''}</div>`).join('');
+  const empty = Array.from({ length: Math.max(0, max - s.players.length) }, () => '<div class="rgrow empty"><span class="rga"></span><b>Slot kosong</b></div>').join('');
+  let inv = '';
+  if (owner) {
+    const mem = Object.entries(online).filter(([k]) => /^[\w-]{6,64}$/.test(k) && k !== uid && !s.players.some(p => p.uid === k)).map(([k, v]) => ({ k, ...(pmeta(v) || {}) }));
+    inv = `<h4>Anggota room</h4>` + (mem.length ? mem.map(u => `<div class="rgrow">${rgAv({ avatar: u.avatar || '' })}<b>${esc(String(u.name || 'Anggota').slice(0, 16))}</b>${s.invited.includes(u.k) ? `<button class="sm o" onclick="H.rgUninvite('${u.k}')">Diundang ✓</button>` : `<button class="sm" onclick="H.rgInvite('${u.k}')">Ajak</button>`}</div>`).join('') : '<p class="sub">Belum ada anggota lain di room ini.</p>');
+  }
+  const act = owner
+    ? `<div class="rgact">${s.game === 'ludo' ? `<button class="btn" ${s.players.length < 2 ? 'disabled' : ''} onclick="H.rgGo()">Mulai Game (${s.players.length}/4)</button>` : '<p class="sub" style="margin:0">Catur otomatis mulai begitu lawanmu menerima ajakan.</p>'}</div>`
+    : `<p class="sub" style="text-align:center">${rgMeP() ? 'Menunggu pembuat room memulai…' : 'Kamu menonton lobi. Hanya yang diajak yang bisa ikut main.'}</p>`;
+  return `<h4>Pemain</h4>${joined}${empty}${inv}${act}`;
+}
+function rgHead(s) {
+  return `<div class="rgpl">${s.players.map((p, i) => {
+    const c = s.game === 'ludo' ? LD_COL[p.color] : (p.side === 'w' ? '#eee' : '#555'), rk = s.game === 'ludo' ? s.rank.indexOf(p.uid) : -1;
+    const on = s.status === 'play' && (s.game === 'ludo' ? i === s.turn && !p.out : p.side === s.ch.turn);
+    return `<div class="rgp ${on ? 'on' : ''} ${p.out ? 'out' : ''}" style="--c:${c}">${rgAv(p, c)}<b>${esc(p.name)}</b>${rk >= 0 ? `<i>${['🥇', '🥈', '🥉', '4️⃣'][rk]}</i>` : ''}${p.out ? '<i>keluar</i>' : ''}</div>`;
+  }).join('')}</div>`;
+}
+function rgEndBox(s, owner, txt) {
+  return `<div class="rgend"><b>${txt}</b>${owner ? '<div><button class="btn" onclick="H.rgAgain()">Main lagi</button> <button class="btn sec" onclick="H.rgClose()">Tutup</button></div>' : '<small>Menunggu pembuat room…</small>'}</div>`;
+}
+/* ---- Ludo ---- */
+const LD_BG = (() => {
+  let h = '<rect width="15" height="15" rx=".5" fill="#fffaf0"/>';
+  [[0, 0], [9, 0], [9, 9], [0, 9]].forEach(([x, y], i) => {
+    h += `<rect x="${x}" y="${y}" width="6" height="6" fill="${LD_COL[i]}"/><rect x="${x + 1}" y="${y + 1}" width="4" height="4" rx=".5" fill="#fffaf0"/>`;
+    for (let k = 0; k < 4; k++) { const [cx, cy] = ldXY(i, -1, k); h += `<circle cx="${cx}" cy="${cy}" r=".5" fill="${LD_COL[i]}" opacity=".35"/>` }
+  });
+  LD_RING.forEach(([x, y], i) => {
+    const st = LD_START.indexOf(i);
+    h += `<rect x="${x}" y="${y}" width="1" height="1" fill="${st >= 0 ? LD_COL[st] : '#fffaf0'}" stroke="#8a7a66" stroke-width=".05"/>`;
+    if (LD_SAFE.has(i) && st < 0) h += `<text x="${x + .5}" y="${y + .75}" font-size=".7" text-anchor="middle" fill="#8a7a66">★</text>`;
+  });
+  LD_HOME.forEach((cs, i) => cs.forEach(([x, y]) => { h += `<rect x="${x}" y="${y}" width="1" height="1" fill="${LD_COL[i]}" stroke="#8a7a66" stroke-width=".05"/>` }));
+  [['6,6 6,9 7.5,7.5', 0], ['6,6 9,6 7.5,7.5', 1], ['9,6 9,9 7.5,7.5', 2], ['6,9 9,9 7.5,7.5', 3]].forEach(([pt, i]) => { h += `<polygon points="${pt}" fill="${LD_COL[i]}" stroke="#fffaf0" stroke-width=".06"/>` });
+  return h;
+})();
+const rgPips = n => {
+  const P = { 1: [[5, 5]], 2: [[2.5, 2.5], [7.5, 7.5]], 3: [[2.5, 2.5], [5, 5], [7.5, 7.5]], 4: [[2.5, 2.5], [7.5, 2.5], [2.5, 7.5], [7.5, 7.5]], 5: [[2.5, 2.5], [7.5, 2.5], [5, 5], [2.5, 7.5], [7.5, 7.5]], 6: [[2.5, 2.5], [7.5, 2.5], [2.5, 5], [7.5, 5], [2.5, 7.5], [7.5, 7.5]] }[n] || [];
+  return `<svg viewBox="0 0 10 10" width="100%" height="100%"><rect x=".4" y=".4" width="9.2" height="9.2" rx="2" fill="#fff" stroke="#222" stroke-width=".4"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".95" fill="#222"/>`).join('')}</svg>`;
+};
+function rgLudo(s, mine, owner) {
+  const myIdx = mine ? s.players.findIndex(p => p.uid === uid) : -1, myTurn = s.status === 'play' && myIdx === s.turn;
+  const groups = {};
+  s.players.forEach((p, pi) => s.toks[pi].forEach((pos, ti) => { const [x, y] = ldXY(p.color, pos, ti), k = x + ',' + y; (groups[k] = groups[k] || []).push({ pi, ti, x, y, p }) }));
+  let toks = '';
+  Object.values(groups).forEach(g => g.forEach((t, i) => {
+    const off = g.length > 1 ? (i - (g.length - 1) / 2) * .22 : 0, can = myTurn && s.phase === 'move' && t.pi === myIdx && s.mv.includes(t.ti);
+    toks += `<g class="ldt ${can ? 'can' : ''}" ${can ? `onclick="H.rgMove(${t.ti})"` : ''}><circle cx="${t.x + off}" cy="${t.y}" r="${g.length > 1 ? .3 : .36}" fill="${LD_COL[t.p.color]}" stroke="#fff" stroke-width=".07"/><circle cx="${t.x + off}" cy="${t.y}" r="${g.length > 1 ? .13 : .16}" fill="#fff" opacity=".55"/>${can ? `<circle class="ldr" cx="${t.x + off}" cy="${t.y}" r=".48" fill="none" stroke="#fff" stroke-width=".09"/>` : ''}</g>`;
+  }));
+  const cur = s.players[s.turn];
+  let ctl;
+  if (s.status === 'end') {
+    const r = s.rank.map((u, i) => `${['🥇', '🥈', '🥉', '4️⃣'][i]} ${esc(s.players.find(p => p.uid === u)?.name || '')}`).join(' · ');
+    ctl = rgEndBox(s, owner, 'Game selesai<br><small>' + r + '</small>');
+  } else {
+    const hint = s.msg ? esc(s.msg) : (myTurn ? (s.phase === 'roll' ? 'Giliranmu! Lempar dadu.' : 'Pilih bidak yang berkedip.') : 'Giliran ' + esc(cur.name));
+    ctl = `<div class="ldctl"><div class="ldice ${s.rid !== rgSeenRid && s.dice ? 'rolling' : ''}" style="${s.dice ? '' : 'opacity:.35'}">${rgPips(s.dice || 0)}</div><div class="ldm"><span>${hint}</span>${myTurn && s.phase === 'roll' ? '<button class="btn ldgo" onclick="H.rgRoll()">🎲 Lempar Dadu</button>' : ''}</div></div>`;
+  }
+  return rgHead(s) + `<svg class="ldbd" viewBox="0 0 15 15">${LD_BG}${toks}</svg>` + ctl;
+}
+/* ---- Catur ---- */
+const CH_G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
+function rgChess(s, mine, owner) {
+  const c = s.ch, me2 = mine && mine.side, flip = me2 === 'b', myTurn = s.status === 'play' && me2 === c.turn;
+  const legal = myTurn && rgSel !== null ? chLegal(c, rgSel) : [], tgt = new Set(legal.map(m => m.to));
+  const kSq = c.chk ? c.board.indexOf(c.turn + 'K') : -1;
+  let sq = '';
+  for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) {
+    const i = flip ? (7 - vr) * 8 + (7 - vc) : vr * 8 + vc, p = c.board[i], dark = ((i >> 3) + (i & 7)) % 2;
+    const cl = ['chs', dark ? 'd' : 'l', rgSel === i ? 'sel' : '', c.last && (c.last[0] === i || c.last[1] === i) ? 'lm' : '', kSq === i ? 'chk' : '', tgt.has(i) ? (p ? 'cap' : 'mv') : ''].join(' ');
+    sq += `<div class="${cl}" onclick="H.rgSq(${i})">${p ? `<span class="chp ${p[0]}">${CH_G[p[1]]}\uFE0E</span>` : ''}</div>`;
+  }
+  const names = s.players.map(p => `${p.side === 'w' ? '⚪' : '⚫'} ${esc(p.name)}`).join(' vs ');
+  let ctl;
+  if (s.status === 'end') {
+    const w = s.res === 'd' ? 'Remis' : 'Menang: ' + esc(s.players.find(p => p.side === s.res)?.name || '');
+    ctl = rgEndBox(s, owner, `${w}<br><small>${esc(s.why || '')}</small>`);
+  } else {
+    const cur = s.players.find(p => p.side === c.turn);
+    ctl = `<div class="ldctl"><div class="ldm"><span>${myTurn ? 'Giliranmu' : 'Giliran ' + esc(cur?.name || '')} ${c.chk ? '· <b style="color:#ff6b5b">SKAK!</b>' : ''}</span>${mine ? '<button class="sm o" onclick="H.rgResign()">Menyerah</button>' : ''}</div></div>`;
+  }
+  const pr = rgPromo ? `<div class="chpr"><b>Promosi menjadi:</b>${['Q', 'R', 'B', 'N'].map(x => `<button onclick="H.rgPromo('${x}')"><span class="chp ${me2}">${CH_G[x]}\uFE0E</span></button>`).join('')}</div>` : '';
+  return rgHead(s) + `<div class="chbd ${flip ? 'fl' : ''}">${sq}</div>${pr}<p class="sub" style="text-align:center;margin:6px 0">${names}</p>` + ctl;
+}
+
 /* ---------- 2C. Musik room: HANYA pembuat room yang mengatur, anggota lain mendengarkan ----------
    Sumber kebenaran = tabel room_music (room_music.sql). RLS menolak tulisan selain dari pemilik room.
    Broadcast 'mus' hanya "colekan" agar anggota segera membaca ulang; isinya tidak dipercaya. */
@@ -3849,6 +4343,7 @@ H.musicUpload = () => {
 };
 
 async function leaveRoomCore(noRpc) {
+  rgStop();
   await musicLeave().catch(() => musicReset());
   clearInterval(enterRoom.hb); clearInterval(enterRoom.sw);
   await stopMessageSync();
