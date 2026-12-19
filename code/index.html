@@ -2308,7 +2308,7 @@ async function loadCustomDesigns() {
   CUSTOM.border = {}; CUSTOM.banner = {};
   data.forEach(d => {
     if (!ownMediaUrl(d.url)) return;
-    const id = 'cb-' + d.id, o = { id, name: String(d.name || '').slice(0, 30), url: new URL(d.url).href, sc: Math.min(2.2, Math.max(1, Number(d.sc) || 1.5)), fx: CUSTOM_FX.includes(d.fx) ? d.fx : 'none' };
+    const id = 'cb-' + d.id, o = { id, name: String(d.name || '').slice(0, 30), url: new URL(d.url).href, sc: Math.min(2.6, Math.max(1, Number(d.sc) || 1.5)), fx: CUSTOM_FX.includes(d.fx) ? d.fx : 'none' };
     if (d.kind === 'border') { CUSTOM.border[id] = o; BD_IMG[id] = { name: o.name, desc: 'Desain buatan Host', src: o.url, fx: o.fx, sc: o.sc }; BORDERS.push({ id, name: o.name, desc: 'Desain buatan Host', custom: true }) }
     else if (d.kind === 'banner') CUSTOM.banner[id] = o;
   });
@@ -8063,7 +8063,7 @@ H.stuDel = async (id, k) => {
 /* ===== Upload border jadi: Host unggah gambar bingkai (bulat/kotak), ukuran otomatis menyesuaikan foto profil =====
    Bagian tengah gambar yang bolong (transparan) dideteksi otomatis; kalau gambarnya tidak bolong, tengahnya dibolongkan
    (bulat/kotak) sesuai ukuran yang dipilih. Hasilnya dinormalkan ke kanvas 640x640 + skala 'sc' yang cocok dengan sistem border. */
-const stuU = { bmp: null, mode: 'auto', pct: 62, canvas: null, sc: 1.5, note: '' };
+const stuU = { bmp: null, mode: 'auto', pct: 62, canvas: null, sc: 1.5, note: '', zoom: 100, dx: 0, dy: 0, key: false, tol: 40, trim: true, A: null, Ak: '', g: 1, drag: null };
 function stuUHole(x, S) {
   const D = x.getImageData(0, 0, S, S).data, a = (px, py) => D[((py | 0) * S + (px | 0)) * 4 + 3];
   if (a(S / 2, S / 2) > 40) return 0; /* tengah tidak bolong */
@@ -8073,11 +8073,35 @@ function stuUHole(x, S) {
   const r = rs[2]; /* abaikan 2 arah terpendek: hiasan yang menjorok ke dalam */
   return r >= 40 ? r * 2 : 0;
 }
+function stuUStageA() {
+  const S = 640, key = [stuU.key, stuU.tol, stuU.trim].join();
+  if (stuU.A && stuU.Ak === key) return stuU.A;
+  const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', { willReadFrequently: true });
+  const b = stuU.bmp, k = Math.min(S / b.width, S / b.height);
+  x.drawImage(b, (S - b.width * k) / 2, (S - b.height * k) / 2, b.width * k, b.height * k);
+  if (stuU.key) { /* hapus latar (mis. hitam/putih) yang tersambung ke tepi gambar atau ke tengah */
+    const im = x.getImageData(0, 0, S, S), D = im.data, r0 = D[0], g0 = D[1], b0 = D[2], t = stuU.tol, seen = new Uint8Array(S * S), st = [];
+    const ok = i => { const o = i * 4; return D[o + 3] > 0 && Math.abs(D[o] - r0) <= t && Math.abs(D[o + 1] - g0) <= t && Math.abs(D[o + 2] - b0) <= t };
+    const push = i => { if (!seen[i] && ok(i)) { seen[i] = 1; st.push(i) } };
+    for (let i = 0; i < S; i++) { push(i); push((S - 1) * S + i); push(i * S); push(i * S + S - 1) }
+    push(S / 2 * S + S / 2);
+    while (st.length) { const i = st.pop(), X = i % S; D[i * 4 + 3] = 0; if (X > 0) push(i - 1); if (X < S - 1) push(i + 1); if (i >= S) push(i - S); if (i < S * S - S) push(i + S) }
+    x.putImageData(im, 0, 0);
+  }
+  let A = c;
+  if (stuU.trim) { /* potong bagian kosong di pinggir, lalu besarkan supaya pas */
+    const D = x.getImageData(0, 0, S, S).data; let x0 = S, y0 = S, x1 = 0, y1 = 0;
+    for (let y = 0; y < S; y += 2) for (let xx = 0; xx < S; xx += 2) if (D[(y * S + xx) * 4 + 3] > 8) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y }
+    if (x1 > x0 && y1 > y0) { const w = x1 - x0 + 2, h = y1 - y0 + 2, s = Math.min(S / w, S / h), o = document.createElement('canvas'); o.width = o.height = S; o.getContext('2d').drawImage(c, x0, y0, w, h, (S - w * s) / 2, (S - h * s) / 2, w * s, h * s); A = o }
+  }
+  stuU.A = A; stuU.Ak = key; return A;
+}
 function stuUBuild() {
   const S = 640, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', { willReadFrequently: true });
-  const b = stuU.bmp, k = Math.min(S / b.width, S / b.height), w = b.width * k, h = b.height * k;
-  x.drawImage(b, (S - w) / 2, (S - h) / 2, w, h);
-  let mode = stuU.mode, d = 0; stuU.note = '';
+  const zw = S * stuU.zoom / 100; /* zoom + geser (bagian yang keluar kanvas terpotong) */
+  x.drawImage(stuUStageA(), (S - zw) / 2 + stuU.dx * S, (S - zw) / 2 + stuU.dy * S, zw, zw);
+  let mode = stuU.mode, d = 0; stuU.note = ''; stuU.g = 1;
+  if (mode === 'over') { stuU.canvas = c; stuU.sc = 1; stuU.note = 'Border menimpa foto: atas, bawah, kiri, kanan semuanya tertutup border.'; return }
   if (mode === 'auto') {
     d = stuUHole(x, S);
     if (!d) { mode = stuU.mode = 'circle'; stuU.note = 'Bagian tengah gambar tidak bolong, jadi dibolongkan otomatis. Atur bentuk dan ukuran lubang di bawah.' }
@@ -8097,7 +8121,7 @@ function stuUBuild() {
   const sc = need <= 1.28 ? 1.28 : need <= 1.5 ? 1.5 : Math.min(need, 2.6);
   if (need > 2.6) stuU.note += ' Bingkai terlalu lebar dibanding lubangnya, bagian luarnya bisa terpotong.';
   const out = document.createElement('canvas'); out.width = out.height = S;
-  const g = (S / sc) / A, o = out.getContext('2d');
+  const g = (S / sc) / A, o = out.getContext('2d'); stuU.g = g;
   o.drawImage(c, S / 2 - (S / 2) * g, S / 2 - (S / 2) * g, S * g, S * g);
   stuU.canvas = out; stuU.sc = Number(sc.toFixed(3));
 }
@@ -8107,22 +8131,34 @@ function stuUPaint() {
   const W = 190, sc = stuU.sc, a = W / sc;
   pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover"><img src="${stuU.canvas.toDataURL('image/png')}" alt="" style="position:absolute;inset:0;width:100%;height:100%"></div>`;
   const m = document.getElementById('suMode'); if (m) m.value = stuU.mode;
-  const r = document.getElementById('suPctRow'); if (r) r.style.display = stuU.mode === 'auto' ? 'none' : '';
+  const r = document.getElementById('suPctRow'); if (r) r.style.display = (stuU.mode === 'circle' || stuU.mode === 'square') ? '' : 'none';
+  const tr = document.getElementById('suTolRow'); if (tr) tr.style.display = stuU.key ? '' : 'none';
+  if (!pv.onpointerdown) { /* geser gambar border dengan jari */
+    pv.style.touchAction = 'none';
+    pv.onpointerdown = e => { try { pv.setPointerCapture(e.pointerId) } catch {} stuU.drag = [e.clientX, e.clientY] };
+    pv.onpointermove = e => { if (!stuU.drag) return; const k = 190 * (stuU.g || 1); stuU.dx += (e.clientX - stuU.drag[0]) / k; stuU.dy += (e.clientY - stuU.drag[1]) / k; stuU.drag = [e.clientX, e.clientY]; stuUPaint() };
+    pv.onpointerup = pv.onpointercancel = () => { stuU.drag = null };
+  }
   const n = document.getElementById('suNote'); if (n) n.textContent = stuU.note;
 }
-H.stuUSet = () => { stuU.mode = document.getElementById('suMode').value; stuU.pct = Number(document.getElementById('suPct').value) || 62; stuUPaint() };
+H.stuUSet = () => { const v = i => document.getElementById(i); stuU.mode = v('suMode').value; stuU.pct = Number(v('suPct').value) || 62; stuU.zoom = Number(v('suZoom').value) || 100; stuU.trim = v('suTrim').checked; stuU.key = v('suKey').checked; stuU.tol = Number(v('suTol').value) || 40; stuUPaint() };
+H.stuUReset = () => { stuU.dx = stuU.dy = 0; stuU.zoom = 100; document.getElementById('suZoom').value = 100; stuUPaint() };
 H.stuUpload = () => {
   if (!me?.is_host) return toast('Upload border khusus Host 👑');
   pick(async f => {
     try { stuU.bmp = await createImageBitmap(f) } catch { return toast('Gambar tidak bisa dibuka. Pakai PNG, WebP, atau JPG.') }
-    stuU.mode = 'auto'; stuU.pct = 62;
+    stuU.mode = 'auto'; stuU.pct = 62; stuU.zoom = 100; stuU.dx = stuU.dy = 0; stuU.key = false; stuU.trim = true; stuU.A = null;
     sheet(`<h3>Upload Border</h3>
       <p class="sub">Pilih gambar bingkai (bulat atau kotak). Ukurannya otomatis disesuaikan dengan foto profil. Paling bagus PNG transparan dengan tengah bolong.</p>
-      <div id="suPrev" style="padding:14px 0;background:#ffffff0d;border-radius:16px;margin-bottom:10px"></div>
+      <div id="suPrev" style="padding:14px 0;background:#ffffff0d;border-radius:16px;margin-bottom:6px"></div><p class="sub" style="margin:0 0 8px;text-align:center">☝️ Geser gambar di pratinjau agar foto pas di tengah</p>
       <p class="sub" id="suNote" style="min-height:18px;margin:0 0 8px"></p>
       <input id="suName" class="inp" maxlength="30" placeholder="Nama border" value="${esc((f.name || '').replace(/\.[^.]+$/, '').slice(0, 30))}" style="margin-bottom:8px">
       <label for="suMode">Lubang foto</label>
-      <select id="suMode" class="inp" onchange="H.stuUSet()" style="margin-bottom:8px"><option value="auto">Otomatis (gambar sudah bolong di tengah)</option><option value="circle">Bolongkan bulat</option><option value="square">Bolongkan kotak</option></select>
+      <select id="suMode" class="inp" onchange="H.stuUSet()" style="margin-bottom:8px"><option value="auto">Otomatis (gambar sudah bolong di tengah)</option><option value="circle">Bolongkan bulat</option><option value="square">Bolongkan kotak</option><option value="over">Timpa foto (border menutup semua sisi)</option></select>
+      <label for="suZoom">Ukuran gambar border <button class="sm o" type="button" onclick="H.stuUReset()" style="float:right;padding:2px 10px">Reset</button></label><input id="suZoom" type="range" min="50" max="200" value="100" oninput="H.stuUSet()" style="margin-bottom:6px">
+      <label style="display:block;margin-bottom:4px"><input id="suTrim" type="checkbox" checked onchange="H.stuUSet()"> Potong otomatis bagian kosong di pinggir</label>
+      <label style="display:block;margin-bottom:4px"><input id="suKey" type="checkbox" onchange="H.stuUSet()"> Hapus latar polos (hitam/putih) di gambar</label>
+      <div id="suTolRow" style="display:none;margin-bottom:8px"><label for="suTol">Kekuatan hapus latar</label><input id="suTol" type="range" min="10" max="120" value="40" oninput="H.stuUSet()"></div>
       <div id="suPctRow" style="display:none;margin-bottom:8px"><label for="suPct">Ukuran lubang</label><input id="suPct" type="range" min="30" max="90" value="62" oninput="H.stuUSet()"></div>
       <label for="suFx">Efek</label>
       <select id="suFx" class="inp" style="margin-bottom:10px"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select>
