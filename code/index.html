@@ -1556,6 +1556,64 @@ img.pi,.pvimg{cursor:zoom-in}
 body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.evtp{display:none}}
 </style>
+<style id="misCss">
+/* ===== Peti Misi Event ===== */
+#petiFab{position:fixed;right:10px;bottom:calc(202px + env(safe-area-inset-bottom));z-index:28;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff0b8,#f2b53d 55%,#b9780f);display:grid;place-items:center;box-shadow:0 4px 16px #000a,0 0 0 2px #fff3c066;color:#3a1c0a}
+#petiFab.hidden{display:none!important}
+#petiFab svg{filter:drop-shadow(0 1px 1px #0006)}
+#petiFab .pn{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:#ff3b52;color:#fff;font:900 11px/19px inherit;text-align:center;padding:0 5px;border:1.5px solid #fff}
+#petiFab.rdy{animation:petiBob 1.3s ease-in-out infinite;box-shadow:0 4px 16px #000a,0 0 0 2px #fff3c0,0 0 18px #ffc83a}
+@keyframes petiBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-5px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+#botHello{bottom:calc(258px + env(safe-area-inset-bottom))!important}
+.mis{padding:2px 2px 10px}
+.mis .mh{display:flex;align-items:center;gap:12px;padding:6px 4px 12px}
+.mis .mh svg{flex:none;filter:drop-shadow(0 0 10px #ffc83a88)}
+.mis .mh h3{margin:0;font-size:18px;line-height:1.15}
+.mis .mh small{display:block;color:#cdbd9f;font-size:12px;margin-top:2px}
+.mis .mx{margin-left:auto;flex:none}
+.mtrack{position:relative;height:10px;border-radius:9px;background:#ffffff1c;margin:26px 14px 30px}
+.mtrack>i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#ffd886,#ff8a00);transition:width .5s}
+.mtrack b{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#2a1d10;border:2px solid #7a5a2a}
+.mtrack b.on{border-color:#ffd36e;background:#4a3010}
+.mtrack b.rdy{border-color:#fff;background:#ffb52b;animation:ckPulse 1s ease-in-out infinite}
+.mtrack b.done{opacity:.55}
+.mtrack u{position:absolute;top:19px;transform:translateX(-50%);font-size:10px;text-decoration:none;color:#bba98a;white-space:nowrap}
+.mtabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:#ffffff0d;margin-bottom:10px}
+.mtabs button{flex:1;position:relative;padding:8px 2px;border-radius:12px;font-size:12.5px;font-weight:900;color:#a99d92}
+.mtabs button.on{background:linear-gradient(#ffd886,#d9962f);color:#2a1700}
+.mtabs button i{position:absolute;top:3px;right:8px;width:8px;height:8px;border-radius:50%;background:#ff3b52;border:1.5px solid #1b120b}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border-radius:16px;background:#ffffff0c;border:1.5px solid #ffffff12}
+.mrow.rdy{border-color:#ffd36e;background:linear-gradient(90deg,#5a3a1022,#ffd36e22)}
+.mrow.done{opacity:.5}
+.mrow .mi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:#00000040}
+.mrow .mb{flex:1;min-width:0}
+.mrow .mb b{display:block;font-size:14px}
+.mrow .mb small{display:block;font-size:11.5px;color:#cdbd9f;margin-top:1px}
+.mrow .mp{height:6px;border-radius:9px;background:#ffffff1f;margin:6px 0 4px;overflow:hidden}
+.mrow .mp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8fe08a,#3fbf5a)}
+.mrow.rdy .mp i{background:linear-gradient(90deg,#ffd886,#ff8a00)}
+.mrow .mc{color:#ffd9a0!important}
+.mrow .mr{flex:none;min-width:58px;text-align:center}
+.mrow .mr button{padding:8px 12px;font-size:12.5px}
+.mrow .mr .mok{color:#7fe38f;font-size:22px}
+.mrow .mr .mlk{font-size:12px;color:#a99d92}
+.mall{position:sticky;bottom:0;padding-top:8px;background:linear-gradient(transparent,#1b120b 40%)}
+.mn0{text-align:center;color:#a99d92;padding:26px 10px}
+.mnote{font-size:11.5px;color:#a99d92;text-align:center;margin:4px 0 10px}
+#misFx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;background:#0008}
+#misFx.on{opacity:1}
+#misFx .mfx{text-align:center;padding:22px 26px;width:min(86vw,320px);border-radius:26px;border:2px solid #ffd36e;background:radial-gradient(circle at 50% 0%,#5a3a10,#1d1208 62%,#100b08);box-shadow:0 0 40px #ffb52b88;animation:svipPopIn .45s ease-out both}
+#misFx .mfi{font-size:58px;line-height:1}
+#misFx .mft{font-weight:900;margin-top:6px;color:#ffe9a8}
+#misFx .mfr{font-size:22px;font-weight:900;margin-top:8px;color:#fff;text-shadow:0 0 14px #ffb52b}
+#misFx small{display:block;margin-top:6px;color:#cdbd9f}
+</style>
+<style id="misCss2">
+.mad h4{margin:18px 0 8px;font-size:14px;color:#ffd9a0}.mad h4 small{color:#a99d92;font-weight:700}
+.mad .mrow.off{opacity:.45}.mad .mrow .mr button{padding:7px 12px}
+.mad .inp{width:100%}.mad select.inp{padding:10px}.mad code{background:#ffffff14;padding:1px 6px;border-radius:6px;font-size:11px}
+.mad .evtrow{display:flex;gap:8px;align-items:center;margin:8px 0}.mad .evtrow label{flex:none;font-size:12px}.mad .evtrow .inp{flex:1;min-width:0}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1662,7 +1720,7 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -3102,6 +3160,7 @@ H.panel = async () => {
   sheet(`<h3>Panel Host</h3>
    <button class="btn" style="margin:6px 0 14px" onclick="H.evAdmin()"><span class="ms">celebration</span> Upload &amp; Kelola Event</button>
    <button class="btn" style="margin:0 0 14px" onclick="H.evThemeAdmin()"><span class="ms">palette</span> Tema Event (Background &amp; Hiasan)</button>
+   <button class="btn" style="margin:0 0 14px" onclick="H.misAdmin()"><span class="ms">inventory_2</span> Kelola Misi Peti (Hari Spesial)</button>
    <button class="btn" style="margin:0 0 14px" onclick="H.welcomeAdmin()"><span class="ms">edit</span> Atur Welcome Penyelamat Bumi</button>
     <button class="btn" style="margin:0 0 8px" onclick="H.stu.open('border')"><span class="ms">brush</span> Studio: gambar Border sendiri</button>
     <button class="btn" style="margin:0 0 14px" onclick="H.stu.open('banner')"><span class="ms">brush</span> Studio: gambar Banner sendiri</button>
@@ -3305,7 +3364,8 @@ H.evThemeAdmin = () => {
    <div class="evtrow"><button class="sm o" onclick="H.evtImg()">${ms('image')} Background foto</button><button class="sm o" id="etImgX" style="${evtD.bg_image ? '' : 'display:none'}" onclick="H.evtImg(1)">Hapus foto</button><small id="etImgT" style="color:#a99d92">${evtD.bg_image ? 'Foto terpasang' : 'Pakai warna'}</small></div>
    <label for="etExp" class="sub">Berakhir pada</label><input id="etExp" type="datetime-local" class="inp" value="${exp}">
    <div style="display:flex;gap:8px;margin-top:12px"><button class="sm o" onclick="H.evtSave(0,1)">Pratinjau</button><button class="btn" style="flex:1" onclick="H.evtSave(1)">Simpan &amp; Aktifkan</button></div>
-   <button class="sm o" style="margin-top:10px" onclick="H.evtSave(0)">Matikan tema (kembali normal)</button>`);
+   <button class="sm o" style="margin-top:10px" onclick="H.evtSave(0)">Matikan tema (kembali normal)</button>
+   <button class="sm o" style="margin-top:10px" onclick="H.misAdmin(evtD.preset)">🎯 Atur misi Peti untuk event ini</button>`);
 };
 H.evtPreset = k => {
   evtD.preset = k; const P = EVT[k];
@@ -3411,7 +3471,7 @@ async function startRoom() {
   if (inRoom) return;
   $('#setup').classList.add('hidden'); $('#room').style.display = 'flex'; $('#nav').classList.remove('hidden'); inRoom = true;
   prof[uid] = { ...prof[uid], ...me }; applyTheme(); nLoad(); logVisit();
-  $('#botFab')?.classList.remove('hidden'); botWelcome();
+  $('#botFab')?.classList.remove('hidden'); botWelcome(); misBoot();
   setTimeout(cleanupDMs, 6000); clearInterval(startRoom.dc); startRoom.dc = setInterval(cleanupDMs, 30 * 60 * 1000);
   settings = (await sb.from('room_settings').select('*').single()).data || settings;
   await loadTitleRules();
@@ -3832,6 +3892,7 @@ H.sendMsg = async () => {
   if (error) { toast(error.message); i.value = body }
   else {
     if (inserted) addRoomMessage(inserted, true);
+    mtrack('msg');
     roomReply = null; renderRoomReplyHint();
   }
 };
@@ -4066,6 +4127,7 @@ async function sit(n) {
     closeAll(); /* tutup koneksi lama SEBELUM duduk */
     const { error } = await sb.from('seats').insert({ seat_no: n, user_id: uid, name: me.name, avatar: me.avatar, ...ridp() });
     if (error) { stopMic(); toast('Kursi sudah terisi') }
+    else if (Date.now() - (sit.mt || 0) > 5 * 60 * 1000) { sit.mt = Date.now(); mtrack('seat') }
   } finally { sitting = false; await loadSeats() }
 }
 async function leaveSeat() { await sb.from('seats').delete().eq('user_id', uid); stopMic(); closeAll(); await loadSeats() }
@@ -4137,7 +4199,7 @@ async function upStoryVideo(f){
 H.pickStoryVideo=()=>{const i=document.createElement('input');i.type='file';i.accept='video/*';
   i.onchange=async()=>{const f=i.files?.[0];if(!f)return;try{toast('Memeriksa video…');const url=await upStoryVideo(f);draftImg=url;draftType='video';
     $('#storyPrev').innerHTML=`<video class="pi" style="margin-top:10px;max-height:46dvh" src="${esc(url)}" controls muted playsinline></video>`;toast('Video siap ✅')}catch(e){toast(e.message||'Upload video gagal')}};i.click()};
-H.publishStory=async()=>{if(!draftImg)return toast('Pilih foto atau video untuk story dulu');const {error}=await sb.from('stories').insert({user_id:uid,media_url:draftImg,caption:($('#storyCaption')?.value||'').trim(),expires_at:new Date(Date.now()+STORY_MS).toISOString()});if(error)return toast(error.message);H.close();draftImg=null;toast('Story dibagikan! ✨');loadStories()};
+H.publishStory=async()=>{if(!draftImg)return toast('Pilih foto atau video untuk story dulu');const {error}=await sb.from('stories').insert({user_id:uid,media_url:draftImg,caption:($('#storyCaption')?.value||'').trim(),expires_at:new Date(Date.now()+STORY_MS).toISOString()});if(error)return toast(error.message);H.close();draftImg=null;toast('Story dibagikan! ✨');mtrack('story');loadStories()};
 /* Ketuk lingkaran story → tampil layar penuh; ketuk kanan/kiri untuk lanjut/kembali, otomatis lanjut tiap 5 detik */
 H.viewStory=(userId,idx)=>{
   const list=stories.filter(x=>x.user_id===userId&&Date.now()-Date.parse(x.created_at)<STORY_MS);
@@ -4313,7 +4375,7 @@ H.sendCmt = async () => {
   H.sendCmt.busy = true; setTimeout(() => H.sendCmt.busy = false, 500);
   const { error } = await sb.from('post_comments').insert({ post_id: cmtPost.id, user_id: uid, body, ...replyCols(cmtReply) });
   if (error) return toast(noReplyCol(error) ? SQL_BALAS : error.message);
-  cmtReply = null;
+  cmtReply = null; mtrack('comment');
   i.value = ''; await renderCmts(); loadCmtCounts(); $('#cmtInput')?.focus();
 };
 H.delCmt = async id => {
@@ -4549,7 +4611,7 @@ H.like = async id => {
   p.post_likes = liked ? p.post_likes.filter(l => l.user_id !== uid) : [...(p.post_likes || []), { user_id: uid }];
   renderPosts(); renderProf();
   const { error } = liked ? await sb.from('post_likes').delete().eq('post_id', id).eq('user_id', uid) : await sb.from('post_likes').insert({ post_id: id, user_id: uid });
-  if (error) { toast(error.message); loadPosts(true) }
+  if (error) { toast(error.message); loadPosts(true) } else if (!liked) mtrack('like');
 };
 const mediaPath = u => decodeURIComponent(String(u || '').split('/storage/v1/object/public/media/')[1] || '');
 H.delPost = async id => {
@@ -4837,7 +4899,7 @@ H.doPost = async () => {
   if (draftMusic) body += `\n​♪|${draftMusic.url}|${draftMusic.title.replace(/[|\n]/g, ' ')}|${draftMusic.mute ? 1 : 0}`;
   const { error } = await sb.from('posts').insert(draftVid ? { user_id: uid, body, image: draftPoster, video: draftVid } : { user_id: uid, body, image: draftImgs.length ? [draftImgs[0], ...draftImgs.slice(1).map(u => u.startsWith(MEDIA_BASE) ? u.slice(MEDIA_BASE.length) : u)].join('\n') : null });
   if (error) return toast(error.message);
-  draftMusic = null; draftSrc = null; H.close(); toast('Terposting ✅'); loadPosts();
+  draftMusic = null; draftSrc = null; H.close(); toast('Terposting ✅'); mtrack('post'); loadPosts();
 };
 const POST_VID_MB = 20, POST_VID_SEC = 60;
 /* Baca durasi dan ambil satu gambar sampul dari video */
@@ -5400,6 +5462,7 @@ H.send = async i => {
   } finally { H.send.busy = false }
   if (error && (error.code === 'PGRST202' || /Could not find the function/i.test(error.message || ''))) return toast(qty > 1 ? 'Jalankan gift_qty.sql di Supabase dulu untuk kirim lebih dari 1 🪙' : 'Jalankan gift_relation_migration.sql terbaru dulu 🪙');
   if (error) return toast(error.message);
+  mtrack('gift', Math.max(1, qty | 0));
   H.close(); syncPointsSoon(500); setTimeout(syncTitle, 700);
   if (to.dm) {
     toast(`${qty > 1 ? qty + '× ' : ''}${g.name} terkirim ke ${to.name} 🎁`);
@@ -5675,7 +5738,7 @@ window.GameAPI = {
     const { data, error } = await sb.rpc('claim_game_coins', { p_game: String(game || '').slice(0, 20), p_amount: Math.min(30, Math.max(0, Math.floor(Number(amount) || 0))) });
     if (error) return { error: /Could not find the function|schema cache/i.test(error.message || '') ? 'Jalankan game_coins.sql di Supabase dulu.' : error.message };
     const bal = Number(data); me = { ...me, gift_tickets: bal }; if (prof[uid]) prof[uid] = { ...prof[uid], gift_tickets: bal };
-    try { renderProf() } catch {} syncPointsSoon(300); return { ok: true, balance: bal };
+    try { renderProf() } catch {} syncPointsSoon(300); mtrack('game'); return { ok: true, balance: bal };
   }
 };
 
@@ -5751,7 +5814,7 @@ H.searchFriends=async()=>{
 H.requestFriend=async id=>{
   const {error}=await sb.from('friend_requests').insert({sender_id:uid,recipient_id:id,status:'pending'});
   if(error)return toast(error.code==='23505'?'Permintaan sudah pernah dikirim.':error.message);
-  toast('Permintaan pertemanan terkirim ✅');H.close();
+  toast('Permintaan pertemanan terkirim ✅');mtrack('friend');H.close();
 };
 H.toggleFollow = async (id, currentlyFollowing) => {
   const q = currentlyFollowing
@@ -5759,6 +5822,7 @@ H.toggleFollow = async (id, currentlyFollowing) => {
     : sb.from('follows').insert({ follower_id: uid, following_id: id });
   const { error } = await q;
   if (error) return toast(error.message.includes('follows') ? 'Tabel followers belum dibuat. Jalankan SQL migrasi.' : error.message);
+  if (!currentlyFollowing) mtrack('follow');
   toast(currentlyFollowing ? 'Follow dibatalkan.' : 'Berhasil mengikuti akun ✅');
   H.view(id);
   refreshMySocialStats();
@@ -5837,6 +5901,7 @@ H.sendDM=async()=>{
   try{
     const {data,error}=await sb.from('direct_messages').insert({sender_id:uid,recipient_id:peer,body,reply_to_id:reply||null}).select().single();
     if(error)return toast(error.message);
+    mtrack('dm');
     if(dmPeer?.id!==peer)return;
     if(!dmMessages.some(x=>x.id===data.id))dmMessages.push(data);
     dmReply=null;const now=$('#dmInput');if(now&&now.value.trim()===body)now.value='';H.dmStopTyping();renderDM();
@@ -6056,6 +6121,7 @@ H.ckClaim = async () => {
   if (error) return toast(error.message);
   if (!data?.ok) { toast('Hari ini sudah check-in ✅'); const st = await ckStatus(); if (st) ckRender(st); return }
   me = { ...me, gift_tickets: Number(data.coins ?? ((me.gift_tickets || 0) + data.reward)) };
+  mtrack('checkin');
   ckRender({ claimed: true, day: data.day }, data.reward); renderProf(); syncPointsSoon(300);
   pushNotif({ type: 'host', icon: '📅', title: 'Check-in Harian', text: `+${data.reward} Koin Emas (hari ke-${data.day})`, tab: 'me', act: { k: 'tab', t: 'me' } });
 };
@@ -6071,6 +6137,306 @@ function startCheckin() {
   startCheckin.t = setInterval(() => { const d = ckToday(); if (d !== ckDay0 && !document.hidden) { ckDay0 = d; ckAuto() } }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ckToday() !== ckDay0) { ckDay0 = ckToday(); ckAuto() } });
 }
+
+/* ---------- Peti Misi Event: misi harian + event, hadiah koin / poin / border 7 hari (server: misi_event.sql) ---------- */
+let HAS_MIS = null, MIS = null, misTab = 'daily', misBusy = false, misQ = {}, misFlushT = 0, misRefT = 0;
+const PETI_SVG = '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></svg>';
+const misBd = id => String((BORDERS.find(b => b.id === id) || {}).name || id).replace(/^[^\p{L}\p{N}]+/u, '');
+const misRw = (t, v, d) => t === 'coins' ? `🪙 ${Number(v).toLocaleString('id-ID')} Koin` : t === 'points' ? `⭐ ${Number(v).toLocaleString('id-ID')} Poin` : `🖼️ Border ${misBd(v)} · ${d} hari`;
+const misNoFn = e => /Could not find the function|schema cache/i.test(e?.message || '');
+
+/* Catat aksi pengguna (dikumpulkan dulu, dikirim ke server tiap beberapa detik) */
+function mtrack(kind, n = 1) {
+  if (HAS_MIS === false || !uid) return;
+  misQ[kind] = (misQ[kind] || 0) + Math.max(1, Math.min(50, n | 0));
+  clearTimeout(misFlushT); misFlushT = setTimeout(misFlush, 2500);
+}
+async function misFlush() {
+  const q = misQ; misQ = {};
+  for (const [k, n] of Object.entries(q)) {
+    const { error } = await sb.rpc('mission_track', { p_kind: k, p_n: n });
+    if (error && misNoFn(error)) { HAS_MIS = false; return }
+  }
+  misRefreshSoon(1200);
+}
+async function misLoad() {
+  const { data, error } = await sb.rpc('mission_list');
+  if (error) { if (misNoFn(error)) HAS_MIS = false; return null }
+  if (!data?.ok) return null;
+  HAS_MIS = true; MIS = data; misBadge(); return data;
+}
+const misRdy = m => !m.claimed && m.progress >= m.target;
+function misCount(tab) {
+  if (!MIS) return 0;
+  if (tab === 'hadiah') return (MIS.milestones || []).filter(s => !s.claimed && MIS.pts >= s.need_pts).length;
+  return (MIS.missions || []).filter(m => m.tab === tab && misRdy(m)).length;
+}
+function misBadge() {
+  const n = misCount('daily') + misCount('event') + misCount('hadiah'), b = $('#petiFab'); if (!b) return;
+  b.classList.toggle('rdy', n > 0);
+  const c = b.querySelector('.pn'); c.textContent = n > 9 ? '9+' : n; c.style.display = n ? '' : 'none';
+}
+function misRefreshSoon(d = 3000) { clearTimeout(misRefT); misRefT = setTimeout(async () => { await misLoad(); if ($('#misBox')) misRender() }, d) }
+function misLogin() { try { const d = ckToday(); if (localStorage.getItem('mis_login') === d) return; localStorage.setItem('mis_login', d) } catch {} mtrack('login') }
+function misBoot() {
+  if (misBoot.on) return; misBoot.on = true;
+  $('#petiFab')?.classList.remove('hidden');
+  setTimeout(() => { misLogin(); misRefreshSoon(2500) }, 3000);
+  setInterval(() => { if (!document.hidden && inRoom) misLoad() }, 5 * 60 * 1000);
+}
+function misFx(rw, sub) {
+  let b = $('#misFx'); if (!b) { b = document.createElement('div'); b.id = 'misFx'; document.body.appendChild(b) }
+  b.innerHTML = `<div class="mfx"><div class="mfi">🎉</div><div class="mft">Hadiah Peti diterima!</div><div class="mfr">${rw}</div>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  b.classList.add('on'); clearTimeout(misFx.t); misFx.t = setTimeout(() => b.classList.remove('on'), 2400);
+}
+H.peti = async () => {
+  sheet(`<div id="misBox" class="mis"><p class="mn0">Memuat misi…</p></div>`, true);
+  const d = await misLoad();
+  if (!d) { const b = $('#misBox'); if (b) b.innerHTML = `<h3>${PETI_SVG} Peti Misi</h3><p class="sub">${HAS_MIS === false ? 'Fitur misi belum aktif. Jalankan <b>misi_event.sql</b> di Supabase › SQL Editor, lalu buka lagi.' : 'Gagal memuat misi. Coba lagi sebentar lagi.'}</p><button class="btn" onclick="H.close()">Tutup</button>`; return }
+  misRender();
+};
+H.misTab = t => { misTab = t; misRender() };
+function misRender() {
+  const box = $('#misBox'); if (!box || !MIS) return;
+  const ev = MIS.event || {}, ms = MIS.milestones || [], max = ms.length ? ms[ms.length - 1].need_pts : 100;
+  const left = Date.parse(ev.ends_at) - Date.now(), days = Math.ceil(left / 864e5), hrs = Math.max(1, Math.ceil(left / 36e5));
+  const sub = ev.active ? `Event berakhir ${left < 864e5 ? hrs + ' jam lagi' : days + ' hari lagi'}` : 'Event sudah berakhir';
+  const pct = Math.min(100, MIS.pts / max * 100);
+  const track = `<div class="mtrack"><i style="width:${pct}%"></i>${ms.map(s => { const st = s.claimed ? 'done' : MIS.pts >= s.need_pts ? 'rdy' : ''; return `<b class="${st}" style="left:${s.need_pts / max * 100}%" onclick="H.misTab('hadiah')">${s.claimed ? '✓' : s.icon}</b><u style="left:${s.need_pts / max * 100}%">${s.need_pts}</u>` }).join('')}</div>`;
+  const tabs = [['daily', 'Harian'], ['event', 'Event'], ['hadiah', 'Hadiah Peti']];
+  let body = '';
+  if (misTab === 'hadiah') {
+    body = `<p class="mnote">Setiap misi yang diklaim menambah poin peti. Kumpulkan poin untuk membuka hadiah besar.</p>` + ms.map(s => {
+      const ok = MIS.pts >= s.need_pts, rdy = ok && !s.claimed;
+      return `<div class="mrow ${rdy ? 'rdy' : ''} ${s.claimed ? 'done' : ''}"><span class="mi">${s.icon}</span><div class="mb"><b>${esc(s.title)}</b><small>Butuh ${s.need_pts} poin peti</small><div class="mp"><i style="width:${Math.min(100, MIS.pts / s.need_pts * 100)}%"></i></div><small class="mc">${esc(misRw(s.reward_type, s.reward_value, s.reward_days))}</small></div><div class="mr">${s.claimed ? '<span class="mok">✓</span>' : rdy ? `<button class="sm" onclick="H.misMs(${s.id})">Klaim</button>` : `<span class="mlk">${Math.min(MIS.pts, s.need_pts)}/${s.need_pts}</span>`}</div></div>`;
+    }).join('');
+  } else {
+    const list = (MIS.missions || []).filter(m => m.tab === misTab).sort((a, b) => (misRdy(b) - misRdy(a)) || (a.claimed - b.claimed));
+    body = (misTab === 'daily' ? '<p class="mnote">Misi harian reset setiap pukul 00:00 WIB.</p>' : `<p class="mnote">${esc(ev.title || 'Misi Event')} · ${sub}</p>`)
+      + (list.map(m => {
+        const rdy = misRdy(m), p = Math.min(m.progress, m.target);
+        return `<div class="mrow ${rdy ? 'rdy' : ''} ${m.claimed ? 'done' : ''}"><span class="mi">${esc(m.icon)}</span><div class="mb"><b>${esc(m.title)}</b><small>${esc(m.descr)}</small><div class="mp"><i style="width:${p / m.target * 100}%"></i></div><small class="mc">${p}/${m.target} · ${esc(misRw(m.reward_type, m.reward_value, m.reward_days))} · +${m.pts} poin peti</small></div><div class="mr">${m.claimed ? '<span class="mok">✓</span>' : rdy ? `<button class="sm" onclick="H.misClaim('${m.id}')">Klaim</button>` : '<span class="mlk">Berjalan</span>'}</div></div>`;
+      }).join('') || '<p class="mn0">Belum ada misi di sini.</p>');
+  }
+  const nAll = misTab === 'hadiah' ? 0 : misCount(misTab);
+  box.innerHTML = `<div class="mh">${PETI_SVG}<div><h3>Peti Misi</h3><small>${esc(ev.title || '')} · ${sub}</small></div>${me?.is_host ? '<button class="ib mx" style="margin-right:6px" onclick="H.misAdmin()" title="Kelola misi & hari spesial"><span class="ms">tune</span></button>' : ''}<button class="ib ${me?.is_host ? '' : 'mx'}" onclick="H.close()" title="Tutup"><span class="ms">close</span></button></div>
+    <div style="text-align:center;font-size:12.5px;color:#ffd9a0;margin-top:-4px">Poin peti kamu: <b style="font-size:16px;color:#fff">${MIS.pts}</b></div>${track}
+    <div class="mtabs">${tabs.map(([k, l]) => `<button class="${misTab === k ? 'on' : ''}" onclick="H.misTab('${k}')">${l}${misCount(k) ? '<i></i>' : ''}</button>`).join('')}</div>
+    ${body}${nAll > 1 ? `<div class="mall"><button class="btn" onclick="H.misClaimAll()">Klaim Semua (${nAll})</button></div>` : ''}`;
+}
+async function misAfter(d) {
+  const { data: pr } = await sb.from('profiles').select('gift_tickets,borders,border_exp,points').eq('id', uid).maybeSingle();
+  if (pr) { me = { ...me, ...pr }; prof[uid] = { ...prof[uid], ...pr } }
+  try { renderProf() } catch {}
+  syncPointsSoon(400); try { trackRoom() } catch {}
+}
+function misGot(d) {
+  const rw = d.dup ? `🪙 ${d.bonus} Koin (border sudah kamu miliki)` : misRw(d.reward_type, d.reward_value, d.reward_days);
+  pushNotif({ type: 'host', icon: '🎁', title: 'Peti Misi', text: `${d.title || 'Hadiah'}: ${rw.replace(/^\S+\s/, '')}`, tab: 'me', act: { k: 'tab', t: 'me' } });
+  return rw;
+}
+H.misClaim = async id => {
+  if (misBusy) return; misBusy = true; chestQuiet = Date.now() + 8000;
+  try {
+    const { data, error } = await sb.rpc('mission_claim', { p_id: id });
+    if (error) return toast(error.message);
+    if (!data?.ok) return toast(data?.msg || 'Belum bisa diklaim');
+    await misAfter(data); misFx(misGot(data), `+${data.pts} poin peti`);
+  } finally { misBusy = false; await misLoad(); if ($('#misBox')) misRender() }
+};
+H.misMs = async id => {
+  if (misBusy) return; misBusy = true; chestQuiet = Date.now() + 8000;
+  try {
+    const { data, error } = await sb.rpc('mission_milestone_claim', { p_id: id });
+    if (error) return toast(error.message);
+    if (!data?.ok) return toast(data?.msg || 'Belum bisa diklaim');
+    await misAfter(data); misFx(misGot(data), data.title);
+  } finally { misBusy = false; await misLoad(); if ($('#misBox')) misRender() }
+};
+H.misClaimAll = async () => {
+  if (misBusy || !MIS) return; misBusy = true; chestQuiet = Date.now() + 15000;
+  const got = []; let pts = 0;
+  try {
+    for (const m of (MIS.missions || []).filter(m => m.tab === misTab && misRdy(m))) {
+      const { data, error } = await sb.rpc('mission_claim', { p_id: m.id });
+      if (error || !data?.ok) continue;
+      got.push(data); pts += data.pts || 0;
+    }
+    if (!got.length) return toast('Belum ada hadiah yang bisa diklaim');
+    await misAfter(got[got.length - 1]);
+    const coins = got.filter(g => g.reward_type === 'coins').reduce((a, g) => a + Number(g.reward_value), 0) + got.filter(g => g.dup).reduce((a, g) => a + g.bonus, 0);
+    const pt = got.filter(g => g.reward_type === 'points').reduce((a, g) => a + Number(g.reward_value), 0);
+    const bd = got.filter(g => g.reward_type === 'border' && !g.dup).map(g => misBd(g.reward_value));
+    const parts = [coins ? `🪙 ${coins.toLocaleString('id-ID')} Koin` : '', pt ? `⭐ ${pt} Poin` : '', ...bd.map(n => `🖼️ ${n}`)].filter(Boolean);
+    pushNotif({ type: 'host', icon: '🎁', title: 'Peti Misi', text: `${got.length} misi diklaim: ${parts.join(', ')}`, tab: 'me', act: { k: 'tab', t: 'me' } });
+    misFx(parts.join('<br>') || '🎁', `${got.length} misi · +${pts} poin peti`);
+  } finally { misBusy = false; await misLoad(); if ($('#misBox')) misRender() }
+};
+
+/* ---------- Kelola Misi Peti (khusus Host): paket hari spesial, ubah / tambah / hapus misi & hadiah peti ---------- */
+const MIS_KINDS = [['login', 'Buka aplikasi (hari berbeda)'], ['checkin', 'Check-in harian'], ['msg', 'Kirim pesan di room'], ['gift', 'Kirim gift'], ['like', 'Beri like'], ['comment', 'Komentar postingan'], ['post', 'Buat postingan'], ['follow', 'Follow akun'], ['friend', 'Kirim permintaan teman'], ['dm', 'Kirim pesan pribadi'], ['seat', 'Duduk di kursi room'], ['story', 'Bagikan story'], ['game', 'Main game']];
+const MIS_PACKBD = {
+  natal: { m: ['x-lampu', 'x-santa', 'x-salju', 'x-melodi', 'x-cinta', 'x-gitar', 'x-kalung'], s: ['x-es', 'x-rusa', 'x-pohon'] },
+  tahunbaru: { m: ['x-orbit', 'x-mentari', 'x-oktabintang', 'x-kapsul', 'x-gitar', 'x-kalung', 'x-pesulap'], s: ['x-kirmizi', 'x-bunga', 'x-santa'] },
+  ramadan: { m: ['bulan', 'x-mentari', 'x-kastil', 'x-oktabintang', 'x-lampu', 'x-kapsul', 'x-permen'], s: ['x-orbit', 'x-kalung', 'x-kirmizi'] },
+  lebaran: { m: ['x-kastil', 'x-oktabintang', 'x-lampu', 'x-mawar', 'x-permen', 'x-bunga', 'x-kalung'], s: ['x-mentari', 'x-kirmizi', 'x-orbit'] },
+  merdeka: { m: ['x-kirmizi', 'api', 'sayap', 'x-mentari', 'x-orbit', 'x-kalung', 'x-kapsul'], s: ['naga', 'x-oktabintang', 'ratu'] },
+  halloween: { m: ['x-kastil', 'x-kapsul', 'malam', 'x-pesulap', 'x-ubur', 'x-melodi', 'x-kirmizi'], s: ['nagaapi', 'petir', 'serafim'] },
+  valentine: { m: ['x-cinta', 'x-laguhati', 'x-mawar', 'x-bunga', 'x-kelinci', 'x-permen', 'x-melodi'], s: ['x-kalung', 'x-gitar', 'x-ubur'] },
+  imlek: { m: ['x-kirmizi', 'x-mentari', 'x-lampu', 'naga', 'x-kalung', 'x-oktabintang', 'x-kastil'], s: ['nagaapi', 'x-orbit', 'x-pesulap'] },
+  custom: { m: ['x-orbit', 'x-mentari', 'x-oktabintang', 'x-kapsul', 'x-gitar', 'x-kalung', 'x-pesulap'], s: ['x-kirmizi', 'x-kastil', 'x-bunga'] }
+};
+let misAd = null, misPre = 'natal';
+const misBdList = () => BORDERS.filter(b => !/^lux-/.test(b.id));
+const misBdOk = id => BORDERS.some(b => b.id === id);
+/* Batas waktu bawaan tiap hari spesial (bisa diubah Host sebelum menerapkan) */
+function misDefEnd(k) {
+  const now = new Date(), fixed = { natal: [0, 4], tahunbaru: [0, 8], merdeka: [7, 20], halloween: [10, 2], valentine: [1, 16] }[k];
+  if (fixed) { let t = new Date(now.getFullYear(), fixed[0], fixed[1], 23, 59); if (t <= now) t = new Date(now.getFullYear() + 1, fixed[0], fixed[1], 23, 59); return t.getTime() }
+  return Date.now() + ({ ramadan: 30, lebaran: 10, imlek: 15 }[k] || 14) * 864e5;
+}
+/* Paket misi untuk satu hari spesial: 19 misi event + 7 hadiah peti, ikon mengikuti tema */
+function misPack(k, title, endIso) {
+  const P = EVT[k] || EVT.custom, B = MIS_PACKBD[k] || MIS_PACKBD.custom;
+  const mb = B.m.filter(misBdOk), sb_ = B.s.filter(misBdOk), pm = i => mb[i % (mb.length || 1)] || 'x-orbit', ps = i => sb_[i % (sb_.length || 1)] || 'x-kirmizi';
+  const ic = [P.i, ...String(P.em || '').split(/\s+/).filter(Boolean)], I = i => ic[i % ic.length];
+  const end = new Date(endIso), key = (k + new Date(end - 14 * 864e5).getFullYear()).toLowerCase();
+  const E = (n, kind, t, d, tg, pts, rt, rv, rd = 0) => ({ id: 'e_' + n, kind, title: t, descr: d, icon: I(n.length + tg), target: tg, pts, reward_type: rt, reward_value: String(rv), reward_days: rd, sort: 0 });
+  const L = [
+    E('login3', 'login', 'Hadir 3 Hari', 'Buka aplikasi di 3 hari berbeda', 3, 3, 'coins', 100), E('login7', 'login', 'Hadir 7 Hari', 'Buka aplikasi di 7 hari berbeda', 7, 6, 'border', pm(0), 7),
+    E('login12', 'login', 'Penghuni Setia', 'Buka aplikasi di 12 hari berbeda', 12, 10, 'coins', 400), E('chk3', 'checkin', 'Check-in 3 Kali', 'Check-in harian 3 kali', 3, 3, 'coins', 150),
+    E('chk7', 'checkin', 'Check-in 7 Kali', 'Check-in harian 7 kali', 7, 8, 'border', pm(1), 7), E('msg100', 'msg', 'Obrolan Hangat', 'Kirim 100 pesan di room', 100, 4, 'coins', 200),
+    E('msg300', 'msg', 'Raja Obrolan', 'Kirim 300 pesan di room', 300, 8, 'border', pm(2), 7), E('gift5', 'gift', 'Dermawan Kecil', 'Kirim 5 gift', 5, 4, 'coins', 200),
+    E('gift20', 'gift', 'Dermawan Sejati', 'Kirim 20 gift', 20, 10, 'border', pm(3), 7), E('gift50', 'gift', 'Sultan Event', 'Kirim 50 gift', 50, 12, 'coins', 800),
+    E('post3', 'post', 'Album Event', 'Buat 3 postingan', 3, 3, 'coins', 150), E('story5', 'story', 'Story Meriah', 'Bagikan 5 story', 5, 4, 'coins', 200),
+    E('like30', 'like', 'Sebar Cinta', 'Like 30 postingan', 30, 5, 'border', pm(4), 7), E('cmt10', 'comment', 'Pemberi Semangat', 'Komentar di 10 postingan', 10, 3, 'coins', 120),
+    E('friend3', 'friend', 'Tambah Teman', 'Kirim 3 permintaan pertemanan', 3, 3, 'coins', 150), E('follow5', 'follow', 'Sosialita', 'Follow 5 akun', 5, 3, 'coins', 100),
+    E('dm20', 'dm', 'Kartu Ucapan', 'Kirim 20 pesan pribadi', 20, 3, 'points', 80), E('seat10', 'seat', 'Penghuni Kursi', 'Duduk di kursi room 10 kali', 10, 5, 'border', pm(5), 7),
+    E('game10', 'game', 'Gamer Event', 'Main game & klaim koin 10 kali', 10, 5, 'border', pm(6), 7)
+  ].map((m, i) => ({ ...m, sort: (i + 1) * 10 }));
+  const S = (id, need, t, icon, rt, rv, rd = 0) => ({ id, need_pts: need, title: t, icon, reward_type: rt, reward_value: String(rv), reward_days: rd });
+  return { event: { key, title: title || ('Misi ' + P.n), ends_at: endIso }, missions: L, milestones: [S(1, 20, 'Peti Perunggu', '🥉', 'coins', 100), S(2, 50, 'Peti Perak', '🥈', 'border', ps(0), 7), S(3, 90, 'Peti Emas', '🥇', 'coins', 300), S(4, 140, 'Peti Spesial', P.i, 'border', ps(1), 7), S(5, 200, 'Peti Berlian', '💎', 'coins', 600), S(6, 280, 'Peti Legenda', '👑', 'border', ps(2), 7), S(7, 350, 'Peti Sultan', '🏆', 'points', 200)] };
+}
+H.misAdmin = async preset => {
+  if (!me?.is_host) return H.hostLogin();
+  if (preset && EVT[preset]) misPre = preset;
+  sheet(`<div id="misAd" class="mis mad"><p class="mn0">Memuat…</p></div>`, true);
+  if (await misAdLoad()) misAdRender();
+};
+async function misAdLoad() {
+  const { data, error } = await sb.rpc('mission_admin_get');
+  const box = $('#misAd');
+  if (error || !data?.ok) { if (box) box.innerHTML = `<h3>⚙️ Kelola Misi</h3><p class="sub">${misNoFn(error) ? 'Jalankan <b>misi_event.sql</b> (versi terbaru) di Supabase dulu.' : esc(error?.message || 'Gagal memuat')}</p><button class="btn" onclick="H.close()">Tutup</button>`; return false }
+  misAd = data; return true;
+}
+const misRwTxt = x => misRw(x.reward_type, x.reward_value, x.reward_days);
+function misAdRender() {
+  const box = $('#misAd'); if (!box || !misAd) return;
+  const ev = misAd.event || {}, P = EVT[misPre] || EVT.custom, endV = evLocal(misDefEnd(misPre)), curEnd = ev.ends_at ? evLocal(ev.ends_at) : '';
+  const row = m => `<div class="mrow ${m.active ? '' : 'off'}"><span class="mi">${esc(m.icon)}</span><div class="mb"><b>${esc(m.title)}</b><small>${esc(MIS_KINDS.find(k => k[0] === m.kind)?.[1] || m.kind)} ×${m.target} · ${esc(misRwTxt(m))} · +${m.pts} poin${m.active ? '' : ' · NONAKTIF'}</small></div><div class="mr"><button class="sm o" onclick="H.misEd('${m.id}')">Ubah</button></div></div>`;
+  const ms = x => `<div class="mrow"><span class="mi">${esc(x.icon)}</span><div class="mb"><b>${esc(x.title)}</b><small>${x.need_pts} poin peti · ${esc(misRwTxt(x))}</small></div><div class="mr"><button class="sm o" onclick="H.msEd(${x.id})">Ubah</button></div></div>`;
+  const dl = (misAd.missions || []).filter(m => m.tab === 'daily'), el = (misAd.missions || []).filter(m => m.tab === 'event');
+  box.innerHTML = `<div class="mh"><div><h3>⚙️ Kelola Misi Peti</h3><small>Khusus Host · berlaku untuk semua anggota</small></div><button class="ib mx" onclick="H.peti()" title="Kembali"><span class="ms">arrow_back</span></button></div>
+   <h4>🎉 Paket Hari Spesial</h4><p class="mnote" style="text-align:left">Pilih hari spesial lalu terapkan: mengganti <b>semua misi tab Event</b> dan <b>hadiah peti</b> dengan paket baru (progres event baru mulai dari 0). Misi harian tidak berubah. Setelah itu semua bisa kamu ubah satu per satu.</p>
+   <div class="evtgrid">${Object.entries(EVT).map(([k, v]) => `<button data-k="${k}" class="${k === misPre ? 'on' : ''}" onclick="H.misPre('${k}')"><span>${v.i}</span>${v.n}</button>`).join('')}</div>
+   <input id="msT" class="inp" maxlength="60" placeholder="Nama event" value="Misi ${esc(P.n)}">
+   <label class="sub" for="msE">Event berakhir pada</label><input id="msE" type="datetime-local" class="inp" value="${endV}">
+   <label class="sub" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="msTh" type="checkbox" checked> Sekaligus pasang tema visual ${esc(P.n)} (background &amp; hiasan)</label>
+   <button class="btn" onclick="H.misApply()">Terapkan Paket ${esc(P.n)}</button>
+   <h4>🗓️ Event aktif sekarang</h4>
+   <p class="mnote" style="text-align:left"><b>${esc(ev.title || '-')}</b> · key <code>${esc(ev.key || '-')}</code></p>
+   <input id="meT" class="inp" maxlength="60" value="${esc(ev.title || '')}"><input id="meE" type="datetime-local" class="inp" style="margin-top:8px" value="${curEnd}">
+   <button class="sm o" style="margin-top:8px" onclick="H.misEvSave()">Simpan nama &amp; batas waktu</button>
+   <h4>📅 Misi Harian <small>(${dl.length})</small></h4>${dl.map(row).join('') || '<p class="mn0">Belum ada.</p>'}<button class="sm o" onclick="H.misEd('','daily')">+ Misi harian</button>
+   <h4>🎄 Misi Event <small>(${el.length})</small></h4>${el.map(row).join('') || '<p class="mn0">Belum ada.</p>'}<button class="sm o" onclick="H.misEd('','event')">+ Misi event</button>
+   <h4>🎁 Hadiah Peti <small>(${(misAd.milestones || []).length})</small></h4>${(misAd.milestones || []).map(ms).join('')}<button class="sm o" onclick="H.msEd()">+ Hadiah peti</button>
+   <button class="btn" style="margin-top:16px" onclick="H.close()">Selesai</button>`;
+}
+H.misPre = k => { misPre = k; const P = EVT[k]; document.querySelectorAll('#misAd .evtgrid button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); $('#msT').value = 'Misi ' + P.n; $('#msE').value = evLocal(misDefEnd(k)); document.querySelector('#misAd .btn').textContent = 'Terapkan Paket ' + P.n; const l = document.querySelector('label[for=msE]').nextElementSibling.nextElementSibling; if (l) l.lastChild.textContent = ` Sekaligus pasang tema visual ${P.n} (background & hiasan)` };
+H.misApply = async () => {
+  const k = misPre, P = EVT[k], t = ($('#msT').value || '').trim(), v = $('#msE').value, endIso = v ? new Date(v).toISOString() : '';
+  if (!endIso || Date.parse(endIso) <= Date.now()) return toast('Batas waktu harus di masa depan');
+  if (!confirm(`Terapkan paket ${P.n}?\n\nSemua misi tab Event dan hadiah peti akan DIGANTI. Progres event lama tidak dipakai lagi.`)) return;
+  const pack = misPack(k, t, endIso); if (misAd?.event?.key === pack.event.key) pack.event.key += '-' + Date.now().toString(36).slice(-3);
+  const { error } = await sb.rpc('mission_admin_apply', { p: pack });
+  if (error) return toast(error.message);
+  let msg = `Paket ${P.n} aktif ✅`;
+  if ($('#msTh')?.checked) {
+    const th = { enabled: true, preset: k, banner: P.ban, emojis: P.em, deco: P.deco, bg1: P.bg[0], bg2: P.bg[1], accent: P.acc, bg_image: null, expires_at: endIso };
+    const r = await sb.rpc('set_site_theme', { p: th });
+    if (r.error) msg += ' (tema visual gagal: ' + (/function|schema cache/i.test(r.error.message || '') ? 'jalankan event_theme.sql' : r.error.message) + ')'; else { applyEvTheme(th); msg += ' + tema visual' }
+  }
+  toast(msg); await misLoad(); if (await misAdLoad()) misAdRender();
+};
+H.misEvSave = async () => {
+  const v = $('#meE').value, endIso = v ? new Date(v).toISOString() : '', t = ($('#meT').value || '').trim();
+  if (!endIso || !t) return toast('Isi nama dan batas waktu');
+  const { error } = await sb.rpc('mission_admin_event', { p: { key: misAd.event.key, title: t, ends_at: endIso } });
+  if (error) return toast(error.message);
+  toast('Event diperbarui ✅'); await misLoad(); if (await misAdLoad()) misAdRender();
+};
+function misRwFields(x) {
+  const rt = x.reward_type || 'coins';
+  return `<select id="fRt" class="inp" style="margin-top:8px" onchange="H.misRt()"><option value="coins" ${rt === 'coins' ? 'selected' : ''}>🪙 Koin Emas</option><option value="points" ${rt === 'points' ? 'selected' : ''}>⭐ Poin</option><option value="border" ${rt === 'border' ? 'selected' : ''}>🖼️ Border (berbatas hari)</option></select>
+   <input id="fRvN" class="inp" style="margin-top:8px;${rt === 'border' ? 'display:none' : ''}" type="number" min="1" placeholder="Jumlah" value="${rt === 'border' ? '' : esc(x.reward_value ?? 100)}">
+   <select id="fRvB" class="inp" style="margin-top:8px;${rt === 'border' ? '' : 'display:none'}">${misBdList().map(b => `<option value="${b.id}" ${x.reward_value === b.id ? 'selected' : ''}>${esc(misBd(b.id))} (${b.id})</option>`).join('')}</select>
+   <input id="fRd" class="inp" style="margin-top:8px;${rt === 'border' ? '' : 'display:none'}" type="number" min="1" max="365" placeholder="Lama border (hari)" value="${x.reward_days || 7}">`;
+}
+H.misRt = () => { const b = $('#fRt').value === 'border'; $('#fRvN').style.display = b ? 'none' : ''; $('#fRvB').style.display = b ? '' : 'none'; $('#fRd').style.display = b ? '' : 'none' };
+const misRwOk = r => r.reward_type === 'border' ? (r.reward_value && r.reward_days >= 1 && r.reward_days <= 365) : Number(r.reward_value) >= 1;
+const misRwRead = () => { const rt = $('#fRt').value; return { reward_type: rt, reward_value: rt === 'border' ? $('#fRvB').value : String(Math.floor(Number($('#fRvN').value) || 0)), reward_days: rt === 'border' ? Math.floor(Number($('#fRd').value) || 0) : 0 } };
+H.misEd = (id, tab) => {
+  const x = id ? (misAd.missions || []).find(m => m.id === id) : { id: '', tab: tab || 'event', kind: 'msg', title: '', descr: '', icon: '🎯', target: 5, pts: 1, reward_type: 'coins', reward_value: '50', reward_days: 0, active: true, sort: 100 };
+  if (!x) return;
+  $('#misAd').innerHTML = `<div class="mh"><div><h3>${id ? 'Ubah' : 'Tambah'} Misi</h3><small>${x.tab === 'daily' ? 'Harian (reset 00:00 WIB)' : 'Event'}</small></div></div>
+   <input id="fT" class="inp" maxlength="60" placeholder="Judul misi" value="${esc(x.title)}">
+   <input id="fD" class="inp" style="margin-top:8px" maxlength="120" placeholder="Deskripsi singkat" value="${esc(x.descr)}">
+   <div class="evtrow"><input id="fI" class="inp" style="width:84px;flex:none;text-align:center;font-size:22px" maxlength="4" value="${esc(x.icon)}"><select id="fTab" class="inp"><option value="daily" ${x.tab === 'daily' ? 'selected' : ''}>Harian</option><option value="event" ${x.tab === 'event' ? 'selected' : ''}>Event</option></select></div>
+   <select id="fK" class="inp" style="margin-top:8px">${MIS_KINDS.map(([k, l]) => `<option value="${k}" ${x.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+   <div class="evtrow"><label>Target (kali)</label><input id="fG" class="inp" type="number" min="1" value="${x.target}"><label>+Poin peti</label><input id="fP" class="inp" type="number" min="0" value="${x.pts}"></div>
+   ${misRwFields(x)}
+   <label class="sub" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input id="fA" type="checkbox" ${x.active !== false ? 'checked' : ''}> Aktif (tampil untuk anggota)</label>
+   <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="H.misSave('${esc(id)}')">Simpan</button><button class="sm o" onclick="H.misAdBack()">Batal</button></div>
+   ${id ? `<button class="sm o" style="margin-top:10px;color:#ff8a8a" onclick="H.misDel('${esc(id)}')">Hapus misi</button>` : ''}`;
+};
+H.misAdBack = () => misAdRender();
+H.misSave = async id => {
+  const title = ($('#fT').value || '').trim(); if (!title) return toast('Judul misi harus diisi');
+  if (!misRwOk(misRwRead())) return toast('Isi jumlah hadiah (min. 1) atau lama border (1-365 hari)');
+  const m = { id: id || ('c_' + Date.now().toString(36)), tab: $('#fTab').value, kind: $('#fK').value, title, descr: ($('#fD').value || '').trim(), icon: ($('#fI').value || '🎯').trim(), target: Math.floor(Number($('#fG').value) || 0), pts: Math.floor(Number($('#fP').value) || 0), active: $('#fA').checked, sort: id ? ((misAd.missions || []).find(x => x.id === id)?.sort ?? 100) : 500, ...misRwRead() };
+  const { error } = await sb.rpc('mission_admin_save', { p: m });
+  if (error) return toast(error.message);
+  toast('Misi disimpan ✅'); await misLoad(); if (await misAdLoad()) misAdRender();
+};
+H.misDel = async id => {
+  if (!confirm('Hapus misi ini?')) return;
+  const { error } = await sb.rpc('mission_admin_delete', { p_id: id });
+  if (error) return toast(error.message);
+  toast('Misi dihapus'); await misLoad(); if (await misAdLoad()) misAdRender();
+};
+H.msEd = id => {
+  const x = id ? (misAd.milestones || []).find(s => s.id === id) : { id: null, need_pts: 100, title: '', icon: '🎁', reward_type: 'coins', reward_value: '100', reward_days: 0 };
+  if (!x) return;
+  $('#misAd').innerHTML = `<div class="mh"><div><h3>${id ? 'Ubah' : 'Tambah'} Hadiah Peti</h3><small>Dibuka dari total poin peti</small></div></div>
+   <input id="fT" class="inp" maxlength="40" placeholder="Nama (mis. Peti Emas)" value="${esc(x.title)}">
+   <div class="evtrow"><input id="fI" class="inp" style="width:84px;flex:none;text-align:center;font-size:22px" maxlength="4" value="${esc(x.icon)}"><label>Butuh poin</label><input id="fN" class="inp" type="number" min="1" value="${x.need_pts}"></div>
+   ${misRwFields(x)}
+   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="H.msSave(${id ?? 'null'})">Simpan</button><button class="sm o" onclick="H.misAdBack()">Batal</button></div>
+   ${id ? `<button class="sm o" style="margin-top:10px;color:#ff8a8a" onclick="H.msDel(${id})">Hapus hadiah peti</button>` : ''}`;
+};
+H.msSave = async id => {
+  const title = ($('#fT').value || '').trim(); if (!title) return toast('Nama harus diisi');
+  if (!misRwOk(misRwRead())) return toast('Isi jumlah hadiah (min. 1) atau lama border (1-365 hari)');
+  const { error } = await sb.rpc('mission_admin_ms_save', { p: { id, title, icon: ($('#fI').value || '🎁').trim(), need_pts: Math.floor(Number($('#fN').value) || 0), ...misRwRead() } });
+  if (error) return toast(error.message);
+  toast('Hadiah peti disimpan ✅'); await misLoad(); if (await misAdLoad()) misAdRender();
+};
+H.msDel = async id => {
+  if (!confirm('Hapus hadiah peti ini?')) return;
+  const { error } = await sb.rpc('mission_admin_ms_delete', { p_id: id });
+  if (error) return toast(error.message);
+  toast('Dihapus'); await misLoad(); if (await misAdLoad()) misAdRender();
+};
 
 /* ---------- 8B. Notifikasi: pesan pribadi, like, follow, teman, hadiah, tag/balasan, hadiah Host ---------- */
 const nKey = () => 'nt_' + uid;
