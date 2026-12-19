@@ -8132,6 +8132,7 @@ function stuUPaint() {
   pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover"><img src="${stuU.canvas.toDataURL('image/png')}" alt="" style="position:absolute;inset:0;width:100%;height:100%"></div>`;
   const m = document.getElementById('suMode'); if (m) m.value = stuU.mode;
   const r = document.getElementById('suPctRow'); if (r) r.style.display = (stuU.mode === 'circle' || stuU.mode === 'square') ? '' : 'none';
+  for (const [id, k, t] of [['suTrimB', 'trim', 'Potong otomatis bagian kosong di pinggir'], ['suKeyB', 'key', 'Hapus latar polos (hitam/putih) di gambar']]) { const b = document.getElementById(id); if (b) { b.textContent = (stuU[k] ? '✅ ' : '⬜ ') + t; b.className = 'sm' + (stuU[k] ? '' : ' o') } }
   const tr = document.getElementById('suTolRow'); if (tr) tr.style.display = stuU.key ? '' : 'none';
   if (!pv.onpointerdown) { /* geser gambar border dengan jari */
     pv.style.touchAction = 'none';
@@ -8141,7 +8142,8 @@ function stuUPaint() {
   }
   const n = document.getElementById('suNote'); if (n) n.textContent = stuU.note;
 }
-H.stuUSet = () => { const v = i => document.getElementById(i); stuU.mode = v('suMode').value; stuU.pct = Number(v('suPct').value) || 62; stuU.zoom = Number(v('suZoom').value) || 100; stuU.trim = v('suTrim').checked; stuU.key = v('suKey').checked; stuU.tol = Number(v('suTol').value) || 40; stuUPaint() };
+H.stuUSet = () => { const v = i => document.getElementById(i); stuU.mode = v('suMode').value; stuU.pct = Number(v('suPct').value) || 62; stuU.zoom = Number(v('suZoom').value) || 100; stuU.tol = Number(v('suTol').value) || 40; try { stuUPaint() } catch (e) { toast('Gagal memproses gambar: ' + (e?.message || e)) } };
+H.stuUTog = k => { stuU[k] = !stuU[k]; H.stuUSet() };
 H.stuUReset = () => { stuU.dx = stuU.dy = 0; stuU.zoom = 100; document.getElementById('suZoom').value = 100; stuUPaint() };
 H.stuUpload = () => {
   if (!me?.is_host) return toast('Upload border khusus Host 👑');
@@ -8156,8 +8158,8 @@ H.stuUpload = () => {
       <label for="suMode">Lubang foto</label>
       <select id="suMode" class="inp" onchange="H.stuUSet()" style="margin-bottom:8px"><option value="auto">Otomatis (gambar sudah bolong di tengah)</option><option value="circle">Bolongkan bulat</option><option value="square">Bolongkan kotak</option><option value="over">Timpa foto (border menutup semua sisi)</option></select>
       <label for="suZoom">Ukuran gambar border <button class="sm o" type="button" onclick="H.stuUReset()" style="float:right;padding:2px 10px">Reset</button></label><input id="suZoom" type="range" min="50" max="200" value="100" oninput="H.stuUSet()" style="margin-bottom:6px">
-      <label style="display:block;margin-bottom:4px"><input id="suTrim" type="checkbox" checked onchange="H.stuUSet()"> Potong otomatis bagian kosong di pinggir</label>
-      <label style="display:block;margin-bottom:4px"><input id="suKey" type="checkbox" onchange="H.stuUSet()"> Hapus latar polos (hitam/putih) di gambar</label>
+      <button type="button" class="sm" id="suTrimB" onclick="H.stuUTog('trim')" style="display:block;width:100%;margin:0 0 6px;text-align:left;padding:12px 14px"></button>
+      <button type="button" class="sm o" id="suKeyB" onclick="H.stuUTog('key')" style="display:block;width:100%;margin:0 0 8px;text-align:left;padding:12px 14px"></button>
       <div id="suTolRow" style="display:none;margin-bottom:8px"><label for="suTol">Kekuatan hapus latar</label><input id="suTol" type="range" min="10" max="120" value="40" oninput="H.stuUSet()"></div>
       <div id="suPctRow" style="display:none;margin-bottom:8px"><label for="suPct">Ukuran lubang</label><input id="suPct" type="range" min="30" max="90" value="62" oninput="H.stuUSet()"></div>
       <label for="suFx">Efek</label>
