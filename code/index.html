@@ -3317,6 +3317,7 @@ H.panel = async () => {
     <button onclick="H.welcomeAdmin()"><span class="ms">edit</span>Welcome</button>
     <button onclick="H.turnAdmin()"><span class="ms">dns</span>Server Suara</button>
     <button onclick="H.stu.open('border')"><span class="ms">brush</span>Studio Border</button>
+    <button onclick="H.stuUpload()"><span class="ms">upload</span>Upload Border</button>
     <button onclick="H.stu.open('banner')"><span class="ms">brush</span>Studio Banner</button>
    </div>
    <div class="hseat"><span><span class="ms">event_seat</span> Jumlah kursi</span><div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div></div>
@@ -8042,7 +8043,7 @@ function customSectionHTML(k) {
     : `<button class="${cur === d.id ? 'sel' : ''}" onclick="H.setBanner('${d.id}')"><span class="sbprev">${seatBannerHTML(d.id)}<img src="${esc(me.avatar)}" alt=""></span><small>${esc(d.name)}</small><em>${cur === d.id ? 'Dipakai ✓' : 'Buatanku'}</em></button>`).join('');
   return `<h3 class="sec"><span class="ms">palette</span> ${label} Buatanku</h3><p class="sub">Gambar sendiri di Studio. Hasilnya muncul di sini, dan hanya Host yang bisa memakainya.</p>
     ${list.length ? `<div class="${k === 'border' ? 'gg' : 'sbg'}">${items}</div>` : '<p class="sub">Belum ada desain.</p>'}
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>`;
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>${k === 'border' ? `<button class="sm" onclick="H.stuUpload()">${ms('upload')} Upload border</button>` : ''}${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>`;
 }
 { const _bg = borderGridHTML, _bn = bannerPickerHTML; borderGridHTML = () => _bg() + customSectionHTML('border'); bannerPickerHTML = () => _bn() + customSectionHTML('banner'); }
 H.stuManage = k => {
@@ -8059,6 +8060,97 @@ H.stuDel = async (id, k) => {
   loadCustomDesigns.sig = ''; await loadCustomDesigns(); trackRoom(); toast('Desain dihapus');
   if (customList(k).length) H.stuManage(k); else H.close();
 };
+/* ===== Upload border jadi: Host unggah gambar bingkai (bulat/kotak), ukuran otomatis menyesuaikan foto profil =====
+   Bagian tengah gambar yang bolong (transparan) dideteksi otomatis; kalau gambarnya tidak bolong, tengahnya dibolongkan
+   (bulat/kotak) sesuai ukuran yang dipilih. Hasilnya dinormalkan ke kanvas 640x640 + skala 'sc' yang cocok dengan sistem border. */
+const stuU = { bmp: null, mode: 'auto', pct: 62, canvas: null, sc: 1.5, note: '' };
+function stuUHole(x, S) {
+  const D = x.getImageData(0, 0, S, S).data, a = (px, py) => D[((py | 0) * S + (px | 0)) * 4 + 3];
+  if (a(S / 2, S / 2) > 40) return 0; /* tengah tidak bolong */
+  const rs = [];
+  for (let i = 0; i < 24; i++) { const t = i * Math.PI / 12; let r = 0; while (r < S / 2 - 1 && a(S / 2 + Math.cos(t) * r, S / 2 + Math.sin(t) * r) < 128) r++; rs.push(r) }
+  rs.sort((p, q) => p - q);
+  const r = rs[2]; /* abaikan 2 arah terpendek: hiasan yang menjorok ke dalam */
+  return r >= 40 ? r * 2 : 0;
+}
+function stuUBuild() {
+  const S = 640, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', { willReadFrequently: true });
+  const b = stuU.bmp, k = Math.min(S / b.width, S / b.height), w = b.width * k, h = b.height * k;
+  x.drawImage(b, (S - w) / 2, (S - h) / 2, w, h);
+  let mode = stuU.mode, d = 0; stuU.note = '';
+  if (mode === 'auto') {
+    d = stuUHole(x, S);
+    if (!d) { mode = stuU.mode = 'circle'; stuU.note = 'Bagian tengah gambar tidak bolong, jadi dibolongkan otomatis. Atur bentuk dan ukuran lubang di bawah.' }
+    else stuU.note = 'Lubang foto terdeteksi otomatis ✅'
+  }
+  if (mode !== 'auto') {
+    const side = S * stuU.pct / 100; d = side;
+    x.save(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; x.beginPath();
+    if (mode === 'circle') x.arc(S / 2, S / 2, side / 2, 0, Math.PI * 2); else x.rect(S / 2 - side / 2, S / 2 - side / 2, side, side);
+    x.fill(); x.restore();
+  }
+  /* batas luar gambar (setengah lebar terjauh dari pusat) */
+  const D = x.getImageData(0, 0, S, S).data; let H = 0;
+  for (let y = 0; y < S; y += 2) for (let xx = 0; xx < S; xx += 2) if (D[(y * S + xx) * 4 + 3] > 8) { const m = Math.max(Math.abs(xx - S / 2), Math.abs(y - S / 2)); if (m > H) H = m }
+  H = Math.max(H, d / 2 + 4);
+  const A = d / 0.96, need = 2 * H / A;      /* A = diameter foto; lubang dibuat 4% lebih kecil supaya tepi foto tertutup bingkai */
+  const sc = need <= 1.28 ? 1.28 : need <= 1.5 ? 1.5 : Math.min(need, 2.6);
+  if (need > 2.6) stuU.note += ' Bingkai terlalu lebar dibanding lubangnya, bagian luarnya bisa terpotong.';
+  const out = document.createElement('canvas'); out.width = out.height = S;
+  const g = (S / sc) / A, o = out.getContext('2d');
+  o.drawImage(c, S / 2 - (S / 2) * g, S / 2 - (S / 2) * g, S * g, S * g);
+  stuU.canvas = out; stuU.sc = Number(sc.toFixed(3));
+}
+function stuUPaint() {
+  stuUBuild();
+  const pv = document.getElementById('suPrev'); if (!pv) return;
+  const W = 190, sc = stuU.sc, a = W / sc;
+  pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover"><img src="${stuU.canvas.toDataURL('image/png')}" alt="" style="position:absolute;inset:0;width:100%;height:100%"></div>`;
+  const m = document.getElementById('suMode'); if (m) m.value = stuU.mode;
+  const r = document.getElementById('suPctRow'); if (r) r.style.display = stuU.mode === 'auto' ? 'none' : '';
+  const n = document.getElementById('suNote'); if (n) n.textContent = stuU.note;
+}
+H.stuUSet = () => { stuU.mode = document.getElementById('suMode').value; stuU.pct = Number(document.getElementById('suPct').value) || 62; stuUPaint() };
+H.stuUpload = () => {
+  if (!me?.is_host) return toast('Upload border khusus Host 👑');
+  pick(async f => {
+    try { stuU.bmp = await createImageBitmap(f) } catch { return toast('Gambar tidak bisa dibuka. Pakai PNG, WebP, atau JPG.') }
+    stuU.mode = 'auto'; stuU.pct = 62;
+    sheet(`<h3>Upload Border</h3>
+      <p class="sub">Pilih gambar bingkai (bulat atau kotak). Ukurannya otomatis disesuaikan dengan foto profil. Paling bagus PNG transparan dengan tengah bolong.</p>
+      <div id="suPrev" style="padding:14px 0;background:#ffffff0d;border-radius:16px;margin-bottom:10px"></div>
+      <p class="sub" id="suNote" style="min-height:18px;margin:0 0 8px"></p>
+      <input id="suName" class="inp" maxlength="30" placeholder="Nama border" value="${esc((f.name || '').replace(/\.[^.]+$/, '').slice(0, 30))}" style="margin-bottom:8px">
+      <label for="suMode">Lubang foto</label>
+      <select id="suMode" class="inp" onchange="H.stuUSet()" style="margin-bottom:8px"><option value="auto">Otomatis (gambar sudah bolong di tengah)</option><option value="circle">Bolongkan bulat</option><option value="square">Bolongkan kotak</option></select>
+      <div id="suPctRow" style="display:none;margin-bottom:8px"><label for="suPct">Ukuran lubang</label><input id="suPct" type="range" min="30" max="90" value="62" oninput="H.stuUSet()"></div>
+      <label for="suFx">Efek</label>
+      <select id="suFx" class="inp" style="margin-bottom:10px"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select>
+      <div class="acts"><button class="sm o" onclick="H.stuUpload()">Ganti gambar</button><button class="btn" id="suOk" style="margin:0" onclick="H.stuUSave()">Simpan</button></div>`);
+    stuUPaint();
+  });
+};
+H.stuUSave = async () => {
+  const name = (document.getElementById('suName').value || '').trim(); if (!name) return toast('Beri nama dulu');
+  if (!stuU.canvas) return;
+  const ok = document.getElementById('suOk'); ok.disabled = true; toast('Menyimpan…');
+  let url = '';
+  try {
+    const blob = await new Promise(r => stuU.canvas.toBlob(r, 'image/png'));
+    const path = `${uid}/designs/border-${Date.now()}.png`;
+    const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/png' }); if (up.error) throw up.error;
+    url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    const r = await sb.rpc('save_custom_design', { k: 'border', n: name, u: url, s: stuU.sc, f: document.getElementById('suFx').value || 'none' });
+    if (r.error) throw r.error;
+    loadCustomDesigns.sig = ''; await loadCustomDesigns();
+    toast('Border baru siap: cek di Profil › Border ✨'); H.close();
+  } catch (e) {
+    if (url) evDropImg(url); ok.disabled = false;
+    const m = String(e?.message || e);
+    toast(/function|schema cache|custom_designs/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : /row-level|policy|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Gagal menyimpan: ' + m);
+  }
+};
+
 /* Memakai desain buatan Host: lewat fungsi server khusus (set_custom_border / set_custom_banner) */
 {
   const _use = H.useBorder;
@@ -8068,11 +8160,24 @@ H.stuDel = async (id, k) => {
     const prev = me.avatar_border || null;
     bdBusy++; bdLock = Date.now() + 10000;
     me = { ...me, avatar_border: id }; prof[uid] = { ...prof[uid], avatar_border: id }; trackRoom(); repaintMine();
-    let error = null; try { error = (await sb.rpc('set_custom_border', { b: id })).error } catch (e) { error = e }
+    /* Cek hasil SEBENARNYA di database. Tanpa ini, border tampak terpasang lalu kembali ke border lama beberapa detik kemudian
+       (saat aplikasi membaca ulang database) karena server diam-diam tidak menyimpannya. */
+    const saved = async () => { const { data } = await sb.from('profiles').select('avatar_border').eq('id', uid).maybeSingle(); return !data || (data.avatar_border || null) === id };
+    let error = null, noFn = false;
+    try {
+      const r = await sb.rpc('set_custom_border', { b: id }); error = r.error;
+      noFn = !!error && (error.code === 'PGRST202' || /function|schema cache/i.test(error.message || ''));
+      if (!error && !(await saved())) error = { message: 'Border belum tersimpan di server.' };
+      if (error) { /* coba simpan langsung ke profil sendiri */
+        const serverMsg = error.message, u = await sb.from('profiles').update({ avatar_border: id }).eq('id', uid);
+        if (!u.error && await saved()) error = null;
+        else error = { message: noFn ? 'Jalankan custom_designs.sql di Supabase dulu.' : `Border belum bisa disimpan. Detail server: ${[serverMsg, u.error?.message].filter(Boolean).join(' | ') || 'perubahan diabaikan tanpa pesan error'}`, raw: true };
+      }
+    } catch (e) { error = { message: e?.message || 'Gagal menyimpan border', raw: true } }
     bdBusy--;
     if (error) {
       bdLock = 0; me = { ...me, avatar_border: prev }; prof[uid] = { ...prof[uid], avatar_border: prev }; trackRoom(); repaintMine();
-      return toast(/function|schema cache/i.test(error.message || '') ? 'Jalankan custom_designs.sql di Supabase dulu.' : 'Gagal memakai border: ' + error.message);
+      return toast(error.raw ? error.message : 'Gagal memakai border: ' + error.message);
     }
     bdLock = Date.now() + 4000; toast('Border dipakai ✨');
   };
