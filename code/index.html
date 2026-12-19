@@ -1541,7 +1541,22 @@ img.pi,.pvimg{cursor:zoom-in}
 .wel-sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .wel-sw button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff66;padding:0}
 .wel-sw button:active{transform:scale(.9)}
-</style></head>
+</style><style id="perfFix">
+/* ===== PERFORMA (anti patah-patah) ===== */
+/* Emoji event: tanpa filter (filter + animasi = gambar ulang tiap frame) */
+.evtp,.evtc{filter:none!important;will-change:transform;text-shadow:0 1px 4px #0007}
+.evtp{contain:layout paint}
+/* Kisi Border/Banner di Profil: hanya yang terpilih yang bergerak. Sisanya statis & tanpa filter/blur */
+.pfbody .gi:has(.av9w):not(.sel) *,.pfbody .gi:has(.av9w):not(.sel) *::before,.pfbody .gi:has(.av9w):not(.sel) *::after,
+.pfbody .sbg button:not(.sel) *,.pfbody .sbg button:not(.sel) *::before,.pfbody .sbg button:not(.sel) *::after{animation:none!important}
+.pfbody .gi .bdx,.pfbody .gi .bdx *,.pfbody .sbg .sbn,.pfbody .sbg .sbn *{filter:none!important}
+.pfbody .gi .bdimg{will-change:auto}
+.gi.lk>*{filter:none!important;opacity:.38}
+/* Saat sheet/menu terbuka, hentikan animasi di belakangnya */
+body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.evtp{display:none}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gEmer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8ffe6"/><stop offset=".5" stop-color="#17c481"/><stop offset="1" stop-color="#04503a"/></linearGradient>
@@ -3259,11 +3274,12 @@ function applyEvTheme(t) {
   const c1 = evColor(t.bg1, P.bg[0]), c2 = evColor(t.bg2, P.bg[1]), acc = evColor(t.accent, P.acc);
   const list = (v, d) => String(v ?? d ?? '').split(/\s+/).filter(Boolean);
   const em = list(t.emojis, P.em).slice(0, 8), deco = list(t.deco, P.deco).slice(0, 4), ban = (t.banner ?? P.ban) || '';
-  const bg = t.bg_image && ownMediaUrl(t.bg_image) ? `linear-gradient(#0006,#000a),url("${t.bg_image}") center/cover no-repeat fixed` : `linear-gradient(180deg,${c1},${c2}) fixed`;
-  const st = document.createElement('style'); st.id = 'evtStyle'; st.textContent = `body.evt{background:${bg}!important}:root{--gold:${acc}}`; document.head.appendChild(st);
+  const bg = t.bg_image && ownMediaUrl(t.bg_image) ? `linear-gradient(#0006,#000a),url("${t.bg_image}") center/cover no-repeat` : `linear-gradient(180deg,${c1},${c2})`;
+  /* PERF: background-attachment:fixed memaksa seluruh layar digambar ulang tiap frame di HP. Pakai lapisan fixed sendiri (di-GPU) */
+  const st = document.createElement('style'); st.id = 'evtStyle'; st.textContent = `body.evt{background:${c2}!important}body.evt::before{content:"";position:fixed;inset:0;z-index:-1;background:${bg};transform:translateZ(0);pointer-events:none}:root{--gold:${acc}}`; document.head.appendChild(st);
   document.body.classList.add('evt');
   const d = document.createElement('div'); d.id = 'evtDeco';
-  if (em.length) d.innerHTML = Array.from({ length: 14 }, (_, i) => `<span class="evtp" style="left:${Math.random() * 96}%;font-size:${14 + Math.random() * 14 | 0}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 14}s">${esc(em[i % em.length])}</span>`).join('');
+  if (em.length) d.innerHTML = Array.from({ length: 8 }, (_, i) => `<span class="evtp" style="left:${Math.random() * 96}%;font-size:${14 + Math.random() * 14 | 0}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 14}s">${esc(em[i % em.length])}</span>`).join('');
   d.innerHTML += deco.map((x, i) => `<span class="evtc ${'abcd'[i]}">${esc(x)}</span>`).join('') + (ban ? `<div class="evtb">${esc(ban)}</div>` : '');
   document.body.appendChild(d);
   if (t.expires_at) evThTimer = setTimeout(() => applyEvTheme(t), Math.min(2147e6, Date.parse(t.expires_at) - Date.now() + 500));
@@ -5084,7 +5100,14 @@ H.backToDM = () => { if (gT?.dm) backToDM(gT) };
 H.giftView = () => { if (viewU) { gT = { id: viewU.id, name: viewU.name, avatar: viewU.avatar }; giftSheet() } };
 let pfTab = 'rel';
 H.pfTab = t => { pfTab = t; renderProf(); if (t === 'bd') loadMyBanner() };
+/* PERF: renderProf dipanggil 4-6x tiap buka tab Profil (gifts, klan, statistik, border...). Gabungkan jadi 1 gambar ulang. */
+let _rpAt = 0, _rpT = 0;
 function renderProf() {
+  const now = performance.now();
+  if (now - _rpAt > 350) { _rpAt = now; clearTimeout(_rpT); return renderProfNow() }
+  clearTimeout(_rpT); _rpT = setTimeout(() => { _rpAt = performance.now(); renderProfNow() }, 350 - (now - _rpAt));
+}
+function renderProfNow() {
   if (!me) return;
   noteTitle();
   const mine = posts.filter(p => p.user_id === uid);
@@ -5096,11 +5119,15 @@ function renderProf() {
     : pfTab === 'gift' ? `<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(myGifts)}`
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
-  keepVids($('#pfBox'), () => $('#pfBox').innerHTML = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
+  const _html = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
     <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), 'Koin')}${stat(num(me.points ?? 0), 'Poin')}</div>
     <div class="pfacts">${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('checkin', ms('event_available'), 'Check-in')}${act('entMenu', ms('auto_awesome'), 'Animasi')}</div>
     <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
-    <div class="pfbody">${body}</div>`);
+    <div class="pfbody">${body}</div>`;
+  const _box = $('#pfBox'); if (!_box) return;
+  if (_html === renderProfNow.last && _box.childElementCount) return; /* tidak ada yang berubah: jangan bangun ulang DOM */
+  renderProfNow.last = _html;
+  keepVids(_box, () => _box.innerHTML = _html);
 }
 H.editAv = () => pick(async f => { toast('Mengunggah foto…'); try { setAvatar(await upImg(f, 720)) } catch (e) { toast(e.message || 'Gagal mengunggah foto') } });
 async function setAvatar(url) {
