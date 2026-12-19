@@ -7431,9 +7431,20 @@ H.turnAdmin = async () => {
    <textarea id="tnUrls" class="inp" rows="3" autocapitalize="off" spellcheck="false">${esc((c.urls?.length ? c.urls : TN_DEFAULT).join('\n'))}</textarea>
    <input id="tnUser" class="inp" placeholder="Username" autocomplete="off" autocapitalize="off" value="${esc(c.username || '')}">
    <input id="tnPass" class="inp" type="password" placeholder="Password" autocomplete="off" value="${esc(c.credential || '')}">
-   <label style="display:flex;align-items:center;gap:8px;margin:6px 0 10px"><input id="tnOn" type="checkbox" ${c.enabled ? 'checked' : ''}> Aktifkan server ini untuk semua anggota</label>
+   <button id="tnOn" type="button" onclick="H.turnTog()" style="width:100%;margin:6px 0 10px;padding:13px 14px;border-radius:14px;font-weight:800;text-align:center"></button>
    <div id="tnRes" class="sub" style="min-height:20px"></div>
    <div class="acts"><button class="sm o" onclick="H.turnTest()">Tes koneksi</button><button class="btn" style="margin:0" onclick="H.turnSave()">Simpan</button></div>`);
+  H.turnTog(!!c.enabled);
+};
+/* Tombol saklar (bukan checkbox) supaya mudah diketuk di HP */
+H.turnTog = v => {
+  const b = $('#tnOn'); if (!b) return;
+  const on = typeof v === 'boolean' ? v : b.dataset.on !== '1';
+  b.dataset.on = on ? '1' : '0';
+  b.textContent = on ? '✅ AKTIF untuk semua anggota (ketuk untuk mematikan)' : '⛔ NONAKTIF (ketuk untuk mengaktifkan)';
+  b.style.background = on ? 'linear-gradient(#ffd886,#d9962f)' : '#ffffff14';
+  b.style.color = on ? '#2a1700' : '#fff';
+  b.style.border = on ? '1px solid #d9962f' : '1px solid #f5c15a66';
 };
 H.turnTest = async () => {
   const urls = tnUrls(), user = $('#tnUser').value.trim(), pass = $('#tnPass').value, out = $('#tnRes');
@@ -7449,10 +7460,11 @@ H.turnTest = async () => {
     await new Promise(r => { const t = setTimeout(r, 8000); pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r() } } });
   } catch {}
   try { pc?.close() } catch {}
-  out.innerHTML = ok ? '✅ Server berfungsi. Klik <b>Simpan</b> dan pastikan "Aktifkan" tercentang.' : '❌ Gagal tersambung. Cek username/password dan alamat server.';
+  if (ok) H.turnTog(true);
+  out.innerHTML = ok ? '✅ Server berfungsi dan sudah diaktifkan. Tekan <b>Simpan</b> untuk menerapkan ke semua anggota.' : '❌ Gagal tersambung. Cek username/password dan alamat server.';
 };
 H.turnSave = async () => {
-  const urls = tnUrls(), user = $('#tnUser').value.trim(), pass = $('#tnPass').value, on = $('#tnOn').checked, out = $('#tnRes');
+  const urls = tnUrls(), user = $('#tnUser').value.trim(), pass = $('#tnPass').value, on = $('#tnOn').dataset.on === '1', out = $('#tnRes');
   if (on && (!urls.length || !user || !pass)) { out.textContent = 'Untuk mengaktifkan, isi alamat, username, dan password.'; return }
   if (!urls.every(tnOk)) { out.textContent = 'Alamat harus diawali turn: atau turns:'; return }
   const { error } = await sb.rpc('set_turn_config', { p_enabled: on, p_urls: urls, p_user: user, p_cred: pass });
