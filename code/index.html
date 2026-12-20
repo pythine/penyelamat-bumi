@@ -1432,6 +1432,27 @@ img.pi,.pvimg{cursor:zoom-in}
 .pcAv .fx-pulse,.pf .fx-pulse,#sheet .fx-pulse,.gi.sel .fx-pulse{animation:ifPulse 1.8s ease-in-out infinite}
 .pcAv .fx-spin,.pf .fx-spin,#sheet .fx-spin,.gi.sel .fx-spin{animation:ifSpin 14s linear infinite}
 .pcAv .fx-rainbow,.pf .fx-rainbow,#sheet .fx-rainbow,.gi.sel .fx-rainbow{animation:ifRb 6s linear infinite}
+/* efek gerak per bagian: cincin dalam diam, hiasan di luar cincin bergerak (hanya di profil/pratinjau/terpilih) */
+.bdl{display:none}
+.fx-sway.bdl-R,.fx-orbit.bdl-R{display:none!important}
+:is(.pcAv,.pf,#sheet,.gi.sel) .bdl{display:block}
+:is(.pcAv,.pf,#sheet,.gi.sel) :is(.fx-wing,.fx-sway,.fx-twinkle,.fx-bloom,.fx-orbit):not(.bdl){--mi:radial-gradient(circle closest-side at 50% 50%,#000 calc(116% / var(--sc,1.5) - 1%),transparent calc(116% / var(--sc,1.5) + 1%));-webkit-mask-image:var(--mi);mask-image:var(--mi);animation:none}
+:is(.pcAv,.pf,#sheet,.gi.sel) .bdl{--mo:radial-gradient(circle closest-side at 50% 50%,transparent calc(116% / var(--sc,1.5) - 1%),#000 calc(116% / var(--sc,1.5) + 1%));-webkit-mask-image:var(--mo);mask-image:var(--mo)}
+:is(.pcAv,.pf,#sheet,.gi.sel) :is(.fx-wing,.fx-twinkle,.fx-bloom).bdl-L{-webkit-mask-image:var(--mo),linear-gradient(90deg,#000 50%,transparent 50%);mask-image:var(--mo),linear-gradient(90deg,#000 50%,transparent 50%);-webkit-mask-composite:source-in;mask-composite:intersect}
+:is(.pcAv,.pf,#sheet,.gi.sel) :is(.fx-wing,.fx-twinkle,.fx-bloom).bdl-R{-webkit-mask-image:var(--mo),linear-gradient(90deg,transparent 50%,#000 50%);mask-image:var(--mo),linear-gradient(90deg,transparent 50%,#000 50%);-webkit-mask-composite:source-in;mask-composite:intersect}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-wing.bdl-L{transform-origin:calc(50% - 58% / var(--sc,1.5)) 55%;animation:ifWingL .9s ease-in-out infinite alternate}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-wing.bdl-R{transform-origin:calc(50% + 58% / var(--sc,1.5)) 55%;animation:ifWingR .9s ease-in-out infinite alternate}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-sway.bdl-L{transform-origin:50% 12%;animation:ifSway 3.2s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-twinkle.bdl-L{animation:ifTw 1.6s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-twinkle.bdl-R{animation:ifTw 1.6s ease-in-out -.8s infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-bloom.bdl-L{animation:ifBl 2.4s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-bloom.bdl-R{animation:ifBl 2.4s ease-in-out -1.2s infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-orbit.bdl-L{transform-origin:50% 50%;animation:ifSpin 16s linear infinite}
+@keyframes ifWingL{from{transform:rotate(-3deg) scaleY(.97)}to{transform:rotate(13deg) scaleY(1.03)}}
+@keyframes ifWingR{from{transform:rotate(3deg) scaleY(.97)}to{transform:rotate(-13deg) scaleY(1.03)}}
+@keyframes ifSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes ifTw{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.7) drop-shadow(0 0 6px #fff)}}
+@keyframes ifBl{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.06) rotate(2deg)}}
 /* efek tambahan */
 .pcAv .fx-neon,.pf .fx-neon,#sheet .fx-neon,.gi.sel .fx-neon{animation:ifNeon 3s ease-in-out infinite}
 .pcAv .fx-fire,.pf .fx-fire,#sheet .fx-fire,.gi.sel .fx-fire{animation:ifFire 1.1s ease-in-out infinite}
@@ -1504,6 +1525,8 @@ img.pi,.pvimg{cursor:zoom-in}
 #entranceFX .ent-video{animation:none!important;transform:translateZ(0);backface-visibility:hidden}
 /* ===== Studio Desain ===== */
 [class*="bd-cb-"]{--bg:linear-gradient(transparent,transparent);--glow:transparent;--deco:''}
+.av9w[class*="bd-cb-"]>img:not(.bdimg){inset:0;width:100%!important;height:100%!important;border:0!important}
+.pf>.av9w[class*="bd-cb-"]{margin:calc((var(--bsc,1.5) - 1) * var(--sz) / 2) 0}
 .sbn-custom i{display:none}
 .sbn-custom img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;max-width:none}
 #studio{position:fixed;inset:0;z-index:80;background:#0b0806;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);color:#f4e9dc}
@@ -2303,11 +2326,11 @@ const BD_IMG = {
   'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'cyber.png', fx: 'rainbow', sc: 1.5}
 };
 BORDERS.push(...Object.entries(BD_IMG).map(([id, v]) => ({id, name: v.name, desc: v.desc})));
-const bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false" loading="lazy" decoding="async">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
+let bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false" loading="lazy" decoding="async">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
 /* ===== Desain buatan Host (border & banner gambar sendiri dari Studio) ===== */
 const CUSTOM = { border: {}, banner: {} };
 const customList = k => Object.values(CUSTOM[k]);
-const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker'];
+const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker','wing','sway','twinkle','bloom','orbit'];
 async function loadCustomDesigns() {
   const { data, error } = await sb.from('custom_designs').select('id,kind,name,url,sc,fx').order('created_at');
   if (error || !data) return false; /* tabel belum dibuat: fitur diam saja */
@@ -2324,10 +2347,12 @@ async function loadCustomDesigns() {
   try { renderSeats(); renderTop(); new Set([...document.querySelectorAll('[data-au]')].map(e => e.dataset.au)).forEach(x => repaintAvatars(x)); if (me) renderProf() } catch {}
   return true;
 }
+const LAYER_FX = ['wing','sway','twinkle','bloom','orbit'];
+{ const _bd0 = bdImg; bdImg = b => { const h = _bd0(b), f = BD_IMG[b]?.fx; if (!h || !LAYER_FX.includes(f) || !h.startsWith('<img class="bdimg')) return h; return h + h.replace('class="bdimg ', 'class="bdimg bdl bdl-L ') + h.replace('class="bdimg ', 'class="bdimg bdl bdl-R ') } }
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
   const tag = who ? ` data-au="${esc(who)}" data-sz="${size}"` : '';
   const im = `<img decoding="async"${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${tag}${attrs || ''}>`, b = bdOf(points, border, host);
-  return b ? `<span class="av9w bd-${b}" style="--sz:${size + 8}px">${im}${bdImg(b)}</span>` : im;
+  return b ? `<span class="av9w bd-${b}" style="--sz:${size + 8}px;--bsc:${BD_IMG[b]?.sc || 1.28}">${im}${bdImg(b)}</span>` : im;
 }
 /* Perbarui border semua avatar milik satu user yang SUDAH tampil di layar (chat, postingan, profil) tanpa refresh halaman */
 function repaintAvatars(id) {
@@ -2337,11 +2362,11 @@ function repaintAvatars(id) {
     const w = im.parentElement?.classList.contains('av9w') ? im.parentElement : null;
     if (!b) { if (w) w.replaceWith(im); return }
     if (w) {
-      w.className = 'av9w bd-' + b;
+      w.className = 'av9w bd-' + b; w.style.setProperty('--bsc', BD_IMG[b]?.sc || 1.28);
       w.querySelectorAll(':scope>img.bdimg,:scope>.bdx').forEach(x => x.remove());
     } else {
       const nw = document.createElement('span');
-      nw.className = 'av9w bd-' + b; nw.style.setProperty('--sz', ((+im.dataset.sz || 34) + 8) + 'px');
+      nw.className = 'av9w bd-' + b; nw.style.setProperty('--bsc', BD_IMG[b]?.sc || 1.28); nw.style.setProperty('--sz', ((+im.dataset.sz || 34) + 8) + 'px');
       im.replaceWith(nw); nw.append(im);
       var w2 = nw;
     }
@@ -8036,7 +8061,7 @@ H.stu = (() => {
       } catch (e) {
         if (url) evDropImg(url); ok.disabled = false;
         const m = String(e?.message || e);
-        toast(/function|schema cache|custom_designs/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : /row-level|policy|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Gagal menyimpan: ' + m);
+        toast(/could not find the function|schema cache|relation .*does not exist/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : /row-level|policy|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Gagal menyimpan: ' + m);
       }
     }
   };
@@ -8045,18 +8070,36 @@ H.stu = (() => {
 
 /* Daftar & pemasangan desain buatan Host (khusus Host) */
 function customSectionHTML(k) {
-  if (!me?.is_host) return '';
-  const list = customList(k), cur = k === 'border' ? me.avatar_border : me.seat_banner, label = k === 'border' ? 'Border' : 'Banner';
+  const host = !!me?.is_host; if (!host && k !== 'border') return '';
+  const list = host ? customList(k) : customList(k).filter(d => (me.borders || []).includes(d.id)); if (!host && !list.length) return '';
+  const cur = k === 'border' ? me.avatar_border : me.seat_banner, label = k === 'border' ? 'Border' : 'Banner';
   const items = list.map(d => k === 'border'
     ? `<button class="gi ${cur === d.id ? 'sel' : ''}" onclick="H.useBorder('${d.id}')"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', d.id)}</div><small>${esc(d.name)}</small></button>`
     : `<button class="${cur === d.id ? 'sel' : ''}" onclick="H.setBanner('${d.id}')"><span class="sbprev">${seatBannerHTML(d.id)}<img src="${esc(me.avatar)}" alt=""></span><small>${esc(d.name)}</small><em>${cur === d.id ? 'Dipakai ✓' : 'Buatanku'}</em></button>`).join('');
-  return `<h3 class="sec"><span class="ms">palette</span> ${label} Buatanku</h3><p class="sub">Gambar sendiri di Studio. Hasilnya muncul di sini, dan hanya Host yang bisa memakainya.</p>
+  return `<h3 class="sec"><span class="ms">palette</span> ${label} Buatanku</h3><p class="sub">${host ? 'Gambar sendiri di Studio. Hasilnya muncul di sini, dan bisa kamu kirim ke teman.' : 'Border hadiah dari Host. Ketuk untuk memakainya.'}</p>
     ${list.length ? `<div class="${k === 'border' ? 'gg' : 'sbg'}">${items}</div>` : '<p class="sub">Belum ada desain.</p>'}
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>${k === 'border' ? `<button class="sm" onclick="H.stuUpload()">${ms('upload')} Upload border</button>` : ''}${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>`;
+    ${host ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>${k === 'border' ? `<button class="sm" onclick="H.stuUpload()">${ms('upload')} Upload border</button>` : ''}${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>` : ''}`;
 }
 { const _bg = borderGridHTML, _bn = bannerPickerHTML; borderGridHTML = () => _bg() + customSectionHTML('border'); bannerPickerHTML = () => _bn() + customSectionHTML('banner'); }
 H.stuManage = k => {
-  sheet(`<h3>Kelola ${k === 'border' ? 'border' : 'banner'} buatanku</h3>${customList(k).map(d => `<div class="mrow"><img src="${esc(d.url)}" alt="" style="width:46px;height:46px;object-fit:contain;background:#ffffff14;border-radius:8px"><span style="flex:1"><b>${esc(d.name)}</b></span><button class="sm o" onclick="H.stuDel('${d.id}','${k}')">Hapus</button></div>`).join('') || '<p class="sub">Belum ada.</p>'}`);
+  sheet(`<h3>Kelola ${k === 'border' ? 'border' : 'banner'} buatanku</h3>${customList(k).map(d => `<div class="mrow"><img src="${esc(d.url)}" alt="" style="width:46px;height:46px;object-fit:contain;background:#ffffff14;border-radius:8px"><span style="flex:1"><b>${esc(d.name)}</b></span>${k === 'border' ? `<button class="sm" onclick="H.stuSend('${d.id}')">Kirim</button>` : ''}<button class="sm o" onclick="H.stuDel('${d.id}','${k}')">Hapus</button></div>`).join('') || '<p class="sub">Belum ada.</p>'}`);
+};
+H.stuSend = async id => {
+  const d = CUSTOM.border[id]; if (!d || !me?.is_host) return; H.stuSend.id = id;
+  const { data: fs } = await sb.from('friends').select('friend_id').eq('user_id', uid), ids = (fs || []).map(x => x.friend_id);
+  const { data: ppl } = ids.length ? await sb.from('profiles').select('id,name,avatar').in('id', ids) : { data: [] };
+  H.stuSend.list = ppl || [];
+  sheet(`<h3>Kirim "${esc(d.name)}"</h3><p class="sub">Pilih teman penerima. Border ini jadi miliknya dan bisa ia pakai di Profil.</p><input id="sbQ" class="inp" placeholder="Cari nama teman…" oninput="H.stuSendF()"><div id="sbList"></div>`);
+  H.stuSendF();
+};
+H.stuSendF = () => {
+  const q = (document.getElementById('sbQ')?.value || '').toLowerCase(), el = document.getElementById('sbList'); if (!el) return;
+  el.innerHTML = (H.stuSend.list || []).filter(u => (u.name || '').toLowerCase().includes(q)).map(u => `<div class="friendcard"><img src="${esc(u.avatar || '')}" alt=""><div class="finfo"><b>${esc(u.name)}</b></div><button class="sm" onclick="H.stuSendTo('${u.id}')">Kirim</button></div>`).join('') || '<p class="sub">Tidak ada teman yang cocok.</p>';
+};
+H.stuSendTo = async to => {
+  const r = await sb.rpc('gift_custom_border', { to_user: to, b: H.stuSend.id });
+  if (r.error) return toast(/could not find the function|schema cache/i.test(r.error.message || '') ? 'Jalankan kirim_border.sql di Supabase dulu.' : r.error.message);
+  toast('Border terkirim 🎁');
 };
 H.stuDel = async (id, k) => {
   const d = CUSTOM.border[id] || CUSTOM.banner[id]; if (!d || !me?.is_host) return;
@@ -8105,6 +8148,18 @@ function stuUStageA() {
   }
   stuU.A = A; stuU.Ak = key; return A;
 }
+function stuUHole2(x, S) { /* lubang tertutup di sekitar tengah: pusat & diameter */
+  const D = x.getImageData(0, 0, S, S).data, T = i => D[i * 4 + 3] <= 40, c = (S / 2) * S + S / 2;
+  if (!T(c)) return null;
+  const seen = new Uint8Array(S * S), st = [c]; seen[c] = 1; let x0 = S, y0 = S, x1 = 0, y1 = 0;
+  while (st.length) {
+    const i = st.pop(), X = i % S, Y = (i / S) | 0;
+    if (X <= 1 || Y <= 1 || X >= S - 2 || Y >= S - 2) return null;
+    if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+    for (const n of [i - 1, i + 1, i - S, i + S]) if (!seen[n] && T(n)) { seen[n] = 1; st.push(n) }
+  }
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, d: Math.min(x1 - x0, y1 - y0) };
+}
 function stuUBuild() {
   const S = 640, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', { willReadFrequently: true });
   const zw = S * stuU.zoom / 100; /* zoom + geser (bagian yang keluar kanvas terpotong) */
@@ -8112,7 +8167,9 @@ function stuUBuild() {
   let mode = stuU.mode, d = 0; stuU.note = ''; stuU.g = 1;
   if (mode === 'over') { stuU.canvas = c; stuU.sc = 1; stuU.note = 'Border menimpa foto: atas, bawah, kiri, kanan semuanya tertutup border.'; return }
   if (mode === 'auto') {
-    d = stuUHole(x, S);
+    const h2 = stuUHole2(x, S);
+    if (h2 && h2.d > S * 0.12) { const t = document.createElement('canvas'); t.width = t.height = S; t.getContext('2d').drawImage(c, 0, 0); x.clearRect(0, 0, S, S); x.drawImage(t, S / 2 - h2.cx, S / 2 - h2.cy); d = h2.d }
+    else d = stuUHole(x, S);
     if (!d) { mode = stuU.mode = 'circle'; stuU.note = 'Bagian tengah gambar tidak bolong, jadi dibolongkan otomatis. Atur bentuk dan ukuran lubang di bawah.' }
     else stuU.note = 'Lubang foto terdeteksi otomatis ✅'
   }
@@ -8138,7 +8195,7 @@ function stuUPaint() {
   stuUBuild();
   const pv = document.getElementById('suPrev'); if (!pv) return;
   const W = 190, sc = stuU.sc, a = W / sc;
-  pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover"><img class="fx-${esc(document.getElementById('suFx')?.value || 'none')}" src="${stuU.canvas.toDataURL('image/png')}" alt="" style="position:absolute;inset:0;width:100%;height:100%"></div>`;
+  pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover">${(() => { const f = document.getElementById('suFx')?.value || 'none', u = stuU.canvas.toDataURL('image/png'), st = `--sc:${sc};position:absolute;inset:0;width:100%;height:100%`, im = c => `<img class="${c} fx-${esc(f)}" src="${u}" alt="" style="${st}">`; return LAYER_FX.includes(f) ? im('') + im('bdl bdl-L') + im('bdl bdl-R') : im('') })()}</div>`;
   const m = document.getElementById('suMode'); if (m) m.value = stuU.mode;
   const r = document.getElementById('suPctRow'); if (r) r.style.display = (stuU.mode === 'circle' || stuU.mode === 'square') ? '' : 'none';
   for (const [id, k, t] of [['suTrimB', 'trim', 'Potong otomatis bagian kosong di pinggir'], ['suKeyB', 'key', 'Hapus latar polos (hitam/putih) di gambar']]) { const b = document.getElementById(id); if (b) { b.textContent = (stuU[k] ? '✅ ' : '⬜ ') + t; b.className = 'sm' + (stuU[k] ? '' : ' o') } }
@@ -8172,7 +8229,7 @@ H.stuUpload = () => {
       <div id="suTolRow" style="display:none;margin-bottom:8px"><label for="suTol">Kekuatan hapus latar</label><input id="suTol" type="range" min="10" max="120" value="40" oninput="H.stuUSet()"></div>
       <div id="suPctRow" style="display:none;margin-bottom:8px"><label for="suPct">Ukuran lubang</label><input id="suPct" type="range" min="30" max="90" value="62" oninput="H.stuUSet()"></div>
       <label for="suFx">Efek</label>
-      <select id="suFx" class="inp" style="margin-bottom:10px" onchange="H.stuUSet()"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option><option value="neon">Neon (biru–pink)</option><option value="fire">Api menyala</option><option value="ice">Es berkilau</option><option value="sparkle">Berkelip bintang</option><option value="swing">Mengayun</option><option value="beat">Detak jantung</option><option value="flicker">Kedip</option></select>
+      <select id="suFx" class="inp" style="margin-bottom:10px" onchange="H.stuUSet()"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option><option value="neon">Neon (biru–pink)</option><option value="fire">Api menyala</option><option value="ice">Es berkilau</option><option value="sparkle">Berkelip bintang</option><option value="swing">Mengayun</option><option value="beat">Detak jantung</option><option value="flicker">Kedip</option><optgroup label="Gerak per bagian (hiasan di luar cincin)"><option value="wing">Kepak sayap</option><option value="sway">Goyang menggantung</option><option value="twinkle">Kelip lampu tepi</option><option value="bloom">Mekar (bunga/hiasan)</option><option value="orbit">Putar hiasan tepi</option></optgroup></select>
       <div class="acts"><button class="sm o" onclick="H.stuUpload()">Ganti gambar</button><button class="btn" id="suOk" style="margin:0" onclick="H.stuUSave()">Simpan</button></div>`);
     stuUPaint();
   });
@@ -8194,7 +8251,7 @@ H.stuUSave = async () => {
   } catch (e) {
     if (url) evDropImg(url); ok.disabled = false;
     const m = String(e?.message || e);
-    toast(/function|schema cache|custom_designs/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : /row-level|policy|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Gagal menyimpan: ' + m);
+    toast(/could not find the function|schema cache|relation .*does not exist/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : /row-level|policy|403/i.test(m) ? 'Upload ditolak oleh server (izin storage).' : 'Gagal menyimpan: ' + m);
   }
 };
 
@@ -8203,7 +8260,7 @@ H.stuUSave = async () => {
   const _use = H.useBorder;
   H.useBorder = async id => {
     if (!String(id || '').startsWith('cb-')) return _use(id);
-    if (!me?.is_host || !CUSTOM.border[id]) return toast('Border ini khusus Host 👑');
+    if (!CUSTOM.border[id] || !(me?.is_host || (me.borders || []).includes(id))) return toast('Border ini belum kamu miliki');
     const prev = me.avatar_border || null;
     bdBusy++; bdLock = Date.now() + 10000;
     me = { ...me, avatar_border: id }; prof[uid] = { ...prof[uid], avatar_border: id }; trackRoom(); repaintMine();
