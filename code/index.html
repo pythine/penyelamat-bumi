@@ -111,8 +111,24 @@ textarea.inp{resize:none;display:block}
 #fx .g{text-align:center;animation:fl 4s ease-in-out forwards}
 #fx .big{font-size:min(55vw,260px);line-height:1;filter:drop-shadow(0 0 30px var(--gold))}#fx img{width:min(70vw,320px)}
 #fx .ban{display:inline-block;margin-top:10px;padding:8px 20px;border-radius:999px;background:linear-gradient(135deg,#7a2630,#4a1219);border:2px solid #e0646b;font-size:17px}
-#fx .gift-fx-video{display:block;width:min(82vw,560px);max-height:62vh;object-fit:contain;border-radius:22px;filter:drop-shadow(0 0 28px #ffd36e);box-shadow:0 0 45px #ffb52b88}
+#fx .gift-fx-video{display:block;width:min(100vw,720px);max-height:78vh;object-fit:contain;background:transparent}
+#fx.scr{mix-blend-mode:screen}
 @keyframes fl{0%{transform:translateY(40vh) scale(.4);opacity:0}12%{transform:translateY(0) scale(1.1);opacity:1}20%{transform:scale(1)}85%{transform:translateY(-6vh);opacity:1}100%{transform:translateY(-14vh);opacity:0}}
+/* ===== Gift ala TikTok LIVE: pita kecil di kiri + kombo xN; hadiah besar layar penuh + konfeti ===== */
+#glanes{position:fixed;left:8px;bottom:34%;z-index:41;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:84vw}
+.gl{position:relative;display:flex;align-items:center;gap:8px;min-width:210px;padding:5px 70px 5px 5px;border-radius:999px;background:linear-gradient(90deg,#000000b8,#00000080 72%,#0000);animation:glIn .55s cubic-bezier(.2,1.4,.4,1) both;will-change:transform}
+.gl.out{animation:glOut .45s ease-in both}
+.gl .gla{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff;display:grid;place-items:center;background:#7a2630;font-weight:800}
+.gl .glt{display:flex;flex-direction:column;line-height:1.15;min-width:0}.gl .glt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}.gl .glt small{font-size:12px;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.gl .gli{position:absolute;right:46px;top:50%;width:52px;height:52px;margin-top:-30px;display:grid;place-items:center;font-size:40px;animation:glBob 1.2s ease-in-out infinite;filter:drop-shadow(0 3px 5px #0009)}.gl .gli img{width:52px;height:52px;object-fit:contain}
+.gl .gcb{position:absolute;right:6px;top:50%;margin-top:-17px;font-size:25px;font-weight:900;font-style:italic;color:#ffd84a;-webkit-text-stroke:1.5px #8a3a00;text-shadow:0 2px 0 #8a3a00,0 0 12px #ff9d2e;transform-origin:center}
+.gl .gcb.pop{animation:glPop .35s cubic-bezier(.2,1.8,.4,1)}
+@keyframes glIn{from{transform:translateX(-115%)}to{transform:translateX(0)}}
+@keyframes glOut{to{transform:translateY(-30px);opacity:0}}
+@keyframes glBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes glPop{0%{transform:scale(.5)}60%{transform:scale(1.7) rotate(-6deg)}100%{transform:scale(1)}}
+#fx .cf{position:absolute;top:-6vh;left:var(--x);width:9px;height:15px;background:var(--c);border-radius:2px;opacity:.95;animation:cfFall var(--rd) cubic-bezier(.3,.1,.6,1) var(--dl) both;will-change:transform}
+@keyframes cfFall{to{transform:translate3d(var(--dx),112vh,0) rotateX(900deg) rotateZ(420deg)}}
 /* ===== Gift FX berjenjang ===== */
 #fx .gs{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
 #fx .gs.t5{animation:gShake .5s linear 1.2s 3}
@@ -2535,9 +2551,23 @@ const GFX_DUR = [3.6, 4.2, 4.8, 5.6, 6.8, 8.5];
 const GFX_COL = [['#ffd36e','#3a2a0066'],['#ffd36e','#3a2a0066'],['#ffd36e','#5b3a0099'],['#ffd36e','#8a5a1299'],['#ff8ad8','#6a1b5a99'],['#fff1a8','#b8420099']];
 const tierOf = p => p >= 15000 ? 5 : p >= 5000 ? 4 : p >= 1000 ? 3 : p >= 250 ? 2 : p >= 50 ? 1 : 0;
 /* Efek gift: gerakan khas tiap item (g.fx) + lapisan megah sesuai poin (tier 0-5). Efek kecil tidak memotong efek besar. */
+const _gLanes = [];
+function giftLane(g, who, to, qty) {
+  let box = document.getElementById('glanes'); if (!box) { box = document.createElement('div'); box.id = 'glanes'; document.body.appendChild(box) }
+  const key = who + '|' + g.name, ex = _gLanes.find(l => l.key === key && l.el.isConnected), life = 3600;
+  const bump = l => { l.el.querySelector('.gcb').textContent = 'x' + l.n; const c = l.el.querySelector('.gcb'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); clearTimeout(l.t); l.t = setTimeout(() => { l.el.classList.add('out'); setTimeout(() => l.el.remove(), 450) }, life) };
+  if (ex) { ex.n += qty; return bump(ex) }
+  const av = who === me?.name ? me.avatar : Object.values(prof || {}).find(x => x?.name === who)?.avatar || '';
+  const el = document.createElement('div'); el.className = 'gl';
+  el.innerHTML = `${av ? `<img class="gla" src="${esc(av)}" alt="">` : `<div class="gla">${esc((who || '?')[0].toUpperCase())}</div>`}<div class="glt"><b>${esc(who)}</b><small>Mengirim ${esc(g.name)}${to ? ' ke ' + esc(to) : ''}</small></div><div class="gli">${g.img ? `<img src="${esc(g.img)}" alt="">` : (g.e || '🎁')}</div><div class="gcb">x${qty}</div>`;
+  while (box.children.length >= 3) box.firstChild.remove();
+  box.appendChild(el); const l = { key, el, n: qty }; _gLanes.push(l); bump(l); if (_gLanes.length > 12) _gLanes.shift();
+}
 function showFx(g, who, to, giftIndex, qty = 1) {
   const named = !!g?.name, points = Number(g?.points || 0) * qty, tier = named ? tierOf(points) : 0;
   const video = named ? (giftVideos?.[giftIndex]?.url || '') : '', hasVid = /^https:\/\//i.test(video);
+  if (named) { giftLane(g, who, to, qty); try { navigator.vibrate?.(tier >= 4 ? [60, 40, 90] : tier >= 3 ? 40 : 15) } catch {} }
+  if (named && !hasVid && tier < 3) return; /* hadiah kecil: cukup pita di kiri, layar tidak tertutup (seperti TikTok) */
   if (showFx.until > Date.now() && tier < (showFx.tier ?? 0)) return;
   const gd = hasVid ? 12 : GFX_DUR[tier], [gc, gc2] = GFX_COL[tier], mot = hasVid ? 'vid' : (g?.fx || 'pop');
   showFx.tier = tier; showFx.until = Date.now() + gd * 1000;
@@ -2545,18 +2575,20 @@ function showFx(g, who, to, giftIndex, qty = 1) {
   const burst = n => Array.from({ length: n }, () => { const a = Math.random() * 6.283, r = rnd(18, 48);
     return `<i class="p" style="--tx:${Math.round(Math.cos(a) * r)}vmin;--ty:${Math.round(Math.sin(a) * r)}vmin;--dl:${rnd(.2, 1.8).toFixed(2)}s;--s:${Math.round(rnd(14, 30))}px">${pick1(['✨','⭐','💫','✦'])}</i>` }).join('');
   const rain = (n, set) => Array.from({ length: n }, () => `<i class="r" style="--x:${Math.round(rnd(2, 96))}vw;--dl:${rnd(0, 2.8).toFixed(2)}s;--rd:${rnd(2.2, 3.6).toFixed(2)}s;--s:${Math.round(rnd(18, 34))}px;--rot:${Math.round(rnd(-360, 360))}deg">${pick1(set)}</i>`).join('');
+  const conf = n => Array.from({ length: n }, () => `<i class="cf" style="--x:${Math.round(rnd(0, 98))}vw;--dx:${Math.round(rnd(-14, 14))}vw;--dl:${rnd(0, 2.2).toFixed(2)}s;--rd:${rnd(2.4, 4.2).toFixed(2)}s;--c:${pick1(['#ff3d6e','#ffd84a','#3de0ff','#7dff6b','#c46bff','#fff'])}"></i>`).join('');
   const nR = [0, 0, 0, 6, 10, 16][tier], set = tier >= 5 ? ['🪙','💎','👑','✨'] : tier >= 4 ? ['🪙','✨','💎'] : ['✨','⭐'];
   const layers = (tier >= 2 ? '<div class="vig"></div>' : '') + (tier >= 3 ? '<div class="rays"></div>' : '') + (tier >= 4 ? '<div class="flash"></div>' : '')
-    + burst([0, 5, 7, 9, 11, 14][tier]) + (nR ? rain(nR, set) : '');
+    + burst([0, 5, 7, 9, 11, 14][tier]) + (nR ? rain(nR, set) : '') + (tier >= 3 ? conf(tier * 9) : '');
   const visual = hasVid
     ? `<video class="gift-fx-video" src="${esc(video)}" autoplay muted playsinline preload="auto" onended="H.hideGiftFx()" onerror="H.hideGiftFx()"></video>`
     : (g?.img ? `<img src="${esc(g.img)}">` : `<div class="big">${g?.e || '🎁'}</div>`);
   const label = named ? `${esc(who)} mengirim ${qty > 1 ? qty + '× ' : ''}${esc(g.name)}${to ? ' ke ' + esc(to) : ''} · ${points.toLocaleString('id-ID')} poin!` : esc(who);
-  $('#fx').innerHTML = `<div class="gs t${tier}" style="--gd:${gd}s;--gc:${gc};--gc2:${gc2}">${layers}<div class="gm" style="animation-name:m-${mot}">${visual}</div><div class="gban"><span class="ban">${label}</span></div></div>`;
-  clearTimeout(showFx.t); showFx.t = setTimeout(() => { $('#fx').innerHTML = ''; showFx.until = 0 }, hasVid ? 12000 : gd * 1000 + 500);
+  $('#fx').classList.toggle('scr', hasVid && giftVideos[giftIndex]?.mode === 'screen');
+  $('#fx').innerHTML = `<div class="gs t${tier}" style="--gd:${gd}s;--gc:${gc};--gc2:${gc2}">${layers}<div class="gm" style="animation-name:m-${mot}">${visual}</div>${named ? '' : `<div class="gban"><span class="ban">${label}</span></div>`}</div>`;
+  clearTimeout(showFx.t); showFx.t = setTimeout(() => { $('#fx').classList.remove('scr'); $('#fx').innerHTML = ''; showFx.until = 0 }, hasVid ? 12000 : gd * 1000 + 500);
   const player = $('#fx video'); if (player) player.play().catch(() => {});
 }
-H.hideGiftFx = () => { clearTimeout(showFx.t); $('#fx').innerHTML = ''; showFx.until = 0; };
+H.hideGiftFx = () => { clearTimeout(showFx.t); $('#fx').classList.remove('scr'); $('#fx').innerHTML = ''; showFx.until = 0; };
 /* Entrance SVIP 5-9: gambar (bukan emoji). Bawaan = ilustrasi SVG orisinal yang warnanya mengikuti tiap level.
    Isi `img` dengan URL gambar/GIF/WebP transparan milikmu untuk mengganti ilustrasi level itu. */
 const ENTRANCE = {
@@ -3051,9 +3083,10 @@ async function loadEntranceVideos() {
   return true;
 }
 async function loadGiftVideos() {
-  const { data, error } = await sb.from('gift_videos').select('gift_index,video_url,video_path,video_name');
+  let { data, error } = await sb.from('gift_videos').select('gift_index,video_url,video_path,video_name,mode');
+  if (error) ({ data, error } = await sb.from('gift_videos').select('gift_index,video_url,video_path,video_name')); /* kolom mode belum ada */
   if (error) { console.warn('Gift video config:', error.message); return false; }
-  giftVideos = Object.fromEntries((data || []).map(x => [x.gift_index, {url:x.video_url,path:x.video_path,name:x.video_name}]));
+  giftVideos = Object.fromEntries((data || []).map(x => [x.gift_index, {url:x.video_url,path:x.video_path,name:x.video_name,mode:x.mode || 'alpha'}]));
   return true;
 }
 async function upGiftVideo(file, giftIndex) {
@@ -3365,9 +3398,13 @@ H.panel = async () => {
    <h3 class="sec"><span class="ms">auto_awesome</span> Tes Efek Gift</h3>
    <p class="sub">Ketuk gift untuk melihat efeknya (hanya kamu yang melihat). Angka kecil = nomor gift, makin besar makin megah.</p>
    <div class="ggrid">${GIFTS.map((g, i) => `<button class="hg" onclick="H.previewGift(${i})" title="${esc(g.name)} · ${g.points} poin">${g.e}<i>${i + 1}</i></button>`).join('')}</div>
+   <details class="hd"><summary><span class="ms">image</span>Gambar Gift<small>semua gift</small></summary><div class="hdb">
+    <p class="sub">Ganti emoji gift dengan gambar sendiri (PNG/JPG/WebP). Latar belakang foto bisa dihapus otomatis.</p>
+    ${GIFTS.map((g, i) => `<div class="hrow"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.gimgPick(${i})"><span class="ms">upload</span></button>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
+   </div></details>
    <details class="hd"><summary><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small></summary><div class="hdb">
-    <p class="sub">Video MP4/WebM maks 30 MB. Saat gift dikirim, video diputar di room semua anggota.</p>
-    ${GIFTS.slice(EXCLUSIVE_GIFT_START).map((g,j)=>{const i=j+EXCLUSIVE_GIFT_START;return `<div class="hrow"><span class="hn"><b>${g.e} ${esc(g.name)}</b><small>${esc(giftVideos[i]?.name) || (giftVideos[i]?.url ? 'Video tersimpan' : 'Belum ada video')}</small></span><div class="hbt"><button class="ib2 pr" title="Upload video" onclick="H.uploadGiftVideo(${i})"><span class="ms">upload</span></button>${giftVideos[i]?.url ? `<button class="ib2" title="Preview" onclick="H.previewGift(${i})"><span class="ms">play_arrow</span></button><button class="ib2 dg" title="Hapus video" onclick="H.removeGiftVideo(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span><span class="ib2 ph"></span>'}</div></div>`}).join('')}
+    <p class="sub">Video MP4/WebM maks 30 MB. Atur <b>poin</b> dan <b>harga</b> sendiri, lalu tekan Simpan. Poin 1.000 ke atas tampil layar penuh + konfeti. <b>Transparan (WebM alpha)</b> untuk video yang memang sudah transparan; <b>Latar hitam</b> untuk video efek berlatar hitam (semua HP, termasuk iPhone).</p>
+    ${GIFTS.slice(EXCLUSIVE_GIFT_START).map((g,j)=>{const i=j+EXCLUSIVE_GIFT_START;return `<div class="hrow"><span class="hn"><b>${g.e} ${esc(g.name)}</b><small>${esc(giftVideos[i]?.name) || (giftVideos[i]?.url ? 'Video tersimpan' : 'Belum ada video')}</small></span><div class="hbt"><button class="ib2 pr" title="Upload video" onclick="H.uploadGiftVideo(${i})"><span class="ms">upload</span></button>${giftVideos[i]?.url ? `<button class="ib2" title="Preview" onclick="H.previewGift(${i})"><span class="ms">play_arrow</span></button><button class="ib2 dg" title="Hapus video" onclick="H.removeGiftVideo(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span><span class="ib2 ph"></span>'}</div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#c9bdb2">Poin<input id="gp${i}" class="inp" type="number" inputmode="numeric" value="${g.points}" style="width:86px;padding:6px 8px;margin:0">Harga 🪙<input id="gc${i}" class="inp" type="number" inputmode="numeric" value="${g.coin}" style="width:86px;padding:6px 8px;margin:0"><select id="gm${i}" class="inp" style="width:auto;padding:6px 8px;margin:0"><option value="alpha" ${(giftVideos[i]?.mode || 'alpha') === 'alpha' ? 'selected' : ''}>Transparan (WebM alpha)</option><option value="screen" ${giftVideos[i]?.mode === 'screen' ? 'selected' : ''}>Latar hitam → transparan</option></select><button class="sm" onclick="H.saveGift(${i})">Simpan</button></div></div>`}).join('')}
    </div></details>
    <h3 class="sec"><span class="ms">schedule</span> Pengunjung Terakhir <small style="color:#a99d92;font-weight:400">(hanya Host)</small></h3><div id="visBox"><p class="sub">Memuat…</p></div>
    <h3 class="sec"><span class="ms">star</span> Ulasan Aplikasi</h3><button class="sm o" onclick="H.reviews()">Lihat ulasan & rating</button>
@@ -3414,13 +3451,85 @@ H.uploadGiftVideo = giftIndex => {
     try {
       toast(`Mengunggah video ${GIFTS[giftIndex].name}…`);
       const uploaded = await upGiftVideo(file, giftIndex);
-      const {error} = await sb.from('gift_videos').upsert({gift_index:giftIndex,video_url:uploaded.url,video_path:uploaded.path,video_name:uploaded.name,updated_by:uid},{onConflict:'gift_index'});
+      const mode = document.getElementById('gm' + giftIndex)?.value || 'alpha', row = {gift_index:giftIndex,video_url:uploaded.url,video_path:uploaded.path,video_name:uploaded.name,updated_by:uid};
+      let {error} = await sb.from('gift_videos').upsert({...row, mode},{onConflict:'gift_index'});
+      if (error && /mode/i.test(error.message || '')) ({error} = await sb.from('gift_videos').upsert(row,{onConflict:'gift_index'}));
+      uploaded.mode = mode;
       if(error){await sb.storage.from('media').remove([uploaded.path]);throw error;}
       const old=giftVideos[giftIndex]; giftVideos={...giftVideos,[giftIndex]:uploaded};
       if(old?.path) sb.storage.from('media').remove([old.path]).then(()=>{});
       toast('Video gift eksklusif berhasil disimpan ✅'); H.panel();
     } catch(e){videoFail(e);}
   });
+};
+const gimg = { i: 0, bmp: null, key: true, tol: 40, trim: true, canvas: null };
+function gimgBuild() {
+  const b = gimg.bmp, m = 768, k = Math.min(1, m / Math.max(b.width, b.height)), W = Math.round(b.width * k), H_ = Math.round(b.height * k);
+  const c = document.createElement('canvas'); c.width = W; c.height = H_; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0, W, H_);
+  const im = x.getImageData(0, 0, W, H_), D = im.data;
+  if (gimg.key) { /* hapus latar: warna rata-rata 4 sudut, menyebar dari tepi gambar; tepi dihaluskan */
+    const cs = [0, W - 1, (H_ - 1) * W, H_ * W - 1].map(i => i * 4), ref = [0, 1, 2].map(ch => cs.reduce((a, o) => a + D[o + ch], 0) / 4), t = gimg.tol;
+    const dist = i => Math.max(Math.abs(D[i * 4] - ref[0]), Math.abs(D[i * 4 + 1] - ref[1]), Math.abs(D[i * 4 + 2] - ref[2]));
+    const seen = new Uint8Array(W * H_), st = [], push = i => { if (!seen[i]) { seen[i] = 1; const d = dist(i); if (d <= t) st.push(i); else if (d < t * 1.6) D[i * 4 + 3] = Math.min(D[i * 4 + 3], Math.round((d - t) / (t * 0.6) * 255)) } };
+    for (let i = 0; i < W; i++) { push(i); push((H_ - 1) * W + i) } for (let j = 0; j < H_; j++) { push(j * W); push(j * W + W - 1) }
+    while (st.length) { const i = st.pop(), X = i % W; D[i * 4 + 3] = 0; if (X > 0) push(i - 1); if (X < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < W * H_ - W) push(i + W) }
+    x.putImageData(im, 0, 0);
+  }
+  let x0 = 0, y0 = 0, w = W, h = H_;
+  if (gimg.trim) { x0 = W; y0 = H_; let x1 = 0, y1 = 0; for (let y = 0; y < H_; y++) for (let xx = 0; xx < W; xx++) if (D[(y * W + xx) * 4 + 3] > 12) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y } if (x1 > x0 && y1 > y0) { w = x1 - x0 + 1; h = y1 - y0 + 1 } else { x0 = 0; y0 = 0; w = W; h = H_ } }
+  const S = 512, o = document.createElement('canvas'), s2 = Math.min(S * .94 / w, S * .94 / h); o.width = o.height = S;
+  o.getContext('2d').drawImage(c, x0, y0, w, h, (S - w * s2) / 2, (S - h * s2) / 2, w * s2, h * s2); gimg.canvas = o;
+}
+function gimgPaint() {
+  try { gimgBuild() } catch (e) { return toast('Gagal memproses gambar: ' + (e?.message || e)) }
+  const pv = document.getElementById('giPrev'); if (pv) pv.innerHTML = `<img src="${gimg.canvas.toDataURL('image/png')}" alt="" style="width:100%;height:100%;object-fit:contain">`;
+  [['giKeyB', 'key', 'Hapus latar belakang foto'], ['giTrimB', 'trim', 'Potong otomatis bagian kosong']].forEach(([id, k, t]) => { const b = document.getElementById(id); if (b) { b.textContent = (gimg[k] ? '✅ ' : '⬜ ') + t; b.className = 'sm' + (gimg[k] ? '' : ' o') } });
+  const r = document.getElementById('giTolRow'); if (r) r.style.display = gimg.key ? '' : 'none';
+}
+H.gimgPick = i => {
+  if (!me?.is_host || !GIFTS[i]) return; gimg.i = i;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async () => { const f = inp.files?.[0]; if (!f) return; if (f.size > 8 * 1024 * 1024) return toast('Gambar maksimal 8 MB.');
+    try { gimg.bmp = await createImageBitmap(f); gimg.key = true; gimg.tol = 40; gimg.trim = true; H.gimgOpen() } catch { toast('Gambar tidak bisa dibaca.') } };
+  inp.click();
+};
+H.gimgOpen = () => {
+  sheet(`<h3>Gambar ${esc(GIFTS[gimg.i].name)}</h3><p class="sub">Latar belakang bawaan foto bisa dihapus agar gift tampil transparan.</p>
+   <div id="giPrev" style="height:220px;border-radius:16px;margin-bottom:10px;background:conic-gradient(#ffffff1f 25%,#0000 0 50%,#ffffff1f 0 75%,#0000 0) 0 0/22px 22px,#1b1512"></div>
+   <button type="button" class="sm" id="giKeyB" onclick="H.gimgTog('key')" style="display:block;width:100%;margin:0 0 6px;text-align:left;padding:12px 14px"></button>
+   <div id="giTolRow" style="margin-bottom:8px"><label for="giTol">Kekuatan hapus latar (naikkan bila sisa latar masih ada, turunkan bila gambar ikut terhapus)</label><input id="giTol" type="range" min="8" max="120" value="${gimg.tol}" oninput="H.gimgTol(this.value)"></div>
+   <button type="button" class="sm" id="giTrimB" onclick="H.gimgTog('trim')" style="display:block;width:100%;margin:0 0 10px;text-align:left;padding:12px 14px"></button>
+   <div style="display:flex;gap:8px"><button class="sm o" style="flex:1" onclick="H.gimgPick(${gimg.i})">Ganti gambar</button><button class="btn" style="flex:1" onclick="H.gimgSave()">Simpan</button></div>`);
+  gimgPaint();
+};
+H.gimgTol = v => { gimg.tol = +v; gimgPaint() };
+H.gimgTog = k => { gimg[k] = !gimg[k]; gimgPaint() };
+H.gimgSave = async () => {
+  if (!me?.is_host || !gimg.canvas) return; const i = gimg.i;
+  try {
+    toast('Menyimpan gambar…');
+    const blob = await new Promise(r => gimg.canvas.toBlob(r, 'image/png')), path = `${uid}/gifts/img-${i}-${Date.now()}.png`;
+    const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/png', upsert: false }); if (up.error) throw up.error;
+    const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    const { error } = await sb.rpc('set_gift_image', { g_idx: i, u: url, pts: GIFTS[i].points, cns: GIFTS[i].coin });
+    if (error) { await sb.storage.from('media').remove([path]); throw error }
+    GIFTS[i].img = url; toast('Gambar gift tersimpan ✅'); H.panel();
+  } catch (e) { toast(/could not find the function|schema cache|img_url/i.test(e?.message || '') ? 'Jalankan gift_transparan.sql di Supabase dulu.' : (e?.message || 'Gagal menyimpan')) }
+};
+H.gimgDel = async i => {
+  if (!me?.is_host || !confirm(`Hapus gambar ${GIFTS[i]?.name}? Kembali ke emoji.`)) return;
+  const { error } = await sb.rpc('set_gift_image', { g_idx: i, u: null, pts: GIFTS[i].points, cns: GIFTS[i].coin });
+  if (error) return toast(error.message); GIFTS[i].img = ''; toast('Gambar dihapus.'); H.panel();
+};
+H.saveGift = async i => {
+  if (!me?.is_host) return; const v = id => document.getElementById(id);
+  const pts = Math.floor(+v('gp' + i).value) || 0, cns = Math.floor(+v('gc' + i).value) || pts, mode = v('gm' + i).value;
+  if (pts < 1) return toast('Isi poin gift (minimal 1)');
+  const { error } = await sb.rpc('set_gift_price', { g_idx: i, pts, cns });
+  if (error) return toast(/could not find the function|schema cache/i.test(error.message || '') ? 'Jalankan gift_transparan.sql di Supabase dulu.' : error.message);
+  GIFTS[i].points = pts; GIFTS[i].coin = cns;
+  if (giftVideos[i]?.url) { const r = await sb.from('gift_videos').update({ mode }).eq('gift_index', i); if (r.error) return toast(/mode/i.test(r.error.message || '') ? 'Jalankan gift_transparan.sql di Supabase dulu.' : r.error.message); giftVideos = { ...giftVideos, [i]: { ...giftVideos[i], mode } } }
+  toast(`${GIFTS[i].name}: ${kfmt(pts)} poin · 🪙 ${kfmt(cns)} tersimpan ✅`);
 };
 H.previewGift = i => { H.close(); showFx(GIFTS[i],me.name,'Preview',i); };
 H.removeGiftVideo = async i => {
@@ -6080,9 +6189,10 @@ H.giftTo = id => {
   gT = { id, name: s.name, avatar: s.avatar }; giftSheet();
 };
 async function loadGiftCatalog() {
-  const { data, error } = await sb.from('gift_catalog').select('idx,points,coins');
+  let { data, error } = await sb.from('gift_catalog').select('idx,points,coins,img_url');
+  if (error) ({ data, error } = await sb.from('gift_catalog').select('idx,points,coins'));
   if (error) return false;
-  (data || []).forEach(r => { const g = GIFTS[r.idx]; if (g) { g.points = Number(r.points); if (Number(r.coins) > 0) g.coin = Number(r.coins); } });
+  (data || []).forEach(r => { const g = GIFTS[r.idx]; if (g) { g.points = Number(r.points); if (Number(r.coins) > 0) g.coin = Number(r.coins); if (/^https:/i.test(r.img_url || '')) g.img = r.img_url; } });
   return true;
 }
 const kfmt = n => Number(n || 0).toLocaleString('id-ID');
