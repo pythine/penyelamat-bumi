@@ -6002,9 +6002,9 @@ H.hostBorder = async id => {
    ${BORDERS.map(b => `<div class="mrow"><div>${avatarHTML(u.avatar, 0, '', 34, '', b.id)}</div><span>${b.name}<br><small style="color:#a99d92">${b.desc}</small></span>${own.includes(b.id) ? '<span class="sm o">✔ Terbuka</span>' : `<button class="sm" onclick="H.giveBorder('${u.id}','${b.id}')">Buka</button>`}</div>`).join('')}`);
 };
 H.giveBorder = async (id, b) => {
-  const isLux = BORDERS.some(x => x.lux && x.id === b);
-  const { error } = await sb.rpc(isLux ? 'give_lux_border' : 'give_border', { target: id, b });
-  if (error) return toast(isLux && (error.code === 'PGRST202' || /Could not find the function/i.test(error.message || '')) ? 'Jalankan lux_border.sql di Supabase dulu.' : error.message);
+  const isLux = BORDERS.some(x => x.lux && x.id === b), isCb = String(b).startsWith('cb-');
+  const { error } = isCb ? await sb.rpc('gift_custom_border', { to_user: id, b }) : await sb.rpc(isLux ? 'give_lux_border' : 'give_border', { target: id, b });
+  if (error) return toast((error.code === 'PGRST202' || /Could not find the function/i.test(error.message || '')) ? (isCb ? 'Jalankan kirim_border.sql di Supabase dulu.' : isLux ? 'Jalankan lux_border.sql di Supabase dulu.' : error.message) : error.message);
   /* Jangan percaya "tanpa error" saja: baca ulang profil penerima */
   const cek = await sb.from('profiles').select('borders').eq('id', id).maybeSingle();
   if (cek.error || !(cek.data?.borders || []).includes(b)) return alert('Border BELUM tersimpan di server. Jalankan perbaikan_buka_border.sql di Supabase > SQL Editor, lalu coba lagi.');
