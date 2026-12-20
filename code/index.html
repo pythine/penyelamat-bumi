@@ -3404,7 +3404,7 @@ H.panel = async () => {
    <div class="ggrid">${GIFTS.map((g, i) => `<button class="hg" onclick="H.previewGift(${i})" title="${esc(g.name)} · ${g.points} poin">${g.e}<i>${i + 1}</i></button>`).join('')}</div>
    <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">image</span>Gambar Gift<small>semua gift</small><span class="ms">expand_more</span></button><div class="hdb" data-k="gi" ${H._hd?.gi ? '' : 'hidden'}>
     <p class="sub">Ganti emoji gift dengan gambar sendiri (PNG/JPG/WebP). Latar belakang foto bisa dihapus otomatis.</p>
-    ${GIFTS.map((g, i) => `<div class="hrow"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><label class="ib2 pr" title="Upload gambar" style="cursor:pointer" onclick="H.chkWeb()"><span class="ms">upload</span><input type="file" accept="image/*" style="display:none" onchange="H.gimgFile(${i},this)"></label>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
+    ${GIFTS.map((g, i) => `<div class="hrow"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><span class="ib2 pr" title="Upload gambar" style="position:relative;overflow:hidden"><span class="ms">upload</span><input type="file" accept="image/*" aria-label="Upload gambar ${esc(g.name)}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer" onchange="H.gimgFile(${i},this)"></span>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
    </div></div>
    <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small><span class="ms">expand_more</span></button><div class="hdb" data-k="vg" ${H._hd?.vg ? '' : 'hidden'}>
     <p class="sub">Video MP4/WebM maks 30 MB. Atur <b>poin</b> dan <b>harga</b> sendiri, lalu tekan Simpan. Poin 1.000 ke atas tampil layar penuh + konfeti. <b>Transparan (WebM alpha)</b> untuk video yang memang sudah transparan; <b>Latar hitam</b> untuk video efek berlatar hitam (semua HP, termasuk iPhone).</p>
@@ -3493,6 +3493,7 @@ function gimgPaint() {
 H.gimgFile = async (i, el) => {
   const f = el.files?.[0]; el.value = ''; if (!f || !me?.is_host || !GIFTS[i]) return; gimg.i = i;
   if (f.size > 8 * 1024 * 1024) return toast('Gambar maksimal 8 MB.');
+  toast('Memproses ' + (f.name || 'gambar') + '…');
   try {
     try { gimg.bmp = await createImageBitmap(f) } catch { /* cadangan untuk format yang tidak dikenali createImageBitmap */
       gimg.bmp = await new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => ok(im); im.onerror = () => no(); im.src = u }) }
@@ -3505,7 +3506,7 @@ H.gimgOpen = () => {
    <button type="button" class="sm" id="giKeyB" onclick="H.gimgTog('key')" style="display:block;width:100%;margin:0 0 6px;text-align:left;padding:12px 14px"></button>
    <div id="giTolRow" style="margin-bottom:8px"><label for="giTol">Kekuatan hapus latar (naikkan bila sisa latar masih ada, turunkan bila gambar ikut terhapus)</label><input id="giTol" type="range" min="8" max="120" value="${gimg.tol}" oninput="H.gimgTol(this.value)"></div>
    <button type="button" class="sm" id="giTrimB" onclick="H.gimgTog('trim')" style="display:block;width:100%;margin:0 0 10px;text-align:left;padding:12px 14px"></button>
-   <div style="display:flex;gap:8px"><label class="sm o" style="flex:1;text-align:center;cursor:pointer;padding:12px 8px;border-radius:12px">Ganti gambar<input type="file" accept="image/*" style="display:none" onchange="H.gimgFile(${gimg.i},this)"></label><button class="btn" style="flex:1" onclick="H.gimgSave()">Simpan</button></div>`);
+   <div style="display:flex;gap:8px"><span class="sm o" style="flex:1;position:relative;overflow:hidden;text-align:center;padding:12px 8px;border-radius:12px">Ganti gambar<input type="file" accept="image/*" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0" onchange="H.gimgFile(${gimg.i},this)"></span><button class="btn" style="flex:1" onclick="H.gimgSave()">Simpan</button></div>`);
   gimgPaint();
 };
 H.gimgTol = v => { gimg.tol = +v; gimgPaint() };
