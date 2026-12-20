@@ -1764,6 +1764,10 @@ html.lite .svip.s14{animation:none!important}
 .hp .cnt button{width:32px;height:32px;font-size:18px}
 .hp .cnt b{font-size:18px;min-width:26px;text-align:center}
 /* bagian yang bisa dilipat */
+.hp .hd2{margin:10px 0;border:1px solid #f5c15a33;border-radius:16px;background:#ffffff08;overflow:hidden}
+.hp .hds{display:flex;align-items:center;gap:8px;width:100%;padding:12px;font-size:14px;font-weight:900;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.hp .hds .ms{font-size:20px;color:#ffd886;margin:0}.hp .hds small{margin-left:auto;font-size:11px;font-weight:700;color:#a99d92}
+.hp .hdb[hidden]{display:none}
 .hp details.hd{margin:10px 0;border:1px solid #f5c15a33;border-radius:16px;background:#ffffff08;overflow:hidden}
 .hp details.hd>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:14px;font-weight:900;cursor:pointer}
 .hp details.hd>summary::-webkit-details-marker{display:none}
@@ -3398,14 +3402,14 @@ H.panel = async () => {
    <h3 class="sec"><span class="ms">auto_awesome</span> Tes Efek Gift</h3>
    <p class="sub">Ketuk gift untuk melihat efeknya (hanya kamu yang melihat). Angka kecil = nomor gift, makin besar makin megah.</p>
    <div class="ggrid">${GIFTS.map((g, i) => `<button class="hg" onclick="H.previewGift(${i})" title="${esc(g.name)} · ${g.points} poin">${g.e}<i>${i + 1}</i></button>`).join('')}</div>
-   <details class="hd"><summary><span class="ms">image</span>Gambar Gift<small>semua gift</small></summary><div class="hdb">
+   <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">image</span>Gambar Gift<small>semua gift</small><span class="ms">expand_more</span></button><div class="hdb" data-k="gi" ${H._hd?.gi ? '' : 'hidden'}>
     <p class="sub">Ganti emoji gift dengan gambar sendiri (PNG/JPG/WebP). Latar belakang foto bisa dihapus otomatis.</p>
-    ${GIFTS.map((g, i) => `<div class="hrow"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.gimgPick(${i})"><span class="ms">upload</span></button>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
-   </div></details>
-   <details class="hd"><summary><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small></summary><div class="hdb">
+    ${GIFTS.map((g, i) => `<div class="hrow"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><label class="ib2 pr" title="Upload gambar" style="cursor:pointer" onclick="H.chkWeb()"><span class="ms">upload</span><input type="file" accept="image/*" style="display:none" onchange="H.gimgFile(${i},this)"></label>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
+   </div></div>
+   <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small><span class="ms">expand_more</span></button><div class="hdb" data-k="vg" ${H._hd?.vg ? '' : 'hidden'}>
     <p class="sub">Video MP4/WebM maks 30 MB. Atur <b>poin</b> dan <b>harga</b> sendiri, lalu tekan Simpan. Poin 1.000 ke atas tampil layar penuh + konfeti. <b>Transparan (WebM alpha)</b> untuk video yang memang sudah transparan; <b>Latar hitam</b> untuk video efek berlatar hitam (semua HP, termasuk iPhone).</p>
     ${GIFTS.slice(EXCLUSIVE_GIFT_START).map((g,j)=>{const i=j+EXCLUSIVE_GIFT_START;return `<div class="hrow"><span class="hn"><b>${g.e} ${esc(g.name)}</b><small>${esc(giftVideos[i]?.name) || (giftVideos[i]?.url ? 'Video tersimpan' : 'Belum ada video')}</small></span><div class="hbt"><button class="ib2 pr" title="Upload video" onclick="H.uploadGiftVideo(${i})"><span class="ms">upload</span></button>${giftVideos[i]?.url ? `<button class="ib2" title="Preview" onclick="H.previewGift(${i})"><span class="ms">play_arrow</span></button><button class="ib2 dg" title="Hapus video" onclick="H.removeGiftVideo(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span><span class="ib2 ph"></span>'}</div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#c9bdb2">Poin<input id="gp${i}" class="inp" type="number" inputmode="numeric" value="${g.points}" style="width:86px;padding:6px 8px;margin:0">Harga 🪙<input id="gc${i}" class="inp" type="number" inputmode="numeric" value="${g.coin}" style="width:86px;padding:6px 8px;margin:0"><select id="gm${i}" class="inp" style="width:auto;padding:6px 8px;margin:0"><option value="alpha" ${(giftVideos[i]?.mode || 'alpha') === 'alpha' ? 'selected' : ''}>Transparan (WebM alpha)</option><option value="screen" ${giftVideos[i]?.mode === 'screen' ? 'selected' : ''}>Latar hitam → transparan</option></select><button class="sm" onclick="H.saveGift(${i})">Simpan</button></div></div>`}).join('')}
-   </div></details>
+   </div></div>
    <h3 class="sec"><span class="ms">schedule</span> Pengunjung Terakhir <small style="color:#a99d92;font-weight:400">(hanya Host)</small></h3><div id="visBox"><p class="sub">Memuat…</p></div>
    <h3 class="sec"><span class="ms">star</span> Ulasan Aplikasi</h3><button class="sm o" onclick="H.reviews()">Lihat ulasan & rating</button>
    <h3 class="sec"><span class="ms">group</span> Anggota online</h3>
@@ -3486,12 +3490,14 @@ function gimgPaint() {
   [['giKeyB', 'key', 'Hapus latar belakang foto'], ['giTrimB', 'trim', 'Potong otomatis bagian kosong']].forEach(([id, k, t]) => { const b = document.getElementById(id); if (b) { b.textContent = (gimg[k] ? '✅ ' : '⬜ ') + t; b.className = 'sm' + (gimg[k] ? '' : ' o') } });
   const r = document.getElementById('giTolRow'); if (r) r.style.display = gimg.key ? '' : 'none';
 }
-H.gimgPick = i => {
-  if (!me?.is_host || !GIFTS[i]) return; gimg.i = i;
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
-  inp.onchange = async () => { const f = inp.files?.[0]; if (!f) return; if (f.size > 8 * 1024 * 1024) return toast('Gambar maksimal 8 MB.');
-    try { gimg.bmp = await createImageBitmap(f); gimg.key = true; gimg.tol = 40; gimg.trim = true; H.gimgOpen() } catch { toast('Gambar tidak bisa dibaca.') } };
-  inp.click();
+H.gimgFile = async (i, el) => {
+  const f = el.files?.[0]; el.value = ''; if (!f || !me?.is_host || !GIFTS[i]) return; gimg.i = i;
+  if (f.size > 8 * 1024 * 1024) return toast('Gambar maksimal 8 MB.');
+  try {
+    try { gimg.bmp = await createImageBitmap(f) } catch { /* cadangan untuk format yang tidak dikenali createImageBitmap */
+      gimg.bmp = await new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => ok(im); im.onerror = () => no(); im.src = u }) }
+    gimg.key = true; gimg.tol = 40; gimg.trim = true; H.gimgOpen();
+  } catch { toast('Gambar tidak bisa dibaca. Coba PNG atau JPG.') }
 };
 H.gimgOpen = () => {
   sheet(`<h3>Gambar ${esc(GIFTS[gimg.i].name)}</h3><p class="sub">Latar belakang bawaan foto bisa dihapus agar gift tampil transparan.</p>
@@ -3499,7 +3505,7 @@ H.gimgOpen = () => {
    <button type="button" class="sm" id="giKeyB" onclick="H.gimgTog('key')" style="display:block;width:100%;margin:0 0 6px;text-align:left;padding:12px 14px"></button>
    <div id="giTolRow" style="margin-bottom:8px"><label for="giTol">Kekuatan hapus latar (naikkan bila sisa latar masih ada, turunkan bila gambar ikut terhapus)</label><input id="giTol" type="range" min="8" max="120" value="${gimg.tol}" oninput="H.gimgTol(this.value)"></div>
    <button type="button" class="sm" id="giTrimB" onclick="H.gimgTog('trim')" style="display:block;width:100%;margin:0 0 10px;text-align:left;padding:12px 14px"></button>
-   <div style="display:flex;gap:8px"><button class="sm o" style="flex:1" onclick="H.gimgPick(${gimg.i})">Ganti gambar</button><button class="btn" style="flex:1" onclick="H.gimgSave()">Simpan</button></div>`);
+   <div style="display:flex;gap:8px"><label class="sm o" style="flex:1;text-align:center;cursor:pointer;padding:12px 8px;border-radius:12px">Ganti gambar<input type="file" accept="image/*" style="display:none" onchange="H.gimgFile(${gimg.i},this)"></label><button class="btn" style="flex:1" onclick="H.gimgSave()">Simpan</button></div>`);
   gimgPaint();
 };
 H.gimgTol = v => { gimg.tol = +v; gimgPaint() };
@@ -3521,6 +3527,8 @@ H.gimgDel = async i => {
   const { error } = await sb.rpc('set_gift_image', { g_idx: i, u: null, pts: GIFTS[i].points, cns: GIFTS[i].coin });
   if (error) return toast(error.message); GIFTS[i].img = ''; toast('Gambar dihapus.'); H.panel();
 };
+H.chkWeb = () => { if (!/^https?:$/.test(location.protocol)) toast('Aplikasi sedang dibuka dari file di HP (content://). Pemilih file bisa diblokir di sini. Buka lewat alamat web (Vercel) lalu coba lagi.') };
+H.hdTog = btn => { const b = btn.nextElementSibling; if (!b) return; b.hidden = !b.hidden; (H._hd ||= {})[b.dataset.k] = !b.hidden };
 H.saveGift = async i => {
   if (!me?.is_host) return; const v = id => document.getElementById(id);
   const pts = Math.floor(+v('gp' + i).value) || 0, cns = Math.floor(+v('gc' + i).value) || pts, mode = v('gm' + i).value;
