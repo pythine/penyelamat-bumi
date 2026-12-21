@@ -308,22 +308,7 @@ html.lite #fx .bo{display:none}
 .storyitem small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Border avatar koleksi (dibuka lewat host) */
 .mrow .av9w{flex:none}
-.bd-aurora{--bg:conic-gradient(#2cffb0,#1fb8ff,#a259ff,#2cffb0);--glow:#2cffb0aa;--deco:'✨'}
-.bd-sakura{--bg:conic-gradient(#ffd1e6,#ff7ab8,#fff,#ff7ab8,#ffd1e6);--glow:#ff7ab8aa;--deco:'🌸';--spd:5s}
-.bd-api{--bg:conic-gradient(#ffe45c,#ff6a1f,#d11f00,#ff6a1f,#ffe45c);--glow:#ff6a1fcc;--deco:'🔥';--spd:1.6s}
-.bd-es{--bg:conic-gradient(#fff,#9fe3ff,#3fb4ff,#9fe3ff,#fff);--glow:#9fe3ffcc;--deco:'❄️';--spd:4s;--dir:reverse}
-.bd-petir{--bg:conic-gradient(#fff,#3a7bff,#fff,#1a2bff,#fff);--glow:#3a7bffcc;--deco:'⚡';--spd:.9s}
-.bd-zamrud{--bg:conic-gradient(#0fa968,#ffd36e,#0b7a4b,#ffd36e,#0fa968);--glow:#0fa968aa;--deco:'🍀';--spd:6s}
-.bd-samudra{--bg:conic-gradient(#0a4ea3,#1fd1c1,#6be0ff,#1fd1c1,#0a4ea3);--glow:#1fd1c1aa;--deco:'🌊';--spd:3.2s;--dir:reverse}
-.bd-bulan{--bg:conic-gradient(#fff,#b9c2d6,#e8edf5,#8793ab,#fff);--glow:#dfe6f5aa;--deco:'🌙';--spd:7s}
-.bd-ratu{--bg:conic-gradient(#ff3fb1,#ffd36e,#a84cff,#ffd36e,#ff3fb1);--glow:#ff3fb1aa;--deco:'💎';--spd:3s}
-.bd-naga{--bg:conic-gradient(#d11f2e,#ffc247,#7a0f1b,#ffc247,#d11f2e);--glow:#ff4d2ecc;--deco:'🐉';--spd:2.2s}
 /* Border eksklusif HOST: cincin emas-mawar-ungu-aqua dengan kilau melintas, glow berdenyut, mahkota melayang */
-.bd-host{--bg:conic-gradient(transparent 0 70%,rgba(255,255,255,.95) 82%,transparent 92%),conic-gradient(#ffe9a8,#ff8ad8,#9a7bff,#6be0ff,#ffe9a8);--glow:#ffe9a8;--deco:'👑';--spd:3.4s}
-.av9w.bd-host{animation:hostGlowF 2.6s ease-in-out infinite}
-.ring.vip9.bd-host{animation:hostGlowB 2.6s ease-in-out infinite}
-.ring.vip9.bd-host.talk{animation:pulse .7s ease-in-out infinite}
-.av9w.bd-host::after,.ring.vip9.bd-host::after{animation:crownBob 2s ease-in-out infinite}
 .ring img.bdimg{inset:calc((1 - var(--sc,1.28)) * 50%);width:calc(var(--sc,1.28) * 100%);height:calc(var(--sc,1.28) * 100%);border:0;border-radius:0;background:none;object-fit:contain;z-index:5;pointer-events:none}
 .av9w>img.bdimg{inset:calc((1 - var(--sc,1.28)) * 50%);width:calc(var(--sc,1.28) * 100%)!important;height:calc(var(--sc,1.28) * 100%)!important;border:0!important;border-radius:0;object-fit:contain;z-index:5;pointer-events:none}
 @keyframes hostGlowF{0%,100%{filter:drop-shadow(0 0 5px #ffe9a8) drop-shadow(0 0 12px #9a7bff88)}50%{filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 22px #ff8ad8aa)}}
@@ -646,8 +631,6 @@ html.lite #fx .bo{display:none}
 .sv-ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:var(--gold)}
 .sv-ph button{width:32px;height:32px;border-radius:50%;background:#ffffff18;display:grid;place-items:center}
 /* ===== 3 border eksklusif beranimasi: Sayap Emas, Naga Api, Malam Elegan ===== */
-.bd-sayap{--bg:conic-gradient(#fff6c9,#ffd36e,#ffffff,#e0a526,#fff6c9,#ffc247,#fff6c9);--glow:#ffd36e;--deco:'';--spd:2.2s}
-.bd-nagaapi{--bg:conic-gradient(#fff3a0,#ff9a1f,#e11d00,#ff5a00,#fff3a0);--glow:#ff5a1f;--deco:'';--spd:1.1s}
 .bd-malam{--bg:conic-gradient(#1a0836,#5b2bb8,#d9c2ff,#5b2bb8,#1a0836);--glow:#8a5bff;--deco:'';--spd:5s}
 .bdx{position:absolute;left:-40%;right:-40%;top:-30%;bottom:-24%;z-index:5;pointer-events:none}
 .bdx svg{display:block;width:100%;height:100%;overflow:visible}
@@ -1538,6 +1521,26 @@ html.rb-pasangan .pcRel[data-k=pasangan] b,html.rb-sahabat .pcRel[data-k=sahabat
 @keyframes ifFlick{0%,100%{opacity:1}45%{opacity:.55}50%{opacity:1}60%{opacity:.7}}
 @keyframes ifGlow{50%{filter:drop-shadow(0 0 9px #ffd76a) brightness(1.15)}}
 @keyframes ifShine{0%,55%,100%{filter:brightness(1) drop-shadow(0 0 2px #ffd76a66)}75%{filter:brightness(1.7) saturate(1.2) drop-shadow(0 0 10px #fff)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-wobble{animation:if_wobble 1.6s ease-in-out infinite}
+@keyframes if_wobble{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-bounce{animation:if_bounce 1.2s ease-in-out infinite}
+@keyframes if_bounce{40%{transform:translateY(-8%)}60%{transform:translateY(0) scale(1.05,.95)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-flip{animation:if_flip 4s linear infinite}
+@keyframes if_flip{from{transform:perspective(300px) rotateY(0)}to{transform:perspective(300px) rotateY(360deg)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-tilt{animation:if_tilt 3s ease-in-out infinite}
+@keyframes if_tilt{25%{transform:perspective(300px) rotateX(22deg)}75%{transform:perspective(300px) rotateY(22deg)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-jelly{animation:if_jelly 1.8s ease-in-out infinite}
+@keyframes if_jelly{30%{transform:scale(1.1,.92)}60%{transform:scale(.93,1.08)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-breath{animation:if_breath 3.5s ease-in-out infinite}
+@keyframes if_breath{50%{transform:scale(1.1);opacity:.75}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-shake{animation:if_shake .5s linear infinite}
+@keyframes if_shake{25%{transform:translateX(-2%)}75%{transform:translateX(2%)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-gold{animation:if_gold 2s ease-in-out infinite}
+@keyframes if_gold{50%{filter:brightness(1.35) sepia(.5) saturate(2) drop-shadow(0 0 6px #ffcf4a)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-disco{animation:if_disco 1.2s steps(6) infinite}
+@keyframes if_disco{to{filter:hue-rotate(360deg) saturate(1.8)}}
+:is(.pcAv,.pf,#sheet,.gi.sel) .fx-glitch{animation:if_glitch 1.4s steps(1) infinite}
+@keyframes if_glitch{20%{transform:translate(3%,-2%);filter:hue-rotate(90deg)}24%{transform:translate(-3%,2%)}28%,100%{transform:none;filter:none}}
 @keyframes ifFloat{50%{transform:translateY(-4%)}}
 @keyframes ifPulse{50%{transform:scale(1.06)}}
 @keyframes ifSpin{to{transform:rotate(360deg)}}
@@ -1870,10 +1873,12 @@ html.lite .svip.s14{animation:none!important}
 /* ===== Background sampul profil (gambar semua pengguna, video Milyader & Host) ===== */
 .pcCov{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0d0b18}
 .pcCov img,.pcCov video{width:100%;height:100%;object-fit:cover;display:block}
-/* paksa video latar punya lapisan GPU sendiri supaya terus digambar ulang walau layar diam */
-.pcCov video{transform:translateZ(0);will-change:transform;backface-visibility:hidden}
 .pcCov::after{content:'';position:absolute;inset:0;background:linear-gradient(#0003,#0008)}
 .pc.hascover .pcTop,.pc.hascover .pcBody{background:transparent}
+/* video latar tidak lagi di lapisan minus: video di lapisan 0, isi kartu di atasnya */
+.pc.hascover>.pcCov{z-index:0}
+.pc.hascover .pcTop>h2,.pc.hascover .pcTags,.pc.hascover .pcBadges,.pc.hascover>.pcBody,.pc.hascover>.pcBody~*{position:relative}
+.pc.hascover .pcTop>*,.pc.hascover .pcTags,.pc.hascover .pcBadges,.pc.hascover>.pcBody,.pc.hascover>.pcBody~*{z-index:1}
 .pc.own{cursor:pointer}
 .pcCovBtn{font-size:16px!important;width:30px;height:30px;border-radius:50%;background:#0006;display:grid;place-items:center;color:#fff!important}
 </style>
@@ -2208,18 +2213,6 @@ const BORDERS = [
   {id:'lux-kaisar',lux:1,name:'Kaisar Surya',desc:'Matahari emas, sayap berlapis, mahkota kekaisaran bertabur rubi.'},
   {id:'lux-galaksi',lux:1,name:'Ratu Galaksi',desc:'Cincin orbit berputar, tiara kristal, bulan sabit, dan taburan bintang.'},
   {id:'lux-phoenix',lux:1,name:'Phoenix Abadi',desc:'Sayap api membentang, jambul menyala, dan ekor phoenix menjuntai.'},
-  {id:'aurora',name:'Aurora',desc:'Cahaya utara hijau-ungu yang mengalir.'},
-  {id:'sakura',name:'Sakura',desc:'Kelopak merah muda yang lembut.'},
-  {id:'api',name:'Api Abadi',desc:'Nyala api oranye yang tak pernah padam.'},
-  {id:'es',name:'Kristal Es',desc:'Es biru berkilau yang berputar pelan.'},
-  {id:'petir',name:'Petir Biru',desc:'Sambaran listrik super cepat.'},
-  {id:'zamrud',name:'Zamrud',desc:'Hijau zamrud berhias emas.'},
-  {id:'samudra',name:'Samudra',desc:'Ombak biru-tosca yang bergulung.'},
-  {id:'bulan',name:'Bulan Perak',desc:'Perak dingin diterangi cahaya bulan.'},
-  {id:'ratu',name:'Mahkota Ratu',desc:'Magenta dan emas bertabur permata.'},
-  {id:'naga',name:'Sisik Naga',desc:'Merah-emas sisik naga yang garang.'},
-  {id:'sayap',name:'Sayap Emas',desc:'Cahaya keemasan dengan sayap yang terus mengepak.'},
-  {id:'nagaapi',name:'Naga Api',desc:'Api menyala dengan dua naga penjaga di kanan dan kiri.'},
   {id:'malam',name:'Malam Elegan',desc:'Ungu malam, bulan sabit saling berhadapan, berlian di bawah.'},
   {id:'frost',name:'Mahkota Salju',desc:'Kristal es biru dan butiran salju.'},
   {id:'serafim',name:'Sayap Merah',desc:'Sayap putih berujung merah dengan permata.'},
@@ -2302,7 +2295,7 @@ const badge = n => badgeOf(lvl(n));
 /* Border gelar di menu: terbuka kalau gelarnya sudah diraih (Host selalu boleh). Gelar habis = otomatis tidak dipakai. */
 const TITLE_BORDERS = [{ id: 'svip12', lv: 12, name: 'Mythic' }, { id: 'svip13', lv: 13, name: 'Legend' }, { id: 'svip14', lv: 14, name: 'Immortal' }, { id: 'svip15', lv: 15, name: 'Glory' }, { id: 'svip16', lv: 16, name: 'Honor' }, { id: 'svip17', lv: 17, name: 'Milyader' }];
 const titleBdOk = (id, points, host) => TITLE_BORDERS.some(b => b.id === id && (host || lvl(points) >= b.lv));
-const bdOf = (points, border, host) => titleBdOk(border, points, host) || coupleKind(border) ? border : (BORDERS.some(b => b.id === border) || (host && HOST_BORDERS.some(b => b.id === border))) ? border : host ? 'host' : lvl(points) >= 9 ? 'svip' + lvl(points) : '';
+const bdOf = (points, border, host) => titleBdOk(border, points, host) || coupleKind(border) ? border : (BORDERS.some(b => b.id === border) || (host && HOST_BORDERS.some(b => b.id === border))) ? border : lvl(points) >= 9 ? 'svip' + lvl(points) : '';
 const ringBd = (points, border, host) => { const x = bdOf(points, border, host); return x ? ` vip9 bd-${x}` : '' };
 /* Ilustrasi border eksklusif (SVG inline, beranimasi lewat CSS). Kotak 180x154: cincin avatar = pusat (90,80), jari-jari 50 */
 const BD_ART = (() => {
@@ -2402,8 +2395,6 @@ const BD_ART = (() => {
     'lux-phoenix': wrapBd(phoenix),
     svip12: wrapBd(mythicBd),
     svip13: wrapBd(legendBd),
-    sayap: `<svg viewBox="0 0 180 154" aria-hidden="true">${wing}<g transform="translate(180 0) scale(-1 1)">${wing}</g>${tw}</svg>`,
-    nagaapi: `<svg viewBox="0 0 180 154" aria-hidden="true">${dragon}<g transform="translate(180 0) scale(-1 1)">${dragon}</g>${em}</svg>`,
     malam: `<svg viewBox="0 0 180 154" aria-hidden="true">${st}<g transform="translate(24 78) scale(1.15)"><g class="mn"><path class="mo" d="${moon}"/></g></g><g transform="translate(156 78) scale(-1.15 1.15)"><g class="mn m2"><path class="mo" d="${moon}"/></g></g><g transform="translate(90 142)"><g class="dm"><path class="dmf" d="M-8-10L8-10 14-2 0 12-14-2Z"/><path class="dml" d="M-14-2L14-2M-8-10L-4-2 0 12M8-10L4-2 0 12M-4-2L0-10 4-2"/><path class="dsp" d="M9-9L10-6 13-5 10-4 9-1 8-4 5-5 8-6Z"/></g></g></svg>`
   };
 })();
@@ -2548,21 +2539,14 @@ const BD_ART = (() => {
    sc: skala gambar (default 1.28; 1.5 = ruang hiasan lebih luas)
    fx: glow (cahaya berdenyut) | shine (kilau lewat) | float (melayang) | pulse (membesar-mengecil) | spin (berputar) | rainbow (warna berganti) | none */
 const BD_IMG_DIR = 'borders/';  // folder gambar; kalau gambar sejajar index.html (tanpa folder) otomatis dicoba juga
-const BD_IMG = {
-  'img-emas': {name: 'Cincin Emas (Gambar)', desc: 'Cincin emas berhias rubi, efek kilau.', src: 'emas.png', fx: 'shine'},
-  'img-sulur': {name: 'Taman Sulur', desc: 'Sulur hijau, lili, dan kunang-kunang.', src: 'sulur.png', fx: 'float', sc: 1.5},
-  'img-merak': {name: 'Merak Agung', desc: 'Kipas bulu merak berhias permata zamrud.', src: 'merak.png', fx: 'shine', sc: 1.5},
-  'img-kupu': {name: 'Kupu-Kupu Surga', desc: 'Sayap kupu-kupu di cincin emas berdaun.', src: 'kupu.png', fx: 'float', sc: 1.5},
-  'img-rusa': {name: 'Rusa Hutan Cahaya', desc: 'Tanduk berdaun, bunga, dan cahaya hutan.', src: 'rusa.png', fx: 'glow', sc: 1.5},
-  'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'cyber.png', fx: 'rainbow', sc: 1.5}
-};
+const BD_IMG = {};
 BORDERS.push(...Object.entries(BD_IMG).map(([id, v]) => ({id, name: v.name, desc: v.desc})));
 let bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc0:${BD_IMG[b].sc || 1.28};--sc:min(var(--sc0),var(--cap,9))" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false" loading="lazy" decoding="async">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
 /* ===== Desain buatan Host (border & banner gambar sendiri dari Studio) ===== */
 const CUSTOM = { border: {}, banner: {} };
 const BD_STD = 1.4; /* ukuran border standar: perbandingan bingkai terhadap foto di room, postingan, dan daftar */
 const customList = k => Object.values(CUSTOM[k]);
-const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker','wing','sway','twinkle','bloom','orbit'];
+const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker','wing','sway','twinkle','bloom','orbit','wobble','bounce','flip','tilt','jelly','breath','shake','gold','disco','glitch'];
 async function loadCustomDesigns() {
   const { data, error } = await sb.from('custom_designs').select('id,kind,name,url,sc,fx').order('created_at');
   if (error || !data) return false; /* tabel belum dibuat: fitur diam saja */
@@ -2634,7 +2618,7 @@ function syncBordersFromPresence() {
     if ((cur.avatar_border || null) !== nb) { cur.avatar_border = nb; ch.push(k) }
   }
   if (ch.length) { renderSeats(); ch.forEach(repaintAvatars); setTimeout(syncBordersDb, 2500) }
-  if (!syncBordersFromPresence.iv) syncBordersFromPresence.iv = setInterval(() => { if (!document.hidden) syncBordersDb() }, 15000);
+  if (!syncBordersFromPresence.iv) syncBordersFromPresence.iv = setInterval(() => { if (!document.hidden) syncBordersDb() }, 60000);
 }
 /* Poin & level SVIP diambil ulang setiap ada hadiah (dan berkala), jadi naik level tetap realtime
    walau event realtime tabel profiles terlambat / tidak terkirim. */
@@ -3818,6 +3802,43 @@ H.rbFile = async (k, f) => {
 };
 H.rbDel = async k => { if (!me?.is_host) return; const j = { ...relBg }; delete j[k]; if (await H.rbSave(j)) toast('Latar dihapus.') };
 H.rbDim = v => { if (me?.is_host) H.rbSave({ ...relBg, dim: Number(v) || 0 }) };
+/* ===== Gambar border couple (diganti Host, tampil untuk semua) ===== */
+function applyCplImg() {
+  const urls = Object.keys(COUPLE_BD).map(k => { const u = String(relBg['bd_' + k] || ''); return /^https:\/\//.test(u) ? u : '' });
+  const fxs = Object.keys(COUPLE_BD).map(k => relBg['fx_' + k] || ''), sig = [...urls, ...fxs].join('|'); if (sig === (applyCplImg.sig ?? '|||||||')) return; applyCplImg.sig = sig;
+  let css = '';
+  Object.keys(COUPLE_BD).forEach((k, i) => {
+    const id = 'cpl-' + k; if (!urls[i]) return void delete BD_IMG[id];
+    BD_IMG[id] = { src: urls[i], sc: 1.5, fx: relBg['fx_' + k] || 'none' };
+    css += `.bd-${id}{--bg:linear-gradient(transparent,transparent);--glow:transparent;--deco:''}.av9w.bd-${id}>img:not(.bdimg){inset:0;width:100%!important;height:100%!important;border:0!important}.pf>.av9w.bd-${id}{margin:calc(var(--sz) / 4) 0}`;
+  });
+  let st = document.getElementById('cplImgCss'); if (!st) { st = document.createElement('style'); st.id = 'cplImgCss'; document.head.append(st) }
+  st.textContent = css;
+  try { renderSeats(); renderTop(); new Set([...document.querySelectorAll('[data-au]')].map(e => e.dataset.au)).forEach(repaintAvatars); if (me) renderProf() } catch {}
+}
+function cplImgAdmin() {
+  if (!me?.is_host) return '';
+  return `<div style="margin:8px 0 14px"><p class="sub">Ganti gambar border couple. Paling bagus PNG transparan persegi.</p>${Object.entries(COUPLE_BD).map(([k, c]) => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0"><span style="flex:1">${c.name}</span><button type="button" class="sm" onclick="H.cplImgPick('${k}')">Upload gambar</button>${relBg['bd_' + k] ? `<button type="button" class="sm o" onclick="H.cplImgDel('${k}')">Bawaan</button><select class="inp" style="width:auto;margin:0" onchange="H.cplFx('${k}',this.value)">${[['none','Tanpa animasi'],['glow','Bercahaya'],['float','Melayang'],['pulse','Berdenyut'],['spin','Berputar'],['wobble','Goyang'],['bounce','Memantul'],['flip','Putar 3D'],['tilt','Miring 3D'],['jelly','Jeli'],['breath','Bernapas'],['shake','Bergetar'],['gold','Kilau emas'],['disco','Disco'],['glitch','Glitch']].map(([v, n]) => `<option value="${v}" ${relBg['fx_' + k] === v ? 'selected' : ''}>${n}</option>`).join('')}</select>` : ''}</div>`).join('')}</div>`;
+}
+H.cplFx = async (k, v) => { if (me?.is_host && await H.rbSave({ ...relBg, ['fx_' + k]: v })) toast('Animasi tersimpan ✅') };
+H.cplImgPick = k => { if (me?.is_host) pickImageFile(f => H.cplImgFile(k, f)) };
+H.cplImgFile = async (k, f) => {
+  if (!me?.is_host) return; toast('Memproses gambar…');
+  try {
+    const bm = await createImageBitmap(f), S = 512, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'), r = Math.min(S / bm.width, S / bm.height), w = bm.width * r, h = bm.height * r;
+    g.drawImage(bm, (S - w) / 2, (S - h) / 2, w, h);
+    /* tengah gambar tidak transparan: lubangi supaya foto tetap terlihat */
+    if (g.getImageData(S / 2, S / 2, 1, 1).data[3] > 20) { g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(S / 2, S / 2, S / 2 / 1.5, 0, Math.PI * 2); g.fill() }
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), path = `${uid}/ui/cpl-${k}-${Date.now()}.png`;
+    const up = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/png' }); if (up.error) throw up.error;
+    const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    if (!await H.rbSave({ ...relBg, ['bd_' + k]: url })) return void await sb.storage.from('media').remove([path]);
+    const { data } = await sb.from('site_theme').select('rel_bg').eq('id', 1).maybeSingle();
+    toast(data?.rel_bg?.['bd_' + k] === url ? 'Border couple tersimpan ✅' : 'Gambar tampil di HP ini, tapi server belum menyimpannya. Cek fungsi set_rel_bg di Supabase.');
+  } catch (e) { toast('Gagal: ' + (e?.message || 'gambar tidak bisa diproses')) }
+};
+H.cplImgDel = async k => { if (!me?.is_host) return; const j = { ...relBg }; delete j['bd_' + k]; if (await H.rbSave(j)) toast('Kembali ke gambar bawaan.') };
 H.hdTog = btn => { const b = btn.nextElementSibling; if (!b) return; b.hidden = !b.hidden; (H._hd ||= {})[b.dataset.k] = !b.hidden };
 H.saveGift = async i => {
   if (!me?.is_host) return; const v = id => document.getElementById(id);
@@ -4100,7 +4121,7 @@ function applyEvTheme(t) {
 }
 let relBg = {};
 function applyRelBg(j) {
-  relBg = j && typeof j === 'object' ? j : {}; const r = document.documentElement, st = r.style;
+  relBg = j && typeof j === 'object' ? j : {}; applyCplImg(); const r = document.documentElement, st = r.style;
   ['pasangan', 'sahabat', 'saudara', 'duet', 'klan'].forEach(k => { const u = String(relBg[k] || ''), ok = /^https:\/\//.test(u);
     if (ok) st.setProperty('--rb-' + k, `url("${u.replace(/["\\()\s]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))}")`); else st.removeProperty('--rb-' + k);
     r.classList.toggle('rb-' + k, ok) });
@@ -4225,7 +4246,7 @@ new MutationObserver(() => { const c = $('#chat'); while (c.childElementCount > 
 function startMessageSync() {
   clearInterval(messageSyncTimer);
   // Fallback for projects where messages is not enabled in supabase_realtime.
-  messageSyncTimer = setInterval(() => { if (!document.hidden) syncRecentMessages() }, 3000);
+  messageSyncTimer = setInterval(() => { if (!document.hidden) syncRecentMessages() }, 10000);
 }
 async function stopMessageSync() {
   clearInterval(messageSyncTimer); messageSyncTimer = null;
@@ -4258,7 +4279,7 @@ async function startRoom() {
       .subscribe();
   }
   refreshMySocialStats(); startGlobalPresence(); startCheckin();
-  clearInterval(startRoom.bt); startRoom.bt = setInterval(() => { if (!document.hidden) { refreshMyBorders(); syncPoints() } }, 10000);
+  clearInterval(startRoom.bt); startRoom.bt = setInterval(() => { if (!document.hidden) { refreshMyBorders(); syncPoints() } }, 60000);
   loadMyGifts();
   setTimeout(catchUp, 2500); setTimeout(pushStart, 3500); clearInterval(startRoom.cu); startRoom.cu = setInterval(catchUp, 60000); /* juga menambal event realtime yang terlewat */
   loadPosts(true); loadStories();
@@ -4944,7 +4965,7 @@ async function musicStart() {
   musicReset(); if (!HAS_ROOMS || !RID) return;
   const rid = RID;
   musChan = sb.channel('music:' + rid).on('postgres_changes', { event: '*', schema: 'public', table: 'room_music', filter: `room_id=eq.${rid}` }, () => musicLoad()).subscribe();
-  musTimer = setInterval(() => { if (!document.hidden) musicLoad() }, 10000); /* cadangan kalau realtime terlewat + koreksi sinkron */
+  musTimer = setInterval(() => { if (!document.hidden) musicLoad() }, 30000); /* cadangan kalau realtime terlewat + koreksi sinkron */
   await musicLoad();
 }
 async function musicLoad() {
@@ -5403,6 +5424,9 @@ async function loadStories(){
   const {data,error}=await sb.from('stories').select('id,user_id,media_url,caption,created_at,profiles!user_id(name,avatar)').gte('created_at',since).or(`expires_at.gt.${nowIso},expires_at.is.null`).order('created_at',{ascending:true}).limit(300);
   if(error){$('#storyBar').innerHTML='<small style="color:#a99d92">Story belum aktif. Jalankan SQL migrasi.</small>';return;}
   stories=data||[];
+  /* tanda 'sudah dilihat' diambil dari HP dan database supaya tidak hilang saat refresh */
+  try{JSON.parse(localStorage.getItem('st_seen_'+uid)||'[]').forEach(i=>stSeen.add(i))}catch{}
+  if(stories.length&&HAS_SV!==false){const v=await sb.from('story_views').select('story_id').eq('user_id',uid).in('story_id',stories.map(x=>x.id));(v.data||[]).forEach(r=>stSeen.add(String(r.story_id)))}
   const by={};stories.forEach(x=>(by[x.user_id]??=[]).push(x));
   stGroups=Object.keys(by).sort((a,b)=>(a===uid?-1:b===uid?1:0)||by[b][by[b].length-1].created_at.localeCompare(by[a][by[a].length-1].created_at));
   $('#storyBar').innerHTML=`<div class="storyitem" onclick="H.addStory()"><div class="storyring storyadd"><img src="${esc(me.avatar||'')}" onerror="this.src=''"></div><small>Story Saya</small></div>`+stGroups.map(u=>{const g=by[u],st=g[g.length-1],seen=g.every(x=>stSeen.has(String(x.id)));
@@ -5441,7 +5465,7 @@ H.viewStory=(userId,idx)=>{
 };
 function drawStory(){
   const c=stCur;if(!c)return;const st=c.list[c.i],e=$('#storyView'),own=st.user_id===uid,vid=isVid(st.media_url);
-  clearTimeout(drawStory.t);killStoryMedia();stSeen.add(String(st.id));svPaused=false;svPanel=false;svReply=null;
+  clearTimeout(drawStory.t);killStoryMedia();stSeen.add(String(st.id));try{localStorage.setItem('st_seen_'+uid,JSON.stringify([...stSeen].slice(-500)))}catch{};svPaused=false;svPanel=false;svReply=null;
   e.innerHTML=`<div class="sv-top"><div class="sv-bars">${c.list.map((_,k)=>`<span><i class="${k<c.i?'done':k===c.i?(vid?'runv':'run'):''}"></i></span>`).join('')}</div>
     <div class="sv-who"><img src="${esc(st.profiles?.avatar||'')}"><div><b>${esc(st.profiles?.name||'Anggota')}</b><small>${ago(st.created_at)} · hilang dalam ${Math.max(1,Math.ceil((STORY_MS-(Date.now()-Date.parse(st.created_at)))/36e5))} jam${HAS_SV===false?'':` · <span class="svviews" id="svViews" onclick="H.svViewers()"><span class="ms o">visibility</span> <b>0</b></span>`}</small></div>${vid?`<button id="svMuteBtn" onclick="H.svMute()" title="Suara"><span class="ms">${svMuted?'volume_off':'volume_up'}</span></button>`:''}${own?'<button onclick="H.delStory()" title="Hapus story"><span class="ms">delete</span></button>':''}<button onclick="H.closeStory()"><span class="ms">close</span></button></div></div>
     <div class="sv-body">${vid?`<video id="svVid" src="${esc(st.media_url)}" playsinline preload="auto" ${svMuted?'muted':''} onloadedmetadata="H.svVid(this)" ontimeupdate="H.svProg(this)" onended="H.stepStory(1)" onerror="H.stepStory(1)"></video>`:`<img src="${esc(st.media_url)}">`}${st.caption?`<div class="sv-cap">${esc(st.caption)}</div>`:''}<button class="sv-nav l" onclick="H.stepStory(-1)"></button><button class="sv-nav r" onclick="H.stepStory(1)"></button></div>
@@ -6589,10 +6613,10 @@ function borderGridHTML() {
   const cur = me.avatar_border || '';
   return `<h3 class="sec"><span class="ms">image</span> Border Avatar</h3><p class="sub">${me.is_host ? '👑 Host: semua border terbuka' : '🪙 Beli border pakai koin. Setiap pembelian aktif 7 hari; beli lagi untuk memperpanjang.'}</p>
    <div class="bdTabs">${[['dasar','Dasar'],['gelar','Gelar'],['couple','Couple'],['mewah','Mewah'],...(me.is_host?[['host','Host']]:[]),...(me.is_host||customList('border').some(d=>(me.borders||[]).includes(d.id))?[['buat', me.is_host ? 'Buatan' : 'Dari Host']]:[])].map(([k,n])=>`<button type="button" class="sm ${bdTab===k?'':'o'}" data-k="${k}" onclick="H.bdTab('${k}')">${n}</button>`).join('')}</div>
-   ${bdGroup('dasar')}<div class="gg"><button class="gi ${!cur ? 'sel' : ''}" onclick="H.useBorder('')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, me.points, 'bp', 52, '', '', me.is_host)}</div><small>${me.is_host ? 'Bawaan Host 👑' : lvl(me.points) >= 9 ? 'Bawaan ' + tierName(lvl(me.points)) : 'Tanpa border'}</small></button>
+   ${bdGroup('dasar')}<div class="gg"><button class="gi ${!cur ? 'sel' : ''}" onclick="H.useBorder('')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, me.points, 'bp', 52, '', '', me.is_host)}</div><small>${lvl(me.points) >= 9 ? 'Bawaan ' + tierName(lvl(me.points)) : 'Tanpa border'}</small></button>
    ${BORDERS.filter(b => !b.custom && !b.lux).map(bdItem).join('')}</div></div>${bdGroup('gelar')}<div class="gg">${TITLE_BORDERS.map(b => { const o = titleBdOk(b.id, me.points, me.is_host);
      return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.titleBdLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, SVIP[b.lv - 1], 'bp', 52, '', b.id)}</div><small>${b.name}</small><small style="display:block;color:#d7b6ff">✦ GELAR</small></button>` }).join('')}</div></div>${bdGroup('couple')}<div class="gg">${Object.entries(COUPLE_BD).map(([k, c]) => { const id = 'cpl-' + k, o = coupleOk(id);
-     return `<button class="gi ${o ? '' : 'lk'} ${cur === id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${id}')` : `H.couplePreview('${k}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', id)}</div><small>${c.name}</small><small style="display:block;color:#ff9fcf">${REL[k].e} COUPLE</small></button>` }).join('')}</div></div>${bdGroup('mewah')}<div class="gg">${BORDERS.filter(b => !b.custom && b.lux).map(bdItem).join('')}</div></div>${me.is_host ? `${bdGroup('host')}<div class="gg">${HOST_BORDERS.map(b => `<button class="gi ${cur === b.id ? 'sel' : ''}" onclick="H.useBorder('${b.id}')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id, true)}</div><small>${b.name}</small></button>`).join('')}</div></div>` : ''}`;
+     return `<button class="gi ${o ? '' : 'lk'} ${cur === id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${id}')` : `H.couplePreview('${k}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', id)}</div><small>${c.name}</small><small style="display:block;color:#ff9fcf">${REL[k].e} COUPLE</small></button>` }).join('')}</div></div>${cplImgAdmin()}${bdGroup('mewah')}<div class="gg">${BORDERS.filter(b => !b.custom && b.lux).map(bdItem).join('')}</div></div>${me.is_host ? `${bdGroup('host')}<div class="gg">${HOST_BORDERS.map(b => `<button class="gi ${cur === b.id ? 'sel' : ''}" onclick="H.useBorder('${b.id}')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id, true)}</div><small>${b.name}</small></button>`).join('')}</div></div>` : ''}`;
 }
 /* Langsung tampil di layar (optimistis), server menyusul; jika gagal dikembalikan lagi */
 H.useBorder = async id => {
@@ -7202,7 +7226,7 @@ async function syncDM(){
     if(ch){dmMessages.sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));renderDM();markDMRead()}
   }finally{syncDM.busy=false}
 }
-setInterval(() => { if (!document.hidden) syncDM() }, 3000);
+setInterval(() => { if (!document.hidden) syncDM() }, 10000);
 H.openDM=async id=>{
   const u=friendRows.find(x=>x.id===id)||(await sb.from('profiles').select('id,name,avatar').eq('id',id).maybeSingle()).data;
   if(!u)return toast('Teman tidak ditemukan');dmPeer=u;dmReply=null;nMarkDM(id);
@@ -7637,12 +7661,12 @@ const MIS_KINDS = [['login', 'Buka aplikasi (hari berbeda)'], ['checkin', 'Check
 const MIS_PACKBD = {
   natal: { m: ['x-lampu', 'x-santa', 'x-salju', 'x-melodi', 'x-cinta', 'x-gitar', 'x-kalung'], s: ['x-es', 'x-rusa', 'x-pohon'] },
   tahunbaru: { m: ['x-orbit', 'x-mentari', 'x-oktabintang', 'x-kapsul', 'x-gitar', 'x-kalung', 'x-pesulap'], s: ['x-kirmizi', 'x-bunga', 'x-santa'] },
-  ramadan: { m: ['bulan', 'x-mentari', 'x-kastil', 'x-oktabintang', 'x-lampu', 'x-kapsul', 'x-permen'], s: ['x-orbit', 'x-kalung', 'x-kirmizi'] },
+  ramadan: { m: ['x-melodi', 'x-mentari', 'x-kastil', 'x-oktabintang', 'x-lampu', 'x-kapsul', 'x-permen'], s: ['x-orbit', 'x-kalung', 'x-kirmizi'] },
   lebaran: { m: ['x-kastil', 'x-oktabintang', 'x-lampu', 'x-mawar', 'x-permen', 'x-bunga', 'x-kalung'], s: ['x-mentari', 'x-kirmizi', 'x-orbit'] },
-  merdeka: { m: ['x-kirmizi', 'api', 'sayap', 'x-mentari', 'x-orbit', 'x-kalung', 'x-kapsul'], s: ['naga', 'x-oktabintang', 'ratu'] },
-  halloween: { m: ['x-kastil', 'x-kapsul', 'malam', 'x-pesulap', 'x-ubur', 'x-melodi', 'x-kirmizi'], s: ['nagaapi', 'petir', 'serafim'] },
+  merdeka: { m: ['x-kirmizi', 'x-gitar', 'x-ubur', 'x-mentari', 'x-orbit', 'x-kalung', 'x-kapsul'], s: ['x-pesulap', 'x-oktabintang', 'x-bunga'] },
+  halloween: { m: ['x-kastil', 'x-kapsul', 'malam', 'x-pesulap', 'x-ubur', 'x-melodi', 'x-kirmizi'], s: ['x-kalung', 'x-gitar', 'serafim'] },
   valentine: { m: ['x-cinta', 'x-laguhati', 'x-mawar', 'x-bunga', 'x-kelinci', 'x-permen', 'x-melodi'], s: ['x-kalung', 'x-gitar', 'x-ubur'] },
-  imlek: { m: ['x-kirmizi', 'x-mentari', 'x-lampu', 'naga', 'x-kalung', 'x-oktabintang', 'x-kastil'], s: ['nagaapi', 'x-orbit', 'x-pesulap'] },
+  imlek: { m: ['x-kirmizi', 'x-mentari', 'x-lampu', 'x-ubur', 'x-kalung', 'x-oktabintang', 'x-kastil'], s: ['x-gitar', 'x-orbit', 'x-pesulap'] },
   custom: { m: ['x-orbit', 'x-mentari', 'x-oktabintang', 'x-kapsul', 'x-gitar', 'x-kalung', 'x-pesulap'], s: ['x-kirmizi', 'x-kastil', 'x-bunga'] }
 };
 let misAd = null, misPre = 'natal';
@@ -8690,7 +8714,7 @@ H.stu = (() => {
           <div class="st-row"><input id="stColor" type="color" value="#ffd76a"><div class="st-sw">${ST_SW.map(c => `<button type="button" style="background:${c}" onclick="H.stu.color('${c}')"></button>`).join('')}</div></div>
           <div class="st-row"><label style="flex:1">Ukuran <input id="stSize" type="range" min="1" max="80" value="10"></label><label><input id="stFill" type="checkbox"> Isi</label><label><input id="stGlow" type="checkbox"> Cahaya</label></div>
           <div class="st-row"><label>Simetri <select id="stSym" onchange="H.stu.guide()"><option value="off">Mati</option><option value="mir" selected>Kiri-kanan</option><option value="r4">4 arah</option><option value="r6">6 arah</option><option value="r8">8 arah</option><option value="r12">12 arah</option></select></label>
-            ${kind === 'border' ? `<label>Area hias <select id="stSc" onchange="H.stu.guide()"><option value="1.4" selected>Standar (disarankan)</option><option value="1.28">Sempit</option><option value="1.5">Lega</option></select></label><label>Efek <select id="stFx"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select></label>` : ''}</div>
+            ${kind === 'border' ? `<label>Area hias <select id="stSc" onchange="H.stu.guide()"><option value="1.4" selected>Standar (disarankan)</option><option value="1.28">Sempit</option><option value="1.5">Lega</option></select></label><label>Efek <select id="stFx"><option value="none">Tanpa</option><option value="wobble">✨ Goyang (baru)</option><option value="bounce">✨ Memantul (baru)</option><option value="flip">✨ Putar 3D (baru)</option><option value="tilt">✨ Miring 3D (baru)</option><option value="jelly">✨ Jeli (baru)</option><option value="breath">✨ Bernapas (baru)</option><option value="shake">✨ Bergetar (baru)</option><option value="gold">✨ Kilau emas (baru)</option><option value="disco">✨ Disco (baru)</option><option value="glitch">✨ Glitch (baru)</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select></label>` : ''}</div>
           <div class="st-row st-textrow"><input id="stText" type="text" maxlength="30" placeholder="Ketik tulisan lalu ketuk kanvas" style="flex:1"></div>
           <div class="st-row st-imgrow"><button class="sm o" type="button" onclick="H.stu.pickImg()">${ms('add_photo_alternate')} Pilih gambar</button><small class="sub" id="stImgS">Lalu ketuk kanvas untuk menempel.</small></div>
           <div class="st-emo" id="stEmo">${ST_EMO.map(e => `<button type="button" class="${e === '✨' ? 'on' : ''}" onclick="H.stu.emo('${e}',this)">${e}</button>`).join('')}</div>
@@ -8949,7 +8973,7 @@ H.stuUpload = () => {
       <div id="suTolRow" style="display:none;margin-bottom:8px"><label for="suTol">Kekuatan hapus latar</label><input id="suTol" type="range" min="10" max="120" value="40" oninput="H.stuUSet()"></div>
       <div id="suPctRow" style="display:none;margin-bottom:8px"><label for="suPct">Ukuran lubang</label><input id="suPct" type="range" min="30" max="90" value="62" oninput="H.stuUSet()"></div>
       <label for="suFx">Efek</label>
-      <select id="suFx" class="inp" style="margin-bottom:10px" onchange="H.stuUSet()"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option><option value="neon">Neon (biru–pink)</option><option value="fire">Api menyala</option><option value="ice">Es berkilau</option><option value="sparkle">Berkelip bintang</option><option value="swing">Mengayun</option><option value="beat">Detak jantung</option><option value="flicker">Kedip</option><optgroup label="Gerak per bagian (hiasan di luar cincin)"><option value="wing">Kepak sayap</option><option value="sway">Goyang menggantung</option><option value="twinkle">Kelip lampu tepi</option><option value="bloom">Mekar (bunga/hiasan)</option><option value="orbit">Putar hiasan tepi</option></optgroup></select>
+      <select id="suFx" class="inp" style="margin-bottom:10px" onchange="H.stuUSet()"><option value="none">Tanpa</option><option value="wobble">✨ Goyang (baru)</option><option value="bounce">✨ Memantul (baru)</option><option value="flip">✨ Putar 3D (baru)</option><option value="tilt">✨ Miring 3D (baru)</option><option value="jelly">✨ Jeli (baru)</option><option value="breath">✨ Bernapas (baru)</option><option value="shake">✨ Bergetar (baru)</option><option value="gold">✨ Kilau emas (baru)</option><option value="disco">✨ Disco (baru)</option><option value="glitch">✨ Glitch (baru)</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option><option value="neon">Neon (biru–pink)</option><option value="fire">Api menyala</option><option value="ice">Es berkilau</option><option value="sparkle">Berkelip bintang</option><option value="swing">Mengayun</option><option value="beat">Detak jantung</option><option value="flicker">Kedip</option><optgroup label="Gerak per bagian (hiasan di luar cincin)"><option value="wing">Kepak sayap</option><option value="sway">Goyang menggantung</option><option value="twinkle">Kelip lampu tepi</option><option value="bloom">Mekar (bunga/hiasan)</option><option value="orbit">Putar hiasan tepi</option></optgroup></select>
       <div class="acts"><button class="sm o" onclick="H.stuUpload()">Ganti gambar</button><button class="btn" id="suOk" style="margin:0" onclick="H.stuUSave()">Simpan</button></div>`);
     stuUPaint();
   });
