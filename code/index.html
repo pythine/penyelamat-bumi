@@ -3247,7 +3247,7 @@ async function upImg(file, max) {
   cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
   const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .85));
   const path = `${uid}/${Date.now()}.jpg`;
-  const { error } = await sb.storage.from('media').upload(path, blob, { contentType: 'image/jpeg' });
+  const { error } = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/jpeg' });
   if (error) throw error;
   return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
 }
@@ -3290,7 +3290,7 @@ async function upEntranceVideo(file, level) {
   if (file.size > 30 * 1024 * 1024) throw new Error('Ukuran video maksimal 30 MB.');
   const ext = /\.webm$/i.test(file.name) || file.type === 'video/webm' ? 'webm' : 'mp4';
   const path = `${uid}/svip/entrance-${level}-${Date.now()}.${ext}`;
-  const { error } = await sb.storage.from('media').upload(path, file, {
+  const { error } = await sb.storage.from('media').upload(path, file, {cacheControl: '31536000', 
     contentType: ext === 'webm' ? 'video/webm' : 'video/mp4', upsert: false
   });
   if (error) throw error;
@@ -3316,7 +3316,7 @@ async function upGiftVideo(file, giftIndex) {
   if (file.size > 30 * 1024 * 1024) throw new Error('Ukuran video maksimal 30 MB.');
   const ext = /\.webm$/i.test(file.name) || file.type === 'video/webm' ? 'webm' : 'mp4';
   const path = `${uid}/gifts/gift-${giftIndex}-${Date.now()}.${ext}`;
-  const {error} = await sb.storage.from('media').upload(path,file,{contentType:ext==='webm'?'video/webm':'video/mp4',upsert:false});
+  const {error} = await sb.storage.from('media').upload(path,file,{cacheControl: '31536000', contentType:ext==='webm'?'video/webm':'video/mp4',upsert:false});
   if(error) throw error;
   const {data} = sb.storage.from('media').getPublicUrl(path);
   return {url:data.publicUrl,path,name:file.name};
@@ -3766,7 +3766,7 @@ H.gimgSave = async () => {
   try {
     toast('Menyimpan gambar…');
     const blob = await new Promise(r => gimg.canvas.toBlob(r, 'image/png')), path = `${uid}/gifts/img-${i}-${Date.now()}.png`;
-    const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/png', upsert: false }); if (up.error) throw up.error;
+    const up = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/png', upsert: false }); if (up.error) throw up.error;
     const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
     const { error } = await sb.rpc('set_gift_image', { g_idx: i, u: url, pts: GIFTS[i].points, cns: GIFTS[i].coin });
     if (error) { await sb.storage.from('media').remove([path]); throw error }
@@ -3804,7 +3804,7 @@ H.rbFile = async (k, f) => {
   try {
     const bm = await createImageBitmap(f), W = Math.min(720, bm.width), h = Math.round(W * bm.height / bm.width), c = document.createElement('canvas'); c.width = W; c.height = h; c.getContext('2d').drawImage(bm, 0, 0, W, h);
     const blob = await new Promise(r => c.toBlob(r, 'image/webp', .82)), path = `${uid}/ui/rel-${k}-${Date.now()}.webp`;
-    const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/webp' }); if (up.error) throw up.error;
+    const up = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/webp' }); if (up.error) throw up.error;
     const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
     if (await H.rbSave({ ...relBg, [k]: url })) toast('Latar tersimpan ✅ Buka ulang panel untuk melihat status.'); else await sb.storage.from('media').remove([path]);
   } catch (e) { toast('Gagal: ' + (e?.message || 'gambar tidak bisa diproses')) }
@@ -3946,7 +3946,7 @@ H.evGiftUp = () => {
   pick(async f => {
     if (!/gif|webp/.test(f.type) || f.size > 5e6) return toast('Pakai GIF atau WebP, maksimal 5 MB');
     const path = `${uid}/designs/gift-${Date.now()}.${f.type.split('/')[1]}`;
-    const up = await sb.storage.from('media').upload(path, f, { contentType: f.type }); if (up.error) return toast(up.error.message);
+    const up = await sb.storage.from('media').upload(path, f, { cacheControl: '31536000', contentType: f.type }); if (up.error) return toast(up.error.message);
     evAgain((await sb.from('web_event_gifts').insert({ name, price, url: sb.storage.from('media').getPublicUrl(path).data.publicUrl })).error, 'Gift event tersimpan');
   });
 };
@@ -4023,7 +4023,7 @@ H.evmAdd = async () => {
   let url = null;
   if (kind === 'other' && evFile) {
     const path = `${uid}/designs/hadiah-${Date.now()}.${evFile.name.split('.').pop().toLowerCase()}`;
-    const up = await sb.storage.from('media').upload(path, evFile, { contentType: evFile.type }); if (up.error) return toast(up.error.message);
+    const up = await sb.storage.from('media').upload(path, evFile, { cacheControl: '31536000', contentType: evFile.type }); if (up.error) return toast(up.error.message);
     url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
   }
   const { error } = await sb.from('web_event_missions').insert({ event_id: String(evPage.id), title, reward_type: kind, reward_value: gift ? `${gift.id}|${gift.name}` : value, reward_url: gift ? gift.url : url });
@@ -5056,7 +5056,7 @@ H.musicUpload = () => {
     toast('Mengunggah lagu…');
     const path = `${uid}/music/${Date.now()}.${ext}`;
     const type = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', wav: 'audio/wav' }[ext];
-    const { error } = await sb.storage.from('media').upload(path, f, { contentType: type, upsert: false });
+    const { error } = await sb.storage.from('media').upload(path, f, { cacheControl: '31536000', contentType: type, upsert: false });
     if (error) return toast('Gagal mengunggah: ' + error.message);
     const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
     if (RID !== rid || !await musicNew(url, f.name.replace(/\.\w+$/, ''))) musDrop(url);
@@ -5418,7 +5418,7 @@ async function upStoryVideo(f){
   if(Number.isFinite(dur)&&dur>61)throw new Error('Durasi video maksimal 60 detik.');
   toast('Mengunggah video… mohon tunggu');
   const path=`${uid}/story-${Date.now()}.${ext}`;
-  const {error}=await sb.storage.from('media').upload(path,f,{contentType:ext==='webm'?'video/webm':ext==='mov'?'video/quicktime':'video/mp4'});
+  const {error}=await sb.storage.from('media').upload(path,f,{cacheControl: '31536000', contentType:ext==='webm'?'video/webm':ext==='mov'?'video/quicktime':'video/mp4'});
   if(error)throw new Error(/mime|type|size|exceed|limit/i.test(error.message)?'Video ditolak storage: '+error.message+' (jalankan story_comments.sql, lalu cek batas ukuran file di Supabase)':error.message);
   return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
 }
@@ -5668,7 +5668,10 @@ document.addEventListener('play', e => { if (e.target.closest?.('.pvid')) pauseV
 /* Daftar digambar ulang berkala: video yang sedang dibuka dipindahkan, bukan dibuat baru */
 function keepVids(el, draw) {
   const old = new Map([...el.querySelectorAll('.pvid')].filter(x => x.querySelector('video')).map(x => [x.dataset.vid, x]));
+  const cov = el.querySelector('.pcCov video'); /* video latar profil jangan dibuat ulang */
   draw();
+  const cov2 = cov && el.querySelector('.pcCov video');
+  if (cov2 && cov2 !== cov && cov2.getAttribute('src') === cov.getAttribute('src')) { cov2.replaceWith(cov); cov.play().catch(() => {}) }
   if (old.size) el.querySelectorAll('.pvid').forEach(x => { const o = old.get(x.dataset.vid); if (o && o !== x) x.replaceWith(o) });
 }
 function renderPosts() {
@@ -5995,7 +5998,7 @@ H.pedDone = async () => {
       drawCrop(c.getContext('2d'), ped.src, ped.sw, ped.sh, W, H2, ped.zoom, ped.ox, ped.oy);
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .87)), path = `${uid}/${Date.now()}.jpg`;
       stat('Mengunggah foto…');
-      const { error } = await sb.storage.from('media').upload(path, blob, { contentType: 'image/jpeg' }); if (error) throw error;
+      const { error } = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/jpeg' }); if (error) throw error;
       const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
       if (draftImgs.length >= MAX_PHOTOS) throw new Error(`Maksimal ${MAX_PHOTOS} foto`);
       draftImgs.push(url); draftImg = draftImgs[0]; draftVid = draftPoster = null;
@@ -6006,7 +6009,7 @@ H.pedDone = async () => {
       else { try { const rv = await readVideo(ped.file); poster = rv.blob } catch {} }
       if (blob.size > POST_VID_MB * 1048576) throw new Error(`Hasil ${(blob.size / 1048576).toFixed(1)} MB, maksimal ${POST_VID_MB} MB. Potong durasi atau perkecil.`);
       stat('Mengunggah video…');
-      const base = `${uid}/post-${Date.now()}`, up = async (path, body, type) => { const { error } = await sb.storage.from('media').upload(path, body, { contentType: type }); if (error) throw error; return sb.storage.from('media').getPublicUrl(path).data.publicUrl };
+      const base = `${uid}/post-${Date.now()}`, up = async (path, body, type) => { const { error } = await sb.storage.from('media').upload(path, body, { cacheControl: '31536000', contentType: type }); if (error) throw error; return sb.storage.from('media').getPublicUrl(path).data.publicUrl };
       draftVid = await up(`${base}.${ext}`, blob, 'video/' + ext);
       draftPoster = poster ? await up(`${base}.jpg`, poster, 'image/jpeg').catch(() => null) : null; draftImg = null; draftImgs = [];
     }
@@ -6094,7 +6097,7 @@ H.musDone = async () => {
     src.connect(g).connect(off.destination); src.start(0, m.start, m.len);
     const blob = wavFromBuffer(await off.startRendering());
     st('Mengunggah…'); const path = `${uid}/postmusic/${Date.now()}.wav`;
-    const { error } = await sb.storage.from('media').upload(path, blob, { contentType: 'audio/wav' }); if (error) throw error;
+    const { error } = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'audio/wav' }); if (error) throw error;
     const mute = !!$('#musMute')?.checked;
     dropDraftMusic(); draftMusic = { url: sb.storage.from('media').getPublicUrl(path).data.publicUrl, title: m.title, mute: draftVid ? mute : false, len: m.len };
     musStop2(); H.compose(true); toast('Musik ditambahkan 🎵');
@@ -6311,7 +6314,7 @@ H.coverPick=kind=>{
       toast('Mengunggah video…');
       const ext=/\.webm$/i.test(f.name)||f.type==='video/webm'?'webm':'mp4',path=`${uid}/cover/cover-${Date.now()}.${ext}`;
       try{
-        const up=await sb.storage.from('media').upload(path,f,{contentType:ext==='webm'?'video/webm':'video/mp4',upsert:false});
+        const up=await sb.storage.from('media').upload(path,f,{cacheControl: '31536000', contentType:ext==='webm'?'video/webm':'video/mp4',upsert:false});
         if(up.error)throw up.error;
         const err=await coverSave(sb.storage.from('media').getPublicUrl(path).data.publicUrl,'video');
         if(err){await sb.storage.from('media').remove([path]).catch(()=>{});throw err}
@@ -7316,7 +7319,7 @@ H.gifFile = () => {
     toast('Mengunggah GIF…');
     try {
       const path = `${uid}/gif-${Date.now()}.gif`;
-      const { error } = await sb.storage.from('media').upload(path, f, { contentType: 'image/gif' });
+      const { error } = await sb.storage.from('media').upload(path, f, { cacheControl: '31536000', contentType: 'image/gif' });
       if (error) throw error;
       await sendGif(sb.storage.from('media').getPublicUrl(path).data.publicUrl, peer);
     } catch (e) { toast('Upload GIF gagal: ' + (e.message || e)) }
@@ -8733,7 +8736,7 @@ H.stu = (() => {
       try {
         const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
         const path = `${uid}/designs/${kind}-${Date.now()}.png`;
-        const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/png' }); if (up.error) throw up.error;
+        const up = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/png' }); if (up.error) throw up.error;
         url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
         const r = await sb.rpc('save_custom_design', { k: kind, n: name, u: url, s: kind === 'border' ? curSc() : 1, f: kind === 'border' ? (val('stFx') || 'none') : 'none' });
         if (r.error) throw r.error;
@@ -8950,7 +8953,7 @@ H.stuUSave = async () => {
   try {
     const blob = await new Promise(r => stuU.canvas.toBlob(r, 'image/png'));
     const path = `${uid}/designs/border-${Date.now()}.png`;
-    const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/png' }); if (up.error) throw up.error;
+    const up = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/png' }); if (up.error) throw up.error;
     url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
     const r = await sb.rpc('save_custom_design', { k: 'border', n: name, u: url, s: stuU.sc, f: document.getElementById('suFx').value || 'none' });
     if (r.error) throw r.error;
