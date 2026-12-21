@@ -3,7 +3,7 @@
    Tidak perlu mengubah nomor versi saat mengganti index.html / rooms.html (perubahan isi dideteksi sendiri).
    Naikkan V hanya jika kamu mengubah logika sw.js ini, supaya cache lama dibuang. */
 const V = 'v1';
-const SHELL = 'vgr-shell-' + V, RUNTIME = 'vgr-run-' + V, IMG = 'vgr-img-' + V;
+const SHELL = 'vgr-shell-' + V, RUNTIME = 'vgr-run-' + V, IMG = 'vgr-img-' + V, VID = 'vgr-vid-' + V;
 /* Path relatif = relatif terhadap lokasi sw.js ini (taruh sw.js di folder yang sama dengan index.html, mis. code/). */
 const PRECACHE = ['./', 'index.html', 'rooms.html', 'manifest.json', 'icon-192.png'];
 const DOCS = ['./', 'rooms.html'];            /* dicek berkala untuk versi baru */
@@ -47,7 +47,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const keep = new Set([SHELL, RUNTIME, IMG]);
+    const keep = new Set([SHELL, RUNTIME, IMG, VID]);
     await Promise.all((await caches.keys()).filter(k => k.startsWith('vgr-') && !keep.has(k)).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
@@ -85,10 +85,43 @@ async function images(e) {
   } catch { return Response.error() }
 }
 
+/* Video latar/entrance/gift: diunduh utuh sekali, lalu potongannya (Range) dilayani dari cache */
+const vidJobs = new Map();
+function getVideo(url) {
+  if (!vidJobs.has(url)) vidJobs.set(url, (async () => {
+    const cache = await caches.open(VID), hit = await cache.match(url);
+    if (hit) return hit.blob();
+    const res = await fetch(url, { mode: 'cors' });
+    if (res.status !== 200) throw new Error('video ' + res.status);
+    const blob = await res.blob();
+    try { /* memori penuh: video tetap diputar, hanya tidak disimpan */
+      await cache.put(url, new Response(blob, { headers: { 'content-type': blob.type || 'video/mp4' } }));
+      await trim(cache, 15);
+    } catch {}
+    return blob;
+  })().finally(() => vidJobs.delete(url)));
+  return vidJobs.get(url);
+}
+async function video(req) {
+  try {
+    const blob = await getVideo(req.url), size = blob.size, type = blob.type || 'video/mp4';
+    const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+    if (!m) return new Response(blob, { headers: { 'content-type': type, 'content-length': size } });
+    const start = m[1] ? +m[1] : Math.max(0, size - +m[2]);
+    const end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+    return new Response(blob.slice(start, end + 1), { status: 206, headers: {
+      'content-type': type, 'content-length': end - start + 1,
+      'content-range': `bytes ${start}-${end}/${size}`, 'accept-ranges': 'bytes' } });
+  } catch { return fetch(req) }
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || req.headers.has('range')) return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.hostname.endsWith('.supabase.co') && /\/storage\/v1\/object\/public\/.+\/(cover|svip|gifts)\/[^/]+\.(mp4|webm)$/i.test(url.pathname)) return e.respondWith(video(req));
+  if (req.headers.has('range')) return;
   if (!/^https?:$/.test(url.protocol)) return;
   if (url.origin === self.location.origin) {
     if (url.pathname.endsWith('/sw.js')) return;
