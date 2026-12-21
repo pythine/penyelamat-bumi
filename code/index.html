@@ -1958,8 +1958,10 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bdTabs .sm{flex:none;margin:0!important}
 /* kursi 4, 5, 6: lebih renggang dan di tengah */
 #grid[data-n="4"],#grid[data-n="5"],#grid[data-n="6"]{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
-#grid[data-n="4"]>.seat{flex:0 0 40%}
-#grid[data-n="5"]>.seat,#grid[data-n="6"]>.seat{flex:0 0 30%}
+/* lebar kursi tetap seperti semula (banner tidak membesar); jarak diatur lewat margin samping */
+#grid[data-n="4"]>.seat,#grid[data-n="5"]>.seat,#grid[data-n="6"]>.seat{flex:0 0 min(19vw,92px)}
+#grid[data-n="4"]>.seat{margin-left:10%;margin-right:10%}
+#grid[data-n="5"]>.seat,#grid[data-n="6"]>.seat{margin-left:4.5%;margin-right:4.5%}
 /* beri ruang untuk bingkai supaya tidak menutupi nama dan gelar */
 .seat .ring:has(>.bdimg,>.bdx){margin:min(3.9vw,19px) 0}
 .seat.bn .ring:has(>.bdimg,>.bdx){margin:min(3.2vw,16px) 0}
@@ -1982,6 +1984,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .nfx-neon{color:#dffcff!important;text-shadow:0 0 5px #00e5ff,0 0 12px #c04bff;animation:nfxB 2s ease-in-out infinite}
 @keyframes nfxB{50%{filter:brightness(1.5)}}
 @keyframes nfxR{0%,100%{color:#ff6b8a}25%{color:#ffd45a}50%{color:#6bff9e}75%{color:#6bc8ff}}
+.evx{position:sticky;top:0;z-index:4;display:flex;margin:0 0 8px auto;box-shadow:0 2px 10px #000a}
 @media (max-width:360px){.pfacts button{font-size:10px}.pftabs button{font-size:10px}}
 </style>
 </head>
@@ -3835,7 +3838,7 @@ let evPage = null, evFile = null;
 H.evEnter = async id => {
   const e = evList.find(x => String(x.id) === String(id)); if (!e) return toast('Event sudah berakhir');
   H.evClose(); evPage = e; evFile = null;
-  sheet(`<h3>${esc(e.title)}</h3><p class="sub">Memuat misi…</p>`, true);
+  sheet(`<button class="sm evx" onclick="H.close()">✕ Keluar</button><h3>${esc(e.title)}</h3><p class="sub">Memuat misi…</p>`, true);
   const [m, c] = await Promise.all([sb.from('web_event_missions').select('*').eq('event_id', String(e.id)).order('id'), sb.from('web_event_claims').select('*')]);
   if (evPage !== e) return;
   const err = m.error || c.error, host = !!me?.is_host, ms_ = m.data || [], claims = c.data || [];
@@ -3849,7 +3852,7 @@ H.evEnter = async id => {
       ${x.reward_url ? `<a href="${esc(x.reward_url)}" target="_blank" rel="noopener"><img src="${esc(x.reward_url)}" alt="Hadiah"></a>` : ''}
       ${host ? `<button class="sm o" onclick="H.evmDel(${x.id})">Hapus misi</button>` : mine ? `<em>${mine.status === 'done' ? 'Hadiah sudah diberikan ✅' : 'Menunggu dicek Host ⏳'}</em>` : `<input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm" onclick="H.evmClaim(${x.id})">Klaim hadiah</button>`}</div>`;
   };
-  sheet(`${e.image ? `<img class="evprev" src="${esc(e.image)}" alt="">` : ''}<h3>${esc(e.title)}</h3><p class="sub">Sampai ${evDate(e.expires_at)}</p><p style="white-space:pre-wrap">${esc(e.body || '')}</p>
+  sheet(`<button class="sm evx" onclick="H.close()">✕ Keluar</button>${e.image ? `<img class="evprev" src="${esc(e.image)}" alt="">` : ''}<h3>${esc(e.title)}</h3><p class="sub">Sampai ${evDate(e.expires_at)}</p><p style="white-space:pre-wrap">${esc(e.body || '')}</p>
     <h3 class="sec">Misi event</h3>${err ? '<p class="sub">Misi belum bisa dimuat. Host perlu menjalankan event_hadiah.sql di Supabase.</p>' : ms_.map(card).join('') || '<p class="sub">Belum ada misi.</p>'}
     ${host ? `<h3 class="sec">Menunggu persetujuan</h3>${waiting.map(x => `<div class="evm"><b>${esc(names[x.user_id] || 'Anggota')}</b><small>${esc(ms_.find(y => y.id === x.mission_id).title)}: ${esc(x.proof || '-')}</small><div class="acts"><button class="sm o" onclick="H.evmNo(${x.mission_id},'${x.user_id}')">Tolak</button><button class="sm" onclick="H.evmOk(${x.mission_id},'${x.user_id}')">Beri hadiah</button></div></div>`).join('') || '<p class="sub">Belum ada klaim.</p>'}
     <h3 class="sec">Tambah misi</h3><input id="evmT" class="inp" maxlength="120" placeholder="Tugas misinya">
