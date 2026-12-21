@@ -143,6 +143,16 @@ textarea.inp{resize:none;display:block}
 @keyframes bgSway{0%,100%{transform:perspective(900px) rotateY(-26deg)}50%{transform:perspective(900px) rotateY(26deg)}}
 @keyframes bgTxt{0%,12%{opacity:0;transform:translateY(16px)}24%,100%{opacity:1;transform:none}}
 @keyframes bgUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-70vh) scale(1.1) rotate(180deg);opacity:0}}
+/* Latar belakang animasi gift: pemandangan panggung (sorot warna gift, aurora, cahaya lantai, bokeh) */
+#fx .bk{position:absolute;inset:0;overflow:hidden;opacity:0;animation:bkLife var(--gd) ease both;background:radial-gradient(ellipse at 50% 44%,var(--gc2) -35%,transparent 52%),radial-gradient(ellipse at 50% 50%,#150a22d9 0,#050309ee 62%,#000000f5 100%)}
+#fx .bk1,#fx .bk2{position:absolute;width:85%;height:52%;border-radius:50%;background:radial-gradient(ellipse,var(--gc) 0,transparent 66%);opacity:.34;animation:bkDrift 5.5s ease-in-out infinite alternate;will-change:transform}
+#fx .bk1{left:-25%;top:4%}#fx .bk2{right:-25%;bottom:16%;animation-delay:-2.7s;animation-direction:alternate-reverse}
+#fx .bk3{position:absolute;left:50%;bottom:9%;width:96vw;height:24vh;margin-left:-48vw;background:radial-gradient(ellipse,var(--gc) 0,transparent 68%);opacity:.5}
+#fx .bo{position:absolute;left:var(--x);bottom:-8vh;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffb 0,var(--gc) 42%,transparent 72%);opacity:0;animation:bkUp var(--rd) ease-in var(--dl) infinite}
+html.lite #fx .bo{display:none}
+@keyframes bkLife{0%{opacity:0}10%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@keyframes bkDrift{from{transform:translate(-5%,0) scale(1)}to{transform:translate(7%,-5%) scale(1.16)}}
+@keyframes bkUp{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.85}100%{transform:translateY(-96vh) scale(1.3);opacity:0}}
 /* ===== Gift ala TikTok LIVE: pita kecil di kiri + kombo xN; hadiah besar layar penuh + konfeti ===== */
 #glanes{position:fixed;left:8px;bottom:34%;z-index:41;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:84vw}
 .gl{position:relative;display:flex;align-items:center;gap:8px;min-width:210px;padding:5px 70px 5px 5px;border-radius:999px;background:linear-gradient(90deg,#000000b8,#00000080 72%,#0000);animation:glIn .55s cubic-bezier(.2,1.4,.4,1) both;will-change:transform}
@@ -1377,6 +1387,14 @@ img.pi,.pvimg{cursor:zoom-in}
 .pcClan{display:flex;align-items:center;gap:8px;margin:10px 0;padding:6px 10px;border-radius:16px;background:#454752;cursor:pointer;color:#fff}
 .pcClan b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.pcClan .sp{flex:1}
 .pcClan i{flex:none;font-style:normal;font-size:11px;font-weight:900;padding:1px 8px;border-radius:99px}.pcClan .cl{background:#5f9e45}.pcClan .cr{background:#e0a92e}
+/* Kartu hubungan & bar klan berbentuk banner (seperti banner kursi di room); latar gambar diatur Host */
+.pcRel{--bn:polygon(0 0,100% 0,100% 87%,50% 100%,0 87%);position:relative;isolation:isolate;clip-path:var(--bn);padding:10px 3px 17px;background:linear-gradient(#fff6cf,#e2a431 50%,#fff0b0)}
+.pcRel::before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:var(--bn);background:linear-gradient(rgba(0,0,0,var(--rbd,0)),rgba(0,0,0,var(--rbd,0))),var(--rb,none) center/cover no-repeat,linear-gradient(var(--a),var(--b))}
+.pcRel small{position:relative;left:auto;top:auto;transform:none;display:inline-block;margin:0 0 4px;font-size:9px;padding:1px 7px;box-shadow:0 1px 4px #0006}
+.pcRel .pcRa img{box-shadow:0 0 0 2px #e2a431,0 2px 8px #0007}
+html.rb-pasangan .pcRel[data-k=pasangan] b,html.rb-sahabat .pcRel[data-k=sahabat] b,html.rb-saudara .pcRel[data-k=saudara] b,html.rb-duet .pcRel[data-k=duet] b{color:#fff;text-shadow:0 1px 4px #000}
+.pcClan{position:relative;isolation:isolate;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%,13px 50%);padding:9px 24px}
+.pcClan::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,var(--rbd,0)),rgba(0,0,0,var(--rbd,0))),var(--rb-klan,none) center/cover no-repeat}
 .pcBn{flex:none;width:28px}.pcBn svg{display:block;width:100%;height:34px}
 .pcTabs{display:flex;align-items:center;gap:16px;margin:12px 4px 4px}
 .pcTabs button{font-size:14px;font-weight:900;color:#6f7bd8;padding:0 0 4px;border-bottom:3px solid transparent;white-space:nowrap}
@@ -2114,7 +2132,6 @@ const badgeOf = (l, big) => { const b = big ? ' big' : '', x = big ? '<b class="
     : l ? `<i class="svip s${l}${b}">SVIP ${l}</i>` : '';
   return h && x ? h.slice(0, -4) + x + '</i>' : h };
 const badge = n => badgeOf(lvl(n));
-const isV9 = p => lvl(p) >= 9;
 /* Avatar: SVIP 9 mendapat border eksklusif (pembungkus .av9w) */
 /* Border aktif: pilihan koleksi (jika valid) > bawaan SVIP 9 > tidak ada */
 /* Border gelar di menu: terbuka kalau gelarnya sudah diraih (Host selalu boleh). Gelar habis = otomatis tidak dipakai. */
@@ -2396,6 +2413,8 @@ async function loadCustomDesigns() {
   try { renderSeats(); renderTop(); new Set([...document.querySelectorAll('[data-au]')].map(e => e.dataset.au)).forEach(x => repaintAvatars(x)); if (me) renderProf() } catch {}
   return true;
 }
+const ridp = () => RID ? { room_id: RID } : {};
+const replyCols = r => r ? { reply_user_id: r.user_id, reply_name: r.name, reply_preview: r.preview } : {};
 const LAYER_FX = ['wing','sway','twinkle','bloom','orbit'];
 { const _bd0 = bdImg; bdImg = b => { const h = _bd0(b), f = BD_IMG[b]?.fx; if (!h || !LAYER_FX.includes(f) || !h.startsWith('<img class="bdimg')) return h; return h + h.replace('class="bdimg ', 'class="bdimg bdl bdl-L ') + h.replace('class="bdimg ', 'class="bdimg bdl bdl-R ') } }
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
@@ -2449,7 +2468,7 @@ function syncBordersFromPresence() {
     if ((cur.avatar_border || null) !== nb) { cur.avatar_border = nb; ch.push(k) }
   }
   if (ch.length) { renderSeats(); ch.forEach(repaintAvatars); setTimeout(syncBordersDb, 2500) }
-  if (!syncBordersFromPresence.iv) syncBordersFromPresence.iv = setInterval(syncBordersDb, 15000);
+  if (!syncBordersFromPresence.iv) syncBordersFromPresence.iv = setInterval(() => { if (!document.hidden) syncBordersDb() }, 15000);
 }
 /* Poin & level SVIP diambil ulang setiap ada hadiah (dan berkala), jadi naik level tetap realtime
    walau event realtime tabel profiles terlambat / tidak terkirim. */
@@ -2547,7 +2566,6 @@ H.renewTitle = () => {
   sheet(`<h3>Perpanjang Gelar ${tierName(l)}</h3><p class="sub">Kirim hadiah ke anggota lain senilai <b>${kfmt(need)}</b> koin lagi, lalu gelarmu bertambah ${TITLE_DAYS} hari. Masuk ke room, atau buka profil teman lalu ketuk "Kirim Gift".</p><button class="btn" onclick="H.close();H.tab('room')">Masuk Room</button>`);
 };
 let HAS_ROOMS = false, RID = null, inRm = false, curRoom = null; /* HAS_ROOMS: tabel rooms ada; RID: id room aktif; inRm: sedang berada di sebuah room */
-const ridp = () => RID ? { room_id: RID } : {};
 const rmErr = e => { const m = e?.message || String(e); return (e?.code === 'PGRST202' || /Could not find the function|schema cache|does not exist/i.test(m)) ? 'Fitur room belum aktif di server. Jalankan rooms_migration.sql di Supabase SQL Editor.' : m };
 let uid, me, avatar = '', settings = {title:'Voice & Gift Room', seat_count:15, svip_videos:{}};
 let entranceVideos = {};
@@ -2611,7 +2629,8 @@ function showFx(g, who, to, giftIndex, qty = 1, force = false) {
   const rain = (n, set) => Array.from({ length: n }, () => `<i class="r" style="--x:${Math.round(rnd(2, 96))}vw;--dl:${rnd(0, 2.8).toFixed(2)}s;--rd:${rnd(2.2, 3.6).toFixed(2)}s;--s:${Math.round(rnd(18, 34))}px;--rot:${Math.round(rnd(-360, 360))}deg">${pick1(set)}</i>`).join('');
   const conf = n => Array.from({ length: n }, () => `<i class="cf" style="--x:${Math.round(rnd(0, 98))}vw;--dx:${Math.round(rnd(-14, 14))}vw;--dl:${rnd(0, 2.2).toFixed(2)}s;--rd:${rnd(2.4, 4.2).toFixed(2)}s;--c:${pick1(['#ff3d6e','#ffd84a','#3de0ff','#7dff6b','#c46bff','#fff'])}"></i>`).join('');
   const nR = [0, 0, 0, 6, 10, 16][tier], set = tier >= 5 ? ['🪙','💎','👑','✨'] : tier >= 4 ? ['🪙','✨','💎'] : ['✨','⭐'];
-  const layers = (tier >= 2 ? '<div class="vig"></div>' : '') + (tier >= 3 ? '<div class="rays"></div>' : '') + (tier >= 4 ? '<div class="flash"></div>' : '')
+  const bk = () => `<div class="bk"><i class="bk1"></i><i class="bk2"></i><i class="bk3"></i>${Array.from({ length: 10 }, () => `<i class="bo" style="--x:${Math.round(rnd(2, 96))}vw;--s:${Math.round(rnd(14, 46))}px;--dl:${rnd(0, 3).toFixed(2)}s;--rd:${rnd(3.2, 5.5).toFixed(2)}s"></i>`).join('')}</div>`;
+  const layers = (tier >= 2 || hasVid ? bk() : '') + (tier >= 2 ? '<div class="vig"></div>' : '') + (tier >= 3 ? '<div class="rays"></div>' : '') + (tier >= 4 ? '<div class="flash"></div>' : '')
     + burst([0, 5, 7, 9, 11, 14][tier]) + (nR ? rain(nR, set) : '') + (tier >= 3 ? conf(tier * 9) : '');
   const visual = hasVid
     ? `<video class="gift-fx-video" src="${esc(video)}" autoplay muted playsinline preload="auto" onended="H.hideGiftFx()" onerror="H.hideGiftFx()"></video>`
@@ -3432,6 +3451,11 @@ H.panel = async () => {
    <h3 class="sec"><span class="ms">auto_awesome</span> Tes Efek Gift</h3>
    <p class="sub">Ketuk gift untuk melihat efeknya (hanya kamu yang melihat). Angka kecil = nomor gift, makin besar makin megah.</p>
    <div class="ggrid">${GIFTS.map((g, i) => `<button class="hg" onclick="H.previewGift(${i})" title="${esc(g.name)} · ${g.points} poin">${g.e}<i>${i + 1}</i></button>`).join('')}</div>
+   <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">wallpaper</span>Latar Kartu Profil<small>5 kartu</small><span class="ms">expand_more</span></button><div class="hdb" data-k="rb" ${H._hd?.rb ? '' : 'hidden'}>
+    <p class="sub">Atur gambar latar kartu hubungan (CP, Kawan, Saudara, Duet) dan bar klan di profil. Gambar otomatis dikecilkan agar ringan.</p>
+    ${RB_SLOTS.map(([k, t]) => `<div class="hrow"><span class="hn"><b>${t}</b><small>${/^https:/.test(relBg[k] || '') ? 'Pakai gambar' : 'Warna bawaan'}</small></span><div class="hbt"><button class="ib2 pr" onclick="H.rbPick('${k}')"><span class="ms">upload</span></button>${/^https:/.test(relBg[k] || '') ? `<button class="ib2 dg" onclick="H.rbDel('${k}')"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>`).join('')}
+    <div class="hrow" style="flex-wrap:wrap"><span class="hn"><b>Gelapkan latar</b><small>agar tulisan lebih terbaca</small></span><input type="range" min="0" max="70" value="${Number(relBg.dim) || 0}" style="flex-basis:100%" onchange="H.rbDim(this.value)"></div>
+   </div></div>
    <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">image</span>Gambar Gift<small>semua gift</small><span class="ms">expand_more</span></button><div class="hdb" data-k="gi" ${H._hd?.gi ? '' : 'hidden'}>
     <p class="sub">Ganti emoji gift dengan gambar sendiri (PNG/JPG/WebP). Latar belakang foto bisa dihapus otomatis.</p>
     ${GIFTS.map((g, i) => `<div class="hrow" style="flex-wrap:wrap"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.gimgPick(${i})"><span class="ms">upload</span></button>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center"><select class="inp" style="flex:1;margin:0;padding:7px 8px;font-size:13px" onchange="H.giftAnim(${i},this.value)">${GIFT_ANIMS.map(a => `<option value="${a[0]}" ${(g.anim || 'auto') === a[0] ? 'selected' : ''}>${a[1]}</option>`).join('')}</select><button class="ib2" title="Tes animasi" onclick="H.testAnim(${i})"><span class="ms">play_arrow</span></button></div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center;font-size:12px;color:#c9bdb2"><input id="gn${i}" class="inp" maxlength="24" value="${esc(g.name)}" placeholder="Nama gift" style="flex:1;min-width:0;margin:0;padding:7px 8px;font-size:13px">🪙<input id="gk${i}" class="inp" type="number" inputmode="numeric" min="1" value="${g.coin}" style="width:84px;margin:0;padding:7px 8px;font-size:13px"><button class="sm" onclick="H.giftInfo(${i})">Simpan</button></div></div>`).join('')}
@@ -3567,7 +3591,6 @@ H.gimgDel = async i => {
   const { error } = await sb.rpc('set_gift_image', { g_idx: i, u: null, pts: GIFTS[i].points, cns: GIFTS[i].coin });
   if (error) return toast(error.message); GIFTS[i].img = ''; toast('Gambar dihapus.'); H.panel();
 };
-H.chkWeb = () => { if (!/^https?:$/.test(location.protocol)) toast('Aplikasi sedang dibuka dari file di HP (content://). Pemilih file bisa diblokir di sini. Buka lewat alamat web (Vercel) lalu coba lagi.') };
 H.giftInfo = async i => {
   if (!me?.is_host) return; const nm = (document.getElementById('gn' + i)?.value || '').trim().slice(0, 24), cns = Math.floor(+document.getElementById('gk' + i)?.value) || 0;
   if (!nm) return toast('Nama gift tidak boleh kosong'); if (cns < 1) return toast('Harga koin minimal 1');
@@ -3582,6 +3605,25 @@ H.giftAnim = async (i, v) => {
   GIFTS[i].anim = v === 'auto' ? '' : v; toast('Animasi tersimpan ✅ Ketuk ▶ untuk melihat.');
 };
 H.testAnim = i => { H._hd = { ...(H._hd || {}), gi: true }; H.close(); showFx(GIFTS[i], me.name, 'Preview', i, 1, true) };
+const RB_SLOTS = [['pasangan', 'CP / Pasangan'], ['sahabat', 'Kawan / Sahabat'], ['saudara', 'Saudara'], ['duet', 'Duet'], ['klan', 'Bar Klan / Tim']];
+H.rbSave = async j => {
+  const { error } = await sb.rpc('set_rel_bg', { p: j });
+  if (error) { toast(/could not find the function|schema cache|rel_bg/i.test(error.message || '') ? 'Jalankan latar_kartu_profil.sql di Supabase dulu.' : error.message); return false }
+  applyRelBg(j); return true;
+};
+H.rbPick = k => { if (me?.is_host) pickImageFile(f => H.rbFile(k, f)) };
+H.rbFile = async (k, f) => {
+  if (!f || !me?.is_host) return; toast('Memproses gambar…');
+  try {
+    const bm = await createImageBitmap(f), W = Math.min(720, bm.width), h = Math.round(W * bm.height / bm.width), c = document.createElement('canvas'); c.width = W; c.height = h; c.getContext('2d').drawImage(bm, 0, 0, W, h);
+    const blob = await new Promise(r => c.toBlob(r, 'image/webp', .82)), path = `${uid}/ui/rel-${k}-${Date.now()}.webp`;
+    const up = await sb.storage.from('media').upload(path, blob, { contentType: 'image/webp' }); if (up.error) throw up.error;
+    const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    if (await H.rbSave({ ...relBg, [k]: url })) toast('Latar tersimpan ✅ Buka ulang panel untuk melihat status.'); else await sb.storage.from('media').remove([path]);
+  } catch (e) { toast('Gagal: ' + (e?.message || 'gambar tidak bisa diproses')) }
+};
+H.rbDel = async k => { if (!me?.is_host) return; const j = { ...relBg }; delete j[k]; if (await H.rbSave(j)) toast('Latar dihapus.') };
+H.rbDim = v => { if (me?.is_host) H.rbSave({ ...relBg, dim: Number(v) || 0 }) };
 H.hdTog = btn => { const b = btn.nextElementSibling; if (!b) return; b.hidden = !b.hidden; (H._hd ||= {})[b.dataset.k] = !b.hidden };
 H.saveGift = async i => {
   if (!me?.is_host) return; const v = id => document.getElementById(id);
@@ -3711,10 +3753,18 @@ function applyEvTheme(t) {
   document.body.appendChild(d);
   if (t.expires_at) evThTimer = setTimeout(() => applyEvTheme(t), Math.min(2147e6, Date.parse(t.expires_at) - Date.now() + 500));
 }
-async function loadEvTheme() { const { data, error } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle(); if (!error) applyEvTheme(data) }
+let relBg = {};
+function applyRelBg(j) {
+  relBg = j && typeof j === 'object' ? j : {}; const r = document.documentElement, st = r.style;
+  ['pasangan', 'sahabat', 'saudara', 'duet', 'klan'].forEach(k => { const u = String(relBg[k] || ''), ok = /^https:\/\//.test(u);
+    if (ok) st.setProperty('--rb-' + k, `url("${u.replace(/["\\()\s]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))}")`); else st.removeProperty('--rb-' + k);
+    r.classList.toggle('rb-' + k, ok) });
+  st.setProperty('--rbd', (Math.max(0, Math.min(70, Number(relBg.dim) || 0)) / 100).toFixed(2));
+}
+async function loadEvTheme() { const { data, error } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle(); if (!error) { applyEvTheme(data); applyRelBg(data?.rel_bg) } }
 function startEvTheme() {
   loadEvTheme(); if (startEvTheme.sub) return; startEvTheme.sub = true;
-  sb.channel('sitetheme').on('postgres_changes', { event: '*', schema: 'public', table: 'site_theme' }, p => applyEvTheme(p.new)).subscribe();
+  sb.channel('sitetheme').on('postgres_changes', { event: '*', schema: 'public', table: 'site_theme' }, p => { applyEvTheme(p.new); applyRelBg(p.new?.rel_bg) }).subscribe();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadEvTheme() });
 }
 let evtD = null;
@@ -3870,7 +3920,7 @@ async function startRoom() {
   loadChestLevels().then(loadChest).catch(() => {}).then(() => {
     if (startRoom.chestSub) return; startRoom.chestSub = true;
     sb.channel('chest').on('postgres_changes', { event: '*', schema: 'public', table: 'room_chest' }, p => { const n = p.new; if (!n?.level) return; if (chestPerRoom && 'room_id' in n && (RID ? String(n.room_id) !== String(RID) : n.room_id != null)) return; /* peti room lain: abaikan */ chest = { level: n.level, progress: Number(n.progress) }; renderChest() }).subscribe();
-    setInterval(() => { if (inRoom) loadChest() }, HAS_CHEST ? 40000 : 15000);
+    setInterval(() => { if (inRoom && !document.hidden) loadChest() }, HAS_CHEST ? 40000 : 15000);
   });
   sb.from('post_comments').select('id').limit(1).then(r => { /* channel terpisah: tabel opsional tidak merusak channel utama */
     if (r.error) return; HAS_CMT = true; loadCmtCounts();
@@ -5117,7 +5167,6 @@ let cmtReply = null, svReply = null;
 const SQL_BALAS = 'Fitur balas komentar belum aktif. Jalankan balas_komentar.sql di Supabase.';
 const noReplyCol = e => !!e && /reply_(user_id|name|preview)/i.test(e.message || '');
 const replyData = c => ({ id: String(c.id), user_id: c.user_id, name: c.profiles?.name || 'Anggota', preview: String(c.body || '').slice(0, 80) });
-const replyCols = r => r ? { reply_user_id: r.user_id, reply_name: r.name, reply_preview: r.preview } : {};
 const replyQuote = c => c.reply_name ? `<div class="replybox"><b>↩ Membalas ${esc(c.reply_name)}</b>${esc(c.reply_preview || '')}</div>` : '';
 const replyBtn = (fn, id) => `<button class="cmtreply" onclick="H.${fn}('${esc(id)}')"><span class="ms">reply</span> Balas</button>`;
 const replyHint = (r, cancel) => r ? `<div class="replyhint">↩ Membalas ${esc(r.name)}: ${esc(r.preview)}<button onclick="H.${cancel}()"><span class="ms">close</span></button></div>` : '';
@@ -5779,15 +5828,6 @@ function onGiftReceived(row) {
   }, 700);
 }
 async function loadMyGifts() { myGifts = await getGifts(uid); renderProf() }
-function giftHTML(rows) {
-  if (!rows.length) return '<p class="empty-t">Belum ada hadiah diterima 🎁</p>';
-  const tot = {}, by = {};
-  rows.forEach(r => { tot[r.gift] = (tot[r.gift] || 0) + 1; const b = by[r.from_id] ??= { u: r.profiles || {}, n: 0, g: {} }; b.n++; b.g[r.gift] = (b.g[r.gift] || 0) + 1 });
-  const em = g => GIFTS[g]?.e || '🎁';
-  return `<div class="stats" style="flex-wrap:wrap">${Object.entries(tot).map(([g, n]) => `<span class="chip">${em(g)} ×${n}</span>`).join('')}</div>
-    <p class="sub" style="text-align:center">Total ${rows.length} hadiah dari ${Object.keys(by).length} orang</p>
-    ${Object.entries(by).sort((a, b) => b[1].n - a[1].n).map(([id, b]) => `<div class="mrow" onclick="H.view('${id}')">${avatarHTML(b.u.avatar, b.u.points, '', 34, '', b.u.avatar_border, b.u.is_host, id)}<span>${badge(b.u.points)}${esc(b.u.name)}<br><small style="color:#a99d92">${Object.entries(b.g).map(([g, n]) => `${em(g)}×${n}`).join(' ')}</small></span><b>${b.n}</b></div>`).join('')}`;
-}
 /* Statistik sosial: teman memakai relasi friends yang sudah ada; followers memakai tabel follows. */
 let mySocialStats = { friends: 0, followers: 0, ready: false };
 async function socialStats(id) {
@@ -5815,13 +5855,13 @@ const clanTier = c => { const l = clanLv(c); return l >= 14 ? 6 : l >= 12 ? 5 : 
 const clanBar=c=>`<div class="pcClan cT${clanTier(c)}" onclick="H.clan(${Number(c.id)})"><span class="pcBn">${clanEmb(c)}</span><b>${esc(c.name)}</b><i class="cl">${clanLvTxt(c)}</i><i class="cr">${roleTxt(c.role)}</i><span class="sp"></span>${ms('chevron_right')}</div>`;
 const clanEmpty=(label,cls='')=>`<div class="pcClan${cls}" onclick="H.clanBrowse()"><span class="pcBn">${clanEmb({name:'klan'})}</span><b>${label}</b><span class="sp"></span>${ms('chevron_right')}</div>`;
 const clanErr=e=>/function|schema cache/i.test(e?.message||'')?'Fitur klan belum aktif. Jalankan klan.sql di Supabase.':(e?.message||'Gagal');
-const relMini=r=>{const [t,a,b]=RELCARD[r.kind]||RELCARD.sahabat,p=r.partner||{};return `<div class="pcRel" style="--a:${a};--b:${b};--t:${RELTAB[r.kind]||RELTAB.sahabat}" onclick="H.view('${p.id}')"><small>${t} Lv.${relLvl(r.score)}</small><div class="pcRa"><img src="${esc(p.avatar||'')}" alt=""><em>${REL[r.kind]?.e||'🤝'}</em></div><b>${esc(p.name||'')}</b></div>`};
+const relMini=r=>{const [t,a,b]=RELCARD[r.kind]||RELCARD.sahabat,p=r.partner||{};return `<div class="pcRel" data-k="${RELCARD[r.kind] ? r.kind : 'sahabat'}" style="--rb:var(--rb-${RELCARD[r.kind] ? r.kind : 'sahabat'},none);--a:${a};--b:${b};--t:${RELTAB[r.kind]||RELTAB.sahabat}" onclick="H.view('${p.id}')"><small>${t} Lv.${relLvl(r.score)}</small><div class="pcRa"><img src="${esc(p.avatar||'')}" alt=""><em>${REL[r.kind]?.e||'🤝'}</em></div><b>${esc(p.name||'')}</b></div>`};
 /* Selalu tampil 4 kotak hubungan: yang belum ada diisi kotak kosong */
 function relRow(rels,ownerId){
   const L=[...(rels||[])].sort((a,b)=>(b.kind==='pasangan')-(a.kind==='pasangan')||b.score-a.score);
   const free=['pasangan','sahabat','saudara','duet'].filter(k=>!L.some(r=>r.kind===k));
   const empty=Array.from({length:Math.max(0,4-L.length)},(_,i)=>{const k=free[i]||'sahabat',[t,a,b]=RELCARD[k];
-    return `<div class="pcRel no" style="--a:${a};--b:${b};--t:${RELTAB[k]}" onclick="H.relEmpty('${ownerId}')"><small>${t}</small><div class="pcRa">＋</div><b>Kosong</b></div>`}).join('');
+    return `<div class="pcRel no" data-k="${k}" style="--rb:var(--rb-${k},none);--a:${a};--b:${b};--t:${RELTAB[k]}" onclick="H.relEmpty('${ownerId}')"><small>${t}</small><div class="pcRa">＋</div><b>Kosong</b></div>`}).join('');
   return `<div class="pcRelWrap"><div class="pcRels">${L.map(relMini).join('')}${empty}</div><button class="pcNext" onclick="H.relScroll(this)" title="Geser">${ms('chevron_right')}</button></div>`;
 }
 H.relScroll=b=>{const r=b.previousElementSibling,end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;r.scrollTo({left:end?0:r.scrollLeft+r.clientWidth,behavior:'smooth'})};
@@ -6014,9 +6054,8 @@ function renderProfNow() {
   const stat = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
   const num = v => v == null ? '—' : Number(v).toLocaleString('id-ID', { notation: v >= 100000 ? 'compact' : 'standard' });
   const act = (fn, ic, l) => `<button onclick="H.${fn}()"><i>${ic}</i>${l}</button>`;
-  const tabs = [['rel', 'favorite', 'Hubungan'], ['bd', 'image', 'Tampilan'], ['gift', 'redeem', 'Hadiah'], ['post', 'edit_note', 'Postingan']];
+  const tabs = [['rel', 'favorite', 'Hubungan'], ['bd', 'image', 'Tampilan'], ['post', 'edit_note', 'Postingan']];
   const body = pfTab === 'bd' ? bgPickerHTML() + bannerPickerHTML() + borderGridHTML()
-    : pfTab === 'gift' ? `<h3 class="sec"><span class="ms">redeem</span> Koleksi Hadiah</h3>${giftHTML(myGifts)}`
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
   const _html = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
@@ -6164,7 +6203,6 @@ H.buyBorder = async id => {
   if (data) { me = { ...me, ...data }; prof[uid] = { ...prof[uid], borders: data.borders } }
   toast(`${b.name} aktif ${BORDER_DAYS} hari 🎉`); H.close(); repaintMine(); H.useBorder(id);
 };
-H.askBorder = id => { const b = BORDERS.find(x => x.id === id); if (b) H.wa(`Hay Host, mau buka border avatar "${b.name}" dong! Nama saya: ${me.name}`) };
 H.hostBorder = async id => {
   if (!me.is_host) return;
   const { data: u, error } = await sb.from('profiles').select('id,name,avatar,borders').eq('id', id).maybeSingle();
@@ -6699,7 +6737,7 @@ async function syncDM(){
     if(ch){dmMessages.sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));renderDM();markDMRead()}
   }finally{syncDM.busy=false}
 }
-setInterval(syncDM,3000);
+setInterval(() => { if (!document.hidden) syncDM() }, 3000);
 H.openDM=async id=>{
   const u=friendRows.find(x=>x.id===id)||(await sb.from('profiles').select('id,name,avatar').eq('id',id).maybeSingle()).data;
   if(!u)return toast('Teman tidak ditemukan');dmPeer=u;dmReply=null;nMarkDM(id);
