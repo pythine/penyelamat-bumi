@@ -1868,12 +1868,7 @@ html.lite .svip.s14{animation:none!important}
 .pcCov::after{content:'';position:absolute;inset:0;background:linear-gradient(#0003,#0008)}
 .pc.hascover .pcTop,.pc.hascover .pcBody{background:transparent}
 .pc.own{cursor:pointer}
-.pftabs button.pfCov{flex:0 0 58px;background:#ffffff14;color:#ffd886}
 .pcCovBtn{font-size:16px!important;width:30px;height:30px;border-radius:50%;background:#0006;display:grid;place-items:center;color:#fff!important}
-.cvPrev{position:relative;height:104px;border-radius:14px;overflow:hidden;margin:8px 0 10px;background:linear-gradient(135deg,#2a1f18,#1b1d27);display:grid;place-items:center;color:#a99d92;font-size:12px;cursor:pointer}
-.cvPrev img,.cvPrev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cvPrev span{position:relative;text-shadow:0 1px 4px #000;color:#fff;font-weight:800}
-.cvAct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cvAct .sm{flex:1;min-width:120px}
 </style>
 <style>
 /* ===== Koleksi hadiah: makin mahal makin mewah; pengirim berbeda = kartu terpisah ===== */
@@ -1944,9 +1939,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ib{flex:none}
 .pfacts button{min-height:64px}
 .pftabs button{min-height:50px;justify-content:center;text-align:center;line-height:1.15}
-.pftabs button.pfCov{flex:0 0 58px}
 .pcB{min-height:40px;display:flex;align-items:center;justify-content:center}
-.cvAct .sm{min-height:38px}
 .row-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 /* tombol sebaris harus sejajar (tanpa margin atas tambahan) */
 .acts>.btn,.acts>.sm{margin:0!important;width:100%;min-height:46px;text-align:center}
@@ -1985,6 +1978,45 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @keyframes nfxB{50%{filter:brightness(1.5)}}
 @keyframes nfxR{0%,100%{color:#ff6b8a}25%{color:#ffd45a}50%{color:#6bff9e}75%{color:#6bc8ff}}
 .evx{position:sticky;top:0;z-index:4;display:flex;margin:0 0 8px auto;box-shadow:0 2px 10px #000a}
+.pcBadges .pcRank{margin:0;width:auto;font-size:13px;padding:5px 14px}
+/* Badge SVIP 10+ di kartu profil: pakai versi 'big' supaya efek (kilau, glow, animasi) aktif, ukurannya diperkecil */
+.pcBadges .svip.big{font-size:12px;margin:8px 10px 6px;max-width:none}
+
+/* ===== Pangkat (Perunggu..Legenda): tiap level punya kemewahan sendiri ===== */
+.pcRank{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;border:2px solid transparent!important;font-family:Georgia,'Times New Roman',serif;letter-spacing:.06em;overflow:hidden}
+.pcRank .rki{font-style:normal;font-size:1.15em;filter:drop-shadow(0 0 4px var(--rg,#fff8))}
+.pcRank span{background:linear-gradient(100deg,var(--t1),var(--t2) 30%,var(--t1) 50%,var(--t2) 70%,var(--t1));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rkSh 3.4s linear infinite}
+.pcRank::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:rkSw 3.8s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes rkSh{to{background-position:-220% 0}}
+@keyframes rkSw{0%,55%{left:-40%}100%{left:130%}}
+.pcRank.rk0{--t1:#ffd9b0;--t2:#a8683a;--rg:#cd7f32;background:linear-gradient(#3b2414,#150b05) padding-box,linear-gradient(120deg,#f4b07a,#8a4f22,#e6a373,#7a431b) border-box;box-shadow:0 0 8px #cd7f3255}
+.pcRank.rk1{--t1:#fff;--t2:#9fb0c8;--rg:#cfe0ff;background:linear-gradient(#2b3342,#0f131c) padding-box,linear-gradient(120deg,#fff,#8c9bb5,#f2f7ff,#7d8aa3) border-box;box-shadow:0 0 10px #b9c8e655}
+.pcRank.rk2{--t1:#fff2b0;--t2:#d49a1c;--rg:#ffd84a;background:linear-gradient(#3c2c06,#140e02) padding-box,linear-gradient(120deg,#fff3b8,#b8861b,#ffe27a,#8c600c) border-box;box-shadow:0 0 12px #ffcf4a66}
+.pcRank.rk3{--t1:#f4fbff;--t2:#7ed3e8;--rg:#7ee7ff;background:linear-gradient(#0f3140,#04121b) padding-box,linear-gradient(120deg,#fff,#4fc6e0,#e8fbff,#2a98b8) border-box;box-shadow:0 0 14px #5ad8f066}
+.pcRank.rk4{--t1:#e9f6ff;--t2:#5aa8ff;--rg:#7fc4ff;background:linear-gradient(#10286a,#050d2c) padding-box,conic-gradient(#fff,#4f9bff,#bfe0ff,#1c5fe0,#fff,#7fc4ff,#fff) border-box;box-shadow:0 0 16px #4f9bff88}
+.pcRank.rk5{--t1:#ffe6ff;--t2:#c46bff;--rg:#e08bff;background:linear-gradient(#35104f,#12041f) padding-box,conic-gradient(#fff,#b44cff,#ffd0ff,#6a1fb8,#fff,#e08bff,#fff) border-box;box-shadow:0 0 18px #b44cffaa}
+.pcRank.rk6{--t1:#ffe0e0;--t2:#ff5a5a;--rg:#ff7070;background:linear-gradient(#4a0a12,#18030a) padding-box,conic-gradient(#fff3b8,#e0262e,#ffd27a,#8c0c16,#fff3b8,#ff6a5a,#fff3b8) border-box;box-shadow:0 0 20px #ff3a4aaa,0 0 4px #ffd27a}
+.pcRank.rk7{--t1:#fff8d8;--t2:#ffc94a;--rg:#ffd84a;padding:6px 18px!important;background:radial-gradient(circle at 50% 0,#5a3a08,#1a1002 70%,#000) padding-box,conic-gradient(#fff6d0,#8c5c12,#ffeeb4,#0c0a06,#eac56a,#7d500c,#fff3c8,#b8862b,#fff6d0) border-box;box-shadow:0 0 24px #ffc94acc,0 0 6px #fff6d0,inset 0 0 10px #ffc94a55;text-shadow:0 0 6px #ffc94a88}
+.pcRank.rk7::before{content:'';position:absolute;inset:2px;border:1px solid #ffe9a866;border-radius:inherit;z-index:0;pointer-events:none}
+
+/* ===== Level SVIP 0-9 di kartu profil: efek mewah setara pangkat ===== */
+.pcLv[class*=lv]{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;padding:5px 14px;font-size:13px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.06em;border:2px solid transparent;overflow:hidden}
+.pcLv[class*=lv] .rki{font-style:normal;font-size:1.15em;filter:drop-shadow(0 0 4px var(--rg,#fff8))}
+.pcLv[class*=lv] span{font-weight:900;background:linear-gradient(100deg,var(--t1),var(--t2) 30%,var(--t1) 50%,var(--t2) 70%,var(--t1));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rkSh 3.4s linear infinite}
+.pcLv[class*=lv]::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:rkSw 3.8s ease-in-out infinite;z-index:1;pointer-events:none}
+.pcLv.lv0{--t1:#f1d6ff;--t2:#c945e8;--rg:#e07bff;background:linear-gradient(#3a1148,#14041c) padding-box,conic-gradient(#fff,#c945e8,#ffd0ff,#8a22b0,#fff) border-box;box-shadow:0 0 6px #e07bff88}
+.pcLv.lv1{--t1:#fff;--t2:#9fb8d8;--rg:#cfe0ff;background:linear-gradient(#2b3a52,#0f1622) padding-box,conic-gradient(#fff,#7f9bc0,#f2f7ff,#5f7ba0,#fff) border-box;box-shadow:0 0 8px #cfe0ff88}
+.pcLv.lv2{--t1:#e8fbff;--t2:#5ec8ff;--rg:#7fd8ff;background:linear-gradient(#0f3350,#041423) padding-box,conic-gradient(#fff,#2b9bff,#cdeeff,#1a6fd0,#fff) border-box;box-shadow:0 0 10px #7fd8ff88}
+.pcLv.lv3{--t1:#f1e6ff;--t2:#b48bff;--rg:#c4a3ff;background:linear-gradient(#2a1a5c,#0b0724) padding-box,conic-gradient(#fff,#8a5bff,#e3d3ff,#5a35d0,#fff) border-box;box-shadow:0 0 12px #c4a3ff88}
+.pcLv.lv4{--t1:#ffe0f4;--t2:#ff6ad0;--rg:#ff8ad8;background:linear-gradient(#4a0f3a,#190416) padding-box,conic-gradient(#fff,#ff4fc0,#ffd0f0,#c2269c,#fff) border-box;box-shadow:0 0 14px #ff8ad888}
+.pcLv.lv5{--t1:#fff0d0;--t2:#ff8a3c;--rg:#ffa05a;background:linear-gradient(#4a1c08,#180804) padding-box,conic-gradient(#ffe0a8,#ff5a2e,#fff1c8,#c23010,#ffe0a8) border-box;box-shadow:0 0 16px #ffa05a88}
+.pcLv.lv6{--t1:#fff6c0;--t2:#f0b62e;--rg:#ffd84a;background:linear-gradient(#3f2c06,#150e02) padding-box,conic-gradient(#fff6c8,#b8861b,#ffe27a,#8c600c,#fff6c8) border-box;box-shadow:0 0 18px #ffd84a88,0 0 22px #ffd84a}
+.pcLv.lv7{--t1:#e6fff4;--t2:#3fe0a8;--rg:#6af0c4;background:linear-gradient(#0b3d2f,#03140f) padding-box,conic-gradient(#fff,#22c08a,#c8ffe8,#0e8a62,#fff) border-box;box-shadow:0 0 20px #6af0c488,0 0 24px #6af0c4}
+.pcLv.lv8{--t1:#e8f6ff;--t2:#6ab8ff;--rg:#8ad0ff;background:linear-gradient(#102a6a,#08123a) padding-box,conic-gradient(#7fd6ff,#a84cff,#fff,#2b6dff,#7fd6ff) border-box;box-shadow:0 0 22px #8ad0ff88,0 0 26px #8ad0ff}
+.pcLv.lv9{--t1:#fffbe0;--t2:#ffc247;--rg:#ffd36e;background:linear-gradient(#3a1a58,#10051f) padding-box,conic-gradient(#fff6c9,#ff4fd8,#ffc247,#6a4bff,#3fb4ff,#fff6c9) border-box;box-shadow:0 0 24px #ffd36e88,0 0 28px #ffd36e}
+.pcLv.lv9::before{content:'';position:absolute;inset:2px;border:1px solid #ffe9a866;border-radius:inherit;z-index:0;pointer-events:none}
+.pc .pcMoreBox{background:transparent;padding:0}
+.pcMoreBox .stats{justify-content:center;gap:8px;margin:4px 0 8px}
 @media (max-width:360px){.pfacts button{font-size:10px}.pftabs button{font-size:10px}}
 </style>
 </head>
@@ -3199,6 +3231,16 @@ function showSvipPopup(name, level, mine) {
 
 /* ---------- Util gambar: pilih file, kecilkan, unggah ke Storage ---------- */
 function pick(cb) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => i.files[0] && cb(i.files[0]); i.click() }
+/* Foto profil: GIF diunggah apa adanya (tanpa canvas) supaya tetap bergerak; format lain dikecilkan seperti biasa */
+const AV_GIF_MB = 3;
+async function upAvatar(file, max) {
+  if (file.type !== 'image/gif' && !/\.gif$/i.test(file.name || '')) return upImg(file, max);
+  if (file.size > AV_GIF_MB * 1048576) throw new Error(`GIF foto profil maksimal ${AV_GIF_MB} MB`);
+  const path = `${uid}/avatar-${Date.now()}.gif`;
+  const { error } = await sb.storage.from('media').upload(path, file, { contentType: 'image/gif', cacheControl: '31536000' });
+  if (error) throw error;
+  return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+}
 async function upImg(file, max) {
   const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
@@ -3410,7 +3452,7 @@ function drawAv() {
     + `<button class="sm" onclick="H.upSetup()">${avatar ? 'Ganti foto' : 'Pilih foto dari HP'}</button>`;
 }
 drawAv();
-H.upSetup = () => pick(async f => { toast('Mengunggah foto…'); try { avatar = await upImg(f, 256); drawAv(); toast('Foto siap ✅') } catch (e) { toast(e.message || 'Gagal mengunggah foto') } });
+H.upSetup = () => pick(async f => { toast('Mengunggah foto…'); try { avatar = await upAvatar(f, 256); drawAv(); toast('Foto siap ✅') } catch (e) { toast(e.message || 'Gagal mengunggah foto') } });
 async function ensureProfile() {
   const name = ($('#nm').value.trim() || 'Anon').slice(0, 16), av = avatar;
   if (!av) return toast('Upload foto profil dulu 📷');
@@ -3449,26 +3491,44 @@ const GUIDE_KB = [
   { k: ['mulai', 'pemula', 'bingung', 'baru', 'cara pakai', 'fungsi', 'apa ini', 'panduan'], a: 'Aplikasi ini punya 5 menu di bawah:\n• Room: ruang suara dengan kursi, chat, dan gift\n• Postingan: feed, story 24 jam, game koin\n• Video: feed video pendek\n• Teman: chat pribadi, radar orang online\n• Profil: foto, nama, border, check-in harian\nMau tur singkat? Ketuk "Tur aplikasi".' },
   { k: ['kursi', 'duduk', 'mic', 'mikrofon', 'bicara', 'suara', 'ngomong', 'turun'], a: 'Di tab Room, ketuk kursi kosong (tanda ＋) untuk duduk. Setelah duduk kamu bisa bicara lewat mikrofon, dan emoji gerak muncul di fotomu. Ketuk kursimu lagi untuk turun. Ketuk kursi orang lain untuk lihat profil atau kirim gift. Jika mic tidak bunyi, izinkan akses mikrofon di browser/HP.' },
   { k: ['chat', 'pesan', 'kirim pesan', 'ketik', 'balas', 'tag', 'teruskan', 'voice note', 'rekam'], a: 'Di tab Room, tulis pesan di kolom bawah lalu kirim. Di pesan ada opsi balas, tag (@nama), dan teruskan ke teman. Ada juga tombol rekam suara, tombol tema chat, dan tombol gift. Kirim foto sekali lihat tersedia di kolom chat.' },
-  { k: ['gift', 'hadiah', 'kirim hadiah', 'poin', 'level', 'svip', 'gelar', 'exp'], a: 'Cara kirim gift: ketuk tombol gift di Room, atau ketuk kursi/profil orang lalu pilih Kirim Gift, pilih hadiah dan jumlahnya. Gift memakai Koin Emas. Penerima mendapat poin, dan poin yang DITERIMA menaikkan level SVIP (1 sampai 15, puncaknya Immortal lalu Glory). Gelar level punya masa berlaku, jadi perlu diperpanjang.' },
-  { k: ['koin', 'coin', 'dapat koin', 'gratis', 'check', 'absen', 'harian', 'game', 'main', 'peti'], a: 'Cara dapat Koin Emas:\n• Check-in harian: tab Profil, tombol Check-in Harian\n• Game koin: ikon gamepad di tab Postingan (maksimal 30 koin per game)\n• Peti room: naik level lewat gift di room\nHost juga kadang membagikan koin.' },
+  { k: ['gift', 'hadiah', 'kirim hadiah', 'poin', 'level', 'svip', 'gelar', 'exp'], a: 'Cara kirim gift: ketuk tombol gift di Room, atau ketuk kursi/profil orang lalu pilih Kirim Gift, pilih hadiah dan jumlahnya. Gift memakai Koin Emas. Penerima mendapat poin, dan poin yang DITERIMA menaikkan level SVIP (1 sampai 17: Eksklusif, Sultan, Mythic, Legend, Immortal, Glory, Honor, sampai Milyader). Gelar level punya masa berlaku, jadi perlu diperpanjang.' },
+  { k: ['koin', 'coin', 'dapat koin', 'gratis', 'check', 'absen', 'harian', 'game', 'main', 'peti'], a: 'Cara dapat Koin Emas:\n• Check-in harian: tab Profil, tombol Check-in Harian\n• Game koin: ikon gamepad di tab Postingan (maksimal 30 koin per game)\n• Peti Misi: selesaikan misi harian dan misi event, lalu klaim hadiahnya\n• Peti room: naik level lewat gift di room\nHost juga kadang membagikan koin.' },
   { k: ['postingan', 'posting', 'story', 'status', 'upload', 'unggah', 'komentar', 'like', 'suka'], a: 'Tab Postingan: ketuk tombol + untuk buat postingan (teks/foto). Ketuk postingan untuk memperbesar dan membaca lengkap. Kamu bisa like dan komentar. Story (bulatan di atas) hanya hidup 24 jam, bisa foto atau video, dan bisa di-like serta dikomentari.' },
   { k: ['teman', 'tambah teman', 'pertemanan', 'follow', 'ikuti', 'radar', 'dm', 'pribadi', 'online'], a: 'Tab Teman: radar menampilkan semua orang yang sedang online. Ketuk fotonya untuk lihat profil, lalu ajukan pertemanan atau ikuti. Setelah berteman, ketuk nama teman untuk chat pribadi layar penuh. Catatan: pesan pribadi yang sudah dibaca terhapus otomatis setelah 24 jam.' },
   { k: ['border', 'bingkai', 'frame', 'avatar', 'terkunci', 'buka border'], a: 'Border avatar: tab Profil, bagian Border Avatar, ketuk border yang ingin dipakai. Border yang terkunci dibuka oleh Host: ketuk border itu lalu "Buka Border (Chat Host)". Border gelar (Mythic/Legend) terbuka otomatis saat gelarnya diraih.' },
   { k: ['tema', 'warna chat', 'theme'], a: 'Tema chat terkunci di awal. Chat Host dulu untuk meminta dibuka; setelah itu semua tema bebas dipakai lewat tombol tema di bar chat Room.' },
-  { k: ['foto', 'nama', 'profil', 'ganti nama', 'ganti foto', 'akun'], a: 'Tab Profil: di sana kamu bisa lihat foto, nama, level, border, dan check-in harian. Untuk mengganti foto atau nama, gunakan tombol ubah di halaman Profil.' },
+  { k: ['gif profil', 'gif', 'foto gif', 'foto gerak', 'avatar gif', 'foto bergerak', 'animasi', 'foto profil'], a: 'Foto profil sekarang bisa berupa GIF yang bergerak!\n1. Buka tab Profil, ketuk tombol ubah foto\n2. Pilih file GIF dari HP (maksimal 3 MB)\n3. GIF-mu langsung bergerak di kursi, daftar teman, dan kartu profil\nFormat lain (JPG/PNG) tetap dikecilkan otomatis dan tidak bergerak. Kalau GIF-nya terlalu besar, kecilkan dulu ukurannya. Di chat pribadi, kamu juga bisa kirim GIF ke teman (ikon GIF di kolom chat).' },
+  { k: ['gif chat', 'kirim gif', 'cari gif', 'stiker'], a: 'Di chat pribadi (tab Teman, ketuk nama teman), ada tombol GIF di kolom chat: cari GIF atau pilih file GIF dari HP (maksimal 5 MB), lalu kirim. Untuk GIF di foto profilmu sendiri, ketik "gif profil".' },
+  { k: ['peti misi', 'misi', 'misi harian', 'klaim', 'hadiah misi', 'misi event', 'peti hadiah'], a: 'Peti Misi: ketuk ikon peti di layar. Ada tab misi harian dan misi event. Selesaikan tugasnya, lalu ketuk Klaim (atau Klaim Semua). Hadiahnya bisa koin, poin, atau border 7 hari. Misi harian diperbarui setiap hari, jadi cek rutin ya.' },
+  { k: ['event', 'acara', 'lomba', 'kompetisi', 'event aktif'], a: 'Event dibuat oleh Host. Kalau ada event aktif, banner atau tombol event muncul dan kamu bisa membukanya. Di halaman event ada daftar misi: kerjakan tugasnya, kirim buktinya, lalu tunggu Host menyetujui sebelum hadiah diberikan. Jika tidak ada event, akan muncul pesan "Belum ada event aktif".' },
+  { k: ['hubungan', 'pasangan', 'sahabat', 'kakak adik', 'duet', 'couple', 'anniversary', 'jodoh'], a: 'Fitur Hubungan: buka profil seseorang lalu ketuk Ajak Hubungan. Pilihannya Sahabat 💛, Pasangan 💍 (maksimal 1), Kakak-Adik 🤝, dan Partner Duet 🎤. Setelah diterima, level hubungan naik saat kalian saling kirim gift, dari Baru Kenal sampai Takhta Tertinggi. Kamu juga bisa mengakhiri hubungan kapan saja.' },
+  { k: ['klan', 'clan', 'guild', 'geng', 'gabung klan', 'buat klan'], a: 'Klan adalah kelompok anggota dengan chat sendiri. Buka lewat kartu Klan di profil: lihat daftar klan lalu gabung. Gabung klan butuh gelar SVIP 1, dan membuat klan sendiri butuh gelar SVIP 3. Di dalam klan ada chat klan dan peran anggota yang dikelola ketua.' },
+  { k: ['game room', 'ludo', 'catur', 'chess', 'main bareng', 'ajak main', 'permainan'], a: 'Di dalam room, pembuat room bisa mengajak main game bersama: Ludo King (2-4 pemain) dan Catur (2 pemain). Penonton lain boleh menonton. Hanya pembuat room yang bisa memulai. Untuk game pengumpul koin, buka ikon gamepad di tab Postingan.' },
+  { k: ['musik', 'lagu', 'putar lagu', 'music', 'mp3', 'putar musik'], a: 'Musik room: hanya pembuat room yang bisa mengatur. Ketuk menu Putar Musik, lalu pilih lagu dari HP (maksimal 15 MB) atau tempel link file audio langsung (mp3 dan sejenisnya, link YouTube/Spotify tidak bisa). Semua anggota room ikut mendengar. Kamu juga bisa menambah musik di postingan.' },
+  { k: ['ayo foto', 'foto bareng', 'selfie', 'kamera', 'foto bersama', 'undangan foto'], a: 'Ayo Foto: di chat pribadi dengan teman, ketuk tombol foto untuk kirim undangan. Setelah temanmu bergabung, kalian bisa berfoto bersama lewat kamera. Izinkan akses kamera di browser/HP bila diminta.' },
+  { k: ['sekali lihat', 'foto sekali', 'once', 'hilang setelah dilihat', 'view once'], a: 'Foto sekali lihat: kirim foto lewat chat (Room atau pribadi) dengan mode sekali lihat. Penerima hanya bisa membukanya satu kali, setelah itu tidak bisa dilihat lagi.' },
+  { k: ['mode ringan', 'lag', 'berat', 'lemot', 'patah', 'ringan', 'macet'], a: 'Kalau aplikasi terasa lag, aktifkan Mode Ringan: buka alat chat di Room lalu ketuk tombol Mode Ringan (ikon petir). Animasi berat dimatikan supaya lebih lancar. Mode ini aktif otomatis di sebagian HP/tablet, dan bisa dimatikan lagi kapan saja.' },
+  { k: ['efek masuk', 'entrance', 'masuk room', 'beli efek', 'intro', 'selamat datang'], a: 'Efek masuk adalah animasi saat kamu masuk room. Makin tinggi level SVIP-mu, makin megah efeknya. Beberapa efek bisa dibeli dengan koin lewat menu efek masuk. Host juga bisa mengaturnya.' },
+  { k: ['beli border', 'harga border', 'border event', 'border 7 hari'], a: 'Border avatar bisa didapat dengan beberapa cara: dibeli dengan koin di bagian Border Avatar (Profil), didapat dari hadiah Peti Misi (misalnya border 7 hari), dibuka Host, atau otomatis saat meraih gelar tertentu.' },
+  { k: ['push', 'notif hp', 'notifikasi hp', 'pemberitahuan hp', 'aktifkan notifikasi'], a: 'Untuk menerima notifikasi di HP meski aplikasi ditutup, aktifkan notifikasi push dari pengaturan notifikasi (ikon lonceng). Izinkan notifikasi saat browser menanyakannya. Pasang aplikasi ke layar utama agar lebih andal.' },
+  { k: ['pasang', 'layar utama', 'install', 'instal', 'add to home', 'ke home'], a: 'Pasang ke layar utama: di Android, ketuk tombol Pasang saat muncul. Di iPhone/iPad, buka menu Bagikan di Safari lalu pilih Tambah ke Layar Utama. Setelah itu aplikasi terbuka seperti aplikasi biasa.' },
+  { k: ['fitur baru', 'fitur', 'apa yang baru', 'terbaru', 'update', 'baru apa', 'ada apa saja'], a: 'Fitur terbaru:\n• Foto profil GIF yang bergerak\n• Peti Misi (misi harian + misi event)\n• Event dari Host dengan hadiah\n• Hubungan: sahabat, pasangan, kakak-adik, duet\n• Klan dan chat klan\n• Game Ludo dan Catur di room\n• Musik room, GIF di chat, Ayo Foto, Mode Ringan\nKetik nama fiturnya untuk penjelasan lengkap.' },
+  { k: ['foto', 'nama', 'profil', 'ganti nama', 'ganti foto', 'akun'], a: 'Tab Profil: di sana kamu bisa lihat foto, nama, level, border, dan check-in harian. Untuk mengganti foto atau nama, gunakan tombol ubah di halaman Profil. Foto profil juga boleh GIF yang bergerak (ketik "gif profil" untuk caranya).' },
   { k: ['notifikasi', 'lonceng', 'bell', 'pemberitahuan'], a: 'Ikon lonceng di bagian atas menampilkan notifikasi pesan, like, follow, dan lainnya. Ketuk satu notifikasi untuk langsung membukanya.' },
   { k: ['video', 'feed video', 'shorts', 'tiktok'], a: 'Menu Video menampilkan video pendek yang bisa digeser ke atas. Ada tombol like, komentar, dan bagikan. Tombol Kembali membawamu ke room tanpa keluar.' },
   { k: ['host', 'owner', 'admin', 'laporan', 'bantuan', 'masalah', 'error', 'bug'], a: 'Untuk hal yang tidak bisa kujawab (membuka border/tema, laporan masalah), hubungi Host lewat WhatsApp: ketuk border/tema yang terkunci lalu tombol Chat Host, atau sebutkan masalahnya kepadaku dulu.' },
   { k: ['ulasan', 'rating', 'bintang', 'review'], a: 'Saat masuk, akan muncul pop up untuk memberi ulasan dan bintang. Pilih bintang, tulis ulasan singkat, lalu kirim. Ulasanmu membantu Host memperbaiki aplikasi.' }
 ];
-const GUIDE_CHIPS = [{ l: 'Cara mulai', q: 'cara mulai' }, { l: 'Duduk & bicara', q: 'cara duduk di kursi dan bicara' }, { l: 'Kirim gift', q: 'cara kirim gift' }, { l: 'Dapat koin', q: 'cara dapat koin' }, { l: 'Pakai border', q: 'cara pakai border' }, { l: '🧭 Tur aplikasi', tour: 1 }];
+const GUIDE_CHIPS = [{ l: 'Cara mulai', q: 'cara mulai' }, { l: 'Duduk & bicara', q: 'cara duduk di kursi dan bicara' }, { l: 'Kirim gift', q: 'cara kirim gift' }, { l: 'Dapat koin', q: 'cara dapat koin' }, { l: 'Pakai border', q: 'cara pakai border' }, { l: '🧭 Tur aplikasi', tour: 1 }, { l: '✨ Fitur baru', q: 'fitur baru' }, { l: 'GIF profil', q: 'cara pasang gif profil' }, { l: 'Peti Misi', q: 'cara pakai peti misi' }, { l: 'Hubungan & klan', q: 'cara ajak hubungan dan klan' }, { l: 'Game & musik', q: 'ludo catur dan musik room' }, { l: 'Mode Ringan', q: 'mode ringan' }];
 const GUIDE_TOUR = [
-  { go: 'room', a: '1/6 · ROOM\nIni ruang suara. Ketuk kursi kosong (＋) untuk duduk dan bicara. Di bawahnya ada chat, tombol gift, rekam suara, dan tema.' },
-  { go: 'posts', a: '2/6 · POSTINGAN\nLihat postingan semua anggota. Ketuk postingan untuk memperbesar. Story bulat bertahan 24 jam. Ikon gamepad di pojok atas berisi game pengumpul koin.' },
-  { a: '3/6 · VIDEO\nFeed video pendek: geser ke atas untuk video berikutnya.' },
-  { go: 'friends', a: '4/6 · TEMAN\nRadar menampilkan siapa saja yang online. Ketuk profilnya untuk berteman atau ikuti, lalu chat pribadi. Pesan yang sudah dibaca terhapus otomatis setelah 24 jam.' },
-  { go: 'me', a: '5/6 · PROFIL\nDi sini ada fotomu, level, Border Avatar, dan Check-in Harian untuk koin gratis.' },
-  { a: '6/6 · GIFT & LEVEL\nKirim gift memakai Koin Emas. Poin gift yang kamu TERIMA menaikkan level SVIP. Makin tinggi levelnya, makin megah efek masukmu!' }
+  { go: 'room', a: '1/8 · ROOM\nIni ruang suara. Ketuk kursi kosong (＋) untuk duduk dan bicara. Di bawahnya ada chat, tombol gift, rekam suara, dan tema.' },
+  { go: 'posts', a: '2/8 · POSTINGAN\nLihat postingan semua anggota. Ketuk postingan untuk memperbesar. Story bulat bertahan 24 jam. Ikon gamepad di pojok atas berisi game pengumpul koin.' },
+  { a: '3/8 · VIDEO\nFeed video pendek: geser ke atas untuk video berikutnya.' },
+  { go: 'friends', a: '4/8 · TEMAN\nRadar menampilkan siapa saja yang online. Ketuk profilnya untuk berteman atau ikuti, lalu chat pribadi. Pesan yang sudah dibaca terhapus otomatis setelah 24 jam.' },
+  { go: 'me', a: '5/8 · PROFIL\nDi sini ada fotomu, level, Border Avatar, dan Check-in Harian untuk koin gratis.' },
+  { a: '6/8 · FITUR BARU\nFoto profil boleh GIF bergerak (Profil > ubah foto). Ketuk ikon peti untuk Peti Misi: misi harian dan event dengan hadiah koin, poin, atau border.' },
+  { a: '7/8 · SOSIAL\nAjak hubungan (sahabat, pasangan, kakak-adik, duet) dari profil seseorang, gabung klan, dan main Ludo atau Catur bareng di room.' },
+  { a: '8/8 · GIFT & LEVEL\nKirim gift memakai Koin Emas. Poin gift yang kamu TERIMA menaikkan level SVIP. Makin tinggi levelnya, makin megah efek masukmu!' }
 ];
 let botHist = [], botChips = [], botBusy = false, botAiOff = false;
 const botNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
@@ -3485,7 +3545,7 @@ H.bot = noWelcome => {
   sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Tutup"><span class="ms">close</span></button><span class="ms" style="font-size:32px;color:#a98bff">smart_toy</span><div style="flex:1;min-width:0"><h3 style="margin:0">Pandu</h3><p class="sub" style="margin:0">Pemandu untuk pengguna baru</p></div></div>
     <div class="botfeed" id="botFeed"></div><div class="botchips" id="botChips"></div>
     <div class="dmcomposer"><input id="botInput" class="inp" maxlength="200" placeholder="Tanya apa saja soal aplikasi…" onkeydown="if(event.key==='Enter')H.botSend()"><button class="ib sendb" onclick="H.botSend()"><span class="ms">send</span></button></div>`);
-  if (!botHist.length && !noWelcome) botSay('Hai! Aku Pandu 🤖, pemandu aplikasi ini. Tanyakan apa saja: cara duduk di kursi, kirim gift, dapat koin, pakai border, dan lainnya. Atau pilih topik di bawah.', GUIDE_CHIPS);
+  if (!botHist.length && !noWelcome) botSay('Hai! Aku Pandu 🤖, pemandu aplikasi ini. Tanyakan apa saja: cara duduk di kursi, kirim gift, dapat koin, pakai border, foto profil GIF, Peti Misi, dan lainnya. Atau pilih topik di bawah.', GUIDE_CHIPS);
   else botDraw();
 };
 H.botChip = i => {
@@ -3519,7 +3579,7 @@ async function botAsk(q) {
   }
   botBusy = false;
   if (!reply) { const e = botLocal(q); reply = e ? e.a : 'Maaf, aku belum paham pertanyaan itu 🙏 Coba pilih salah satu topik di bawah, atau tanyakan dengan kata lain. Untuk masalah lain, hubungi Host.' }
-  botSay(reply, GUIDE_CHIPS.slice(0, 4).concat([GUIDE_CHIPS[5]]));
+  botSay(reply, GUIDE_CHIPS.slice(0, 4).concat([GUIDE_CHIPS[5], GUIDE_CHIPS[6]]));
 }
 function botWelcome() {
   let seen = false; try { seen = localStorage.getItem('guide_seen') === '1' } catch {}
@@ -6150,6 +6210,8 @@ const WEALTH_LV=[0,100,500,2000,5000,15000,40000,100000,250000,600000,1500000,40
 const RANKS=[['Perunggu',0],['Perak',500],['Emas',3500],['Platinum',15000],['Berlian',60000],['Master',250000],['Grandmaster',1000000],['Legenda',5000000]];
 const lvOf=(a,n)=>a.reduce((l,t,i)=>(n||0)>=t?i+1:l,1);
 const rankOf=p=>RANKS.reduce((r,x)=>(p||0)>=x[1]?x:r,RANKS[0])[0]+' S0';
+const LV_ICO=['✦','⭐','🌟','💫','🌸','🔥','👑','🍀','🌈','🌌'];
+const rankIdx=p=>RANKS.reduce((r,x,i)=>(p||0)>=x[1]?i:r,0),RANK_ICO=['🥉','🥈','🥇','💠','💎','👑','🔱','🏆'];
 const RING=GIFTS.findIndex(g=>g.name==='Cincin');
 const RELCARD={pasangan:['CP','#ffd0e6','#ff8fc4'],sahabat:['Kawan','#d6e8ff','#8fb6ff'],saudara:['Saudara','#e4d6ff','#b48bff'],duet:['Duet','#ffe3c8','#ffb36b']};
 const RELTAB={pasangan:'#ff5fb0',sahabat:'#4fc3f7',saudara:'#b45cff',duet:'#ff9d3c'};
@@ -6212,19 +6274,10 @@ const coverMedia=c=>c.type==='video'
   ?`<video src="${esc(c.url)}" muted loop autoplay playsinline preload="metadata" onloadedmetadata="this.muted=true;this.play().catch(()=>{})"></video>`
   :`<img src="${esc(c.url)}" alt="" draggable="false" decoding="async">`;
 const coverHTML=c=>`<div class="pcCov">${coverMedia(c)}</div>`;
-function coverPickerHTML(){
-  const head='<h3 class="sec"><span class="ms">wallpaper</span> Background Profil</h3>';
-  if(!HAS_COV)return head+'<p class="sub">Belum aktif. Jalankan latar_sampul.sql di Supabase.</p>';
-  const L=lvl(me.points),vOk=canCoverVideo(L,!!me.is_host),c=coverOf(me);
-  return head+`<p class="sub">Ganti latar belakang kartu profilmu dengan gambar. ${vOk?'🎬 Video juga terbuka untukmu.':`🔒 Video khusus ${tierName(COVER_VID_LV)} & Host.`}</p>
-   <div class="cvPrev" onclick="H.coverAsk()">${c?coverMedia(c):''}<span>${c?'Ketuk untuk mengganti':'Ketuk untuk memilih background'}</span></div>
-   <div class="cvAct"><button class="sm" onclick="H.coverPick('image')">🖼️ Gambar</button><button class="sm${vOk?'':' o'}" onclick="H.coverPick('video')">🎬 Video${vOk?'':' 🔒'}</button>${me.profile_cover?'<button class="sm o" onclick="H.coverDel()">Hapus</button>':''}</div>`;
-}
-/* Ketuk area kosong kartu profil sendiri: tanya dulu "Ganti background profil?" */
+/* Popup ganti background hanya muncul saat latar di bagian atas kartu (belakang foto & nama) diketuk */
 H.pcCoverTap=e=>{
-  let el=e.target;
-  while(el&&el!==e.currentTarget){if(el.matches?.('button,a,input,select,textarea,img,video,[onclick]'))return;el=el.parentElement}
-  H.coverAsk();
+  const t=e.target;
+  if(t===e.currentTarget||t.matches('.pcTop,.pcTags,.pcBadges')||t.closest('.pcBg'))H.coverAsk();
 };
 H.coverAsk=()=>{
   if(!HAS_COV)return sheet('<h3>Ganti background profil?</h3><p class="sub">Fitur ini belum aktif. Jalankan <b>latar_sampul.sql</b> di Supabase &gt; SQL Editor.</p><button class="sm" onclick="H.close()">Mengerti</button>');
@@ -6318,16 +6371,16 @@ H.pbg=async id=>{
 function pcCard(o){
   const u=o.u,L=lvl(u.points),wl=lvOf(WEALTH_LV,u.gifts_sent),pl=lvOf(PESONA_LV,(o.social.followers||0)*2+(o.social.friends||0));
   const tags=(inRm&&curRoom?.owner_id===u.id?'<span class="pcT">Pembuat</span>':'')+(u.is_host?'<span class="pcT hs">👑 Host</span>':'')+((o.social.followers||0)>=POP_MIN?'<span class="pcT pp">Ⓥ POPStar</span>':'');
-  const svip=L>=10?badgeOf(L):`<i class="pcLv v">SVIP${L}</i>`;
+  const svip=L>=10?badgeOf(L,true):`<i class="pcLv lv${L}"><i class="rki">${LV_ICO[L]||'⭐'}</i><span>SVIP${L}</span></i>`;
   const bg=pbgOf(u),cv=coverOf(u),cls=cv?' hasbg hascover':bg?' hasbg':(L<PBG_MIN&&!u.is_host?' plain':'');
   return `<div class="pc${cls}${o.own?' own':''}"${o.own?' onclick="H.pcCoverTap(event)"':''}>${cv?coverHTML(cv):pbgHTML(bg)}<div class="pcAv" onclick="H.${o.photo}()">${avatarHTML(u.avatar,u.points,'pav',92,'',u.avatar_border,u.is_host,u.id)}</div>
    <div class="pcTop">${pcDeco}${o.menu||''}<h2>${esc(u.name)}</h2><div class="pcTags">${tags}</div>
-    <div class="pcBadges">${svip}<i class="pcLv w" title="Level kekayaan">♥ Lv.${wl}</i><i class="pcLv c" title="Level pesona">◆ Lv.${pl}</i><span class="pcHex" title="Hadiah diterima">✦</span><span class="pcHex b" title="Teman">▲</span><button class="pcLeb" onclick="H.pcMore(this)">Lebih ›</button></div></div>
-   <div class="pcBody"><div class="pcMoreBox hidden">${o.more}</div>
-    <div class="pcRank">🏅 ${rankOf(u.points)}</div>
+    <div class="pcBadges">${svip}<div class="pcRank rk${rankIdx(u.points)}"><i class="rki">${RANK_ICO[rankIdx(u.points)]}</i><span>${rankOf(u.points)}</span></div></div></div>
+   <div class="pcBody"><div class="pcMoreBox">${o.more}</div>
+
     ${relRow(o.rels,u.id)}${o.clan}
     <div class="pcTabs"><button class="on" data-t="all" onclick="H.pcTab('all',this)">Gift ${kfmt(o.total)}${o.total>=1000?'+':''}</button><button class="pcMore" onclick="H.pcAll()">${ms('chevron_right')}</button><button data-t="ring" onclick="H.pcTab('ring',this)">Cincin ${kfmt(pcCnt[RING]||0)}</button></div>
-    <div class="pcGifts">${pcGifts('all')}</div></div>${o.foot||''}</div>`;
+    <div class="pcGifts">${pcGifts('all')}</div>${o.post||''}</div>${o.foot||''}</div>`;
 }
 let HAS_CLAN=null,pcCnt={},pcRows=[];
 const CLAN_ROLE={kapten:['Kapten','👑'],wakil:['Wakil','⭐'],anggota:['Anggota','']};
@@ -6356,13 +6409,13 @@ H.view = async id => {
   const seated = Object.values(seats).some(x => x.user_id === id), on = isOn(id);
   pcCnt = {}; pcRows = rows; rows.forEach(r => pcCnt[r.gift] = (pcCnt[r.gift] || 0) + 1);
   const more = `<div class="stats" style="flex-wrap:wrap"><span class="chip">${seated ? ms('mic') + ' Di kursi' : on ? ms('circle', 'on') + ' Online' : ms('circle', 'o off') + ' Offline'}</span><span class="chip">${ms('group')} ${social.friends ?? '—'} Teman</span><span class="chip">${ms('person')} ${social.followers ?? '—'} Followers</span><span class="chip">${ms('star')} ${u.points ?? 0}</span><span class="chip">${ms('redeem')} ${u.gifts_sent ?? 0} dikirim</span></div>${titleHTML(u.points, u)}
-    ${me.is_host ? `<button class="btn" style="margin:6px 0;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
-    <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`;
+    ${me.is_host ? `<button class="btn" style="margin:6px 0;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}`;
   const foot = `<div class="pcFoot"><div class="pcBtns"><button class="pcB pk" onclick="H.closer('${u.id}')">💞 Semakin dekat</button><button class="pcB pu" onclick="H.giftView()">Kirim Hadiah</button></div>
     <div class="pcBar"><button onclick="H.pcSub('${u.id}')">${ms(subbed ? 'notifications_active' : 'notifications')}<span>${subbed ? 'Berlangganan' : 'Langganan'}</span></button>
      <button onclick="H.pcChat('${u.id}',${isF})">${ms('chat')}<span>Percakapan</span></button>
      <button onclick="H.toggleFollow('${u.id}',${isFo})">${ms(isFo ? 'how_to_reg' : 'person_add')}<span>${isFo ? 'Mengikuti' : 'Ikuti'}</span></button></div></div>`;
-  sheet(pcCard({ u, social, rels, total: rows.length, more, foot, photo: 'viewUserPhoto',
+  const post = `<h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`;
+  sheet(pcCard({ u, social, rels, total: rows.length, more, post, foot, photo: 'viewUserPhoto',
     clan: cl.data ? clanBar(cl.data) : clanEmpty('Belum bergabung klan'),
     menu: `<div class="pcMenu"><button onclick="H.viewUserPhoto()" title="Lihat foto">•••</button><button onclick="H.pcTag()" title="Tag di room">@</button></div>` }));
   const s = $('#sheet'), box = s.firstElementChild; s.classList.add('pcs');
@@ -6453,20 +6506,19 @@ function renderProfNow() {
   const num = v => v == null ? '—' : Number(v).toLocaleString('id-ID', { notation: v >= 100000 ? 'compact' : 'standard' });
   const act = (fn, ic, l) => `<button onclick="H.${fn}()"><i>${ic}</i>${l}</button>`;
   const tabs = [['rel', 'favorite', 'Hubungan'], ['bd', 'image', 'Tampilan'], ['post', 'edit_note', 'Postingan']];
-  const body = pfTab === 'bd' ? coverPickerHTML() + bgPickerHTML() + bannerPickerHTML() + borderGridHTML()
+  const body = pfTab === 'bd' ? bgPickerHTML() + bannerPickerHTML() + borderGridHTML()
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
   const _html = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
-    <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), 'Koin')}${stat(num(me.points ?? 0), 'Poin')}</div>
     <div class="pfacts">${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('checkin', ms('event_available'), 'Check-in')}${act('entMenu', ms('auto_awesome'), 'Animasi')}</div>
-    <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>${k === 'rel' && HAS_COV ? `<button class="pfCov" onclick="H.coverAsk()" title="Ganti background profil">${ms('image')}Gambar</button>` : ''}`).join('')}</div>
+    <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
     <div class="pfbody">${body}</div>`;
   const _box = $('#pfBox'); if (!_box) return;
   if (_html === renderProfNow.last && _box.childElementCount) return; /* tidak ada yang berubah: jangan bangun ulang DOM */
   renderProfNow.last = _html;
   keepVids(_box, () => _box.innerHTML = _html);
 }
-H.editAv = () => pick(async f => { toast('Mengunggah foto…'); try { setAvatar(await upImg(f, 720)) } catch (e) { toast(e.message || 'Gagal mengunggah foto') } });
+H.editAv = () => pick(async f => { toast('Mengunggah foto…'); try { setAvatar(await upAvatar(f, 720)) } catch (e) { toast(e.message || 'Gagal mengunggah foto') } });
 async function setAvatar(url) {
   const { error } = await sb.from('profiles').update({ avatar: url }).eq('id', uid);
   if (error) return toast(error.message);
