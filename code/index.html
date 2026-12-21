@@ -86,7 +86,7 @@ textarea.inp{resize:none;display:block}
 .gbub{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7a2630,#4a1219);border:2px solid #e0646b;border-radius:18px;padding:6px 16px}
 .gbub small{display:block;font-size:12px;color:#ffd3d6;font-weight:700}
 .gbub .x{color:var(--gold);font-size:22px;font-style:italic}
-.gbub .e{font-size:30px}
+.gbub .e{font-size:30px;display:grid;place-items:center}.gbub .e img{width:38px;height:38px;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px #0008)}
 .bar{display:flex;align-items:center;gap:6px;padding:8px 0 10px}
 .bar .inp{border-radius:999px;border-color:rgba(255,255,255,.1);background:rgba(20,14,12,.7);min-width:0}
 .bar .ib{width:38px;height:38px;flex:none;font-size:18px}
@@ -1545,7 +1545,7 @@ html.rb-pasangan .pcRel[data-k=pasangan] b,html.rb-sahabat .pcRel[data-k=sahabat
 #setup h1.wel.out span{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#setup h1.wel span{opacity:1!important;transition:none}}
 
-/* ===== Pengaturan Welcome Penyelamat Bumi ===== */
+/* ===== Pengaturan Welcome Owl Chat ===== */
 #setup{position:relative;isolation:isolate}
 #setup .wel-tools{position:absolute;right:14px;top:calc(58px + env(safe-area-inset-top));z-index:4}
 #setup .wel-tools button{width:38px;height:38px;border-radius:50%;background:#0008;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center}
@@ -1902,6 +1902,88 @@ html.lite .svip.s14{animation:none!important}
 @keyframes gtShine{0%,35%{background-position:-150% 0}100%{background-position:250% 0}}
 @media (prefers-reduced-motion:reduce){.pcG span::before,.pcG::before,.pcG::after{animation:none!important}}
 </style>
+<style>
+/* ===== Postingan: header rapi (slot avatar tetap), tidak terpotong ===== */
+.pg{padding:6px 8px 14px}
+.post{position:relative;overflow:visible;padding:12px 14px 12px;border-radius:20px;border:1px solid rgba(245,193,90,.28);background:linear-gradient(160deg,#ffffff12,#ffffff06 55%,#f5c15a0c);box-shadow:0 6px 18px #0006,inset 0 1px 0 #ffffff14}
+.post .hd,#postView .hd{align-items:center;gap:10px;margin-bottom:8px;padding:0;min-height:60px;overflow:visible}
+.pavs{flex:none;width:60px;height:60px;display:grid;place-items:center;overflow:visible}
+.pavs>img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#1c1410}
+.pwho{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-right:34px}
+#postView .pwho{padding-right:0}
+.pnr{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.pnm{flex:1;min-width:0;font-size:15px;font-weight:900;line-height:1.25;overflow-wrap:anywhere;color:#fff2d6}
+.pnr small{flex:none;margin-top:2px;color:#9a8f86;font-weight:700;font-size:11px;white-space:nowrap;display:block}
+.ptags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:2px 2px 3px;overflow:visible;min-width:0}
+.ptags .svip,.ptags .bdg{margin:0;flex:none;max-width:100%}
+.ptags .svip.s10,.ptags .svip.s11,.ptags .svip.s12,.ptags .svip.s13{margin-right:8px}
+.post p{font-size:15px;line-height:1.55;font-weight:600;color:#f4ead9;overflow-wrap:anywhere}
+.post .pi,.post .pvid,.post .car{border-radius:16px}
+.post .postbar{margin-top:10px;padding-top:10px;border-top:1px solid #f5c15a22;padding-right:40px}
+.post .del{position:absolute;right:12px;bottom:10px;margin:0;background:#e0646b1a;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;padding:0}
+</style>
+<style>
+/* ===== Ukuran border standar: di room/postingan/daftar bingkai dibatasi (--cap) supaya tidak raksasa dan tidak terpotong ===== */
+:root{--bdstd:1.4}
+.post,#postView,.row,#chat,.mrow,.vis,.friendcard,.relcard,.nitem,#nbanner,.dmhead,.sv-who,.cmt,.gl,#reel .rwho{--cap:var(--bdstd)}
+.seat{--cap:1.5}.listen{--cap:1.35}
+.row .av9w{margin:6px 4px 6px 6px}
+#chat{padding:8px 12px}
+.pavs{width:64px;height:64px}
+.mrow .av9w,.vis .av9w,.friendcard .av9w{margin:4px 6px 4px 4px}
+.seat,#grid{overflow:visible}
+/* ===== Tombol: ukuran, perataan, dan jarak seragam ===== */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.sm,.pcB,.pfacts button,.pftabs button,.likebtn,.ib,.chip[onclick]{transition:transform .12s,filter .12s}
+.btn:active,.sm:active,.pcB:active,.pfacts button:active,.pftabs button:active,.likebtn:active,.ib:active{transform:scale(.96);filter:brightness(1.08)}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;line-height:1.25;padding:12px 16px}
+.btn+.btn,.btn+.sm,.sm+.btn{margin-top:8px}
+.sm{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:6px 14px;line-height:1.2;vertical-align:middle}
+#sheet>div>.sm,#sheet>div>.sm.o{margin:6px 6px 0 0}
+.likebtn{min-height:34px;margin-top:0}
+.ib{flex:none}
+.pfacts button{min-height:64px}
+.pftabs button{min-height:50px;justify-content:center;text-align:center;line-height:1.15}
+.pftabs button.pfCov{flex:0 0 58px}
+.pcB{min-height:40px;display:flex;align-items:center;justify-content:center}
+.cvAct .sm{min-height:38px}
+.row-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* tombol sebaris harus sejajar (tanpa margin atas tambahan) */
+.acts>.btn,.acts>.sm{margin:0!important;width:100%;min-height:46px;text-align:center}
+.acts>:last-child:nth-child(odd){grid-column:1/-1}
+.row-btns>.btn,.row-btns>.sm,[style*="display:flex"]>.btn,[style*="display:flex"]>.sm{margin-top:0!important}
+.btn.hidden,.sm.hidden{display:none!important}
+/* daftar border berkelompok */
+.bdTabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.bdTabs .sm{flex:none;margin:0!important}
+/* kursi 4, 5, 6: lebih renggang dan di tengah */
+#grid[data-n="4"],#grid[data-n="5"],#grid[data-n="6"]{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
+#grid[data-n="4"]>.seat{flex:0 0 40%}
+#grid[data-n="5"]>.seat,#grid[data-n="6"]>.seat{flex:0 0 30%}
+/* beri ruang untuk bingkai supaya tidak menutupi nama dan gelar */
+.seat .ring:has(>.bdimg,>.bdx){margin:min(3.9vw,19px) 0}
+.seat.bn .ring:has(>.bdimg,>.bdx){margin:min(3.2vw,16px) 0}
+.seat>.nm,.seat>.nm2,.seat>.pill{position:relative;z-index:6}
+#evPop .evimg,#evPop .evtxt{cursor:pointer}
+#evPop .evgo{position:absolute;z-index:3;left:24px;right:24px;width:auto;bottom:calc(20px + env(safe-area-inset-bottom))}
+.evm{display:grid;gap:6px;padding:12px;margin-bottom:8px;border-radius:14px;background:#ffffff0f;overflow-wrap:anywhere}
+.evm>a>img{max-width:100%;max-height:160px}
+.evbd{display:grid;place-items:center;padding:18px 0 12px;--cap:1.4}
+#evBd{position:fixed;inset:0;z-index:5;overflow-y:auto;background:#160e09;padding:calc(14px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+#sheet .inp{margin-bottom:8px}
+.evfx{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;background:#0007;color:#ffd886;text-align:center;padding:20px}
+.evfx img{max-width:80vw;max-height:60vh}
+/* daftar border tembus pandang supaya latar tema web tetap terlihat */
+#pfBox .gg .gi{background:transparent!important}
+#pfBox .gg .gi small{text-shadow:0 1px 3px #000,0 0 6px #000}
+.nfx-emas{color:#ffd45a!important;text-shadow:0 0 6px #ffb300,0 0 12px #ff8a00;animation:nfxB 1.6s ease-in-out infinite}
+.nfx-pelangi{animation:nfxR 3s linear infinite;text-shadow:0 1px 3px #000}
+.nfx-api{color:#fff1b0!important;text-shadow:0 0 4px #ff9d00,0 -3px 8px #ff3d00;animation:nfxB .7s ease-in-out infinite}
+.nfx-neon{color:#dffcff!important;text-shadow:0 0 5px #00e5ff,0 0 12px #c04bff;animation:nfxB 2s ease-in-out infinite}
+@keyframes nfxB{50%{filter:brightness(1.5)}}
+@keyframes nfxR{0%,100%{color:#ff6b8a}25%{color:#ffd45a}50%{color:#6bff9e}75%{color:#6bc8ff}}
+@media (max-width:360px){.pfacts button{font-size:10px}.pftabs button{font-size:10px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1942,7 +2024,7 @@ html.lite .svip.s14{animation:none!important}
     <button class="ib hidden" id="rsetb" onclick="H.roomSettings()" title="Pengaturan room"><span class="ms">tune</span></button>
     <button class="ib" onclick="H.leaveRoom()" title="Keluar dari room"><span class="ms">exit_to_app</span></button>
   </div>
-  <div class="chips"><span class="chip"><span class="ms">emoji_events</span> PENYELAMAT BUMI</span><button class="chip chestchip" id="chestChip" onclick="H.chest()" title="Peti Room"><span class="em">🪎</span><span class="cl">Lv.1</span><i class="cbar"><b></b></i></button><span class="mini" id="mini"></span><span class="chip" id="onl" style="margin-left:auto"></span><button class="chip emochip" onclick="H.emojiMenu()" title="Emoji gerak"><span class="ms">add_reaction</span></button></div>
+  <div class="chips"><span class="chip"><span class="ms">emoji_events</span> Owl Chat</span><button class="chip chestchip" id="chestChip" onclick="H.chest()" title="Peti Room"><span class="em">🪎</span><span class="cl">Lv.1</span><i class="cbar"><b></b></i></button><span class="mini" id="mini"></span><span class="chip" id="onl" style="margin-left:auto"></span><button class="chip emochip" onclick="H.emojiMenu()" title="Emoji gerak"><span class="ms">add_reaction</span></button></div>
   <div id="grid"></div>
   <div class="listen" id="listen"></div>
   <div id="musicBar" class="hidden"></div>
@@ -1969,7 +2051,7 @@ html.lite .svip.s14{animation:none!important}
 <!-- ================= POSTINGAN ================= -->
 <section id="pgPosts" class="scr hn col hidden">
   <div class="top">
-    <div class="t"><b>Postingan</b><small>Dari semua anggota room</small></div>
+    <div class="t"><b>Postingan</b></div>
     <button class="coinchip" onclick="H.coinInfo()" title="Koin Emas"><span class="ci">🪙</span><b class="cv">0</b></button>
     <button class="ib bell" onclick="H.notifs()" title="Notifikasi"><span class="ms">notifications</span><em class="nb"></em></button>
     <button class="ib" onclick="H.events()" title="Event"><span class="ms">celebration</span></button>
@@ -2433,9 +2515,10 @@ const BD_IMG = {
   'img-cyber': {name: 'Cyber HUD', desc: 'Cincin neon bergaya antarmuka masa depan.', src: 'cyber.png', fx: 'rainbow', sc: 1.5}
 };
 BORDERS.push(...Object.entries(BD_IMG).map(([id, v]) => ({id, name: v.name, desc: v.desc})));
-let bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc:${BD_IMG[b].sc || 1.28}" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false" loading="lazy" decoding="async">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
+let bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" style="--sc0:${BD_IMG[b].sc || 1.28};--sc:min(var(--sc0),var(--cap,9))" src="${/^https:/.test(BD_IMG[b].src) ? '' : BD_IMG_DIR}${esc(BD_IMG[b].src)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(BD_IMG[b].src)}'}else if(this.dataset.r==1){this.dataset.r=2;this.src='borders/${esc(BD_IMG[b].src)}'}" alt="" draggable="false" loading="lazy" decoding="async">` : b === 'host' && HOST_BORDER_IMG ? `<img class="bdimg" src="${esc(HOST_BORDER_IMG)}" alt="">` : BD_ART[b] ? `<span class="bdx bdx-${b}">${BD_ART[b]}</span>` : '';
 /* ===== Desain buatan Host (border & banner gambar sendiri dari Studio) ===== */
 const CUSTOM = { border: {}, banner: {} };
+const BD_STD = 1.4; /* ukuran border standar: perbandingan bingkai terhadap foto di room, postingan, dan daftar */
 const customList = k => Object.values(CUSTOM[k]);
 const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker','wing','sway','twinkle','bloom','orbit'];
 async function loadCustomDesigns() {
@@ -3726,8 +3809,8 @@ function evSkipUpd() {
 }
 function renderEvent() {
   const e = evList[evIdx]; if (!e) return H.evClose();
-  $('#evPop').innerHTML = `<div class="evc">${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="">` : `<div class="evtxt">${esc(e.title)}</div>`}
-    <button class="evskip" id="evSkip" onclick="H.evNext()" disabled>Lewati (${EV_SKIP_DELAY})</button></div>`;
+  $('#evPop').innerHTML = `<div class="evc">${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="Buka event" onclick="H.evEnter('${e.id}')">` : `<div class="evtxt" onclick="H.evEnter('${e.id}')">${esc(e.title)}</div>`}
+    <button class="btn evgo" onclick="H.evEnter('${e.id}')">Masuk Event</button><button class="evskip" id="evSkip" onclick="H.evNext()" disabled>Lewati (${EV_SKIP_DELAY})</button></div>`;
   evSkipUpd();
 }
 function openEvents(i = 0) {
@@ -3746,6 +3829,157 @@ H.evClose = () => {
 };
 H.evGo = d => { evIdx = (evIdx + d + evList.length) % evList.length; evUnlockAt = Date.now() + EV_SKIP_DELAY * 1000; renderEvent() };
 H.evNext = () => evIdx < evList.length - 1 ? H.evGo(1) : H.evClose();
+/* ---------- Halaman event: misi buatan Host, hadiah diberikan setelah Host setuju (server: event_hadiah.sql) ---------- */
+const evRwText = m => m.reward_type === 'gift' ? `🎁 Gift eksklusif ${m.reward_value.split('|')[1]}` : m.reward_type === 'coin' ? `🪙 ${m.reward_value} koin` : m.reward_type === 'border' ? `🖼️ Border ${BORDERS.find(b => b.id === m.reward_value)?.name || m.reward_value}` : `🎁 ${m.reward_value || 'Hadiah GIF'}`;
+let evPage = null, evFile = null;
+H.evEnter = async id => {
+  const e = evList.find(x => String(x.id) === String(id)); if (!e) return toast('Event sudah berakhir');
+  H.evClose(); evPage = e; evFile = null;
+  sheet(`<h3>${esc(e.title)}</h3><p class="sub">Memuat misi…</p>`, true);
+  const [m, c] = await Promise.all([sb.from('web_event_missions').select('*').eq('event_id', String(e.id)).order('id'), sb.from('web_event_claims').select('*')]);
+  if (evPage !== e) return;
+  const err = m.error || c.error, host = !!me?.is_host, ms_ = m.data || [], claims = c.data || [];
+  const waiting = claims.filter(x => x.status === 'pending' && ms_.some(y => y.id === x.mission_id));
+  const names = {};
+  if (host && waiting.length) (await sb.from('profiles').select('id,name').in('id', waiting.map(x => x.user_id))).data?.forEach(u => names[u.id] = u.name);
+  const card = x => {
+    const mine = claims.find(y => y.mission_id === x.id && y.user_id === uid);
+    return `<div class="evm"><b>${esc(x.title)}</b><small>${esc(evRwText(x))}</small>
+      ${x.reward_type === 'border' && BD_IMG[x.reward_value] || x.reward_type === 'border' && BORDERS.some(b => b.id === x.reward_value) ? `<div class="evbd">${avatarHTML(me.avatar, 0, 'bp', 52, '', x.reward_value)}</div>` : ''}
+      ${x.reward_url ? `<a href="${esc(x.reward_url)}" target="_blank" rel="noopener"><img src="${esc(x.reward_url)}" alt="Hadiah"></a>` : ''}
+      ${host ? `<button class="sm o" onclick="H.evmDel(${x.id})">Hapus misi</button>` : mine ? `<em>${mine.status === 'done' ? 'Hadiah sudah diberikan ✅' : 'Menunggu dicek Host ⏳'}</em>` : `<input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm" onclick="H.evmClaim(${x.id})">Klaim hadiah</button>`}</div>`;
+  };
+  sheet(`${e.image ? `<img class="evprev" src="${esc(e.image)}" alt="">` : ''}<h3>${esc(e.title)}</h3><p class="sub">Sampai ${evDate(e.expires_at)}</p><p style="white-space:pre-wrap">${esc(e.body || '')}</p>
+    <h3 class="sec">Misi event</h3>${err ? '<p class="sub">Misi belum bisa dimuat. Host perlu menjalankan event_hadiah.sql di Supabase.</p>' : ms_.map(card).join('') || '<p class="sub">Belum ada misi.</p>'}
+    ${host ? `<h3 class="sec">Menunggu persetujuan</h3>${waiting.map(x => `<div class="evm"><b>${esc(names[x.user_id] || 'Anggota')}</b><small>${esc(ms_.find(y => y.id === x.mission_id).title)}: ${esc(x.proof || '-')}</small><div class="acts"><button class="sm o" onclick="H.evmNo(${x.mission_id},'${x.user_id}')">Tolak</button><button class="sm" onclick="H.evmOk(${x.mission_id},'${x.user_id}')">Beri hadiah</button></div></div>`).join('') || '<p class="sub">Belum ada klaim.</p>'}
+    <h3 class="sec">Tambah misi</h3><input id="evmT" class="inp" maxlength="120" placeholder="Tugas misinya">
+    <select id="evmK" class="inp"><option value="coin">Hadiah koin</option><option value="border">Hadiah border</option><option value="other">GIF atau hadiah lain</option></select>
+    <input id="evmV" class="inp" placeholder="Jumlah koin, atau nama hadiah">
+    <input type="hidden" id="evmB"><button class="sm o" id="evmBB" onclick="H.evmBorders()">🖼️ Pilih hadiah border</button>
+    <button class="sm o" id="evmF" onclick="H.evmFile()">Pilih GIF / gambar hadiah (opsional)</button><button class="btn" onclick="H.evmAdd()">Tambah misi</button>
+    ` : ''}`, true);
+  evBagInto(host);
+};
+/* ---------- Gift eksklusif event + Ransel (server: event_gift.sql) ---------- */
+let evGifts = [];
+const evBagHTML = async () => {
+  const [g, b] = await Promise.all([sb.from('web_event_gifts').select('*').order('id'), sb.from('web_event_bag').select('*').eq('user_id', uid).gt('qty', 0)]);
+  if (g.error || b.error) return null;
+  evGifts = g.data;
+  return `<h3 class="sec">🎒 Ransel</h3>${b.data.length ? `<div class="gg">${b.data.map(x => { const i = evGifts.find(y => y.id === x.gift_id); return i ? `<button class="gi" onclick="H.evGiftSend(${i.id})"><img src="${esc(i.url)}" alt=""><small>${esc(i.name)} ×${x.qty}</small><small style="display:block">+${i.price} EXP</small></button>` : '' }).join('')}</div>` : '<p class="sub">Belum ada gift event.</p>'}`;
+};
+const evBagInto = async host => {
+  const box = $('#sheet > div'), html = await evBagHTML(); if (!box || html === null || box !== $('#sheet > div')) return;
+  box.insertAdjacentHTML('beforeend', html);
+  if (!host) return;
+  $('#evmK')?.insertAdjacentHTML('beforeend', '<option value="gift">Hadiah gift eksklusif event</option>');
+  $('#evmK')?.insertAdjacentHTML('afterend', `<select id="evmG" class="inp" aria-label="Gift event">${evGifts.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join('') || '<option value="">Belum ada gift event</option>'}</select>`);
+  box.insertAdjacentHTML('beforeend', `<h3 class="sec">Upload gift event baru</h3><input id="egN" class="inp" maxlength="30" placeholder="Nama gift"><input id="egP" class="inp" type="number" min="0" placeholder="Harga / nilai EXP"><button class="btn" onclick="H.evGiftUp()">Pilih GIF dan simpan</button>
+    ${evGifts.map(g => `<div class="mrow"><img src="${esc(g.url)}" alt="" style="width:40px;height:40px"><span style="flex:1">${esc(g.name)} (+${g.price} EXP)</span><button class="sm o" onclick="H.evGiftDel(${g.id})">Hapus</button></div>`).join('')}`);
+};
+H.evGiftUp = () => {
+  const name = $('#egN').value.trim().replace(/\|/g, ''), price = Math.floor(+$('#egP').value);
+  if (!name || !(price >= 0)) return toast('Isi nama dan harga dulu');
+  pick(async f => {
+    if (!/gif|webp/.test(f.type) || f.size > 5e6) return toast('Pakai GIF atau WebP, maksimal 5 MB');
+    const path = `${uid}/designs/gift-${Date.now()}.${f.type.split('/')[1]}`;
+    const up = await sb.storage.from('media').upload(path, f, { contentType: f.type }); if (up.error) return toast(up.error.message);
+    evAgain((await sb.from('web_event_gifts').insert({ name, price, url: sb.storage.from('media').getPublicUrl(path).data.publicUrl })).error, 'Gift event tersimpan');
+  });
+};
+H.evGiftDel = async id => { if (confirm('Hapus gift ini? Gift di ransel anggota ikut terhapus.')) evAgain((await sb.from('web_event_gifts').delete().eq('id', id)).error, 'Gift dihapus') };
+H.evGiftSend = async id => {
+  if (!gT) return toast('Buka menu Gift, pilih orangnya, lalu ketuk gift di Ransel');
+  const g = evGifts.find(x => x.id === id), to = gT;
+  if (!confirm(`Kirim ${g.name} ke ${to.name}?`)) return;
+  const { error } = await sb.rpc('send_event_gift', { target: to.id, gid: id, rid: RID ? String(RID) : null });
+  if (error) return toast(error.message);
+  H.close(); toast('Gift terkirim 🎁'); syncPointsSoon(500);
+};
+{ const _gs = giftSheet; giftSheet = () => { _gs(); evBagInto(false) } }
+/* efek gift event: terlihat pengirim, penerima, dan anggota di room yang sama */
+const evWatch = setInterval(() => {
+  if (!uid) return; clearInterval(evWatch);
+  sb.channel('evgift').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'web_event_gift_log' }, async ({ new: r }) => {
+    if (r.from_id !== uid && r.to_id !== uid && !(RID && r.room_id === String(RID))) return;
+    const g = (await sb.from('web_event_gifts').select('*').eq('id', r.gift_id).single()).data; if (!g) return;
+    const d = document.createElement('div'); d.className = 'evfx';
+    d.innerHTML = `<img src="${esc(g.url)}" alt=""><b>${esc(r.from_name)} → ${esc(r.to_name)}: ${esc(g.name)}</b>`;
+    document.body.append(d); setTimeout(() => d.remove(), 4000);
+  }).subscribe();
+}, 2000);
+/* ---------- Efek nama 1 hari, dibeli lewat menu Gift (server: efek_nama.sql) ---------- */
+const NFX = { emas: ['✨ Emas', 500], pelangi: ['🌈 Pelangi', 500], api: ['🔥 Api', 500], neon: ['💎 Neon', 500] };
+let nfxMap = {}; /* nama -> efek */
+function nfxPaint() {
+  document.querySelectorAll('.nfx').forEach(e => { const f = nfxMap[e.textContent.trim()]; if (!f) e.className = ''; else if (e.className !== 'nfx nfx-' + f) e.className = 'nfx nfx-' + f });
+  if (!Object.keys(nfxMap).length) return;
+  document.querySelectorAll('.post .hd, #grid, .pc, #reel .rwho, #sheet, #chat').forEach(box => {
+    const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), hit = [];
+    while (w.nextNode()) { const t = w.currentNode; if (nfxMap[t.nodeValue.trim()] && !t.parentElement.closest('.nfx,textarea,option')) hit.push(t) }
+    hit.forEach(t => { const e = document.createElement('span'); e.className = 'nfx nfx-' + nfxMap[t.nodeValue.trim()]; t.replaceWith(e); e.append(t) });
+  });
+}
+async function nfxLoad() {
+  if (!uid) return;
+  const { data, error } = await sb.from('name_fx').select('fx,profiles(name)').gt('expires_at', new Date().toISOString());
+  if (error) return;
+  nfxMap = Object.fromEntries(data.filter(r => r.profiles && NFX[r.fx]).map(r => [String(r.profiles.name).trim(), r.fx])); nfxPaint();
+}
+setTimeout(nfxLoad, 3000); setInterval(nfxLoad, 30000); setInterval(() => { if (!document.hidden) nfxPaint() }, 1500);
+H.nfxBuy = async (fx, self) => {
+  const id = self ? uid : gT?.id; if (!id) return;
+  const [label, price] = NFX[fx];
+  if (!confirm(`${label} untuk ${self ? 'diriku' : gT.name}, berlaku 1 hari${me.is_host ? '' : `, ${price} koin`}?`)) return;
+  const { error } = await sb.rpc('buy_name_fx', { target: id, p_fx: fx });
+  if (error) return toast(/function|schema cache/i.test(error.message) ? 'Jalankan efek_nama.sql di Supabase dulu.' : error.message);
+  toast('Efek nama aktif 1 hari 🎉'); H.close(); syncPointsSoon(500); nfxLoad();
+};
+{ const _gs2 = giftSheet; giftSheet = () => { _gs2(); $('#sheet > div')?.insertAdjacentHTML('beforeend', `<h3 class="sec">Efek nama (1 hari)</h3>${Object.entries(NFX).map(([k, [n, c]]) => `<div class="mrow"><span style="flex:1"><b class="nfx-${k}">${n}</b><small style="display:block">🪙 ${c}</small></span><button class="sm" onclick="H.nfxBuy('${k}')">Kirim</button><button class="sm o" onclick="H.nfxBuy('${k}',true)">Untukku</button></div>`).join('')}`) } }
+const evAgain = (error, ok) => { if (error) return toast(error.message); toast(ok); H.evEnter(evPage.id) };
+H.evmBorders = () => {
+  const o = document.createElement('div'); o.id = 'evBd';
+  const grid = (t, l) => l.length ? `<h3 class="sec">${t}</h3><div class="gg">${l.map(b => `<button class="gi" data-id="${esc(b.id)}"><div class="evbd">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id)}</div><small>${esc(b.name)}</small></button>`).join('')}</div>` : '';
+  o.innerHTML = `<button class="sm o" data-x="1">Kembali</button>${grid('Buatanku', BORDERS.filter(b => b.custom))}${grid('Mewah', BORDERS.filter(b => b.lux))}${grid('Dasar', BORDERS.filter(b => !b.custom && !b.lux))}`;
+  o.onclick = e => {
+    const g = e.target.closest('.gi');
+    if (g) { $('#evmB').value = g.dataset.id; $('#evmK').value = 'border'; $('#evmBB').textContent = '✅ ' + g.querySelector('small').textContent }
+    if (g || e.target.closest('[data-x]')) o.remove();
+  };
+  $('#sheet > div').append(o);
+};
+H.evmFile = () => pick(f => { if (f.size > 5e6) return toast('Maksimal 5 MB'); evFile = f; $('#evmF').textContent = '✅ ' + f.name });
+H.evmAdd = async () => {
+  const title = $('#evmT').value.trim(), kind = $('#evmK').value, value = kind === 'border' ? $('#evmB').value : $('#evmV').value.trim();
+  if (!title) return toast('Isi tugas misinya');
+  const gift = kind === 'gift' ? evGifts.find(g => String(g.id) === $('#evmG').value) : null;
+  if (kind === 'gift' && !gift) return toast('Upload gift event dulu');
+  if (kind === 'border' && !value) return toast('Pilih bordernya dulu');
+  if (kind === 'coin' && !(Number.isInteger(+value) && +value > 0)) return toast('Isi jumlah koin');
+  if (kind === 'other' && !value && !evFile) return toast('Isi nama hadiah atau pilih file');
+  let url = null;
+  if (kind === 'other' && evFile) {
+    const path = `${uid}/designs/hadiah-${Date.now()}.${evFile.name.split('.').pop().toLowerCase()}`;
+    const up = await sb.storage.from('media').upload(path, evFile, { contentType: evFile.type }); if (up.error) return toast(up.error.message);
+    url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  }
+  const { error } = await sb.from('web_event_missions').insert({ event_id: String(evPage.id), title, reward_type: kind, reward_value: gift ? `${gift.id}|${gift.name}` : value, reward_url: gift ? gift.url : url });
+  evAgain(error, 'Misi ditambahkan');
+};
+H.evmDel = async id => { if (confirm('Hapus misi ini?')) evAgain((await sb.from('web_event_missions').delete().eq('id', id)).error, 'Misi dihapus') };
+H.evmClaim = async id => evAgain((await sb.from('web_event_claims').insert({ mission_id: id, user_id: uid, proof: $('#evp' + id).value.trim() })).error, 'Klaim terkirim');
+H.evmNo = async (id, u) => evAgain((await sb.from('web_event_claims').delete().eq('mission_id', id).eq('user_id', u)).error, 'Klaim ditolak');
+H.evmOk = async (id, u) => {
+  const set = st => sb.from('web_event_claims').update({ status: st }).eq('mission_id', id).eq('user_id', u);
+  const m = (await sb.from('web_event_missions').select('*').eq('id', id).single()).data; if (!m) return toast('Misi tidak ditemukan');
+  const lock = await set('done').eq('status', 'pending').select(); if (lock.error || !lock.data?.length) return toast('Klaim sudah diproses');
+  let r = {};
+  if (m.reward_type === 'coin') r = await sb.rpc('give_coins', { target: u, amount: +m.reward_value });
+  if (m.reward_type === 'border') r = m.reward_value.startsWith('cb-') ? await sb.rpc('gift_custom_border', { to_user: u, b: m.reward_value }) : await sb.rpc(m.reward_value.startsWith('lux-') ? 'give_lux_border' : 'give_border', { target: u, b: m.reward_value });
+  if (m.reward_type === 'gift') r = await sb.rpc('give_event_gift', { target: u, gid: +m.reward_value.split('|')[0] });
+  if (r.error) await set('pending');
+  evAgain(r.error, 'Hadiah diberikan 🎉');
+};
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
 async function startEvents() {
   startEvTheme();
@@ -5021,7 +5255,7 @@ H.setBanner = async id => {
   renderProf(); renderSeats(); toast(id === 'off' ? 'Banner dilepas' : 'Banner dipakai ✨');
 };
 function renderSeats() {
-  const g = $('#grid'); g.innerHTML = '';
+  const g = $('#grid'); g.innerHTML = ''; g.dataset.n = settings.seat_count;
   Object.keys(emoState).forEach(u => { if (!Object.values(seats).some(x => x.user_id === u)) { clearTimeout(emoState[u].t); delete emoState[u] } });
   for (let i = 1; i <= settings.seat_count; i++) {
     const s = seats[i], d = document.createElement('div'); d.className = 'seat';
@@ -5321,9 +5555,11 @@ async function loadPosts(quiet) {
   if (error) { if (!quiet) toast('Postingan: ' + error.message); return }
   posts = (data || []).map(unpackPost); renderPosts(); renderProf(); loadCmtCounts(); loadPostViews();
 }
+/* Kepala postingan: nama di baris sendiri (boleh turun baris), tag/gelar di bawahnya, tidak terpotong */
+const postWho = (u, p) => `<div class="pwho"><div class="pnr"><b class="pnm">${esc(u.name || 'Anggota')}</b><small>${ago(p.created_at)}</small></div>${u.is_host || u.points >= 100 ? `<div class="ptags">${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}</div>` : ''}</div>`;
 function postHTML(p) {
   const u = p.profiles || {}, can = p.user_id === uid || me.is_host, L = p.post_likes || [], n = L.length, liked = L.some(l => l.user_id === uid);
-  return `<article class="post" data-pid="${p.id}"><div class="hd">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}<div><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name)}</b><small>${ago(p.created_at)}</small></div>
+  return `<article class="post" data-pid="${p.id}"><div class="hd"><span class="pavs">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}</span>${postWho(u,p)}
     ${can ? `<button class="del" onclick="H.delPost(${p.id})" title="Hapus"><span class="ms">delete</span></button>` : ''}</div>
     ${p.body ? `<p>${esc(p.body)}</p>` : ''}${mediaHTML(p)}${musChip(p)}
     <div class="postbar"><button class="likebtn ${liked ? 'on' : ''}" onclick="H.like(${p.id})">${ms('favorite', liked ? '' : 'o')} ${n}</button><button class="likebtn" onclick="H.comments(${p.id})">${ms('chat_bubble', 'o')} ${cmtCount[p.id] || 0}</button>${HAS_PV === false ? '' : `<span class="viewchip" title="Penonton">${ms('visibility', 'o')} <b data-pv="${p.id}">${kfmt(pvCount[p.id] || 0)}</b></span>`}</div></article>`;
@@ -5370,9 +5606,32 @@ document.addEventListener('play', e => { if (e.target.closest?.('.pvid')) pauseV
 function keepVids(el, draw) {
   const old = new Map([...el.querySelectorAll('.pvid')].filter(x => x.querySelector('video')).map(x => [x.dataset.vid, x]));
   draw();
-  if (old.size) el.querySelectorAll('.pvid').forEach(x => { const o = old.get(x.dataset.vid); if (o) x.replaceWith(o) });
+  if (old.size) el.querySelectorAll('.pvid').forEach(x => { const o = old.get(x.dataset.vid); if (o && o !== x) x.replaceWith(o) });
 }
-function renderPosts() { carKeep($('#plist'), () => keepVids($('#plist'), () => $('#plist').innerHTML = posts.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan. Jadilah yang pertama! 📝</p>')); observePosts(); renderPostView(); reelSync() }
+function renderPosts() {
+  const box = $('#plist');
+  /* Hanya kartu yang berubah yang diganti. Menggambar ulang semuanya membuat tinggi daftar menyusut sesaat
+     (foto belum termuat) sehingga layar loncat ke atas tiap ada like/penonton baru. */
+  carKeep(box, () => keepVids(box, () => {
+    if (!posts.length) { box.innerHTML = '<p class="empty-t">Belum ada postingan. Jadilah yang pertama! 📝</p>'; return }
+    box.querySelectorAll(':scope>:not(article.post)').forEach(e => e.remove());
+    const olds = new Map([...box.querySelectorAll(':scope>article.post')].map(e => [e.dataset.pid, e]));
+    let prev = null;
+    posts.forEach(p => {
+      const html = postHTML(p), ex = olds.get(String(p.id)); olds.delete(String(p.id));
+      let el = ex;
+      if (!ex || ex._h !== html) {
+        const t = document.createElement('template'); t.innerHTML = html.trim();
+        el = t.content.firstElementChild; el._h = html; if (ex) ex.replaceWith(el);
+      }
+      const want = prev ? prev.nextElementSibling : box.firstElementChild;
+      if (el !== want) box.insertBefore(el, want);
+      prev = el;
+    });
+    olds.forEach(e => e.remove());
+  }));
+  observePosts(); renderPostView(); reelSync()
+}
 /* ---------- Postingan: ketuk untuk memperbesar, isi bisa di-scroll ---------- */
 let openPostId = null;
 function postViewHTML(p) {
@@ -5380,7 +5639,7 @@ function postViewHTML(p) {
   return `<div class="pvc" onclick="event.stopPropagation()">
     <div class="pvh"><button class="ib" onclick="H.closePost()" title="Tutup"><span class="ms">arrow_back</span></button><b>Postingan</b></div>
     <div class="pvs" id="pvScroll">
-      <div class="hd">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.closePost();H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}<div><b>${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}${esc(u.name)}</b><small>${ago(p.created_at)}</small></div></div>
+      <div class="hd"><span class="pavs">${avatarHTML(u.avatar, u.points, '', 40, ` onclick="H.closePost();H.view('${p.user_id}')" style="cursor:pointer"`, u.avatar_border, u.is_host, p.user_id)}</span>${postWho(u,p)}</div>
       ${p.video ? mediaHTML(p) : p.images?.length > 1 ? carHTML(p.images, 'pvimg') : p.image ? `<img class="pvimg" src="${esc(p.image)}" alt="">` : ''}${p.body ? `<p class="pvtxt">${esc(p.body)}</p>` : ''}${musChip(p)}
       <div class="postbar"><button class="likebtn ${liked ? 'on' : ''}" onclick="H.like(${p.id})">${ms('favorite', liked ? '' : 'o')} ${n}</button><button class="likebtn" onclick="H.closePost();H.comments(${p.id})">${ms('chat_bubble', 'o')} ${cmtCount[p.id] || 0}</button>${HAS_PV === false ? '' : `<span class="viewchip" title="Penonton">${ms('visibility', 'o')} <b>${kfmt(pvCount[p.id] || 0)}</b></span>`}</div>
     </div></div>`;
@@ -6253,17 +6512,20 @@ const borderCost = id => Math.max(1, Math.round(borderBase(id) * (100 - clanDisc
 const bdExpMs = id => { const t = me.border_exp?.[id]; return t ? new Date(t).getTime() : 0 };
 const bdDaysLeft = id => { const e = bdExpMs(id); return e ? Math.max(1, Math.ceil((e - Date.now()) / 864e5)) : 0 };
 const ownsBorder = id => me.is_host || ((me.borders || []).includes(id) && (!bdExpMs(id) || bdExpMs(id) > Date.now()));
+let bdTab = 'dasar';
+const bdGroup = k => `<div class="bdsec" data-g="${k}" ${bdTab === k ? '' : 'hidden'}>`;
+const bdItem = b => { const cur = me.avatar_border || '', o = ownsBorder(b.id);
+     return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.borderLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:${b.lux ? '22px 0 14px' : '14px 0 6px'}">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id)}</div><small>${b.name}</small>${b.lux ? '<small style="display:block;color:#ffd886">✦ MEWAH</small>' : ''}${o ? '' : `<small class="tkc" style="display:block;color:#9fe3ff">🪙 ${borderCost(b.id).toLocaleString('id-ID')} · ${BORDER_DAYS} hari</small>`}</button>` };
+H.bdTab = k => { bdTab = k; document.querySelectorAll('.bdsec').forEach(e => e.hidden = e.dataset.g !== k); document.querySelectorAll('.bdTabs button').forEach(e => e.classList.toggle('o', e.dataset.k !== k)) };
 function borderGridHTML() {
   if (!HAS_BORDER) return '<h3 class="sec"><span class="ms">image</span> Border Avatar</h3><p class="sub">Fitur border belum aktif. Jalankan border_migration.sql di Supabase.</p>';
   const cur = me.avatar_border || '';
   return `<h3 class="sec"><span class="ms">image</span> Border Avatar</h3><p class="sub">${me.is_host ? '👑 Host: semua border terbuka' : '🪙 Beli border pakai koin. Setiap pembelian aktif 7 hari; beli lagi untuk memperpanjang.'}</p>
-   <div class="gg"><button class="gi ${!cur ? 'sel' : ''}" onclick="H.useBorder('')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, me.points, 'bp', 52, '', '', me.is_host)}</div><small>${me.is_host ? 'Bawaan Host 👑' : lvl(me.points) >= 9 ? 'Bawaan ' + tierName(lvl(me.points)) : 'Tanpa border'}</small></button>
-   ${TITLE_BORDERS.map(b => { const o = titleBdOk(b.id, me.points, me.is_host);
-     return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.titleBdLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, SVIP[b.lv - 1], 'bp', 52, '', b.id)}</div><small>${b.name}</small><small style="display:block;color:#d7b6ff">✦ GELAR</small></button>` }).join('')}
-   ${Object.entries(COUPLE_BD).map(([k, c]) => { const id = 'cpl-' + k, o = coupleOk(id);
-     return `<button class="gi ${o ? '' : 'lk'} ${cur === id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${id}')` : `H.couplePreview('${k}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', id)}</div><small>${c.name}</small><small style="display:block;color:#ff9fcf">${REL[k].e} COUPLE</small></button>` }).join('')}
-   ${BORDERS.filter(b => !b.custom).map(b => { const o = ownsBorder(b.id);
-     return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.borderLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:${b.lux ? '22px 0 14px' : '14px 0 6px'}">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id)}</div><small>${b.name}</small>${b.lux ? '<small style="display:block;color:#ffd886">✦ MEWAH</small>' : ''}</button>` }).join('')}</div>${me.is_host ? `<h3 class="sec"><span class="ms">workspace_premium</span> Eksklusif Host</h3><div class="gg">${HOST_BORDERS.map(b => `<button class="gi ${cur === b.id ? 'sel' : ''}" onclick="H.useBorder('${b.id}')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id, true)}</div><small>${b.name}</small></button>`).join('')}</div>` : ''}`;
+   <div class="bdTabs">${[['dasar','Dasar'],['gelar','Gelar'],['couple','Couple'],['mewah','Mewah'],...(me.is_host?[['host','Host']]:[]),...(me.is_host||customList('border').some(d=>(me.borders||[]).includes(d.id))?[['buat', me.is_host ? 'Buatan' : 'Dari Host']]:[])].map(([k,n])=>`<button type="button" class="sm ${bdTab===k?'':'o'}" data-k="${k}" onclick="H.bdTab('${k}')">${n}</button>`).join('')}</div>
+   ${bdGroup('dasar')}<div class="gg"><button class="gi ${!cur ? 'sel' : ''}" onclick="H.useBorder('')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, me.points, 'bp', 52, '', '', me.is_host)}</div><small>${me.is_host ? 'Bawaan Host 👑' : lvl(me.points) >= 9 ? 'Bawaan ' + tierName(lvl(me.points)) : 'Tanpa border'}</small></button>
+   ${BORDERS.filter(b => !b.custom && !b.lux).map(bdItem).join('')}</div></div>${bdGroup('gelar')}<div class="gg">${TITLE_BORDERS.map(b => { const o = titleBdOk(b.id, me.points, me.is_host);
+     return `<button class="gi ${o ? '' : 'lk'} ${cur === b.id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${b.id}')` : `H.titleBdLocked('${b.id}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, SVIP[b.lv - 1], 'bp', 52, '', b.id)}</div><small>${b.name}</small><small style="display:block;color:#d7b6ff">✦ GELAR</small></button>` }).join('')}</div></div>${bdGroup('couple')}<div class="gg">${Object.entries(COUPLE_BD).map(([k, c]) => { const id = 'cpl-' + k, o = coupleOk(id);
+     return `<button class="gi ${o ? '' : 'lk'} ${cur === id && o ? 'sel' : ''}" onclick="${o ? `H.useBorder('${id}')` : `H.couplePreview('${k}')`}"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', id)}</div><small>${c.name}</small><small style="display:block;color:#ff9fcf">${REL[k].e} COUPLE</small></button>` }).join('')}</div></div>${bdGroup('mewah')}<div class="gg">${BORDERS.filter(b => !b.custom && b.lux).map(bdItem).join('')}</div></div>${me.is_host ? `${bdGroup('host')}<div class="gg">${HOST_BORDERS.map(b => `<button class="gi ${cur === b.id ? 'sel' : ''}" onclick="H.useBorder('${b.id}')"><div style="display:grid;place-items:center;padding:14px 0 6px">${avatarHTML(me.avatar, 0, 'bp', 52, '', b.id, true)}</div><small>${b.name}</small></button>`).join('')}</div></div>` : ''}`;
 }
 /* Langsung tampil di layar (optimistis), server menyusul; jika gagal dikembalikan lagi */
 H.useBorder = async id => {
@@ -6402,7 +6664,7 @@ function addMsg(m, live) {
   else if (m.type === 'gift') {
     const g = GIFTS[m.gift] || GIFTS[0];
     const qty = clampQty(m.qty);
-    d.innerHTML = `${head}<div>${meta}<div class="gbub"><span>Kirim ${esc(g.name)}${m.to_name ? `<small>untuk ${esc(m.to_name)}</small>` : ''}</span><span class="e">${g.e}</span><b class="x">x${qty}</b></div></div>`;
+    d.innerHTML = `${head}<div>${meta}<div class="gbub"><span>Kirim ${esc(g.name)}${m.to_name ? `<small>untuk ${esc(m.to_name)}</small>` : ''}</span><span class="e">${g.img ? `<img src="${esc(g.img)}" alt="">` : g.e}</span><b class="x">x${qty}</b></div></div>`;
     if (live) showFx(g, m.name, m.to_name, Number(m.gift), qty);
   } else if (m.type === 'chat' && String(m.body || '').startsWith('[CHEST]')) {
     const [evId, lv] = String(m.body).slice(7).split('|');
@@ -8036,10 +8298,11 @@ const welFontCss = f => f === 'serif' ? 'Georgia,serif' : f === 'mono' ? 'ui-mon
 const welBgCss = d => d.image ? `linear-gradient(rgba(0,0,0,${d.dim / 100}),rgba(0,0,0,${d.dim / 100})),url("${d.image}")` : 'none';
 let welcomePref = { ...WELCOME_DEFAULTS };
 try { welcomePref = cleanWelcome(JSON.parse(localStorage.getItem(WELCOME_PREF_KEY) || '{}')) } catch {}
-const WELCOME_TEXT_KEY = 'welcome_text_v1', WELCOME_DEFAULT_TEXT = 'Welcome Penyelamat Bumi';
+const WELCOME_TEXT_KEY = 'welcome_text_v1', WELCOME_DEFAULT_TEXT = 'Welcome Owl Chat';
+const owlFix = t => String(t ?? '').replace(/penyelamat\s*bumi/gi, 'Owl Chat'); /* teks lama yang tersimpan ikut diganti */
 let welcomeTitleText = WELCOME_DEFAULT_TEXT, welcomeReady = false;
 /* tulisan terakhir yang dipakai disimpan di browser, jadi pembukaan berikutnya langsung tampil benar tanpa menunggu server */
-try { const t = localStorage.getItem(WELCOME_TEXT_KEY); if (t) { welcomeTitleText = t.slice(0, 60); welcomeReady = true } } catch {}
+try { const t = localStorage.getItem(WELCOME_TEXT_KEY); if (t) { welcomeTitleText = owlFix(t).slice(0, 60); welcomeReady = true } } catch {}
 const welCacheText = t => { try { localStorage.setItem(WELCOME_TEXT_KEY, t) } catch {} };
 /* dipanggil begitu tulisan dari server sudah diketahui (atau gagal/lama): baru tampilkan */
 function welcomeDone() {
@@ -8106,7 +8369,7 @@ function renderWelcomeTitle() {
 }
 function setWelcomeFrom(row) {
   if (!row) return;
-  if (row.welcome) { welcomeTitleText = row.welcome; welCacheText(row.welcome) }
+  if (row.welcome) { welcomeTitleText = owlFix(row.welcome); welCacheText(welcomeTitleText) }
   welcomeReady = true;
   const st = row.welcome_style;
   if (st && typeof st === 'object' && Object.keys(st).length) {
@@ -8159,7 +8422,7 @@ H.welcomeAdmin = async keepDraft => {
     <p class="sub">Tulisan, foto, warna, font, dan animasi disimpan ke Supabase dan tampil untuk semua pengunjung.</p>
     <div id="welPrev" class="welprev"><b></b><small class="sub">Upload foto profil dari HP-mu dan isi nama panggilan.</small></div>
     <label style="display:block;margin-top:12px">Nama / tulisan welcome (maksimal 60 karakter)</label>
-    <input id="welNameInput" class="inp" maxlength="60" value="${safe(name)}" placeholder="Welcome Penyelamat Bumi" oninput="H.welLive()">
+    <input id="welNameInput" class="inp" maxlength="60" value="${safe(name)}" placeholder="Welcome Owl Chat" oninput="H.welLive()">
     <label style="display:block;margin-top:10px">Warna tulisan welcome</label>
     <input id="welColorInput" class="welcol" type="color" value="${d.color}" oninput="H.welLive()">${sw('welColorInput')}
     <label style="display:block;margin-top:10px">Warna tulisan kecil di bawahnya</label>
@@ -8286,7 +8549,7 @@ H.stu = (() => {
   let kind = 'border', cv, cx, gd, gx, CW = 640, CH = 640, tool = 'pen', hist = [], redo = [], drawing = false, last, start, base, img = null, emo = '✨', fitFn = null, dirty = false;
   const g = id => document.getElementById(id);
   const val = id => g(id)?.value;
-  const curSc = () => Number(val('stSc')) || 1.5;
+  const curSc = () => Number(val('stSc')) || BD_STD;
   const symList = () => {
     const sym = val('stSym') || 'off';
     if (sym === 'mir') return [{ r: 0, m: 0 }, { r: 0, m: 1 }];
@@ -8360,7 +8623,7 @@ H.stu = (() => {
           <div class="st-row"><input id="stColor" type="color" value="#ffd76a"><div class="st-sw">${ST_SW.map(c => `<button type="button" style="background:${c}" onclick="H.stu.color('${c}')"></button>`).join('')}</div></div>
           <div class="st-row"><label style="flex:1">Ukuran <input id="stSize" type="range" min="1" max="80" value="10"></label><label><input id="stFill" type="checkbox"> Isi</label><label><input id="stGlow" type="checkbox"> Cahaya</label></div>
           <div class="st-row"><label>Simetri <select id="stSym" onchange="H.stu.guide()"><option value="off">Mati</option><option value="mir" selected>Kiri-kanan</option><option value="r4">4 arah</option><option value="r6">6 arah</option><option value="r8">8 arah</option><option value="r12">12 arah</option></select></label>
-            ${kind === 'border' ? `<label>Area hias <select id="stSc" onchange="H.stu.guide()"><option value="1.28">Sempit</option><option value="1.5" selected>Lega</option></select></label><label>Efek <select id="stFx"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select></label>` : ''}</div>
+            ${kind === 'border' ? `<label>Area hias <select id="stSc" onchange="H.stu.guide()"><option value="1.4" selected>Standar (disarankan)</option><option value="1.28">Sempit</option><option value="1.5">Lega</option></select></label><label>Efek <select id="stFx"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option></select></label>` : ''}</div>
           <div class="st-row st-textrow"><input id="stText" type="text" maxlength="30" placeholder="Ketik tulisan lalu ketuk kanvas" style="flex:1"></div>
           <div class="st-row st-imgrow"><button class="sm o" type="button" onclick="H.stu.pickImg()">${ms('add_photo_alternate')} Pilih gambar</button><small class="sub" id="stImgS">Lalu ketuk kanvas untuk menempel.</small></div>
           <div class="st-emo" id="stEmo">${ST_EMO.map(e => `<button type="button" class="${e === '✨' ? 'on' : ''}" onclick="H.stu.emo('${e}',this)">${e}</button>`).join('')}</div>
@@ -8440,11 +8703,11 @@ function customSectionHTML(k) {
   const items = list.map(d => k === 'border'
     ? `<button class="gi ${cur === d.id ? 'sel' : ''}" onclick="H.useBorder('${d.id}')"><div style="display:grid;place-items:center;padding:20px 0 12px">${avatarHTML(me.avatar, 0, 'bp', 52, '', d.id)}</div><small>${esc(d.name)}</small></button>`
     : `<button class="${cur === d.id ? 'sel' : ''}" onclick="H.setBanner('${d.id}')"><span class="sbprev">${seatBannerHTML(d.id)}<img src="${esc(me.avatar)}" alt=""></span><small>${esc(d.name)}</small><em>${cur === d.id ? 'Dipakai ✓' : 'Buatanku'}</em></button>`).join('');
-  return `<h3 class="sec"><span class="ms">palette</span> ${label} Buatanku</h3><p class="sub">${host ? 'Gambar sendiri di Studio. Hasilnya muncul di sini, dan bisa kamu kirim ke teman.' : 'Border hadiah dari Host. Ketuk untuk memakainya.'}</p>
+  return `<h3 class="sec"><span class="ms">palette</span> ${label} ${host ? 'Buatanku' : 'dari Host'}</h3><p class="sub">${host ? 'Gambar sendiri di Studio. Hasilnya muncul di sini, dan bisa kamu kirim ke teman.' : 'Border hadiah dari Host. Ketuk untuk memakainya.'}</p>
     ${list.length ? `<div class="${k === 'border' ? 'gg' : 'sbg'}">${items}</div>` : '<p class="sub">Belum ada desain.</p>'}
     ${host ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>${k === 'border' ? `<button class="sm" onclick="H.stuUpload()">${ms('upload')} Upload border</button>` : ''}${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>` : ''}`;
 }
-{ const _bg = borderGridHTML, _bn = bannerPickerHTML; borderGridHTML = () => _bg() + customSectionHTML('border'); bannerPickerHTML = () => _bn() + customSectionHTML('banner'); }
+{ const _bg = borderGridHTML, _bn = bannerPickerHTML; borderGridHTML = () => _bg() + bdGroup('buat') + customSectionHTML('border') + '</div>'; bannerPickerHTML = () => _bn() + customSectionHTML('banner'); }
 H.stuManage = k => {
   sheet(`<h3>Kelola ${k === 'border' ? 'border' : 'banner'} buatanku</h3>${customList(k).map(d => `<div class="mrow"><img src="${esc(d.url)}" alt="" style="width:46px;height:46px;object-fit:contain;background:#ffffff14;border-radius:8px"><span style="flex:1"><b>${esc(d.name)}</b></span>${k === 'border' ? `<button class="sm" onclick="H.stuSend('${d.id}')">Kirim</button><button class="sm o" onclick="H.bgfTest('${d.id}')">▶ Tes</button>` : ''}<button class="sm o" onclick="H.stuDel('${d.id}','${k}')">Hapus</button></div>`).join('') || '<p class="sub">Belum ada.</p>'}`);
 };
@@ -8479,7 +8742,7 @@ H.stuDel = async (id, k) => {
 /* ===== Upload border jadi: Host unggah gambar bingkai (bulat/kotak), ukuran otomatis menyesuaikan foto profil =====
    Bagian tengah gambar yang bolong (transparan) dideteksi otomatis; kalau gambarnya tidak bolong, tengahnya dibolongkan
    (bulat/kotak) sesuai ukuran yang dipilih. Hasilnya dinormalkan ke kanvas 640x640 + skala 'sc' yang cocok dengan sistem border. */
-const stuU = { bmp: null, mode: 'auto', pct: 62, canvas: null, sc: 1.5, note: '', zoom: 100, dx: 0, dy: 0, key: false, tol: 40, trim: true, A: null, Ak: '', g: 1, drag: null };
+const stuU = { bmp: null, mode: 'auto', pct: 62, canvas: null, sc: 1.5, note: '', zoom: 100, dx: 0, dy: 0, key: false, tol: 40, trim: true, std: true, A: null, Ak: '', g: 1, drag: null };
 function stuUHole(x, S) {
   const D = x.getImageData(0, 0, S, S).data, a = (px, py) => D[((py | 0) * S + (px | 0)) * 4 + 3];
   if (a(S / 2, S / 2) > 40) return 0; /* tengah tidak bolong */
@@ -8543,6 +8806,7 @@ function stuUBuild() {
     if (mode === 'circle') x.arc(S / 2, S / 2, side / 2, 0, Math.PI * 2); else x.rect(S / 2 - side / 2, S / 2 - side / 2, side, side);
     x.fill(); x.restore();
   }
+  if (stuU.std) return stuUStandard(c, d, mode === 'square');
   /* batas luar gambar (setengah lebar terjauh dari pusat) */
   const D = x.getImageData(0, 0, S, S).data; let H = 0;
   for (let y = 0; y < S; y += 2) for (let xx = 0; xx < S; xx += 2) if (D[(y * S + xx) * 4 + 3] > 8) { const m = Math.max(Math.abs(xx - S / 2), Math.abs(y - S / 2)); if (m > H) H = m }
@@ -8554,6 +8818,29 @@ function stuUBuild() {
   const g = (S / sc) / A, o = out.getContext('2d'); stuU.g = g;
   o.drawImage(c, S / 2 - (S / 2) * g, S / 2 - (S / 2) * g, S * g, S * g);
   stuU.canvas = out; stuU.sc = Number(sc.toFixed(3));
+}
+/* Ukuran standar: lubang tetap pas di foto, hiasan luar dipadatkan sampai maksimal BD_STD (tidak ada yang terpotong) */
+function stuUStandard(c, d, sq) {
+  const S = 640, h = S / 2, src = c.getContext('2d').getImageData(0, 0, S, S).data;
+  const out = document.createElement('canvas'); out.width = out.height = S;
+  const o = out.getContext('2d'), im = o.createImageData(S, S), D = im.data;
+  const dist = (x, y) => sq ? Math.max(Math.abs(x), Math.abs(y)) : Math.hypot(x, y);
+  let R = 0;
+  for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) if (src[(y * S + x) * 4 + 3] > 8) R = Math.max(R, dist(x - h, y - h));
+  const ri = d / 2, ro = h / BD_STD * 0.96, k = ri / ro, squeeze = R > h * k;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const dx = x - h, dy = y - h, r = dist(dx, dy);
+    const m = !squeeze || r <= ro ? k : (ri + (r - ro) * (R - ri) / (h - ro)) / r;
+    const sx = h + dx * m, sy = h + dy * m;
+    if (sx < 0 || sy < 0 || sx >= S - 1 || sy >= S - 1) continue;
+    const x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0, j = (y * S + x) * 4;
+    let a = 0, red = 0, gr = 0, bl = 0;
+    for (const [i, w] of [[y0 * S + x0, (1 - fx) * (1 - fy)], [y0 * S + x0 + 1, fx * (1 - fy)], [(y0 + 1) * S + x0, (1 - fx) * fy], [(y0 + 1) * S + x0 + 1, fx * fy]]) {
+      const q = i * 4, wa = w * src[q + 3]; a += wa; red += wa * src[q]; gr += wa * src[q + 1]; bl += wa * src[q + 2];
+    }
+    if (a) { D[j] = red / a; D[j + 1] = gr / a; D[j + 2] = bl / a; D[j + 3] = a }
+  }
+  o.putImageData(im, 0, 0); stuU.g = ro / ri; stuU.canvas = out; stuU.sc = BD_STD;
 }
 function stuUPaint() {
   stuUBuild();
@@ -8572,19 +8859,21 @@ function stuUPaint() {
   }
   const n = document.getElementById('suNote'); if (n) n.textContent = stuU.note;
 }
-H.stuUSet = () => { const v = i => document.getElementById(i); stuU.mode = v('suMode').value; stuU.pct = Number(v('suPct').value) || 62; stuU.zoom = Number(v('suZoom').value) || 100; stuU.tol = Number(v('suTol').value) || 40; try { stuUPaint() } catch (e) { toast('Gagal memproses gambar: ' + (e?.message || e)) } };
+H.stuUSet = () => { const v = i => document.getElementById(i); stuU.std = v('suStd').value === '1'; stuU.mode = v('suMode').value; stuU.pct = Number(v('suPct').value) || 62; stuU.zoom = Number(v('suZoom').value) || 100; stuU.tol = Number(v('suTol').value) || 40; try { stuUPaint() } catch (e) { toast('Gagal memproses gambar: ' + (e?.message || e)) } };
 H.stuUTog = k => { stuU[k] = !stuU[k]; H.stuUSet() };
 H.stuUReset = () => { stuU.dx = stuU.dy = 0; stuU.zoom = 100; document.getElementById('suZoom').value = 100; stuUPaint() };
 H.stuUpload = () => {
   if (!me?.is_host) return toast('Upload border khusus Host 👑');
   pick(async f => {
     try { stuU.bmp = await createImageBitmap(f) } catch { return toast('Gambar tidak bisa dibuka. Pakai PNG, WebP, atau JPG.') }
-    stuU.mode = 'auto'; stuU.pct = 62; stuU.zoom = 100; stuU.dx = stuU.dy = 0; stuU.key = false; stuU.trim = true; stuU.A = null;
+    stuU.mode = 'auto'; stuU.pct = 62; stuU.zoom = 100; stuU.dx = stuU.dy = 0; stuU.key = false; stuU.trim = true; stuU.std = true; stuU.A = null;
     sheet(`<h3>Upload Border</h3>
       <p class="sub">Pilih gambar bingkai (bulat atau kotak). Ukurannya otomatis disesuaikan dengan foto profil. Paling bagus PNG transparan dengan tengah bolong.</p>
       <div id="suPrev" style="padding:14px 0;background:#ffffff0d;border-radius:16px;margin-bottom:6px"></div><p class="sub" style="margin:0 0 8px;text-align:center">☝️ Geser gambar di pratinjau agar foto pas di tengah</p>
       <p class="sub" id="suNote" style="min-height:18px;margin:0 0 8px"></p>
       <input id="suName" class="inp" maxlength="30" placeholder="Nama border" value="${esc((f.name || '').replace(/\.[^.]+$/, '').slice(0, 30))}" style="margin-bottom:8px">
+      <label for="suStd">Ukuran di room dan postingan</label>
+      <select id="suStd" class="inp" onchange="H.stuUSet()" style="margin-bottom:8px"><option value="1">Standar (pas, tidak terpotong)</option><option value="0">Asli (ikuti gambar)</option></select>
       <label for="suMode">Lubang foto</label>
       <select id="suMode" class="inp" onchange="H.stuUSet()" style="margin-bottom:8px"><option value="auto">Otomatis (gambar sudah bolong di tengah)</option><option value="circle">Bolongkan bulat</option><option value="square">Bolongkan kotak</option><option value="over">Timpa foto (border menutup semua sisi)</option></select>
       <label for="suZoom">Ukuran gambar border <button class="sm o" type="button" onclick="H.stuUReset()" style="float:right;padding:2px 10px">Reset</button></label><input id="suZoom" type="range" min="50" max="200" value="100" oninput="H.stuUSet()" style="margin-bottom:6px">
@@ -8660,6 +8949,41 @@ H.stuUSave = async () => {
 }
 loadCustomDesigns().catch(() => {});
 sb.channel('custom-designs').on('postgres_changes', { event: '*', schema: 'public', table: 'custom_designs' }, () => { loadCustomDesigns.sig = ''; loadCustomDesigns() }).subscribe();
+</script>
+<style>
+#a2hs{position:fixed;z-index:77;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:16px;border-radius:20px;background:#1c1410;border:1px solid #f5c15a66;color:#f4ead9;box-shadow:0 10px 30px #000a}
+#a2hs p{margin:6px 0 12px;font-size:14px;line-height:1.5}
+</style>
+<script>
+/* Ajakan pasang ke layar utama (Android: tombol pasang; iPhone/iPad: panduan, karena Apple tidak mengizinkan otomatis) */
+(() => {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(navigator.userAgent);
+  const installed = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone;
+  const get = () => { try { return localStorage.getItem('a2hs') } catch { return null } };
+  const set = v => { try { v ? localStorage.setItem('a2hs', v) : localStorage.removeItem('a2hs') } catch {} };
+  if (installed) return set('1');
+  if (!ios && !android) return;
+  let ask = null, box = null, later = false;
+  const close = () => { box?.remove(); box = null };
+  const done = () => { set('1'); close() };
+  const show = () => {
+    if (box || later || get()) return;
+    box = document.createElement('div'); box.id = 'a2hs';
+    box.innerHTML = `<b>Tampilkan di layar utama</b><p></p><div class="acts" style="margin:0"><button class="sm o" data-a="later">Nanti</button><button class="sm" data-a="ok"></button></div>`;
+    box.querySelector('p').textContent = ios ? 'Buka web ini di Safari, ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih "Tambah ke Layar Utama".' : ask ? 'Pasang sekali, lalu buka langsung dari ikon di HP.' : 'Buka di Chrome, ketuk menu ⋮, lalu pilih "Tambahkan ke layar utama" atau "Instal aplikasi".';
+    box.querySelector('[data-a=ok]').textContent = ask ? 'Pasang' : 'Sudah saya tambahkan';
+    box.onclick = async e => {
+      const a = e.target.dataset.a;
+      if (a === 'later') { later = true; close() }
+      if (a === 'ok') { if (!ask) return done(); const ev = ask; ask = null; ev.prompt(); if ((await ev.userChoice).outcome === 'accepted') done(); else { later = true; close() } }
+    };
+    document.body.append(box);
+  };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; set(''); close(); show() }); /* muncul lagi berarti belum/tidak terpasang */
+  addEventListener('appinstalled', done);
+  setTimeout(show, 3000);
+})();
 </script>
 </body>
 </html>
