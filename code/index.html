@@ -1865,6 +1865,8 @@ html.lite .svip.s14{animation:none!important}
 /* ===== Background sampul profil (gambar semua pengguna, video Milyader & Host) ===== */
 .pcCov{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0d0b18}
 .pcCov img,.pcCov video{width:100%;height:100%;object-fit:cover;display:block}
+/* paksa video latar punya lapisan GPU sendiri supaya terus digambar ulang walau layar diam */
+.pcCov video{transform:translateZ(0);will-change:transform;backface-visibility:hidden}
 .pcCov::after{content:'';position:absolute;inset:0;background:linear-gradient(#0003,#0008)}
 .pc.hascover .pcTop,.pc.hascover .pcBody{background:transparent}
 .pc.own{cursor:pointer}
@@ -5666,6 +5668,8 @@ H.playVid = b => {
 const pauseVids = (except) => document.querySelectorAll('.pvid video').forEach(v => { if (v !== except) v.pause() });
 document.addEventListener('play', e => { if (e.target.closest?.('.pvid')) pauseVids(e.target) }, true);
 /* Daftar digambar ulang berkala: video yang sedang dibuka dipindahkan, bukan dibuat baru */
+/* video latar yang berhenti sendiri dijalankan lagi */
+document.addEventListener('pause', e => { const v = e.target; if (v.matches?.('.pcCov video')) setTimeout(() => { if (v.isConnected && !document.hidden && v.offsetParent) v.play().catch(() => {}) }, 250) }, true);
 function keepVids(el, draw) {
   const old = new Map([...el.querySelectorAll('.pvid')].filter(x => x.querySelector('video')).map(x => [x.dataset.vid, x]));
   const cov = el.querySelector('.pcCov video'); /* video latar profil jangan dibuat ulang */
