@@ -1861,6 +1861,20 @@ html.lite .svip.s14{animation:none!important}
 .hp .sm{margin-top:0;padding:6px 12px;font-size:12px}
 .hp details.hd>summary{white-space:nowrap}.hp details.hd>summary small{overflow:hidden;text-overflow:ellipsis}
 </style>
+<style>
+/* ===== Background sampul profil (gambar semua pengguna, video Milyader & Host) ===== */
+.pcCov{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0d0b18}
+.pcCov img,.pcCov video{width:100%;height:100%;object-fit:cover;display:block}
+.pcCov::after{content:'';position:absolute;inset:0;background:linear-gradient(#0003,#0008)}
+.pc.hascover .pcTop,.pc.hascover .pcBody{background:transparent}
+.pc.own{cursor:pointer}
+.pftabs button.pfCov{flex:0 0 58px;background:#ffffff14;color:#ffd886}
+.pcCovBtn{font-size:16px!important;width:30px;height:30px;border-radius:50%;background:#0006;display:grid;place-items:center;color:#fff!important}
+.cvPrev{position:relative;height:104px;border-radius:14px;overflow:hidden;margin:8px 0 10px;background:linear-gradient(135deg,#2a1f18,#1b1d27);display:grid;place-items:center;color:#a99d92;font-size:12px;cursor:pointer}
+.cvPrev img,.cvPrev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cvPrev span{position:relative;text-shadow:0 1px 4px #000;color:#fff;font-weight:800}
+.cvAct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cvAct .sm{flex:1;min-width:120px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -5885,6 +5899,89 @@ const PBG=[
 let HAS_PBG=false;
 try{HAS_PBG=!(await sb.from('profiles').select('profile_bg,profile_bgs').limit(1)).error}catch{}
 const PGC=()=>HAS_PBG?',profile_bg':'';
+/* ---- Background sampul profil: gambar untuk semua, video khusus Milyader & Host (lihat latar_sampul.sql) ---- */
+let HAS_COV=false;
+try{HAS_COV=!(await sb.from('profiles').select('profile_cover,profile_cover_type').limit(1)).error}catch{}
+const COC=()=>HAS_COV?',profile_cover,profile_cover_type':'';
+const COVER_VID_LV=17,COVER_VID_MB=20;
+const canCoverVideo=(L,host)=>!!host||L>=COVER_VID_LV;
+const coverOf=u=>{
+  if(!u||!u.profile_cover||!ownMediaUrl(u.profile_cover))return null;
+  const t=u.profile_cover_type==='video'?'video':'image';
+  if(t==='video'&&!canCoverVideo(lvl(u.points),u.is_host))return null; /* gelar turun: kembali ke tanpa video */
+  return {url:u.profile_cover,type:t};
+};
+const coverMedia=c=>c.type==='video'
+  ?`<video src="${esc(c.url)}" muted loop autoplay playsinline preload="metadata" onloadedmetadata="this.muted=true;this.play().catch(()=>{})"></video>`
+  :`<img src="${esc(c.url)}" alt="" draggable="false" decoding="async">`;
+const coverHTML=c=>`<div class="pcCov">${coverMedia(c)}</div>`;
+function coverPickerHTML(){
+  const head='<h3 class="sec"><span class="ms">wallpaper</span> Background Profil</h3>';
+  if(!HAS_COV)return head+'<p class="sub">Belum aktif. Jalankan latar_sampul.sql di Supabase.</p>';
+  const L=lvl(me.points),vOk=canCoverVideo(L,!!me.is_host),c=coverOf(me);
+  return head+`<p class="sub">Ganti latar belakang kartu profilmu dengan gambar. ${vOk?'🎬 Video juga terbuka untukmu.':`🔒 Video khusus ${tierName(COVER_VID_LV)} & Host.`}</p>
+   <div class="cvPrev" onclick="H.coverAsk()">${c?coverMedia(c):''}<span>${c?'Ketuk untuk mengganti':'Ketuk untuk memilih background'}</span></div>
+   <div class="cvAct"><button class="sm" onclick="H.coverPick('image')">🖼️ Gambar</button><button class="sm${vOk?'':' o'}" onclick="H.coverPick('video')">🎬 Video${vOk?'':' 🔒'}</button>${me.profile_cover?'<button class="sm o" onclick="H.coverDel()">Hapus</button>':''}</div>`;
+}
+/* Ketuk area kosong kartu profil sendiri: tanya dulu "Ganti background profil?" */
+H.pcCoverTap=e=>{
+  let el=e.target;
+  while(el&&el!==e.currentTarget){if(el.matches?.('button,a,input,select,textarea,img,video,[onclick]'))return;el=el.parentElement}
+  H.coverAsk();
+};
+H.coverAsk=()=>{
+  if(!HAS_COV)return sheet('<h3>Ganti background profil?</h3><p class="sub">Fitur ini belum aktif. Jalankan <b>latar_sampul.sql</b> di Supabase &gt; SQL Editor.</p><button class="sm" onclick="H.close()">Mengerti</button>');
+  const vOk=canCoverVideo(lvl(me.points),!!me.is_host);
+  sheet(`<h3>Ganti background profil?</h3><p class="sub">Latar belakang di belakang profilmu akan diganti. Gambar bisa dipakai semua pengguna. Video khusus ${tierName(COVER_VID_LV)} &amp; Host.</p>
+   <button class="btn" onclick="H.coverPick('image')"><span class="ms">image</span> Ganti dengan Gambar</button>
+   <button class="btn" style="margin-top:8px${vOk?'':';opacity:.55'}" onclick="H.coverPick('video')">🎬 Ganti dengan Video${vOk?'':' 🔒 '+tierName(COVER_VID_LV)}</button>
+   ${me.profile_cover?'<button class="sm o" style="margin-top:8px" onclick="H.coverDel()">Hapus background</button> ':''}<button class="sm o" style="margin-top:8px" onclick="H.close()">Batal</button>`);
+};
+async function coverSave(url,type){
+  const old=me.profile_cover,ct=url?type:null;
+  const {data,error}=await sb.from('profiles').update({profile_cover:url||null,profile_cover_type:ct}).eq('id',uid).select('id');
+  if(error)return error;
+  if(!data?.length)return {message:'Perubahan ditolak server'};
+  me={...me,profile_cover:url||null,profile_cover_type:ct};prof[uid]={...prof[uid],profile_cover:url||null,profile_cover_type:ct};
+  const op=mediaPath(old);if(op&&old!==url&&op.startsWith(uid+'/'))sb.storage.from('media').remove([op]).then(()=>{},()=>{});
+  renderProf();return null;
+}
+H.coverPick=kind=>{
+  if(!HAS_COV)return H.coverAsk();
+  if(kind==='video'){
+    if(!canCoverVideo(lvl(me.points),!!me.is_host))return toast(`Background video khusus ${tierName(COVER_VID_LV)} & Host 🔒`);
+    H.close();
+    return pickVideo(async f=>{
+      if(!/video\/(mp4|webm)/i.test(f.type)&&!/\.(mp4|webm)$/i.test(f.name))return toast('Pilih video MP4 atau WebM');
+      if(f.size>COVER_VID_MB*1024*1024)return toast(`Ukuran video maksimal ${COVER_VID_MB} MB`);
+      toast('Mengunggah video…');
+      const ext=/\.webm$/i.test(f.name)||f.type==='video/webm'?'webm':'mp4',path=`${uid}/cover/cover-${Date.now()}.${ext}`;
+      try{
+        const up=await sb.storage.from('media').upload(path,f,{contentType:ext==='webm'?'video/webm':'video/mp4',upsert:false});
+        if(up.error)throw up.error;
+        const err=await coverSave(sb.storage.from('media').getPublicUrl(path).data.publicUrl,'video');
+        if(err){await sb.storage.from('media').remove([path]).catch(()=>{});throw err}
+        toast('Background video dipasang ✨');
+      }catch(e){toast(e.message||'Gagal memasang background')}
+    });
+  }
+  H.close();
+  pick(async f=>{
+    toast('Mengunggah gambar…');
+    let url='';
+    try{
+      url=await upImg(f,1280);
+      const err=await coverSave(url,'image');
+      if(err){const p=mediaPath(url);if(p)sb.storage.from('media').remove([p]).catch(()=>{});throw err}
+      toast('Background profil diganti ✨');
+    }catch(e){toast(e.message||'Gagal memasang background')}
+  });
+};
+H.coverDel=async()=>{
+  if(!me.profile_cover)return H.close();
+  const err=await coverSave(null,null);H.close();
+  toast(err?(err.message||'Gagal menghapus'):'Background dihapus');
+};
 function pbgHTML(id){
   const k=PBG.findIndex(x=>x[0]===id);if(k<0)return'';
   const [,,,,a,b,c,d,pc,r,n,ch]=PBG[k];
@@ -5921,8 +6018,8 @@ function pcCard(o){
   const u=o.u,L=lvl(u.points),wl=lvOf(WEALTH_LV,u.gifts_sent),pl=lvOf(PESONA_LV,(o.social.followers||0)*2+(o.social.friends||0));
   const tags=(inRm&&curRoom?.owner_id===u.id?'<span class="pcT">Pembuat</span>':'')+(u.is_host?'<span class="pcT hs">👑 Host</span>':'')+((o.social.followers||0)>=POP_MIN?'<span class="pcT pp">Ⓥ POPStar</span>':'');
   const svip=L>=10?badgeOf(L):`<i class="pcLv v">SVIP${L}</i>`;
-  const bg=pbgOf(u),cls=bg?' hasbg':(L<PBG_MIN&&!u.is_host?' plain':'');
-  return `<div class="pc${cls}">${pbgHTML(bg)}<div class="pcAv" onclick="H.${o.photo}()">${avatarHTML(u.avatar,u.points,'pav',92,'',u.avatar_border,u.is_host,u.id)}</div>
+  const bg=pbgOf(u),cv=coverOf(u),cls=cv?' hasbg hascover':bg?' hasbg':(L<PBG_MIN&&!u.is_host?' plain':'');
+  return `<div class="pc${cls}${o.own?' own':''}"${o.own?' onclick="H.pcCoverTap(event)"':''}>${cv?coverHTML(cv):pbgHTML(bg)}<div class="pcAv" onclick="H.${o.photo}()">${avatarHTML(u.avatar,u.points,'pav',92,'',u.avatar_border,u.is_host,u.id)}</div>
    <div class="pcTop">${pcDeco}${o.menu||''}<h2>${esc(u.name)}</h2><div class="pcTags">${tags}</div>
     <div class="pcBadges">${svip}<i class="pcLv w" title="Level kekayaan">♥ Lv.${wl}</i><i class="pcLv c" title="Level pesona">◆ Lv.${pl}</i><span class="pcHex" title="Hadiah diterima">✦</span><span class="pcHex b" title="Teman">▲</span><button class="pcLeb" onclick="H.pcMore(this)">Lebih ›</button></div></div>
    <div class="pcBody"><div class="pcMoreBox hidden">${o.more}</div>
@@ -5944,7 +6041,7 @@ H.pcSub=id=>{let s=subs();const on=s.includes(id);if(!on&&!me.is_host&&s.length>
 function subNotify(r,kind){if(!r||r.user_id===uid||!subs().includes(r.user_id))return;pushNotif({key:'sub:'+kind+':'+r.id,type:'like',icon:'🔔',from:r.user_id,text:kind==='story'?'menambahkan story baru':'membuat postingan baru',tab:'posts',act:{k:'user',id:r.user_id}})}
 H.view = async id => {
   if (id === uid) { H.close(); return H.tab('me') }
-  const { data: u } = await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC() + TC() + PGC()).eq('id', id).maybeSingle();
+  const { data: u } = await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC() + TC() + PGC() + COC()).eq('id', id).maybeSingle();
   if (!u) return toast('Profil tidak ditemukan');
   viewU = u;
   const [rows, fr, ps, social, following, rels, cl] = await Promise.all([getGifts(id),
@@ -6024,7 +6121,7 @@ function ownCardHTML(){
   pcCnt={};myGifts.forEach(r=>pcCnt[r.gift]=(pcCnt[r.gift]||0)+1);
   const ok=featOk(FEAT.clanMake),clan=myClan?clanBar(myClan):clanEmpty(ok?'Buat atau gabung klan':'Klan 🔒 buat butuh '+tierName(FEAT.clanMake),ok?'':' pcLock');
   const more=`<div class="stats" style="flex-wrap:wrap"><span class="chip">${ms('group')} ${mySocialStats.friends} Teman</span><span class="chip">${ms('person')} ${mySocialStats.followers} Followers</span><span class="chip">${ms('redeem')} ${me.gifts_sent??0} dikirim</span></div>`;
-  return pcCard({u:{...me,id:uid},social:mySocialStats,rels:myRel,total:myGifts.length,more,clan,photo:'viewMyPhoto'})}
+  return pcCard({u:{...me,id:uid},social:mySocialStats,rels:myRel,total:myGifts.length,more,clan,photo:'viewMyPhoto',own:true})}
 H.seatMenu = id => H.view(id); /* ketuk kursi orang lain: langsung buka kartu profil */
 /* Gift hadiah dari chat teman: setelah kirim atau batal, kembali ke chat yang sama */
 H.giftDM = () => {
@@ -6055,13 +6152,13 @@ function renderProfNow() {
   const num = v => v == null ? '—' : Number(v).toLocaleString('id-ID', { notation: v >= 100000 ? 'compact' : 'standard' });
   const act = (fn, ic, l) => `<button onclick="H.${fn}()"><i>${ic}</i>${l}</button>`;
   const tabs = [['rel', 'favorite', 'Hubungan'], ['bd', 'image', 'Tampilan'], ['post', 'edit_note', 'Postingan']];
-  const body = pfTab === 'bd' ? bgPickerHTML() + bannerPickerHTML() + borderGridHTML()
+  const body = pfTab === 'bd' ? coverPickerHTML() + bgPickerHTML() + bannerPickerHTML() + borderGridHTML()
     : pfTab === 'post' ? `<button class="btn" style="margin:14px 0 12px" onclick="H.compose()"><span class="ms">add</span> Buat Postingan</button>${mine.map(postHTML).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`
     : relSectionHTML();
   const _html = `${ownCardHTML()}<div class="pf" style="padding-top:0">${titleHTML(me.points, me, true)}</div>
     <div class="pfstats">${stat(num(mySocialStats.friends), 'Teman')}${stat(num(mySocialStats.followers), 'Followers')}${stat(num(me.gift_tickets ?? 0), 'Koin')}${stat(num(me.points ?? 0), 'Poin')}</div>
     <div class="pfacts">${act('editAv', ms('photo_camera'), 'Ubah Foto')}${act('editNm', ms('edit'), 'Ubah Nama')}${act('checkin', ms('event_available'), 'Check-in')}${act('entMenu', ms('auto_awesome'), 'Animasi')}</div>
-    <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>`).join('')}</div>
+    <div class="pftabs">${tabs.map(([k, ic, l]) => `<button class="${pfTab === k ? 'on' : ''}" onclick="H.pfTab('${k}')">${ms(ic)}${l}</button>${k === 'rel' && HAS_COV ? `<button class="pfCov" onclick="H.coverAsk()" title="Ganti background profil">${ms('image')}Gambar</button>` : ''}`).join('')}</div>
     <div class="pfbody">${body}</div>`;
   const _box = $('#pfBox'); if (!_box) return;
   if (_html === renderProfNow.last && _box.childElementCount) return; /* tidak ada yang berubah: jangan bangun ulang DOM */
