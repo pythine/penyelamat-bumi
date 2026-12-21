@@ -1875,6 +1875,33 @@ html.lite .svip.s14{animation:none!important}
 .cvPrev span{position:relative;text-shadow:0 1px 4px #000;color:#fff;font-weight:800}
 .cvAct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cvAct .sm{flex:1;min-width:120px}
 </style>
+<style>
+/* ===== Koleksi hadiah: makin mahal makin mewah; pengirim berbeda = kartu terpisah ===== */
+.pcGifts{gap:10px;padding:12px 2px 8px}
+.pcG{--c1:#8a5a12;--c2:#ffc247;--gl:#ffb52b55;overflow:visible;padding:20px 3px 6px;border:1.5px solid #ffffff14;background:linear-gradient(180deg,#1a1b26,#12131b)}
+.pcG span{box-shadow:0 0 10px var(--gl);background:radial-gradient(circle at 50% 38%,#fff3c0,var(--c2) 48%,var(--c1) 84%)}
+.pcG em{font-style:normal;font-size:10px;color:#a99d92;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcG i.gx{display:flex;align-items:center;gap:4px;right:auto;left:50%;top:-9px;transform:translateX(-50%);padding:2px 8px 2px 2px;white-space:nowrap;cursor:pointer;z-index:2;background:linear-gradient(#8f7cff,#5a46d6);box-shadow:0 2px 6px #0008;border:1.5px solid #fff3}
+.pcG .gxa{width:18px;height:18px;border-radius:50%;object-fit:cover;background:#2a1f18;display:grid;place-items:center;font-size:10px;font-weight:900;border:1.5px solid #ffe08a;flex:none;color:#fff}
+.pcG.gt1{--c1:#2a6a8a;--c2:#9fe3ff;--gl:#6fd8ff66;border-color:#6fd8ff44}
+.pcG.gt2{--c1:#3a2a9a;--c2:#c1b2ff;--gl:#a98bff77;border-color:#a98bff66;background:linear-gradient(180deg,#201a3a,#12131b)}
+.pcG.gt3{--c1:#8a5a12;--c2:#ffe08a;--gl:#ffcf5fa0;border-color:#ffd86a99;background:linear-gradient(180deg,#34270f,#14110a)}
+.pcG.gt4{--c1:#9a2a52;--c2:#ffb0d4;--gl:#ff6fb0b0;border-color:#ff8ac8aa;background:linear-gradient(180deg,#3a1228,#140a10)}
+.pcG.gt5{--c1:#a3340a;--c2:#ffd27a;--gl:#ff8a2bc0;border-color:#ffb347cc;background:linear-gradient(180deg,#43180a,#150a06)}
+.pcG.gt6{--c1:#4b1590;--c2:#fff3b0;--gl:#ffe27aff;border-color:#ffe27a;background:linear-gradient(180deg,#2c1060,#0f0820)}
+.pcG.gt3,.pcG.gt4,.pcG.gt5,.pcG.gt6{box-shadow:0 0 12px var(--gl)}
+.pcG.gt1 span,.pcG.gt2 span{box-shadow:0 0 12px var(--gl),0 0 0 2px var(--c2)}
+.pcG.gt3 span,.pcG.gt4 span,.pcG.gt5 span,.pcG.gt6 span{position:relative;box-shadow:0 0 16px var(--gl),0 0 0 2px var(--c2)}
+.pcG.gt4 span::before,.pcG.gt5 span::before,.pcG.gt6 span::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--c2),transparent 40%,var(--c2),transparent 80%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);animation:gtSpin 5s linear infinite}
+.pcG.gt3::after,.pcG.gt4::after,.pcG.gt5::after,.pcG.gt6::after{content:'✦';position:absolute;right:5px;bottom:20px;font-size:12px;color:var(--c2);text-shadow:0 0 6px var(--c2);animation:gtTw 1.8s ease-in-out infinite}
+.pcG.gt5::before,.pcG.gt6::before{content:'';position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:linear-gradient(100deg,transparent 35%,#fff5 50%,transparent 65%) -150% 0/60% 100% no-repeat;animation:gtShine 3.4s ease-in-out infinite}
+.pcG.gt6 small{color:#ffe9a0;font-weight:800;text-shadow:0 0 6px #ffcf5f88}
+.pcG.gt6 i.gx{background:linear-gradient(#ffe27a,#c8921f);color:#2a1700}
+@keyframes gtSpin{to{transform:rotate(360deg)}}
+@keyframes gtTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes gtShine{0%,35%{background-position:-150% 0}100%{background-position:250% 0}}
+@media (prefers-reduced-motion:reduce){.pcG span::before,.pcG::before,.pcG::after{animation:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -5881,8 +5908,16 @@ function relRow(rels,ownerId){
 H.relScroll=b=>{const r=b.previousElementSibling,end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;r.scrollTo({left:end?0:r.scrollLeft+r.clientWidth,behavior:'smooth'})};
 H.relEmpty=id=>{if(id===uid)return toast('Buka profil temanmu lalu tekan "Semakin dekat" 💞');H.closer(id)};
 H.closer=id=>HAS_REL?H.relPick(id):toast('Jalankan gift_relation_migration.sql di Supabase dulu 🙏');
-function pcGifts(tab){const it=Object.entries(pcCnt).filter(([g])=>tab!=='ring'||+g===RING).sort((a,b)=>b[1]-a[1]);
-  const cell=([g,n])=>{const x=GIFTS[g]||{};return `<div class="pcG"><i>x${n}</i><span>${x.img?`<img src="${esc(x.img)}" alt="">`:x.e||'🎁'}</span><small>${esc(x.name||'Hadiah')}</small></div>`};
+/* Tingkat kemewahan menurut harga hadiah (0 = biasa ... 6 = legendaris) */
+const giftTier=pt=>pt>=15000?6:pt>=8000?5:pt>=3000?4:pt>=1000?3:pt>=200?2:pt>=50?1:0;
+function pcGifts(tab){
+  /* Pengirim berbeda = kartu terpisah, walau hadiahnya sama */
+  const grp=new Map();
+  pcRows.forEach(r=>{if(tab==='ring'&&+r.gift!==RING)return;const k=r.gift+':'+(r.from_id||'');const o=grp.get(k)||{g:r.gift,from:r.from_id,u:r.profiles||{},n:0};o.n++;grp.set(k,o)});
+  const it=[...grp.values()].sort((a,b)=>b.n-a.n);
+  const cell=o=>{const x=GIFTS[o.g]||{},t=giftTier(x.points||0),nm=o.u.name||'Anggota';
+    const av=o.u.avatar?`<img class="gxa" src="${esc(o.u.avatar)}" alt="">`:`<b class="gxa">${esc(nm.slice(0,1).toUpperCase())}</b>`;
+    return `<div class="pcG gt${t}"><i class="gx"${o.from&&o.from!==uid?` onclick="H.view('${o.from}')"`:''} title="${esc(nm)}">${av}x${o.n}</i><span>${x.img?`<img src="${esc(x.img)}" alt="">`:x.e||'🎁'}</span><small>${esc(x.name||'Hadiah')}</small><em>${esc(nm)}</em></div>`};
   return it.map(cell).join('')||'<div class="pcG no"><span>🎁</span><small>Belum ada</small></div>'.repeat(4)}
 H.pcTab=(t,btn)=>{const pc=btn.closest('.pc');pc.querySelector('.pcGifts').innerHTML=pcGifts(t);pc.querySelectorAll('.pcTabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
 H.pcMore=b=>{const x=b.closest('.pc').querySelector('.pcMoreBox');x.classList.toggle('hidden')};
@@ -5939,9 +5974,13 @@ H.coverAsk=()=>{
 };
 async function coverSave(url,type){
   const old=me.profile_cover,ct=url?type:null;
-  const {data,error}=await sb.from('profiles').update({profile_cover:url||null,profile_cover_type:ct}).eq('id',uid).select('id');
+  let {error}=await sb.rpc('set_profile_cover',{p_url:url||null,p_type:ct});
+  if(error&&(error.code==='PGRST202'||/Could not find the function/i.test(error.message||''))){
+    const r=await sb.from('profiles').update({profile_cover:url||null,profile_cover_type:ct}).eq('id',uid).select('id');
+    error=r.error||(!r.data?.length?{message:'Perubahan ditolak server'}:null);
+    if(error&&/permission denied/i.test(error.message||''))error={message:'Izin ditolak. Jalankan ulang latar_sampul.sql di Supabase.'};
+  }
   if(error)return error;
-  if(!data?.length)return {message:'Perubahan ditolak server'};
   me={...me,profile_cover:url||null,profile_cover_type:ct};prof[uid]={...prof[uid],profile_cover:url||null,profile_cover_type:ct};
   const op=mediaPath(old);if(op&&old!==url&&op.startsWith(uid+'/'))sb.storage.from('media').remove([op]).then(()=>{},()=>{});
   renderProf();return null;
@@ -6028,7 +6067,7 @@ function pcCard(o){
     <div class="pcTabs"><button class="on" data-t="all" onclick="H.pcTab('all',this)">Gift ${kfmt(o.total)}${o.total>=1000?'+':''}</button><button class="pcMore" onclick="H.pcAll()">${ms('chevron_right')}</button><button data-t="ring" onclick="H.pcTab('ring',this)">Cincin ${kfmt(pcCnt[RING]||0)}</button></div>
     <div class="pcGifts">${pcGifts('all')}</div></div>${o.foot||''}</div>`;
 }
-let HAS_CLAN=null,pcCnt={};
+let HAS_CLAN=null,pcCnt={},pcRows=[];
 const CLAN_ROLE={kapten:['Kapten','👑'],wakil:['Wakil','⭐'],anggota:['Anggota','']};
 const roleTxt=r=>`${CLAN_ROLE[r]?.[1]||''} ${CLAN_ROLE[r]?.[0]||''}`;
 const clanEmb=c=>{const h=hash(String(c.name||c.id)),sy=['M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z','M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z','M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10z'][h%3];return `<svg viewBox="0 0 32 40"><path d="M2 2h28v26l-14 10L2 28z" fill="hsl(${h%360} 65% 42%)" stroke="#fff8"/><path transform="translate(4 6)" d="${sy}" fill="#fff" opacity=".92"/></svg>`};
@@ -6053,7 +6092,7 @@ H.view = async id => {
   if (cl.error) HAS_CLAN = false; else if (HAS_CLAN === null) HAS_CLAN = true;
   const isF = !!fr.data, isFo = !!following.data, list = (ps.data || []).map(unpackPost), subbed = subs().includes(id);
   const seated = Object.values(seats).some(x => x.user_id === id), on = isOn(id);
-  pcCnt = {}; rows.forEach(r => pcCnt[r.gift] = (pcCnt[r.gift] || 0) + 1);
+  pcCnt = {}; pcRows = rows; rows.forEach(r => pcCnt[r.gift] = (pcCnt[r.gift] || 0) + 1);
   const more = `<div class="stats" style="flex-wrap:wrap"><span class="chip">${seated ? ms('mic') + ' Di kursi' : on ? ms('circle', 'on') + ' Online' : ms('circle', 'o off') + ' Offline'}</span><span class="chip">${ms('group')} ${social.friends ?? '—'} Teman</span><span class="chip">${ms('person')} ${social.followers ?? '—'} Followers</span><span class="chip">${ms('star')} ${u.points ?? 0}</span><span class="chip">${ms('redeem')} ${u.gifts_sent ?? 0} dikirim</span></div>${titleHTML(u.points, u)}
     ${me.is_host ? `<button class="btn" style="margin:6px 0;background:linear-gradient(#a98bff,#6a4bff);color:#fff" onclick="H.hostBorder('${u.id}')"><span class="ms">image</span> Beri Border</button>` : ''}
     <h3 class="sec"><span class="ms">edit_note</span> Postingan</h3>${list.map(q => `<div class="post"><p>${esc(q.body || '')}</p>${mediaHTML(q)}${musChip(q)}<small style="color:#9a8f86">${ago(q.created_at)}</small></div>`).join('') || '<p class="empty-t">Belum ada postingan.</p>'}`;
@@ -6118,7 +6157,7 @@ let myClan=null;
 async function loadMyClan(){if(HAS_CLAN===false||!uid)return;const r=await sb.rpc('clan_of',{p_user:uid});if(r.error){HAS_CLAN=false;return}HAS_CLAN=true;const a=JSON.stringify(myClan);myClan=r.data;if(a!==JSON.stringify(myClan))renderProf()}
 /* Kartu profil milikku: susunan sama dengan kartu profil orang lain */
 function ownCardHTML(){
-  pcCnt={};myGifts.forEach(r=>pcCnt[r.gift]=(pcCnt[r.gift]||0)+1);
+  pcCnt={};pcRows=myGifts;myGifts.forEach(r=>pcCnt[r.gift]=(pcCnt[r.gift]||0)+1);
   const ok=featOk(FEAT.clanMake),clan=myClan?clanBar(myClan):clanEmpty(ok?'Buat atau gabung klan':'Klan 🔒 buat butuh '+tierName(FEAT.clanMake),ok?'':' pcLock');
   const more=`<div class="stats" style="flex-wrap:wrap"><span class="chip">${ms('group')} ${mySocialStats.friends} Teman</span><span class="chip">${ms('person')} ${mySocialStats.followers} Followers</span><span class="chip">${ms('redeem')} ${me.gifts_sent??0} dikirim</span></div>`;
   return pcCard({u:{...me,id:uid},social:mySocialStats,rels:myRel,total:myGifts.length,more,clan,photo:'viewMyPhoto',own:true})}
