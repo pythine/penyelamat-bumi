@@ -2125,6 +2125,26 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><img id="actFabImg" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M7 42 17 15 33 31Z' fill='%23ffd34d'/><path d='M7 42 11.2 30.7 22.6 36.5 17.8 41.6Z' fill='%23ff8a1f' opacity='.85'/><ellipse cx='25.3' cy='23.4' rx='5.2' ry='12.2' transform='rotate(-45 25.3 23.4)' fill='none' stroke='%23fff' stroke-width='2.2' opacity='.9'/><circle cx='33' cy='11' r='2.6' fill='%237df9ff'/><circle cx='41' cy='20' r='2.2' fill='%23fff'/><circle cx='22' cy='7' r='2' fill='%23ffe66a'/><path d='M38 8l1.2 3 3 1.2-3 1.2L38 16.4l-1.2-3-3-1.2 3-1.2Z' fill='%23fff'/><path d='M30 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z' fill='%23ff9fcf'/><path d='M40 30c-3 1-4 4-7 4' stroke='%23ff5fb0' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M13 8c1 3 4 4 4 7' stroke='%237df9ff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>" alt="" draggable="false"></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
+<style>
+.friendcard .wpb{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#00000073;color:#f5c15a;display:grid;place-items:center;cursor:pointer}
+.friendcard .wpb .ms{font-size:20px}
+.friendcard.haswp,#sheet.full>div.haswp{text-shadow:0 1px 3px #000}
+#sheet.full>div.haswp .dmline{background:#1d1611e0!important}
+#sheet.full>div.haswp .dmline.mine{background:#6a461bee!important}
+#sheet.full>div.haswp .dmnote{color:#fff}
+.wpprev{height:76px;border:1px solid #f5c15a55;border-radius:14px;display:grid;place-items:center;color:#a99d92;margin-bottom:12px}
+.wpprev.tall{height:240px;width:160px;margin-inline:auto}
+.wpdim{display:block;margin-bottom:12px;font-size:14px}.wpdim input{display:block;width:100%;accent-color:#f5c15a}
+</style>
+<style>
+/* tombol melayang (ajakan/event, peti, AI) hanya di tab Postingan */
+body:not(:has(#nav button[data-t="posts"].on)) :is(#actFab,#petiFab,#botFab){display:none!important}
+#dmFeed .dmline[data-mid],#chat .row :is(.bub,.gbub,.voicebubble){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rxchip{width:fit-content;background:#2a211b;border:1px solid #ffffff22;border-radius:999px;padding:1px 8px;font-size:13px;margin-top:3px;text-shadow:none}
+.rxbar{position:fixed;z-index:9999;display:flex;flex-wrap:wrap;justify-content:center;max-width:min(360px,calc(100vw - 16px));background:#2a211b;border:1px solid #f5c15a55;border-radius:24px;padding:4px 6px;box-shadow:0 6px 24px #000a}
+.rxbar button{background:none;border:0;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer;color:#fff}
+.rxbar button.on{background:#f5c15a44}
+</style>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -2769,7 +2789,7 @@ function showFx(g, who, to, giftIndex, qty = 1, force = false) {
   const layers = (tier >= 2 || hasVid ? bk() : '') + (tier >= 2 ? '<div class="vig"></div>' : '') + (tier >= 3 ? '<div class="rays"></div>' : '') + (tier >= 4 ? '<div class="flash"></div>' : '')
     + burst([0, 5, 7, 9, 11, 14][tier]) + (nR ? rain(nR, set) : '') + (tier >= 3 ? conf(tier * 9) : '');
   const visual = hasVid
-    ? `<video class="gift-fx-video" src="${esc(video)}" autoplay muted playsinline preload="auto" onended="H.hideGiftFx()" onerror="H.hideGiftFx()"></video>`
+    ? `<video class="gift-fx-video" src="${esc(giftVidSrc(video))}" autoplay muted playsinline preload="auto" onended="H.hideGiftFx()" onerror="H.hideGiftFx()"></video>`
     : (g?.img ? `<img src="${esc(g.img)}">` : `<div class="big">${g?.e || '🎁'}</div>`);
   const label = named ? `${esc(who)} mengirim ${qty > 1 ? qty + '× ' : ''}${esc(g.name)}${to ? ' ke ' + esc(to) : ''} · ${points.toLocaleString('id-ID')} poin!` : esc(who);
   $('#fx').classList.toggle('scr', hasVid && giftVideos[giftIndex]?.mode === 'screen');
@@ -3087,9 +3107,16 @@ async function prefetchEntVideo(url) {
   if (entVidCache.has(url)) return entVidCache.get(url);
   const job = (async () => {
     try {
-      const r = await fetch(url, { cache: 'force-cache' });
+      /* video efek disimpan di HP: unduh sekali saja, berikutnya diambil dari simpanan */
+      const store = await caches.open('video-efek-v1').catch(() => null);
+      let r = await store?.match(url); const saved = !!r;
+      if (!r) r = await fetch(url, { cache: 'force-cache' });
       if (!r.ok || Number(r.headers.get('content-length') || 0) > 20 * 1024 * 1024) return '';
       const b = await r.blob(); if (b.size > 20 * 1024 * 1024) return '';
+      if (store && !saved) store.put(url, new Response(b, { headers: { 'Content-Type': b.type } })).then(async () => {
+        const k = await store.keys(); /* simpan maksimal 30 video */
+        await Promise.all(k.slice(0, Math.max(0, k.length - 30)).map(x => store.delete(x)));
+      }).catch(() => {});
       return URL.createObjectURL(b);
     } catch { return '' }
   })();
@@ -3099,6 +3126,8 @@ async function prefetchEntVideo(url) {
   else { entVidCache.set(url, out); while (entVidCache.size > 4) { const k = entVidCache.keys().next().value, v = entVidCache.get(k); entVidCache.delete(k); if (typeof v === 'string') URL.revokeObjectURL(v) } }
   return out;
 }
+/* efek gift: pakai salinan yang sudah siap; kalau belum, putar dari jaringan sambil disimpan untuk berikutnya */
+function giftVidSrc(url) { const got = entVidCache.get(url); if (typeof got === 'string') return got; prefetchEntVideo(url); return url }
 async function entVideoSrc(url) {
   const got = entVidCache.get(url); if (typeof got === 'string') return got;
   const out = await Promise.race([prefetchEntVideo(url), new Promise(r => setTimeout(() => r(''), 3000))]);
@@ -5599,12 +5628,32 @@ H.delCmt = async id => {
 let HAS_PVID = true; /* false = kolom posts.video belum ada di server */
 const VC = () => HAS_PVID ? ',video' : '';
 const noVid = e => !!e && /video/i.test(e.message || '') && /column|schema/i.test(e.message || '');
+/* Postingan disimpan di HP: tampil langsung dari simpanan, lalu dari Supabase hanya diambil isi postingan yang BARU */
+const postKey = () => 'posts_v1_' + uid;
+const postSaved = () => { try { return JSON.parse(localStorage.getItem(postKey()) || '[]') } catch { return [] } };
+const postKeep = rows => { try { localStorage.setItem(postKey(), JSON.stringify(rows)) } catch {} };
+const showPosts = rows => { posts = rows.map(r => unpackPost(JSON.parse(JSON.stringify(r)))); renderPosts(); renderProf() };
 async function loadPosts(quiet) {
-  const q = () => sb.from('posts').select('id,user_id,body,image' + VC() + ',created_at,profiles!user_id(name,avatar,is_host,gifts_sent,points' + BC() + '),post_likes(user_id)').order('created_at', { ascending: false }).limit(50);
-  let { data, error } = await q();
-  if (noVid(error)) { HAS_PVID = false; ({ data, error } = await q()) }
-  if (error) { if (!quiet) toast('Postingan: ' + error.message); return }
-  posts = (data || []).map(unpackPost); renderPosts(); renderProf(); loadCmtCounts(); loadPostViews();
+  const saved = postSaved();
+  if (saved.length && !posts?.length) showPosts(saved);
+  const fail = e => { if (!quiet) toast('Postingan: ' + e.message) };
+  /* daftar ringan: nomor postingan + like (supaya like dan postingan yang dihapus tetap ikut terbaru) */
+  const head = await sb.from('posts').select('id,user_id,post_likes(user_id)').order('created_at', { ascending: false }).limit(50);
+  if (head.error) return fail(head.error);
+  const have = new Map(saved.map(r => [r.id, r])), fresh = head.data.filter(r => !have.has(r.id)).map(r => r.id);
+  if (fresh.length) {
+    const q = () => sb.from('posts').select('id,user_id,body,image' + VC() + ',created_at').in('id', fresh);
+    let { data, error } = await q();
+    if (noVid(error)) { HAS_PVID = false; ({ data, error } = await q()) }
+    if (error) return fail(error);
+    data.forEach(r => have.set(r.id, r));
+  }
+  const authors = [...new Set(head.data.map(r => r.user_id))];
+  const who = authors.length ? await sb.from('profiles').select('id,name,avatar,is_host,gifts_sent,points' + BC()).in('id', authors) : { data: [] };
+  if (who.error) return fail(who.error);
+  const prof1 = new Map(who.data.map(u => [u.id, u]));
+  const rows = head.data.filter(h => have.has(h.id)).map(h => ({ ...have.get(h.id), post_likes: h.post_likes, profiles: prof1.get(h.user_id) || have.get(h.id).profiles }));
+  postKeep(rows); showPosts(rows); loadCmtCounts(); loadPostViews();
 }
 /* Kepala postingan: nama di baris sendiri (boleh turun baris), tag/gelar di bawahnya, tidak terpotong */
 const postWho = (u, p) => `<div class="pwho"><div class="pnr"><b class="pnm">${esc(u.name || 'Anggota')}</b><small>${ago(p.created_at)}</small></div>${u.is_host || u.points >= 100 ? `<div class="ptags">${u.is_host ? '<i class="bdg">👑 HOST</i>' : ''}${badge(u.points)}</div>` : ''}</div>`;
@@ -7188,8 +7237,8 @@ async function loadFriends() {
     ${pendingRows.map(x=>`<div class="friendcard"><img src="${esc(x.user?.avatar||'')}" onclick="H.view('${x.sender_id}')" style="cursor:pointer"><div class="finfo"><b>${esc(x.user?.name||'Anggota')}</b><small>Ingin berteman denganmu</small></div><button class="sm" onclick="H.acceptFriend('${x.id}')">Terima</button></div>`).join('')||'<p class="empty-t">Tidak ada permintaan baru.</p>'}
     ${relHtml}
     <h3 class="sec">Daftar Teman (${friendRows.length})</h3>
-    ${[...friendRows].sort((a,b)=>isOn(b.id)-isOn(a.id)).map(u=>`<div class="friendcard chatrow" onclick="H.openDM('${u.id}')"><img src="${esc(u.avatar||'')}" onclick="event.stopPropagation();H.view('${u.id}')"><div class="finfo"><b>${esc(u.name)}</b><small class="fst off" data-fst="${u.id}"></small></div>${dmBadge(u.id)}</div>`).join('')||'<p class="empty-t">Belum ada teman. Tambahkan teman untuk mulai chat.</p>'}`;
-  refreshFriendStatus(); renderRadar(true);
+    ${[...friendRows].sort((a,b)=>isOn(b.id)-isOn(a.id)).map(u=>`<div class="friendcard chatrow" onclick="H.openDM('${u.id}')"><img src="${esc(u.avatar||'')}" onclick="event.stopPropagation();H.view('${u.id}')"><div class="finfo"><b>${esc(u.name)}</b><small class="fst off" data-fst="${u.id}"></small></div>${dmBadge(u.id)}<button class="wpb" onclick="event.stopPropagation();H.wp('${u.id}','card')" title="Ganti wallpaper kotak" aria-label="Ganti wallpaper kotak">${ms('wallpaper')}</button></div>`).join('')||'<p class="empty-t">Belum ada teman. Tambahkan teman untuk mulai chat.</p>'}`;
+  refreshFriendStatus(); wpCards(); renderRadar(true);
 }
 H.findFriends=()=>sheet(`<h3>Tambah Teman</h3><p class="sub">Cari anggota menggunakan nama profilnya.</p><input id="friendSearch" class="inp" placeholder="Ketik nama teman..." oninput="H.searchFriends()" autocomplete="off"><div id="friendResults" style="margin-top:10px"><p class="empty-t">Masukkan nama untuk mencari.</p></div>`);
 H.searchFriends=async()=>{
@@ -7263,7 +7312,7 @@ function renderDM(){
     const mine=m.sender_id===uid,quoted=m.reply_to_id?dmMessages.find(x=>x.id===m.reply_to_id):null;
     const isOnce=String(m.body||'').startsWith(ONCE_TAG),gif=gifUrl(m.body),isFoto=String(m.body||'').startsWith('[FOTO]');
     const body=isFoto?fotoBubble(String(m.body).slice(6),mine,m.created_at):gif?`<img class="gifmsg" src="${esc(gif)}" alt="GIF" onload="H.gifLoaded()">`:isOnce?onceBubble(String(m.body).slice(ONCE_TAG.length),mine,'dm',m.created_at):rich(m.body??'')||'<i style="opacity:.6">(pesan tanpa teks)</i>';
-    return `<div class="dmline ${mine?'mine':''}">${quoted?`<div class="replybox"><b>${ms('reply')} ${quoted.sender_id===uid?'Kamu':esc(dmPeer.name)}</b>${esc(dmText(quoted.body).slice(0,100))}</div>`:''}${m.forwarded_from_id?`<small>${ms('forward')} Pesan diteruskan</small>`:''}${body}<small>${new Date(m.created_at).toLocaleString('id-ID',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'})}${mine?`<span class="tk${m.read_at?' rd':''}" data-tk="${m.id}">${m.read_at?'✓✓ Dibaca':'✓ Terkirim'}</span>`:''}</small><div class="msgtools"><button onclick="H.replyDM('${m.id}')">${ms('reply')} Balas</button><button onclick="H.forwardDM('${m.id}')">${ms('forward')} Teruskan</button></div></div>`;
+    return `<div class="dmline ${mine?'mine':''}" data-mid="${esc(String(m.id))}">${quoted?`<div class="replybox"><b>${ms('reply')} ${quoted.sender_id===uid?'Kamu':esc(dmPeer.name)}</b>${esc(dmText(quoted.body).slice(0,100))}</div>`:''}${m.forwarded_from_id?`<small>${ms('forward')} Pesan diteruskan</small>`:''}${body}<small>${new Date(m.created_at).toLocaleString('id-ID',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'})}${mine?`<span class="tk${m.read_at?' rd':''}" data-tk="${m.id}">${m.read_at?'✓✓ Dibaca':'✓ Terkirim'}</span>`:''}</small><div class="msgtools"><button onclick="H.replyDM('${m.id}')">${ms('reply')} Balas</button><button onclick="H.forwardDM('${m.id}')">${ms('forward')} Teruskan</button></div></div>`;
   }catch(err){console.warn('DM render',m?.id,err);return ''}}).join('');
   /* Jika chat teman yang sama sudah terbuka: perbarui daftar pesan SAJA. Kolom ketik tidak dibuat ulang,
      jadi kursor tidak lompat ke awal (penyebab huruf terketik terbalik) dan keyboard tidak tertutup. */
@@ -7275,8 +7324,8 @@ function renderDM(){
       if(nearEnd||last?.sender_id===uid)feed.scrollTop=feed.scrollHeight;
       renderDMReplyHint();refreshFriendStatus();return;
     } }
-  sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Kembali"><span class="ms">arrow_back</span></button><img src="${esc(dmPeer.avatar||'')}"><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(dmPeer.name)}</h3><p class="sub fst off" id="dmStatus" data-fst="${esc(dmPeer.id)}" style="margin:0"></p></div><button class="sm" onclick="H.fotoInvite()" title="Ajak foto jarak jauh"><span class="ms">photo_camera</span> Foto</button><button class="sm" onclick="H.giftDM()" title="Kirim gift hadiah"><span class="ms">redeem</span> Gift</button></div><p class="dmnote">🧹 Pesan yang sudah dibaca terhapus otomatis setelah 24 jam</p><div class="dmfeed" id="dmFeed" data-peer="${esc(dmPeer.id)}">${lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>'}<div class="dmline typ hidden" id="dmTyp"><i></i><i></i><i></i></div></div><div id="dmReplyHint"></div><div id="gifPanel" class="hidden"></div><div class="dmcomposer"><button class="ib" onclick="H.tagDM()" title="Tag teman"><span class="ms">alternate_email</span></button><button class="ib" onclick="H.onceDM()" title="Kirim foto sekali lihat"><span class="ms">photo_camera</span></button><button class="ib gifbtn" onclick="H.gifDM()" title="Kirim GIF">GIF</button><input id="dmInput" class="inp" maxlength="200" placeholder="Tulis pesan..." oninput="H.dmTyping()" onkeydown="if(event.key==='Enter')H.sendDM()"><button class="ib sendb" onclick="H.sendDM()"><span class="ms">send</span></button></div>`, true);
-  const f=$('#dmFeed');if(f)f.scrollTop=f.scrollHeight;renderDMReplyHint();const di=$('#dmInput');if(di&&keep){di.value=keep;if(foc){di.focus();try{di.setSelectionRange(keep.length,keep.length)}catch{}}}
+  sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Kembali"><span class="ms">arrow_back</span></button><img src="${esc(dmPeer.avatar||'')}"><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(dmPeer.name)}</h3><p class="sub fst off" id="dmStatus" data-fst="${esc(dmPeer.id)}" style="margin:0"></p></div><button class="ib" onclick="H.wp(dmPeer.id,'chat')" title="Ganti wallpaper chat" aria-label="Ganti wallpaper chat"><span class="ms">wallpaper</span></button><button class="sm" onclick="H.fotoInvite()" title="Ajak foto jarak jauh"><span class="ms">photo_camera</span> Foto</button><button class="sm" onclick="H.giftDM()" title="Kirim gift hadiah"><span class="ms">redeem</span> Gift</button></div><p class="dmnote">🧹 Pesan yang sudah dibaca terhapus otomatis setelah 24 jam</p><div class="dmfeed" id="dmFeed" data-peer="${esc(dmPeer.id)}">${lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>'}<div class="dmline typ hidden" id="dmTyp"><i></i><i></i><i></i></div></div><div id="dmReplyHint"></div><div id="gifPanel" class="hidden"></div><div class="dmcomposer"><button class="ib" onclick="H.tagDM()" title="Tag teman"><span class="ms">alternate_email</span></button><button class="ib" onclick="H.onceDM()" title="Kirim foto sekali lihat"><span class="ms">photo_camera</span></button><button class="ib gifbtn" onclick="H.gifDM()" title="Kirim GIF">GIF</button><input id="dmInput" class="inp" maxlength="200" placeholder="Tulis pesan..." oninput="H.dmTyping()" onkeydown="if(event.key==='Enter')H.sendDM()"><button class="ib sendb" onclick="H.sendDM()"><span class="ms">send</span></button></div>`, true);
+  wpChat();const f=$('#dmFeed');if(f)f.scrollTop=f.scrollHeight;renderDMReplyHint();const di=$('#dmInput');if(di&&keep){di.value=keep;if(foc){di.focus();try{di.setSelectionRange(keep.length,keep.length)}catch{}}}
   refreshFriendStatus();
 }
 function renderDMReplyHint(){const e=$('#dmReplyHint');if(!e)return;const m=dmMessages.find(x=>x.id===dmReply);e.innerHTML=m?`<div class="replyhint">↩ Membalas: ${esc(dmText(m.body).slice(0,70))}<button onclick="H.cancelReplyDM()"><span class="ms">close</span></button></div>`:'';}
@@ -7404,6 +7453,165 @@ H.doForwardRoom=async friendId=>{
   const {error}=await sb.from('direct_messages').insert({sender_id:uid,recipient_id:friendId,body:`↗ Diteruskan dari ${src.name}: ${src.body||''}`});
   if(error)return toast(error.message);H.close();toast('Pesan berhasil diteruskan ✅');
 };
+
+/* ---------- Wallpaper kotak chat & isi chat: gambar pilihan pengguna, tersimpan di HP ini (tidak diunggah) ---------- */
+const WP = new Map(); /* kunci: akun|teman|card atau chat -> { blob, dim, url } */
+const wpKey = (peer, kind) => `${uid}|${peer}|${kind}`;
+const wpDB = new Promise((ok, no) => { const r = indexedDB.open('wallpaperChat', 1); r.onupgradeneeded = () => r.result.createObjectStore('wp'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) });
+const wpReady = wpDB.then(db => new Promise(ok => {
+  const q = db.transaction('wp').objectStore('wp').openCursor();
+  q.onsuccess = () => { const c = q.result; if (!c) return ok(); WP.set(c.key, { ...c.value, url: URL.createObjectURL(c.value.blob) }); c.continue() };
+  q.onerror = () => ok();
+})).catch(() => {});
+async function wpSave(key, val) { /* val = null berarti hapus */
+  const db = await wpDB;
+  await new Promise((ok, no) => { const t = db.transaction('wp', 'readwrite'), o = t.objectStore('wp'); val ? o.put({ blob: val.blob, dim: val.dim }, key) : o.delete(key); t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error) });
+  const old = WP.get(key);
+  if (old && old.blob !== val?.blob) URL.revokeObjectURL(old.url);
+  val ? WP.set(key, { ...val, url: old && old.blob === val.blob ? old.url : URL.createObjectURL(val.blob) }) : WP.delete(key);
+}
+function wpPaint(el, w) {
+  const a = (w.dim / 100).toFixed(2);
+  el.style.setProperty('background', `linear-gradient(rgba(10,7,5,${a}),rgba(10,7,5,${a})), url("${w.url}") center / cover no-repeat`, 'important');
+  el.classList.add('haswp');
+}
+async function wpCards() {
+  await wpReady;
+  document.querySelectorAll('#friendBox .chatrow').forEach(el => { const id = el.querySelector('[data-fst]')?.dataset.fst, w = WP.get(wpKey(id, 'card')); if (w) wpPaint(el, w) });
+}
+async function wpChat() {
+  await wpReady;
+  const feed = $('#dmFeed'); if (!feed) return;
+  const w = WP.get(wpKey(feed.dataset.peer, 'chat')); if (w) wpPaint($('#sheet > div'), w);
+}
+async function wpShrink(file, max) {
+  const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height); bmp.close();
+  const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .85));
+  if (!blob) throw new Error('Gambar tidak bisa diproses');
+  return blob;
+}
+let wpNow = null; /* { peer, kind, draft } */
+function wpBack() {
+  const t = wpNow; if (!t) return H.close();
+  if (t.kind === 'card') { H.close(); loadFriends() } else backToDM({ id: t.peer, draft: t.draft });
+}
+function wpSheet() {
+  const { peer, kind } = wpNow, w = WP.get(wpKey(peer, kind)), chat = kind === 'chat';
+  sheet(`<h3>${chat ? 'Wallpaper chat' : 'Wallpaper kotak chat'}</h3><p class="sub">Hanya tampil di HP ini. Temanmu tidak melihatnya.</p>
+    <div class="wpprev ${chat ? 'tall' : ''}" id="wpPrev"><span>${w ? '' : 'Belum ada gambar'}</span></div>
+    ${w ? `<label class="wpdim">Gelapkan gambar<input type="range" min="0" max="80" value="${w.dim}" oninput="H.wpDim(this.value)" onchange="H.wpDim(this.value,1)"></label>` : ''}
+    <button class="btn" onclick="H.wpPick()">${w ? 'Ganti gambar' : 'Pilih gambar dari galeri'}</button>
+    ${w ? '<button class="sm o" onclick="H.wpDel()">Hapus wallpaper</button>' : ''}<button class="sm o" onclick="H.wpDone()">${chat ? 'Kembali ke chat' : 'Selesai'}</button>`);
+  if (w) wpPaint($('#wpPrev'), w);
+  $('#sheet').onclick = e => e.target === $('#sheet') && wpBack();
+}
+H.wp = async (peer, kind) => {
+  wpNow = { peer, kind, draft: kind === 'chat' ? $('#dmInput')?.value || '' : '' };
+  if (kind === 'chat') H.dmStopTyping();
+  await wpReady; wpSheet();
+};
+H.wpPick = () => {
+  const t = wpNow, i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+  i.onchange = async () => {
+    const f = i.files?.[0]; if (!f) return;
+    try {
+      const key = wpKey(t.peer, t.kind), blob = await wpShrink(f, t.kind === 'chat' ? 1600 : 1000);
+      await wpSave(key, { blob, dim: WP.get(key)?.dim ?? 45 });
+      if (wpNow === t && $('#wpPrev')) wpSheet();
+      toast('Wallpaper dipasang');
+    } catch { toast('Gambar tidak bisa dipakai. Coba foto lain.') }
+  };
+  i.click();
+};
+H.wpDim = (v, save) => {
+  const key = wpKey(wpNow.peer, wpNow.kind), w = WP.get(key); if (!w) return;
+  w.dim = Number(v); wpPaint($('#wpPrev'), w);
+  if (save) wpSave(key, w).catch(() => toast('Gagal menyimpan'));
+};
+H.wpDel = async () => {
+  try { await wpSave(wpKey(wpNow.peer, wpNow.kind), null); wpSheet(); toast('Wallpaper dihapus') } catch { toast('Gagal menghapus') }
+};
+H.wpDone = wpBack;
+
+/* ---------- Reaksi emoji: tekan lama pesan, seperti WhatsApp ---------- */
+const RX_MAIN = ['👍','❤️','😂','😮','😢','🙏'], RX_MORE = ['🔥','🎉','👏','😍','🥰','😘','😎','🤣','😅','😭','😡','🤔','🙄','😴','💯','💔','✨','👌'];
+const RX = new Map(), rxAsked = new Set(); /* 'dm:12' -> { userId: emoji } */
+const RX_TARGET = '#dmFeed .dmline[data-mid], #chat .row[data-message-id] :is(.bub:not(.sys):not(.joinp), .gbub, .voicebubble)';
+const rxKey = el => el.dataset.mid ? 'dm:' + el.dataset.mid : 'room:' + el.closest('.row').dataset.messageId;
+const rxEls = () => [...document.querySelectorAll(RX_TARGET)];
+function rxPaint() {
+  const need = { dm: [], room: [] };
+  rxEls().forEach(el => {
+    const key = rxKey(el), [scope, id] = key.split(':');
+    if (!rxAsked.has(key)) { rxAsked.add(key); need[scope].push(id) }
+    const all = Object.values(RX.get(key) || {}), text = all.length ? [...new Set(all)].join('') + (all.length > 1 ? ' ' + all.length : '') : '';
+    const inside = scope === 'dm', near = inside ? el.lastElementChild : el.nextElementSibling;
+    let chip = near?.classList.contains('rxchip') ? near : null;
+    if (!text) return chip?.remove();
+    if (!chip) { chip = document.createElement('div'); chip.className = 'rxchip'; inside ? el.append(chip) : el.after(chip) }
+    if (chip.textContent !== text) chip.textContent = text;
+  });
+  for (const scope in need) if (need[scope].length) rxLoad(scope, need[scope]);
+}
+async function rxLoad(scope, ids) {
+  const { data, error } = await sb.from('chat_reactions').select('msg_id,user_id,emoji').eq('scope', scope).in('msg_id', ids);
+  if (error || !data?.length) return;
+  data.forEach(r => { const k = scope + ':' + r.msg_id; RX.set(k, { ...RX.get(k), [r.user_id]: r.emoji }) });
+  rxPaint();
+}
+let rxQueued = false;
+new MutationObserver(() => { if (rxQueued) return; rxQueued = true; requestAnimationFrame(() => { rxQueued = false; rxPaint() }) }).observe(document.body, { childList: true, subtree: true });
+sb.channel('reaksi').on('postgres_changes', { event: '*', schema: 'public', table: 'chat_reactions' }, p => {
+  const r = p.eventType === 'DELETE' ? p.old : p.new; if (!r?.msg_id) return;
+  const k = r.scope + ':' + r.msg_id, v = { ...RX.get(k) };
+  if (p.eventType === 'DELETE') delete v[r.user_id]; else v[r.user_id] = r.emoji;
+  RX.set(k, v); rxPaint();
+}).subscribe();
+async function rxSet(key, emoji) {
+  const [scope, msg_id] = key.split(':'), old = { ...RX.get(key) }, next = { ...old }, off = old[uid] === emoji;
+  off ? delete next[uid] : next[uid] = emoji;
+  RX.set(key, next); rxPaint();
+  const { error } = off ? await sb.from('chat_reactions').delete().match({ scope, msg_id, user_id: uid })
+    : await sb.from('chat_reactions').upsert({ scope, msg_id, user_id: uid, emoji }, { onConflict: 'scope,msg_id,user_id' });
+  if (error) { RX.set(key, old); rxPaint(); toast('Reaksi gagal: ' + error.message) }
+}
+let rxBar = null, rxTimer = 0, rxStart = null, rxBlock = 0;
+const rxClose = () => { rxBar?.remove(); rxBar = null };
+function rxOpen(el) {
+  rxClose();
+  const key = rxKey(el), copy = el.cloneNode(true);
+  copy.querySelectorAll('.msgtools,.rxchip,.replybox,small,button').forEach(x => x.remove());
+  const text = copy.textContent.trim();
+  rxBar = document.createElement('div'); rxBar.className = 'rxbar';
+  const btn = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; rxBar.append(b); return b };
+  const pick = e => btn(e, () => { rxClose(); rxSet(key, e) }).classList.toggle('on', RX.get(key)?.[uid] === e);
+  RX_MAIN.forEach(pick);
+  const more = btn('➕', () => { more.remove(); RX_MORE.forEach(pick); place() });
+  if (text) btn('📋', () => { rxClose(); navigator.clipboard?.writeText(text).then(() => toast('Pesan disalin'), () => toast('Tidak bisa menyalin')) }).title = 'Salin';
+  document.body.append(rxBar);
+  const place = () => {
+    const r = el.getBoundingClientRect(), h = rxBar.offsetHeight, w = rxBar.offsetWidth;
+    rxBar.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.top - h - 8)) + 'px';
+    rxBar.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  };
+  place(); navigator.vibrate?.(20);
+}
+const rxStop = () => { clearTimeout(rxTimer); rxStart = null };
+document.addEventListener('pointerdown', e => {
+  if (rxBar && !rxBar.contains(e.target)) rxClose();
+  rxStop();
+  const el = e.target.closest?.(RX_TARGET);
+  if (!el || e.button || e.target.closest('button,input,audio,a')) return;
+  rxStart = [e.clientX, e.clientY];
+  rxTimer = setTimeout(() => { rxBlock = Date.now() + 1200; rxOpen(el) }, 450);
+}, true);
+document.addEventListener('pointermove', e => { if (rxStart && Math.hypot(e.clientX - rxStart[0], e.clientY - rxStart[1]) > 10) rxStop() }, true);
+['pointerup', 'pointercancel', 'scroll'].forEach(n => document.addEventListener(n, rxStop, true));
+/* setelah tekan lama, jangan ikut membuka foto/tautan */
+document.addEventListener('click', e => { if (Date.now() < rxBlock && !rxBar?.contains(e.target)) { e.stopPropagation(); e.preventDefault(); rxBlock = 0 } }, true);
+document.addEventListener('contextmenu', e => { const el = e.target.closest?.(RX_TARGET); if (el) { e.preventDefault(); if (!rxBar) rxOpen(el) } });
 
 /* ---------- 8A+. Status teman: online, mengetik, dibaca ----------
    Channel 'gp' = presence GLOBAL (semua pengguna yang membuka aplikasi), jadi status online teman tampil
@@ -8242,7 +8450,7 @@ H.spk = () => {
 const WK = {};
 /* ---- Suara keluar: satu AudioContext bersama (Chrome membatasi jumlah AudioContext, banyak kursi = context habis = suara mati)
    Suara lawan bicara DIKUATKAN lewat GainNode + kompresor, karena saat mikrofon aktif HP memutar suara WebRTC sangat pelan. ---- */
-const VOICE_GAIN = 3;
+const VOICE_GAIN = 1.4; /* terlalu besar = gema & bunyi nging */
 let VCTX = null; const VGN = {};
 function vctx() {
   try {
@@ -8324,14 +8532,14 @@ function mkpc(id, init) {
     if (pcs[id] !== o) return;
     const st = pc.connectionState;
     if (st === 'failed') { voiceWarn(); redo(id, o) }
-    else if (st === 'disconnected') setTimeout(() => pcs[id] === o && pc.connectionState !== 'connected' && redo(id, o), 3000);
+    else if (st === 'disconnected') setTimeout(() => pcs[id] === o && pc.connectionState !== 'connected' && redo(id, o), 8000);
   };
   if (stream) stream.getTracks().forEach(t => pc.addTrack(t, stream)); else if (init) pc.addTransceiver('audio', { direction: 'recvonly' });
   return o;
 }
 async function connect(id) {
   const o = mkpc(id, true);
-  o.t = setTimeout(() => o.pc.connectionState !== 'connected' && redo(id, o), 10000); /* belum tersambung dalam 10 dtk = ulangi */
+  o.t = setTimeout(() => o.pc.connectionState !== 'connected' && redo(id, o), 20000); /* belum tersambung dalam 20 dtk = ulangi (data seluler bisa lambat) */
   try { await o.pc.setLocalDescription(await o.pc.createOffer()); sig(id, { d: o.pc.localDescription }) } catch {}
 }
 const flush = o => o.q.splice(0).forEach(c => o.pc.addIceCandidate(c).catch(() => {}));
