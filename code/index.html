@@ -869,6 +869,8 @@ html.lite #fx .bo{display:none}
 #botFab.hidden{display:none!important}
 #actFab{position:fixed;right:10px;bottom:calc(272px + env(safe-area-inset-bottom));z-index:28;width:44px;height:44px;border-radius:50%;background:linear-gradient(#ff9fcf,#e0457b);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 16px #000a,0 0 0 2px #ffffff22;opacity:.95;border:0;padding:0}
 #actFab.hidden{display:none!important}
+#kebunFab{position:fixed;right:10px;bottom:calc(326px + env(safe-area-inset-bottom));z-index:28;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#8fd45a,#2f6b22);border:2px solid var(--gold);box-shadow:0 4px 16px #000a;font-size:24px;display:grid;place-items:center;padding:0}
+#kebunFab.hidden{display:none!important}
 #actFab{background:radial-gradient(circle at 50% 30%,#4a2c60,#1a0f22);border:2px solid var(--gold)}
 #actFab svg{width:32px;height:32px;pointer-events:none}
 #actFab.new{animation:evWig 1.6s ease-in-out infinite}
@@ -2071,7 +2073,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </style>
 <style>
 /* Tombol Pandu (AI), event, dan peti misi hanya tampil di menu Postingan */
-body:has(#pgPosts.hidden) :is(#botFab,#actFab,#petiFab,#botHello){display:none!important}
+body:has(#pgPosts.hidden) :is(#botFab,#actFab,#kebunFab,#petiFab,#botHello){display:none!important}
 /* Reaksi emoji chat */
 #chat .row :is(.bub,.gbub,.voicebubble),#dmFeed .dmline{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #chat .row img,#dmFeed .dmline img{-webkit-touch-callout:none}
@@ -2210,7 +2212,7 @@ body:has(#pgPosts.hidden) :is(#botFab,#actFab,#petiFab,#botHello){display:none!i
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="kebunFab" class="hidden" onclick="H.kebun()" title="Kebun Ceria" aria-label="Kebun Ceria">🌱</button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -4243,11 +4245,9 @@ const ACT_FAB_IMG = '';
 if (ACT_FAB_IMG) { const i = document.getElementById('actFabImg'); if (i) i.outerHTML = `<img id="actFabImg" src="${ACT_FAB_IMG}" alt="">` }
 H.gameEvent = () => (sheet(`<h3>Game & Event</h3>
   <div style="display:grid;gap:10px;margin-top:8px">
-    <div id="kbRank" style="text-align:left">Memuat rank kebun…</div>
-    <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.kebun()">${ms('agriculture')} Kebun Ceria</button>
     <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.events()">${ms('celebration')} Event${evIsNew() ? '<i class="evnewdot"></i>' : ''}</button>
     <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.games()">${ms('sports_esports')} Game Koin</button>
-  </div>`), kebunRank());
+  </div>`));
 /* Rank poin kebun, tampil di atas menu Kebun */
 async function kebunRank() {
   const r = await sb.from('kebun_poin').select('user_id,poin').order('poin', { ascending: false }).limit(5);
@@ -4265,8 +4265,9 @@ H.kebun = () => {
   const d = document.createElement('div');
   d.id = 'kebunBox';
   d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;background:#6b4423';
-  d.innerHTML = `<button style="border:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:left;font-weight:800;background:#6b4423;color:#fff" onclick="this.parentNode.remove()">← Kembali</button><iframe src="kebun.html?u=${encodeURIComponent(uid)}" title="Kebun Ceria" style="flex:1;border:0;width:100%"></iframe>`;
+  d.innerHTML = `<div style="display:flex;justify-content:space-between;padding:env(safe-area-inset-top) 0 0"><button style="border:0;padding:10px 14px;font-weight:800;background:none;color:#fff" onclick="this.closest('#kebunBox').remove()">← Kembali</button><button id="kbBtn" style="border:0;padding:10px 14px;font-weight:800;background:none;color:#ffd86b">🏆 Rank</button></div><div id="kbRank" hidden style="padding:10px 14px;background:#2b1b0e;color:#fff;max-height:50vh;overflow:auto"></div><iframe src="kebun.html?u=${encodeURIComponent(uid)}" title="Kebun Ceria" style="flex:1;border:0;width:100%"></iframe>`;
   document.body.appendChild(d);
+  d.querySelector('#kbBtn').onclick = () => { const r = d.querySelector('#kbRank'); r.hidden = !r.hidden; if (!r.hidden) { r.textContent = 'Memuat rank…'; kebunRank() } };
 };
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
 async function startEvents() {
@@ -4453,7 +4454,7 @@ async function startRoom() {
   if (inRoom) return;
   $('#setup').classList.add('hidden'); $('#room').style.display = 'flex'; $('#nav').classList.remove('hidden'); inRoom = true;
   prof[uid] = { ...prof[uid], ...me }; applyTheme(); nLoad(); logVisit();
-  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); botWelcome(); misBoot(); rxStart(); bgStart(); lsStart();
+  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); $('#kebunFab')?.classList.remove('hidden'); botWelcome(); misBoot(); rxStart(); bgStart(); lsStart();
   setTimeout(cleanupDMs, 6000); clearInterval(startRoom.dc); startRoom.dc = setInterval(cleanupDMs, 30 * 60 * 1000);
   settings = (await sb.from('room_settings').select('*').single()).data || settings;
   await loadTitleRules();
