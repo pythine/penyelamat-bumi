@@ -4017,7 +4017,7 @@ H.evEnter = async id => {
       <div class="evqb">${art}<small>${esc(evRwText(x))}</small>
       ${host ? `<button class="sm o" onclick="H.evmDel(${x.id})">Hapus</button>` : mine ? `<em>${mine.status === 'done' ? 'Diterima ✅' : 'Dicek Host ⏳'}</em>` : ''}</div>
       ${!host && !mine && x.need_invite ? `<div class="evqc"><span style="flex:1">Teman daftar: <b>${Math.min(evRefN(x), x.need_invite)}/${x.need_invite}</b></span><button class="sm" onclick="H.evShare()">Bagikan link</button></div>` : ''}
-      ${!host && !mine && x.check_type ? `<div class="evqc"><span style="flex:1">Dicek otomatis oleh sistem</span><button class="sm evgold" onclick="H.evmCheck(${x.id})">Cek &amp; ambil hadiah</button></div>` : ''}
+      ${!host && !mine && x.check_type ? `<div class="evqc"><button class="sm o" style="flex:1" onclick="H.evGo('${x.check_type}',${x.id})">${x.check_type === 'share' ? 'Bagikan sekarang' : 'Mulai misi'}</button><button class="sm evgold" onclick="H.evmCheck(${x.id})">Cek &amp; ambil hadiah</button></div>` : ''}
       ${host || mine || x.check_type || (x.need_invite && evRefN(x) < x.need_invite) ? '' : `<div class="evqc"><input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm evgold" onclick="H.evmClaim(${x.id})">Klaim</button></div>`}</div>`;
   };
   const hero = e.image || ms_.find(x => x.reward_url)?.reward_url;
@@ -4027,7 +4027,7 @@ H.evEnter = async id => {
     ${host ? `<h3 class="sec">Menunggu persetujuan</h3>${waiting.map(x => `<div class="evm"><b>${esc(names[x.user_id] || 'Anggota')}</b><small>${esc(ms_.find(y => y.id === x.mission_id).title)}: ${esc(x.proof || '-')}</small><div class="acts"><button class="sm o" onclick="H.evmNo(${x.mission_id},'${x.user_id}')">Tolak</button><button class="sm" onclick="H.evmOk(${x.mission_id},'${x.user_id}')">Beri hadiah</button></div></div>`).join('') || '<p class="sub">Belum ada klaim.</p>'}
     <h3 class="sec">Tambah misi</h3><input id="evmT" class="inp" maxlength="120" placeholder="Tugas misinya">
     <select id="evmW" class="inp" aria-label="Tab misi"><option value="">Tab Harian</option><option value="[M] ">Tab Mingguan</option></select>
-    <select id="evmC" class="inp" aria-label="Cara pengecekan"><option value="">Dicek Host (manual)</option><option value="invite">Otomatis: ajak teman daftar</option><option value="story">Otomatis: unggah story</option><option value="comment">Otomatis: komentari story berbeda</option><option value="follow">Otomatis: ikuti anggota</option><option value="visit">Otomatis: berkunjung di hari berbeda</option></select>
+    <select id="evmC" class="inp" aria-label="Cara pengecekan"><option value="">Dicek Host (manual)</option><option value="share">Otomatis: bagikan event (WA/IG)</option><option value="invite">Otomatis: ajak teman daftar</option><option value="story">Otomatis: unggah story</option><option value="comment">Otomatis: komentari story berbeda</option><option value="follow">Otomatis: ikuti anggota</option><option value="visit">Otomatis: berkunjung di hari berbeda</option></select>
     <input id="evmCN" class="inp" type="number" min="1" max="50" placeholder="Target untuk cek otomatis (mis. 3)">
     <input id="evmN" class="inp" type="number" min="0" max="50" placeholder="Wajib ajak berapa teman daftar? (kosong = tidak)">
     <select id="evmK" class="inp"><option value="coin">Hadiah koin</option><option value="border">Hadiah border</option><option value="other">GIF atau hadiah lain</option></select>
@@ -4057,6 +4057,24 @@ H.evShare = async () => {
     if (navigator.share) await navigator.share({ title: 'Voice & Gift Room', text: 'Yuk gabung!', url });
     else { await navigator.clipboard.writeText(url); toast('Link disalin') }
   } catch (x) { if (x.name !== 'AbortError') prompt('Salin link ini:', url) }
+};
+/* Tombol Mulai misi: antar pengguna ke tempat mengerjakannya */
+H.evGo = async (type, id) => {
+  if (type === 'invite') return H.evShare();
+  if (type === 'share') {
+    const url = EV_WEB + '?ref=' + uid, text = 'Yuk ikut event di Voice & Gift Room!';
+    try {
+      if (navigator.share) await navigator.share({ title: evPage.title, text, url });
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
+    } catch (x) { return toast('Belum dibagikan') }
+    const { error } = await sb.rpc('evm_share', { p_mission: id });
+    if (error) return toast(misNoFn(error) ? 'Host perlu menjalankan cek_otomatis.sql terbaru.' : error.message);
+    return H.evmCheck(id);
+  }
+  H.close();
+  H.tab(type === 'follow' ? 'friends' : type === 'visit' ? 'room' : 'posts');
+  if (type === 'story') H.addStory();
+  toast({ story: 'Unggah story-mu', comment: 'Buka story lalu beri komentar', follow: 'Ikuti anggota lain', visit: 'Kunjungan hari ini sudah dihitung, datang lagi besok' }[type]);
 };
 H.evBgSave = async bg => {
   const e = evPage; if (!e) return;
