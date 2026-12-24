@@ -2067,6 +2067,20 @@ body:has(#pgPosts.hidden) :is(#botFab,#actFab,#petiFab,#botHello){display:none!i
 #rxPop .rxrow{display:flex;align-items:center;gap:10px;padding:6px 2px}#rxPop .rxrow span{flex:1}#rxPop .rxrow b{font-size:22px}
 #rxPop .rxrow button{font-size:12px;color:#ff9aa0}
 </style>
+<style>
+/* Gambar border di notifikasi */
+.nbd{width:52px;height:52px;flex:none;display:grid;place-items:center;--cap:var(--bdstd)}
+.nbd img.bdimg{background:none!important}
+.nbd img{pointer-events:none}
+.pftabs button,.bdTabs button{position:relative}
+</style>
+<style id="bdDotCss"></style>
+<style>
+/* Terakhir aktif di chat */
+.meta .ls{margin-left:6px;font-size:10px;font-weight:600;color:#9a8f84;white-space:nowrap}
+.meta .ls:not(:empty)::before{content:'• '}
+.meta .ls.on{color:#6be07a}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2834,7 +2848,7 @@ function showFx(g, who, to, giftIndex, qty = 1, force = false) {
   const named = !!g?.name, points = Number(g?.points || 0) * qty, tier = named ? (force ? Math.max(3, tierOf(points)) : tierOf(points)) : 0;
   const video = named ? (giftVideos?.[giftIndex]?.url || '') : '', hasVid = /^https:\/\//i.test(video);
   if (named) { giftLane(g, who, to, qty); try { navigator.vibrate?.(tier >= 4 ? [60, 40, 90] : tier >= 3 ? 40 : 15) } catch {} }
-  if (named && !hasVid && tier < 3) return; /* hadiah kecil: cukup pita di kiri, layar tidak tertutup (seperti TikTok) */
+  /* hadiah kecil juga beranimasi, tanpa latar gelap supaya room tetap terlihat */
   if (!force && showFx.until > Date.now() && (named ? tier <= (showFx.tier ?? 0) : tier < (showFx.tier ?? 0))) return; /* efek yang sedang main tidak diulang dari awal; kombo tetap terhitung di pita kiri */
   const gd = hasVid ? 12 : GFX_DUR[tier], [gc, gc2] = GFX_COL[tier], mot = hasVid ? 'vid' : (g?.anim && GIFT_ANIMS.some(a => a[0] === g.anim) ? g.anim : (g?.fx || 'pop'));
   showFx.tier = tier; showFx.until = Date.now() + gd * 1000;
@@ -2845,7 +2859,7 @@ function showFx(g, who, to, giftIndex, qty = 1, force = false) {
   const conf = n => Array.from({ length: n }, () => `<i class="cf" style="--x:${Math.round(rnd(0, 98))}vw;--dx:${Math.round(rnd(-14, 14))}vw;--dl:${rnd(0, 2.2).toFixed(2)}s;--rd:${rnd(2.4, 4.2).toFixed(2)}s;--c:${pick1(['#ff3d6e','#ffd84a','#3de0ff','#7dff6b','#c46bff','#fff'])}"></i>`).join('');
   const nR = [0, 0, 0, 6, 10, 16][tier], set = tier >= 5 ? ['🪙','💎','👑','✨'] : tier >= 4 ? ['🪙','✨','💎'] : ['✨','⭐'];
   const bk = () => `<div class="bk"><i class="bk1"></i><i class="bk2"></i><i class="bk3"></i>${Array.from({ length: 10 }, () => `<i class="bo" style="--x:${Math.round(rnd(2, 96))}vw;--s:${Math.round(rnd(14, 46))}px;--dl:${rnd(0, 3).toFixed(2)}s;--rd:${rnd(3.2, 5.5).toFixed(2)}s"></i>`).join('')}</div>`;
-  const layers = (tier >= 2 || hasVid ? bk() : '') + (tier >= 2 ? '<div class="vig"></div>' : '') + (tier >= 3 ? '<div class="rays"></div>' : '') + (tier >= 4 ? '<div class="flash"></div>' : '')
+  const layers = (tier >= 3 || hasVid ? bk() : '') + (tier >= 3 ? '<div class="vig"></div>' : '') + (tier >= 3 ? '<div class="rays"></div>' : '') + (tier >= 4 ? '<div class="flash"></div>' : '')
     + burst([0, 5, 7, 9, 11, 14][tier]) + (nR ? rain(nR, set) : '') + (tier >= 3 ? conf(tier * 9) : '');
   const visual = hasVid
     ? `<video class="gift-fx-video" src="${esc(video)}" autoplay muted playsinline preload="auto" onended="H.hideGiftFx()" onerror="H.hideGiftFx()"></video>`
@@ -4299,7 +4313,7 @@ async function startRoom() {
   if (inRoom) return;
   $('#setup').classList.add('hidden'); $('#room').style.display = 'flex'; $('#nav').classList.remove('hidden'); inRoom = true;
   prof[uid] = { ...prof[uid], ...me }; applyTheme(); nLoad(); logVisit();
-  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); botWelcome(); misBoot(); rxStart(); bgStart();
+  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); botWelcome(); misBoot(); rxStart(); bgStart(); lsStart();
   setTimeout(cleanupDMs, 6000); clearInterval(startRoom.dc); startRoom.dc = setInterval(cleanupDMs, 30 * 60 * 1000);
   settings = (await sb.from('room_settings').select('*').single()).data || settings;
   await loadTitleRules();
@@ -4432,7 +4446,7 @@ async function startRoom() {
       if (p.new.id === uid) {
         if (p.new.gift_tickets > me.gift_tickets && Date.now() > chestQuiet) { const add = (p.new.gift_tickets - (me.gift_tickets || 0)).toLocaleString('id-ID'); showFx({ e: '🎉' }, `Kamu dapat +${add} Koin Emas 🪙 dari Host`); pushNotif({ type: 'host', icon: '🪙', title: 'Host 👑', text: `memberimu +${add} Koin Emas`, tab: 'me', act: { k: 'tab', t: 'me' } }) }
         if (p.new.theme_ok && !me.theme_ok) { showFx({ e: '🎨' }, 'Tema chat terbuka! Semua tema bebas dipakai'); pushNotif({ type: 'host', icon: '🎨', title: 'Host 👑', text: 'membuka semua tema chat untukmu', tab: 'me', act: { k: 'tab', t: 'me' } }) }
-        if ((p.new.borders || []).length > (me.borders || []).length) pushNotif({ type: 'host', icon: '🖼️', title: 'Host 👑', text: 'membuka border baru untukmu', tab: 'me', act: { k: 'tab', t: 'me' } });
+        if (p.new.borders) bdArrived(p.new.borders.filter(x => !(me.borders || []).includes(x)));
         me = { ...me, ...p.new, ...(bdKeep ? { avatar_border: me.avatar_border } : {}) }; trackRoom(); renderProf();
       }
     }).subscribe(async status => {
@@ -6823,6 +6837,41 @@ H.setTheme = async id => {
 };
 
 /* ---------- 7B. Border avatar koleksi ---------- */
+/* Border baru: gambar di notifikasi + titik merah penunjuk jalan (Profil > Tampilan > kategori > border) sampai diketuk */
+const bdBought = new Set(), bdNewKey = () => 'bdnew_' + uid;
+const bdNewList = () => { try { const a = JSON.parse(localStorage.getItem(bdNewKey())); return Array.isArray(a) ? a : [] } catch { return [] } };
+const bdNameOf = id => CUSTOM.border[id]?.name || [...BORDERS, ...TITLE_BORDERS, ...HOST_BORDERS].find(b => b.id === id)?.name || 'Eksklusif';
+const bdGroupOf = id => String(id).startsWith('cb-') ? 'buat' : coupleKind(id) ? 'couple' : TITLE_BORDERS.some(b => b.id === id) ? 'gelar'
+  : HOST_BORDERS.some(b => b.id === id) ? 'host' : BORDERS.some(b => b.lux && b.id === id) ? 'mewah' : 'dasar';
+const bdThumb = id => `<span class="nbd">${avatarHTML(me?.avatar || '', 0, '', 36, '', id)}</span>`;
+function bdDotPaint() {
+  const css = document.getElementById('bdDotCss'); if (!css || !me) return;
+  const ids = bdNewList().filter(id => (me.borders || []).includes(id) && /^[\w-]+$/.test(id));
+  if (!ids.length) { css.textContent = ''; return }
+  const sel = ['#nav button[data-t="me"]', `.pftabs button[onclick="H.pfTab('bd')"]`,
+    ...new Set(ids.map(id => `.bdTabs button[data-k="${bdGroupOf(id)}"]`)), ...ids.map(id => `#pfBox .gi[onclick="H.useBorder('${id}')"]`)];
+  css.textContent = `${sel.map(x => x + '::after').join(',')}{content:'';position:absolute;top:3px;right:6px;width:11px;height:11px;border-radius:50%;background:#ff2d4d;box-shadow:0 0 0 2px #0c0806,0 0 8px #ff2d4d;z-index:8;pointer-events:none}
+#nav button[data-t="me"]::after{right:auto;left:calc(50% + 8px);top:0}
+#pfBox .gg ${ids.map(id => `.gi[onclick="H.useBorder('${id}')"]`).join(',#pfBox .gg ')}{border-color:#ff2d4d!important}`;
+}
+function bdSeen(id) {
+  const a = bdNewList(); if (!a.includes(id)) return;
+  try { localStorage.setItem(bdNewKey(), JSON.stringify(a.filter(x => x !== id))) } catch {}
+  bdDotPaint();
+}
+function bdArrived(ids) {
+  ids = ids.filter(id => !bdBought.has(id)); if (!ids.length) return;
+  try { localStorage.setItem(bdNewKey(), JSON.stringify([...new Set([...bdNewList(), ...ids])])) } catch {}
+  setTimeout(bdDotPaint, 0); /* setelah me.borders diperbarui */
+  ids.forEach(id => pushNotif({ key: 'bd:' + id + ':' + new Date().toDateString(), type: 'host', icon: '🖼️', bd: id, title: 'Host 👑',
+    text: `mengirim border ${bdNameOf(id)} · ketuk untuk memakai`, tab: 'me', act: { k: 'border', id } }));
+}
+/* Ketuk notifikasi: langsung dibawa ke border-nya */
+function bdGo(id) {
+  H.tab('me'); bdTab = bdGroupOf(id); H.pfTab('bd');
+  const go = () => document.querySelector(`#pfBox .gi[onclick="H.useBorder('${CSS.escape(id)}')"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(go, 600); setTimeout(go, 1500);
+}
 const BORDER_DAYS = 7, borderBase = id => String(id).startsWith('lux-') ? 3000 : 1000;
 const clanDisc = () => Math.min(40, (myClan ? clanLv(myClan) : 0) * 5);
 const borderCost = id => Math.max(1, Math.round(borderBase(id) * (100 - clanDisc()) / 100));
@@ -6874,6 +6923,7 @@ function borderGridHTML() {
 }
 /* Langsung tampil di layar (optimistis), server menyusul; jika gagal dikembalikan lagi */
 H.useBorder = async id => {
+  bdSeen(id);
   const prev = me.avatar_border || null, nb = id || null;
   bdBusy++; bdLock = Date.now() + 10000;
   me = { ...me, avatar_border: nb }; prof[uid] = { ...prof[uid], avatar_border: nb };
@@ -6921,9 +6971,9 @@ async function refreshMyBorders() {
   const nb = data.borders || [], ob = me.borders || [];
   if (data.border_exp !== undefined) me = { ...me, border_exp: data.border_exp };
   if (JSON.stringify(nb) === JSON.stringify(ob) && (data.avatar_border || null) === (me.avatar_border || null)) return;
-  const more = nb.length > ob.length;
+  const added = nb.filter(x => !ob.includes(x));
   me = { ...me, borders: nb, avatar_border: data.avatar_border }; prof[uid] = { ...prof[uid], avatar_border: data.avatar_border };
-  if (more) pushNotif({ type: 'host', icon: '🖼️', title: 'Host 👑', text: 'membuka border baru untukmu', tab: 'me', act: { k: 'tab', t: 'me' } });
+  bdArrived(added);
   trackRoom(); repaintMine();
 }
 H.titleBdLocked = id => {
@@ -6940,6 +6990,7 @@ H.borderLocked = id => {
 };
 H.buyBorder = async id => {
   const b = BORDERS.find(x => x.id === id); if (!b) return;
+  bdBought.add(id);
   const { error } = await sb.rpc('buy_border', { b: id });
   if (error) return toast(/function|schema cache/i.test(error.message || '') ? 'Jalankan border_coin.sql di Supabase dulu.' : error.message);
   const { data } = await sb.from('profiles').select('gift_tickets,borders,border_exp').eq('id', uid).maybeSingle();
@@ -7012,6 +7063,7 @@ function bgMissed() {
   if (Array.isArray(seen)) {
     const b = (me?.borders || []).filter(x => !seen.includes(x)).pop(), end = b && me.border_exp?.[b];
     const left = end ? Math.ceil((Date.parse(end) - Date.now()) / 864e5) : 0;
+    bdArrived((me?.borders || []).filter(x => !seen.includes(x)));
     if (b && (!end || left > 0)) bgShow({ b, id: uid, from: 'Host', to: me.name, av: me.avatar, days: left });
   }
   bgRemember();
@@ -7019,7 +7071,7 @@ function bgMissed() {
 function bgStart() {
   if (bgChan) return;
   bgChan = sb.channel('bdgift', { config: { broadcast: { self: false } } }).on('broadcast', { event: 'bgf' }, ({ payload }) => bgGlobal(payload)).subscribe();
-  setTimeout(() => { bgMissed(); setInterval(bgRemember, 5000) }, 4000);
+  setTimeout(() => { bgMissed(); setInterval(bgRemember, 5000); bdDotPaint() }, 4000);
 }
 H.bgfTest = b => { H.close(); showBorderGift(b, me.name, me.name, me.avatar) };
 H.giveBorder = async (id, b) => {
@@ -7048,7 +7100,7 @@ function addRoomMessage(m, live) {
 
 function addMsg(m, live) {
   const c = $('#chat'), d = document.createElement('div'), hb = m.is_host ? '<i class="bdg">👑 HOST</i>' : '';
-  const head = avatarHTML(m.avatar, prof[m.user_id]?.points, 'av', 34, m.user_id ? ` onclick="H.view('${m.user_id}')" style="cursor:pointer"` : '', prof[m.user_id]?.avatar_border, m.is_host || prof[m.user_id]?.is_host, m.user_id), meta = `<div class="meta">${hb}${badge(prof[m.user_id]?.points)}${esc(m.name)}</div>`;
+  const head = avatarHTML(m.avatar, prof[m.user_id]?.points, 'av', 34, m.user_id ? ` onclick="H.view('${m.user_id}')" style="cursor:pointer"` : '', prof[m.user_id]?.avatar_border, m.is_host || prof[m.user_id]?.is_host, m.user_id), meta = `<div class="meta">${hb}${badge(prof[m.user_id]?.points)}${esc(m.name)}${m.user_id ? `<span class="ls" data-ls="${esc(m.user_id)}"></span>` : ''}</div>`;
   d.className = 'row';
   if (m?.id != null) d.dataset.messageId = String(m.id);
   if (m.type === 'join') { const jl = Math.min(MAX_LV, lvl(prof[m.user_id]?.points)); d.innerHTML = `<div class="bub joinp" style="${jbStyle(jl)}">${hb}${badgeOf(jl)}<b>${esc(m.name)}</b> sedang bergabung</div>`; if (live) showJoinBanner(m.user_id, m.name, m.avatar); }
@@ -7085,6 +7137,7 @@ function addMsg(m, live) {
   }
   c.append(d); while (c.children.length > 80) c.firstChild.remove();
   if (m.id != null && d.querySelector('.gbub,.voicebubble,.bub:not(.sys):not(.joinp)')) { msgOwner.set(String(m.id), m.user_id); rxSeen('room', m.id) }
+  if (d.querySelector('[data-ls]')) lsQueue();
   c.scrollTop = c.scrollHeight;
 }
 /* Langkah 1: pilih penerima. Langkah 2: pilih gift. */
@@ -7492,7 +7545,7 @@ async function loadFriends() {
     ${relHtml}
     <h3 class="sec">Daftar Teman (${friendRows.length})</h3>
     ${[...friendRows].sort((a,b)=>isOn(b.id)-isOn(a.id)).map(u=>`<div class="friendcard chatrow" onclick="H.openDM('${u.id}')"><img src="${esc(u.avatar||'')}" onclick="event.stopPropagation();H.view('${u.id}')"><div class="finfo"><b>${esc(u.name)}</b><small class="fst off" data-fst="${u.id}"></small></div>${dmBadge(u.id)}</div>`).join('')||'<p class="empty-t">Belum ada teman. Tambahkan teman untuk mulai chat.</p>'}`;
-  refreshFriendStatus(); renderRadar(true);
+  refreshFriendStatus(); lsQueue(); renderRadar(true);
 }
 H.findFriends=()=>sheet(`<h3>Tambah Teman</h3><p class="sub">Cari anggota menggunakan nama profilnya.</p><input id="friendSearch" class="inp" placeholder="Ketik nama teman..." oninput="H.searchFriends()" autocomplete="off"><div id="friendResults" style="margin-top:10px"><p class="empty-t">Masukkan nama untuk mencari.</p></div>`);
 H.searchFriends=async()=>{
@@ -7581,6 +7634,7 @@ function renderDM(){
     } }
   sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Kembali"><span class="ms">arrow_back</span></button><img src="${esc(dmPeer.avatar||'')}"><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(dmPeer.name)}</h3><p class="sub fst off" id="dmStatus" data-fst="${esc(dmPeer.id)}" style="margin:0"></p></div><button class="sm" onclick="H.fotoInvite()" title="Ajak foto jarak jauh"><span class="ms">photo_camera</span> Foto</button><button class="sm" onclick="H.giftDM()" title="Kirim gift hadiah"><span class="ms">redeem</span> Gift</button></div><p class="dmnote">🧹 Pesan yang sudah dibaca terhapus otomatis setelah 24 jam</p><div class="dmfeed" id="dmFeed" data-peer="${esc(dmPeer.id)}">${lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>'}<div class="dmline typ hidden" id="dmTyp"><i></i><i></i><i></i></div></div><div id="dmReplyHint"></div><div id="gifPanel" class="hidden"></div><div class="dmcomposer"><button class="ib" onclick="H.tagDM()" title="Tag teman"><span class="ms">alternate_email</span></button><button class="ib" onclick="H.onceDM()" title="Kirim foto sekali lihat"><span class="ms">photo_camera</span></button><button class="ib gifbtn" onclick="H.gifDM()" title="Kirim GIF">GIF</button><input id="dmInput" class="inp" maxlength="200" placeholder="Tulis pesan..." oninput="H.dmTyping()" onkeydown="if(event.key==='Enter')H.sendDM()"><button class="ib sendb" onclick="H.sendDM()"><span class="ms">send</span></button></div>`, true);
   dmMessages.forEach(m=>rxSeen('dm',m.id));
+  lsQueue();
   const f=$('#dmFeed');if(f)f.scrollTop=f.scrollHeight;renderDMReplyHint();const di=$('#dmInput');if(di&&keep){di.value=keep;if(foc){di.focus();try{di.setSelectionRange(keep.length,keep.length)}catch{}}}
   refreshFriendStatus();
 }
@@ -7714,7 +7768,43 @@ H.doForwardRoom=async friendId=>{
    Channel 'gp' = presence GLOBAL (semua pengguna yang membuka aplikasi), jadi status online teman tampil
    walau mereka sedang tidak berada di room yang sama. 'typ' dan 'seen' dikirim lewat broadcast channel yang sama. */
 function isOn(id) { return !!gOnline[id] || !!online[id] }
-function stOf(id) { return typIn[id] ? ['typ', 'mengetik…'] : isOn(id) ? ['on', 'Online'] : ['off', 'Offline'] }
+/* Terakhir aktif (server: terakhir_aktif.sql). Waktu memakai jam server, dicatat tiap 60 detik selama aplikasi terlihat. */
+const lsAt = new Map(); let lsSkew = 0, lsT = null, lsTimer = null;
+const lsNow = () => Date.now() + lsSkew;
+function lsText(id) {
+  const t = lsAt.get(id); if (!t) return '';
+  const m = Math.floor((lsNow() - t) / 60000);
+  return m < 1 ? 'baru saja' : m < 60 ? m + ' menit lalu' : m < 1440 ? Math.floor(m / 60) + ' jam lalu' : Math.floor(m / 1440) + ' hari lalu';
+}
+const lsOn = id => id === uid || isOn(id) || (lsAt.has(id) && lsNow() - lsAt.get(id) < 90000);
+function lsPaint() {
+  document.querySelectorAll('[data-ls]').forEach(e => {
+    const id = e.dataset.ls, on = lsOn(id), t = on ? 'online' : lsText(id) ? 'aktif ' + lsText(id) : '';
+    e.classList.toggle('on', on); if (e.textContent !== t) e.textContent = t;
+  });
+  refreshFriendStatus();
+}
+async function lsLoad() {
+  const ids = [...new Set([...document.querySelectorAll('[data-ls],[data-fst]')].map(e => e.dataset.ls || e.dataset.fst))].filter(Boolean);
+  for (let i = 0; i < ids.length; i += 60) {
+    const { data, error } = await sb.from('user_last_seen').select('user_id,at').in('user_id', ids.slice(i, i + 60));
+    if (error) return;
+    (data || []).forEach(r => lsAt.set(r.user_id, Date.parse(r.at)));
+  }
+  lsPaint();
+}
+const lsQueue = () => { clearTimeout(lsT); lsT = setTimeout(lsLoad, 300) };
+async function lsTouch() {
+  const { data, error } = await sb.rpc('touch_seen');
+  if (!error && data) lsSkew = Date.parse(data) - Date.now();
+}
+function lsStart() {
+  if (lsTimer) return;
+  lsTouch().then(lsQueue);
+  lsTimer = setInterval(() => { if (!document.hidden) { lsTouch(); lsLoad() } }, 60000);
+  document.addEventListener('visibilitychange', () => { lsTouch(); if (!document.hidden) lsQueue() });
+}
+function stOf(id) { return typIn[id] ? ['typ', 'mengetik…'] : lsOn(id) ? ['on', 'Online'] : ['off', lsText(id) ? 'Terakhir aktif ' + lsText(id) : 'Offline'] }
 function refreshFriendStatus() {
   document.querySelectorAll('[data-fst]').forEach(e => {
     const [c, t] = stOf(e.dataset.fst);
@@ -8174,7 +8264,7 @@ async function pushNotif(o) {
   const tab = o.tab || 'room';
   const here = tab === 'room' && curTab() === 'room' && !document.hidden; /* tag/balasan di room yang sedang dibuka: sudah terlihat di chat */
   const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: o.key, type: o.type, icon: o.icon || '🔔',
-    title: o.title || who?.name || 'Notifikasi', text: o.text || '', from: o.from || '', avatar: who?.avatar || '', t: o.t || Date.now(), count: o.count || 1, read: here, tab, act: o.act || null };
+    bd: o.bd || '', title: o.title || who?.name || 'Notifikasi', text: o.text || '', from: o.from || '', avatar: who?.avatar || '', t: o.t || Date.now(), count: o.count || 1, read: here, tab, act: o.act || null };
   notifs.unshift(n); if (o.t) notifs.sort((a, b) => b.t - a.t); notifs = notifs.slice(0, 60); nSave(); nRender();
   if (here || o.silent) return n;
   nBannerQ.push(n); if (nBannerQ.length > 4) nBannerQ.shift();
@@ -8185,7 +8275,7 @@ function nBannerNext() {
   const n = nBannerQ.shift(), e = $('#nbanner');
   if (!n) { nBannerBusy = false; return }
   nBannerBusy = true;
-  e.innerHTML = `${n.avatar ? `<img src="${esc(n.avatar)}">` : `<span class="ni">${n.icon}</span>`}<div><b>${esc(n.title)}</b><small>${n.icon} ${esc(n.text)}</small></div>`;
+  e.innerHTML = `${n.bd ? bdThumb(n.bd) : n.avatar ? `<img src="${esc(n.avatar)}">` : `<span class="ni">${n.icon}</span>`}<div><b>${esc(n.title)}</b><small>${n.bd ? '' : n.icon} ${esc(n.text)}</small></div>`;
   e.onclick = () => { e.classList.remove('on'); H.nOpen(n.id) };
   e.classList.add('on');
   clearTimeout(nBannerNext.t);
@@ -8209,7 +8299,7 @@ function nAlert(n) {
     navigator.serviceWorker?.ready.then(r => r.showNotification(n.title, opt)).catch(() => { try { new Notification(n.title, opt) } catch {} });
   }
 }
-const nItemHTML = n => `<div class="nitem ${n.read ? '' : 'un'}" onclick="H.nOpen('${n.id}')">${n.avatar ? `<img src="${esc(n.avatar)}">` : `<span class="ni">${n.icon}</span>`}<div><b>${esc(n.title)}</b><small>${n.icon} ${esc(n.text)}</small></div><small class="nt">${ago(n.t)}</small></div>`;
+const nItemHTML = n => `<div class="nitem ${n.read ? '' : 'un'}" onclick="H.nOpen('${n.id}')">${n.bd ? bdThumb(n.bd) : n.avatar ? `<img src="${esc(n.avatar)}">` : `<span class="ni">${n.icon}</span>`}<div><b>${esc(n.title)}</b><small>${n.bd ? '' : n.icon} ${esc(n.text)}</small></div><small class="nt">${ago(n.t)}</small></div>`;
 H.notifs = () => {
     sheet(`<div class="dmhead"><div style="flex:1"><h3 style="margin:0">🔔 Notifikasi</h3><p class="sub" style="margin:0">${notifs.filter(n => !n.read).length} belum dibaca</p></div><button class="sm o" onclick="H.close()">Tutup</button></div>
    ${pushCan() || iosNeedsHome() ? pushRowHTML() : ''}
@@ -8222,7 +8312,7 @@ H.nOpen = id => {
   const n = notifs.find(x => x.id === id); if (!n) return;
   if (!n.read) { n.read = true; nSave(); nRender() }
   H.close(); const a = n.act; if (!a) return;
-  if (a.k === 'dm') { H.tab('friends'); H.openDM(a.id) } else if (a.k === 'user') H.view(a.id); else if (a.k === 'tab') H.tab(a.t); else if (a.k === 'story') { H.tab('posts'); H.viewStory(a.id) }
+  if (a.k === 'border') bdGo(a.id); else if (a.k === 'dm') { H.tab('friends'); H.openDM(a.id) } else if (a.k === 'user') H.view(a.id); else if (a.k === 'tab') H.tab(a.t); else if (a.k === 'story') { H.tab('posts'); H.viewStory(a.id) }
 };
 H.nSnd = () => { nSound = !nSound; try { localStorage.setItem('nt_snd', nSound ? '1' : '0') } catch {} H.notifs() };
 H.nClear = () => { notifs = []; nSave(); nRender(); H.notifs() };
@@ -9375,6 +9465,7 @@ H.stuUSave = async () => {
   const _use = H.useBorder;
   H.useBorder = async id => {
     if (!String(id || '').startsWith('cb-')) return _use(id);
+    bdSeen(id);
     if (!CUSTOM.border[id] || !(me?.is_host || (me.borders || []).includes(id))) return toast('Border ini belum kamu miliki');
     const prev = me.avatar_border || null;
     bdBusy++; bdLock = Date.now() + 10000;
