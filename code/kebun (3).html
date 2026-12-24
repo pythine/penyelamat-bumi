@@ -1,0 +1,252 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kebun Ceria</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#4a2f16;padding:env(safe-area-inset-top) 0 96px;user-select:none;background:#4f7d32;overflow-x:hidden}
+#sky{position:relative;height:150px;overflow:hidden;background:linear-gradient(#6fc0ee,#d8f1ff);transition:background 2s}
+#sky.sore{background:linear-gradient(#6a5aa8,#ffb071)}#sky.malam{background:linear-gradient(#0b1635,#2d4373)}#sky.hujan{background:linear-gradient(#5d6b7a,#aab6c0)}
+#sun{position:absolute;right:28px;top:56px;width:42px;height:42px;border-radius:50%;background:#ffe45c;box-shadow:0 0 30px 12px #ffe45c88}
+.malam #sun{background:#f2f4ff;box-shadow:0 0 18px 4px #cdd6ff66}.hujan #sun{display:none}
+#stars{position:absolute;inset:0;display:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:47px 39px;opacity:.6}.malam #stars{display:block}
+.cloud{position:absolute;width:80px;height:24px;border-radius:20px;background:#fffd;animation:drift 40s linear infinite}.cloud:before{content:"";position:absolute;width:40px;height:40px;border-radius:50%;background:inherit;left:18px;top:-18px}
+.malam .cloud{opacity:.25}.hujan .cloud{background:#7d8894}@keyframes drift{from{left:-120px}to{left:110%}}
+#scene{position:absolute;left:0;bottom:0;width:100%;height:80px}
+.bar{position:absolute;z-index:1;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:6px;font-weight:800;font-size:14px}
+.pill{background:#fff6dcee;border-radius:20px;padding:6px 11px;box-shadow:0 2px 0 #0003;white-space:nowrap}
+#xp{display:block;height:4px;border-radius:4px;background:#0002;margin-top:2px}#xp i{display:block;height:100%;border-radius:4px;background:#59a832}
+button{border:0;border-radius:14px;padding:10px;font-weight:800;background:linear-gradient(#ffd05e,#f7a51f);color:#4a2f16;box-shadow:0 3px 0 #a9680e;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #a9680e}button:disabled{filter:grayscale(.8);opacity:.6}
+#who{text-align:center;color:#fff;font-weight:800;font-size:13px;margin-top:8px}
+#bed{max-width:430px;margin:6px auto 10px;padding:10px;border-radius:20px;background:repeating-linear-gradient(90deg,#b07a42 0 22px,#9c6834 22px 24px);box-shadow:0 8px 0 #5d3b1c,0 12px 20px #0006}
+#farm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.plot{aspect-ratio:1;border-radius:12px;position:relative;cursor:pointer;background:repeating-linear-gradient(#0000 0 9px,#0000002e 9px 14px),radial-gradient(#b98050,#8b5a30);box-shadow:inset 0 3px 8px #0007;transition:filter .6s}
+.plot.wet{filter:brightness(.72) saturate(1.25)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.plot .pl{transform-origin:50% 88%;animation:sway 3.5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(3deg)}}
+.tag{position:absolute;left:3px;right:3px;bottom:2px;font-size:10px;font-weight:800;color:#fff;text-align:center;text-shadow:0 1px 2px #000;pointer-events:none}
+.meter{position:absolute;left:8px;right:8px;top:4px;height:5px;border-radius:5px;background:#0006}.meter i{display:block;height:100%;border-radius:5px;background:#8fe04a}.wet .meter i{background:#5cc8ff}
+.lock{background:linear-gradient(#7d9a4c,#5f7c37);display:grid;place-content:center;text-align:center;font-size:20px}
+.ready{box-shadow:inset 0 3px 8px #0007,0 0 0 3px #ffd84d,0 0 14px #ffd84d}
+.fx{position:fixed;pointer-events:none;z-index:4;font-size:18px}
+#yard{position:relative;height:118px;max-width:430px;margin:12px auto 0;border-radius:18px;background:repeating-linear-gradient(90deg,#6fa646 0 18px,#669b40 18px 36px);box-shadow:inset 0 4px 10px #0005;overflow:hidden}
+#pet{position:absolute;bottom:14px;left:40%;width:84px;height:76px;cursor:pointer;transition:left 2s linear}#pet svg{width:100%;height:100%;overflow:visible}
+#face{transition:transform .2s}.kiri #face{transform:scaleX(-1)}#face{transform-origin:50% 50%}
+.breath{animation:br 2.4s ease-in-out infinite;transform-origin:45px 70px}@keyframes br{50%{transform:scale(1.02,.97)}}
+.tail{animation:wag .7s ease-in-out infinite alternate;transform-origin:20px 52px}@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(18deg)}}
+.ear{animation:ear 4s infinite;transform-origin:60px 24px}@keyframes ear{90%,100%{transform:none}95%{transform:rotate(-9deg)}}
+.blink{animation:blink 3.7s infinite;transform-origin:65px 33px}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.walk .leg{animation:step .4s ease-in-out infinite alternate}.walk .leg.b{animation-direction:alternate-reverse}.leg{transform-box:fill-box;transform-origin:50% 0}@keyframes step{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.lompat svg{animation:hop .45s ease-out 3}@keyframes hop{50%{transform:translateY(-24px)}}
+.tidur .tail,.tidur .ear{animation:none}.tidur .breath{animation-duration:4s}.tidur .leg{display:none}.tidur .body{transform:translateY(8px)}
+#bubble{position:absolute;top:6px;background:#fff;border-radius:14px;padding:3px 9px;font-size:12px;font-weight:800;transform:translateX(-50%);white-space:nowrap;transition:left 2s linear}
+#dogbar{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px}#dogt{background:#fff6dc;border-radius:14px;padding:8px 12px;font-size:12px;font-weight:800}
+#all{display:block;margin:0 auto;background:linear-gradient(#8fdcff,#3fb0ee);box-shadow:0 3px 0 #1d6f9f}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:repeating-linear-gradient(#7a4d28 0 14px,#6b4423 14px 16px)}nav button{flex:1;font-size:10px;padding:8px 0;white-space:nowrap}
+#pop{position:fixed;inset:0;background:#0008;display:none;place-items:end center;z-index:5}#box{background:#fff6dc;width:100%;max-width:440px;max-height:75vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.item{display:flex;gap:10px;align-items:center}.item svg{width:48px;height:44px;flex:none}
+#msg{position:fixed;top:56px;left:50%;transform:translateX(-50%);background:#222e;color:#fff;border-radius:20px;padding:8px 14px;display:none;z-index:6;font-size:13px;width:max-content;max-width:92%;text-align:center}
+.drop{position:absolute;top:-20px;width:2px;height:14px;background:#cfe8ffaa;animation:fall .7s linear infinite}@keyframes fall{to{transform:translateY(190px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.galeri{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kotak{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:16px;border:3px solid #a9680e;background:radial-gradient(#fffdf4,#f6dfa6);box-shadow:inset 0 0 0 2px #ffd86b,0 4px 0 #7a4d28}
+.kotak svg{width:100%;max-width:120px;aspect-ratio:1}.kotak small{opacity:.75}
+.kotak.gelap{border-color:#8d8474;background:#e4dccb;box-shadow:0 4px 0 #6d6557}.kotak.gelap svg{filter:brightness(0);opacity:.22}
+</style></head><body>
+<div id="sky"><div id="stars"></div><div id="sun"></div>
+<div class="cloud" style="top:52px"></div><div class="cloud" style="top:82px;animation-delay:-22s;animation-duration:55s"></div>
+<svg id="scene" viewBox="0 0 400 80" preserveAspectRatio="none">
+<path d="M0 50Q70 5 150 40T300 30T400 38V80H0Z" fill="#6f9f4a"/><path d="M0 62Q100 35 200 58T400 52V80H0Z" fill="#5a8b3a"/>
+<path d="M285 30h50v30h-50z" fill="#c0503c"/><path d="M279 32l31-20 31 20z" fill="#7c2f25"/><path d="M302 42h15v18h-15z" fill="#f4e3c1"/>
+<g fill="#356b2a"><circle cx="42" cy="38" r="17"/><circle cx="62" cy="45" r="13"/></g><path d="M40 50h5v18h-5z" fill="#5d3b1c"/>
+<g stroke="#e9d3a8" stroke-width="4"><path d="M0 68H400"/><path d="M10 58v22M40 58v22M70 58v22M100 58v22M130 58v22M160 58v22M190 58v22M220 58v22M250 58v22M280 58v22M310 58v22M340 58v22M370 58v22"/></g></svg>
+<div id="rain"></div>
+<div class="bar"><span class="pill"><span onclick="titles()">⭐ Lv.<b id="lv"></b></span><span id="xp"><i></i></span></span><span class="pill">Kebun Ceria <span id="snd" role="button">🔊</span></span><span class="pill">🪙 <b id="coin"></b></span></div>
+</div>
+<div id="who"></div>
+<div id="bed"><div id="farm"></div></div>
+<button id="all" onclick="waterAll()">💧 Siram Semua</button>
+<div id="yard"><div id="bubble"></div><div id="pet" onclick="pat()"></div></div>
+<div id="dogbar"><span id="dogt"></span><button id="feedb" onclick="feed()">🍖 Beri makan 15 🪙</button></div>
+<nav><button onclick="shop()">🛒 Toko</button><button onclick="store()">🧺 Gudang</button><button onclick="pets()">🐾 Hewan</button><button onclick="book()">📖 Galeri</button><button onclick="tasks()">📋 Tugas</button><button onclick="teman()">👫 Teman</button></nav>
+<div id="pop" onclick="if(event.target==this)shut()"><div id="box"></div></div><div id="msg"></div>
+<script>
+// [ikon, nama, harga bibit, harga jual, detik tumbuh, level minimal]
+const C=[['🥬','Selada',5,9,30,1],['🥕','Wortel',10,19,90,1],['🥒','Timun',20,40,240,2],['🍓','Stroberi',35,75,600,3],['🍆','Terong',60,135,1800,4],['🌽','Jagung',100,240,3600,5]];
+const KEY='kebun_'+(new URLSearchParams(location.search).get('u')||'tamu');
+let S={coin:50,xp:0,open:6,plot:{},bag:{},got:{},fed:0,pet:'anjing',own:{anjing:1},done:{},n:{t:0,p:0,f:0,w:0},mute:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+S.n.w=S.n.w||0;
+const $=id=>document.getElementById(id),now=()=>Date.now(),lv=()=>1+Math.floor(S.xp/50);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine?{...S,...mine}:S))}catch(e){}};
+let sb=null,ME=null,OWNER=null,mine=null,pend=0,rev=0,sentXp=-1,ownerName=''; // mine = petak sendiri saat berkunjung
+// simpanan versi lama {c,end} -> {c,g:detik tumbuh,t:waktu catat,w:basah sampai}
+for(const i in S.plot){const p=S.plot[i];if(p.end!==undefined)S.plot[i]={c:p.c,g:Math.max(0,C[p.c][4]-Math.max(0,(p.end-now())/1000)),t:now(),w:0}}
+// selama tanah basah, tanaman tumbuh 2x lebih cepat
+const grown=p=>p.g+(now()-p.t)/1000+Math.max(0,Math.min(now(),p.w)-p.t)/1000;
+const left=p=>{const r=C[p.c][4]-grown(p),wet=Math.max(0,(p.w-now())/1000);return Math.max(0,Math.ceil(wet*2>=r?r/2:r-wet))};
+let T;const say=t=>{$('msg').textContent=t;$('msg').style.display='block';clearTimeout(T);T=setTimeout(()=>$('msg').style.display='none',2000)};
+const show=h=>{$('box').innerHTML=h;$('pop').style.display='grid'},shut=()=>$('pop').style.display='none';
+const dur=s=>s>=3600?Math.floor(s/3600)+'j '+Math.floor(s%3600/60)+'m':s>=60?Math.floor(s/60)+'m '+s%60+'d':s+'d';
+const unlockCost=()=>(S.open-5)*80;
+
+/* ---- suara ---- */
+let AC;function tone(f,d,type='sine',at=0,to){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const snd={water:()=>[0,.07,.14,.21,.28].forEach(a=>tone(900+Math.random()*600,.08,'sine',a,300)),plant:()=>tone(220,.15,'triangle',0,90),harvest:()=>[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',i*.08)),coin:()=>{tone(988,.08,'square');tone(1319,.2,'square',.07)},anjing:()=>{tone(420,.1,'sawtooth',0,220);tone(420,.12,'sawtooth',.16,200)},kucing:()=>tone(700,.45,'triangle',0,450),kelinci:()=>{tone(1400,.06);tone(1700,.07,'sine',.09)},ayam:()=>[0,.12,.24].forEach(a=>tone(600,.08,'square',a,380))};
+$('snd').onclick=()=>{S.mute=S.mute?0:1;save();draw()};
+
+/* ---- gambar tanaman (SVG) ---- */
+const leaf=(x,y,a,s,c='url(#gd)')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C-7 -3-14 -12-10 -20C-9 -27-3 -28 0 -33C3 -28 9 -27 10 -20C14 -12 7 -3 0 0Z" fill="${c}" stroke="#24601c" stroke-width=".7"/><path d="M0 -1Q1 -15 0 -29M0 -8L-7 -15M0 -8L7 -15M0 -16L-6 -23M0 -16L6 -23" stroke="#d6f5a8" stroke-width=".7" fill="none" opacity=".75"/></g>`;
+const at=(list,f)=>list.map(f).join('');
+
+// gradasi dipakai bersama oleh semua gambar
+const grad=(id,c)=>`<radialGradient id="${id}" cx=".35" cy=".3" r=".8">${c.map((w,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${w}"/>`).join('')}</radialGradient>`;
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+[['gd',['#9ed65c','#4f9c34','#2a6a22']],['gs',['#efffc4','#a9da5b','#4e9230']],['gw',['#ffbd66','#f07a17','#a84505']],['gt',['#9fd06a','#3f7f2a','#173d12']],['gr',['#ff8a7a','#d81f33','#7c0716']],['gu',['#b58ad0','#5b2472','#230a33']],['gj',['#fff3a0','#f6c31f','#b87a05']]].map(a=>grad(...a)).join('')+'</defs></svg>');
+const pakai=(x,y,a,s,d)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${d}</g>`;
+const kilau=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45"/>`;
+const tangkai=d=>`<path d="${d}" stroke="#4d7c2a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+function panen(k){
+ if(k===0)return at([[-82,1.5],[82,1.5],[-58,1.7],[58,1.7],[-34,1.75],[34,1.75],[-12,1.7],[12,1.6],[0,1.2]],([a,s])=>leaf(50,84,a,s,'url(#gs)'));
+ if(k===1)return at([-48,48,-28,28,-10,12,0],a=>tangkai(`M50 58Q${50+a/3} 40 ${50+a*.7} 24`)+leaf(50+a*.5,38,a,.8)+leaf(50+a*.7,26,a*1.2,.6))+`<path d="M36 58Q50 50 64 58C64 68 56 82 50 97C44 82 36 68 36 58Z" fill="url(#gw)" stroke="#8f3c05" stroke-width=".8"/><path d="M39 64q7 3 13 1M52 72q4 1 8-2M42 75q5 2 9 1M47 84q3 2 6 0" stroke="#8f3c05" fill="none" opacity=".7"/>`+kilau(43,64,3,8);
+ if(k===2)return tangkai('M50 88C28 66 72 52 50 20')+at([[40,70,-70],[60,58,68],[40,42,-55],[58,30,50],[50,22,0]],([x,y,a])=>leaf(x,y,a,1.05))+at([[31,55,14],[67,42,-16],[57,66,-30]],([x,y,a])=>pakai(x,y,a,1,`<path d="M-4 0C-9 4-7 26-4 30C-1 34 5 33 6 28C9 14 7 2 3 0Z" fill="url(#gt)" stroke="#173d12" stroke-width=".7"/><path d="M-2 5v22M3 6v19" stroke="#b9dc8a" stroke-width=".8" stroke-dasharray="1 3"/>${kilau(-3,10,1.3,7)}<circle cy="33" r="3" fill="#ffd93b"/>`));
+ if(k===3)return at([-75,75,-42,42,-14,14],a=>tangkai(`M50 82Q${50+a/3} 55 ${50+a*.45} 48`)+leaf(50+a*.45,52,a,1)+leaf(50+a*.45,52,a-45,.7)+leaf(50+a*.45,52,a+45,.7))+at([[27,66,1],[72,64,1.05],[50,54,.9],[48,76,1.15]],([x,y,s])=>pakai(x,y,0,s,`<path d="M0 18C-7 16-14 5-11-1C-8-6-3-4 0-3C3-4 8-6 11-1C14 5 7 16 0 18Z" fill="url(#gr)" stroke="#7c0716" stroke-width=".7"/><path d="M-6 2h.1M0 4h.1M6 2h.1M-4 8h.1M3 9h.1M0 13h.1M-8 4h.1M8 5h.1" stroke="#ffe38a" stroke-width="1.6" stroke-linecap="round"/><path d="M0-3L-9-6L-3-7L0-12L3-7L9-6Z" fill="#3f8f2c"/>${kilau(-5,1,2.2,3)}`));
+ if(k===4)return tangkai('M50 88V28')+at([[50,66,-72],[50,60,72],[50,46,-42],[50,42,42],[50,30,0]],([x,y,a])=>leaf(x,y,a,1.35))+at([[35,54,16,1],[66,52,-18,1.1],[52,62,-4,.8]],([x,y,a,s])=>pakai(x,y,a,s,`<path d="M-3 0C-5 8-15 22-9 31C-4 38 9 36 11 27C13 16 5 9 3 0Z" fill="url(#gu)" stroke="#230a33" stroke-width=".7"/><path d="M-8 4L-2-5H2L8 4L3 2L0 7L-3 2Z" fill="#4d7c2a"/>${kilau(-5,23,2,8)}`));
+ return tangkai('M50 90V12')+at([[50,84,-68],[50,76,68],[50,56,-52],[50,48,54]],([x,y,a])=>leaf(x,y,a,1.6))+at([-7,0,7,-3,4],a=>`<path d="M50 14q${a} -6 ${a*2} -12" stroke="#d9b45a" fill="none"/>`)+at([[38,52,-22],[62,42,22]],([x,y,a])=>{let b='';for(let r=-17;r<=15;r+=5)for(let c=-6;c<=6;c+=4)if((c/9)**2+(r/21)**2<1)b+=`<ellipse cx="${c}" cy="${r}" rx="2.1" ry="2.5" fill="url(#gj)"/>`;return pakai(x,y,a,1,`<ellipse rx="10" ry="21" fill="#c99410"/>${b}<path d="M0 26C-18 14-14-6-9-10C-9 6-5 14 0 18C5 14 9 6 9-10C14-6 18 14 0 26Z" fill="url(#gs)" stroke="#4e9230" stroke-width=".7"/><path d="M0-20q-7-8-4-13M0-20q2-9 7-11" stroke="#a5602a" fill="none"/>`)});
+}
+function crop(k,st){ // st: 0 benih, 1 tunas, 2 muda, 3 siap panen
+ if(st===0)return at([[38,70],[52,76],[63,68]],([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="#e8cf8e"/>`);
+ if(st===1)return `<path d="M50 82V62" stroke="#3d8b2f" stroke-width="4"/>`+leaf(50,66,-55,.6)+leaf(50,66,55,.6,'#63c04a');
+ if(st===3)return panen(k);
+ const big=st===3,s=big?1:.75;let h='';
+ if(k===0){h=at([-75,75,-45,45,-18,18,0],a=>leaf(50,80,a,big?1.7:1.1,Math.abs(a)>40?'#5fae36':'#9ad65a'))}
+ else if(k===1){h=at([-35,35,-14,14,0],a=>leaf(50,66,a,s*1.3));if(big)h+=`<path d="M36 64Q50 56 64 64L52 92Q50 95 48 92Z" fill="#f57c1f" stroke="#b9530b"/><path d="M42 70h10M47 78h9" stroke="#b9530b" stroke-width="2"/>`}
+ else if(k===2){h=`<path d="M50 85C30 70 70 55 50 30" stroke="#3d8b2f" stroke-width="4" fill="none"/>`+at([[44,72,-70],[56,60,65],[46,46,-55],[52,34,30]],([x,y,a])=>leaf(x,y,a,s));if(big)h+=at([[30,62,20],[66,48,-15],[60,74,-35]],([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-6" y="-2" width="12" height="28" rx="6" fill="#2f8f2f" stroke="#1d5e1d"/><path d="M-2 3v19M3 6v14" stroke="#8fd36b" stroke-width="1.5"/></g><circle cx="${x}" cy="${y-3}" r="4" fill="#ffd93b"/>`)}
+ else if(k===3){h=at([-70,70,-35,35,0],a=>leaf(50,78,a,s*1.4,'#3f9b35'));h+=big?at([[28,70],[50,56],[72,70],[49,80]],([x,y])=>`<path transform="translate(${x} ${y})" d="M0 16C-15 4-11-6 0-4C11-6 15 4 0 16Z" fill="#e8303f" stroke="#a5101f"/><path transform="translate(${x} ${y})" d="M-7-5L0-1L7-5L2-8H-2Z" fill="#2c7a24"/><g fill="#ffe27a" transform="translate(${x} ${y})"><circle cx="-4" cy="2" r="1"/><circle cx="4" cy="3" r="1"/><circle cx="0" cy="8" r="1"/></g>`):at([[35,55],[65,52]],([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff"/><circle cx="${x}" cy="${y}" r="2" fill="#ffd93b"/>`)}
+ else if(k===4){h=`<path d="M50 86V35" stroke="#5b4a7a" stroke-width="4"/>`+at([[50,70,-65],[50,62,65],[50,48,-40],[50,44,40],[50,36,0]],([x,y,a])=>leaf(x,y,a,s*1.1,'#4f9a45'));if(big)h+=at([[33,60,20],[66,56,-20]],([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-3 0C-6 10-14 30 0 32C14 30 6 10 3 0Z" fill="#6d2a8c" stroke="#43145a"/><path d="M-7 4L0-4L7 4L2 2L0 7L-2 2Z" fill="#3d8b2f"/><path d="M-5 18q-1 7 3 10" stroke="#c99be0" stroke-width="2" fill="none"/></g>`)}
+ else{h=`<path d="M50 88V${big?14:34}" stroke="#6b9b2f" stroke-width="6"/>`+at([[50,80,-60],[50,66,60],[50,52,-50],[50,42,48],[50,big?22:40,0]],([x,y,a])=>leaf(x,y,a,s*1.25,'#6fb53c'));if(big)h+=at([[42,62,-18],[60,54,18]],([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="8" ry="18" fill="#ffd23e" stroke="#c99410"/><path d="M-4-12v24M2-15v30M-7-6h14M-8 1h16M-7 8h14" stroke="#c99410" stroke-width=".9"/><path d="M-9 4Q-10 22 2 22Q-4 14-9 4Z" fill="#8cc24a"/></g>`)}
+ return h}
+const svg=(k,st)=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="22" ry="6" fill="#0004"/><g class="pl">${crop(k,st)}</g></svg>`;
+const stage=p=>{const f=grown(p)/C[p.c][4];return f>=1?3:f>=.55?2:f>=.2?1:0};
+
+/* ---- petak: hanya digambar ulang bila berubah ---- */
+const plots=[...Array(16)].map((_,i)=>{const d=document.createElement('div');d.onclick=()=>tap(i,d);$('farm').appendChild(d);return d});
+function tap(i,el){
+ if(i>=S.open)return mine?say('Hanya pemilik kebun yang bisa membuka petak'):unlock();const p=S.plot[i];if(!p)return pick(i);
+ if(stage(p)===3)return harvest(i,el);
+ if(p.w>now())return say('Tanah masih basah. Panen '+dur(left(p))+' lagi');
+ water(i,el);bantu(1);snd.water();say('Disiram! Tumbuh 2x lebih cepat 💧');draw()}
+// tanah basah selama 30% waktu tumbuh (minimal 10 detik)
+function water(i,el){const p=S.plot[i];p.g=grown(p);p.t=now();p.w=now()+Math.max(10,C[p.c][4]*.3)*1000;S.n.w++;if(el)burst(el,'💧',7,-30,40);tulis(q=>q.update({g:p.g,t:p.t,w:p.w}).eq('owner',OWNER).eq('i',i))}
+const thirsty=()=>Object.keys(S.plot).filter(i=>S.plot[i].w<=now()&&stage(S.plot[i])<3);
+function waterAll(){const a=thirsty();if(!a.length)return say(Object.keys(S.plot).length?'Semua tanaman sudah cukup air':'Belum ada tanaman');a.forEach(i=>water(i,plots[i]));bantu(a.length);snd.water();say(a.length+' petak disiram 💧');draw()}
+function burst(el,ch,n,from,to){const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=ch;e.style.left=r.left+Math.random()*(r.width-18)+'px';e.style.top=r.top+r.height/3+'px';document.body.appendChild(e);if(!e.animate){e.remove();continue}e.animate([{transform:`translateY(${from}px)`,opacity:1},{transform:`translateY(${to}px)`,opacity:0}],{duration:600+i*60}).onfinish=()=>e.remove()}}
+
+const raining=()=>Math.floor(now()/18e4)%7===3; // hujan 3 menit tiap 21 menit
+let wasRain=false;
+function env(){const h=new Date().getHours(),r=raining();$('sky').className=r?'hujan':h>=18||h<5?'malam':h>=16?'sore':'';
+ if(r!==wasRain){wasRain=r;$('rain').innerHTML=r?[...Array(40)].map(()=>`<i class="drop" style="left:${Math.random()*100}%;animation-delay:${-Math.random()}s"></i>`).join(''):'';if(r)say('🌧️ Hujan turun, kebunmu tersiram otomatis')}
+ if(r)for(const i of thirsty()){const n=S.n.w;water(i);S.n.w=n}} // air hujan tidak dihitung untuk tugas
+
+function draw(){env();
+ plots.forEach((d,i)=>{let key,cls='plot',h='';const p=S.plot[i];
+  if(i>=S.open){cls+=' lock';key='L'+(i==S.open);h=`<div>🔒${i==S.open?`<div class="tag" style="position:static">${unlockCost()} 🪙</div>`:''}</div>`}
+  else if(!p){key='E';h='<span class="tag" style="bottom:40%">+ Tanam</span>'}
+  else{const st=stage(p);if(st===3)cls+=' ready';else if(p.w>now())cls+=' wet';key=p.c+':'+st;
+   h=svg(p.c,st)+(st<3?'<div class="meter"><i></i></div>':'')+'<span class="tag"></span>'}
+  if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=h}
+  if(d.className!==cls)d.className=cls;
+  if(p){const st=stage(p),m=d.querySelector('.meter i');if(m)m.style.width=Math.min(100,grown(p)/C[p.c][4]*100)+'%';d.querySelector('.tag').textContent=st===3?'Panen!':(p.w>now()?'💧 ':'')+dur(left(p))}});
+ $('coin').textContent=S.coin;$('lv').textContent=lv();$('xp').firstChild.style.width=(S.xp%50)*2+'%';$('snd').textContent=S.mute?'🔇':'🔊';
+ petUI()}
+
+/* ---- hewan peliharaan ---- */
+const P={anjing:{n:'Anjing',h:0,v:'Guk guk!'},kucing:{n:'Kucing',h:150,v:'Meong~'},kelinci:{n:'Kelinci',h:300,v:'Cit cit!'},ayam:{n:'Ayam',h:500,v:'Petok petok!'}};
+const eye=(x,y,tidur)=>tidur?`<path d="M${x-4} ${y}q4 4 8 0" stroke="#2b1a0c" stroke-width="2" fill="none"/>`:`<circle cx="${x}" cy="${y}" r="3.2" fill="#2b1a0c"/><circle cx="${x+1}" cy="${y-1}" r="1" fill="#fff"/>`;
+const legs=(c,w=7)=>[[28,'a'],[37,'b'],[50,'b'],[59,'a']].map(([x,k])=>`<path class="leg ${k}" d="M${x} 60v15" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
+function art(id,z){const e=eye(60,32,z)+eye(75,32,z);let g;
+ if(id==='anjing')g=`<path class="tail" d="M22 52Q6 46 11 30" stroke="#c98a3e" stroke-width="8" fill="none" stroke-linecap="round"/>${legs('#c98a3e')}<g class="body"><ellipse class="breath" cx="42" cy="55" rx="25" ry="17" fill="#d99a4b"/><circle cx="66" cy="34" r="19" fill="#e2a554"/><ellipse class="ear" cx="49" cy="33" rx="7" ry="15" fill="#8d5524" transform="rotate(18 49 33)"/><ellipse class="ear" cx="84" cy="33" rx="7" ry="15" fill="#8d5524" transform="rotate(-18 84 33)"/><ellipse cx="68" cy="43" rx="11" ry="8" fill="#f6dcae"/><ellipse cx="68" cy="39" rx="4" ry="3" fill="#2b1a0c"/><path d="M65 45q3 7 6 0" fill="${z?'none':'#f0727f'}"/><g class="blink">${e}</g></g>`;
+ else if(id==='kucing')g=`<path class="tail" d="M20 55Q0 50 9 22" stroke="#7d8590" stroke-width="6" fill="none" stroke-linecap="round"/>${legs('#7d8590',6)}<g class="body"><ellipse class="breath" cx="42" cy="56" rx="24" ry="15" fill="#9aa2ad"/><path d="M34 43l4 12M44 41l2 13M54 43l-1 11" stroke="#6b727d" stroke-width="3"/><path class="ear" d="M50 26L52 5L66 18Z" fill="#8a929d"/><path class="ear" d="M70 18L84 5L85 27Z" fill="#8a929d"/><path d="M54 20l1-9 7 7ZM74 18l7-7 1 10Z" fill="#f3a7b5"/><circle cx="67" cy="34" r="18" fill="#a7afba"/><path d="M64 40h7l-3.5 4Z" fill="#e7788e"/><path d="M57 43L40 40M57 47L41 50M78 43l16-3M78 47l15 3" stroke="#fff" stroke-width="1"/><path d="M62 46q3 4 6 0q3 4 6 0" stroke="#4a4f57" fill="none"/><g class="blink">${e}</g></g>`;
+ else if(id==='kelinci')g=`<circle class="tail" cx="17" cy="52" r="8" fill="#fff"/>${legs('#e8e2da',8)}<g class="body"><ellipse class="breath" cx="42" cy="56" rx="24" ry="17" fill="#f4efe8"/><g class="ear"><ellipse cx="56" cy="8" rx="6" ry="18" fill="#f4efe8" transform="rotate(-10 56 8)"/><ellipse cx="56" cy="9" rx="2.5" ry="12" fill="#f5b3bf" transform="rotate(-10 56 9)"/><ellipse cx="77" cy="8" rx="6" ry="18" fill="#f4efe8" transform="rotate(12 77 8)"/><ellipse cx="77" cy="9" rx="2.5" ry="12" fill="#f5b3bf" transform="rotate(12 77 9)"/></g><circle cx="66" cy="35" r="18" fill="#fbf8f3"/><ellipse cx="68" cy="41" rx="3.5" ry="2.5" fill="#e7788e"/><path d="M68 43v4M63 47q5 4 10 0" stroke="#8a7c70" fill="none"/><rect x="65" y="48" width="6" height="6" fill="#fff" stroke="#bbb" stroke-width=".7"/><g class="blink">${e}</g></g>`;
+ else g=`<path class="tail" d="M24 52Q2 46 7 24Q17 40 30 42Z" fill="#c8481f"/><path class="leg a" d="M38 64v11h7" stroke="#f0a11c" stroke-width="3" fill="none"/><path class="leg b" d="M52 64v11h7" stroke="#f0a11c" stroke-width="3" fill="none"/><g class="body"><ellipse class="breath" cx="43" cy="53" rx="24" ry="19" fill="#fdfaf0"/><path d="M28 50q14 18 30 2q-12-10-30-2Z" fill="#eee4cc"/><path d="M58 18q0-12 8-7q4-9 9 0q10-3 4 10Z" fill="#e0302b"/><circle cx="67" cy="32" r="16" fill="#fffdf6"/><path d="M80 33l13 5-13 6Z" fill="#f6b21b"/><path d="M76 43q8 12-2 12q-6-4 2-12" fill="#e0302b"/><g class="blink">${eye(70,30,z)}</g></g>`;
+ return `<svg viewBox="0 0 100 80"><ellipse cx="46" cy="76" rx="30" ry="4" fill="#0004"/><g id="face">${g}</g></svg>`}
+let pmode='diam',pwait=2,pmsg='',pmsgT=0,px=40,drawn='',awake=0;
+const night=()=>{const h=new Date().getHours();return h>=20||h<5};
+function bubble(t){pmsg=t;pmsgT=now()+2500}
+function cheer(t){awake=now()+8000;pmode='lompat';pwait=2;bubble(t);$('pet').classList.remove('lompat','tidur');void $('pet').offsetWidth;petUI()}
+function walk(to){const w=$('yard').clientWidth-84,x=to*w,cur=$('pet').offsetLeft;$('pet').classList.toggle('kiri',x<cur);px=to*100;$('pet').style.left=$('bubble').dataset.x=x+'px';$('bubble').style.left=Math.max(70,Math.min(w+14,x+42))+'px'}
+function pat(){snd[S.pet]();burst($('pet'),'❤️',3,0,-50);cheer(P[S.pet].v)}
+function think(){ // dipanggil tiap detik
+ if(--pwait>0)return;const r=Math.random();
+ if(raining()){pmode='walk';walk(.04);pwait=5;return bubble('Berteduh dulu ☔')}
+ if(night()&&now()>awake){pmode='tidur';pwait=5;return}
+ if(r<.5){pmode='walk';walk(Math.random());pwait=3}
+ else if(r<.62){pmode='lompat';pwait=3}
+ else if(r<.72){pmode='tidur';pwait=6}
+ else{pmode='diam';pwait=4;if(now()>S.fed)bubble('Lapar… 🍖');else if(thirsty().length)bubble('Siram tanamannya 💧')}}
+function petUI(){if(!P[S.pet])S.pet='anjing';const z=pmode==='tidur',key=S.pet+z,el=$('pet');
+ if(drawn!==key){drawn=key;el.innerHTML=art(S.pet,z)}
+ el.classList.toggle('tidur',z);el.classList.toggle('walk',pmode==='walk');el.classList.toggle('lompat',pmode==='lompat');
+ const b=$('bubble');b.textContent=z?'💤':pmsg;b.style.display=z||now()<pmsgT?'block':'none';if(!b.style.left)b.style.left='50%';
+ const full=now()<S.fed;$('dogt').textContent=full?P[S.pet].n+' kenyang: XP ganda':P[S.pet].n+' lapar';$('feedb').disabled=full}
+function pets(){show('<h3>Hewan peliharaan</h3>'+Object.entries(P).map(([id,a])=>`<div class="row"><span class="item">${art(id).replace('id="face"','')}<span>${a.n}<br><small>${a.v}</small></span></span><button ${S.pet===id?'disabled':''} onclick="choose('${id}')">${S.pet===id?'Dipakai':S.own[id]?'Pakai':a.h+' 🪙'}</button></div>`).join(''))}
+function choose(id){if(!S.own[id]){if(!pay(P[id].h))return;S.own[id]=1;snd.coin()}S.pet=id;shut();snd[id]();cheer('Halo! '+P[id].v);draw();save()}
+
+function pick(i){show('<h3>Pilih bibit</h3>'+C.map((c,k)=>`<div class="row"><span class="item">${svg(k,3)}<span>${c[1]}<br><small>${dur(c[4])} · jual ${c[3]}</small></span></span><button ${lv()<c[5]?'disabled':''} onclick="plant(${i},${k})">${lv()<c[5]?'Lv.'+c[5]:c[2]+' 🪙'}</button></div>`).join(''))}
+function pay(x){if(S.coin<x){say('Koin kurang');return false}S.coin-=x;return true}
+function plant(i,k){if(S.plot[i]||!pay(C[k][2]))return;S.plot[i]={c:k,g:0,t:now(),w:0};S.n.t++;shut();snd.plant();draw();save();
+ tulis(q=>q.insert({owner:OWNER,i,...S.plot[i]}),()=>{S.coin+=C[k][2];say('Petak sudah ditanami temanmu');save()})}
+async function harvest(i,el){const p=S.plot[i],k=p.c;
+ if(OWNER){if(pend)return;pend++;rev++;const r=await sb.from('kebun_petak').delete().eq('owner',OWNER).eq('i',i).eq('t',p.t).select();pend--;
+  if(r.error||!r.data.length){say(r.error?'Gagal panen, cek koneksi':'Sudah dipanen temanmu');return sync()}}
+ delete S.plot[i];S.bag[k]=(S.bag[k]||0)+1;S.got[k]=1;const x=(k+1)*(now()<S.fed?10:5),old=lv();S.xp+=x;S.n.p++;burst(el,C[k][0],4,0,-70);cheer('Hore, panen! 🎉');snd.harvest();say(lv()>old?'🎉 Naik ke level '+lv()+'!':C[k][1]+' masuk gudang (+'+x+' XP)');draw();save()}
+function unlock(){if(S.open<16&&pay(unlockCost())){S.open++;snd.coin();draw();save();tulis(()=>sb.from('kebun_info').upsert({owner:ME,buka:S.open}))}}
+function feed(){if(now()<S.fed)return say(P[S.pet].n+'mu masih kenyang');if(pay(15)){S.fed=now()+36e5;S.n.f++;snd[S.pet]();burst($('pet'),'❤️',5,0,-60);cheer('Nyam nyam! 😋');draw();save()}}
+function shop(){show('<h3>Toko bibit</h3><p>Ketuk petak kosong untuk menanam.</p>'+C.map((c,k)=>`<div class="row"><span class="item">${svg(k,3)}${c[1]} (Lv.${c[5]})</span><b>${c[2]} 🪙</b></div>`).join(''))}
+function store(){const k=Object.keys(S.bag).filter(k=>S.bag[k]);show('<h3>Gudang</h3>'+(k.map(k=>`<div class="row"><span>${C[k][0]} ${C[k][1]} × ${S.bag[k]}</span><button onclick="sell(${k})">Jual ${S.bag[k]*C[k][3]} 🪙</button></div>`).join('')||'<p>Masih kosong. Panen dulu ya.</p>'))}
+function sell(k){S.coin+=(S.bag[k]||0)*C[k][3];S.bag[k]=0;snd.coin();draw();save();store()}
+function book(){show(`<h3>Galeri ${Object.keys(S.got).length}/${C.length}</h3><div class="galeri">`+C.map((c,i)=>`<div class="kotak${S.got[i]?'':' gelap'}">${svg(i,3)}<b>${S.got[i]?c[1]:'???'}</b><small>${S.got[i]?'Jual '+c[3]+' 🪙':'Belum dipanen'}</small></div>`).join('')+'</div>')}
+const Q=[['t',3,'Tanam 3 kali',20],['p',5,'Panen 5 kali',40],['f',1,'Beri makan anjing',20],['p',30,'Panen 30 kali',200],['w',10,'Siram 10 kali',30]];
+function tasks(){show('<h3>Tugas</h3><button onclick="titles()">🏅 '+gelar(S.xp)+'</button>'+Q.map((q,i)=>`<div class="row"><span>${q[2]} (${Math.min(S.n[q[0]],q[1])}/${q[1]})</span><button ${S.done[i]||S.n[q[0]]<q[1]?'disabled':''} onclick="claim(${i})">${S.done[i]?'Selesai':q[3]+' 🪙'}</button></div>`).join(''))}
+function claim(i){if(S.done[i]||S.n[Q[i][0]]<Q[i][1])return;S.done[i]=1;S.coin+=Q[i][3];snd.coin();draw();save();tasks()}
+
+/* ---- gelar ---- */
+const G=[[0,'🌱 Pemula Kebun'],[100,'🌿 Petani Muda'],[300,'🌾 Petani Rajin'],[800,'🧺 Juragan Panen'],[2000,'👑 Raja Kebun'],[5000,'🏆 Legenda Kebun']];
+const gelar=x=>G.filter(g=>x>=g[0]).pop()[1];
+function bantu(n){if(!mine)return;S.xp+=n;S.n.h=(S.n.h||0)+n;if(S.n.h>=20&&S.n.h-n<20)say('Gelar baru: 🤝 Sahabat Tani');save()}
+function titles(){const nx=G.find(g=>g[0]>S.xp);show(`<h3>Gelar</h3><p>Poinmu: <b>${S.xp}</b>${nx?` (${nx[0]-S.xp} lagi ke ${nx[1]})`:''}</p>`+G.map(g=>`<div class="row"><span>${S.xp>=g[0]?g[1]:'🔒 '+g[1].slice(3)}</span><small>${g[0]} poin</small></div>`).join('')+`<div class="row"><span>${(S.n.h||0)>=20?'🤝':'🔒'} Sahabat Tani</span><small>bantu siram teman ${Math.min(S.n.h||0,20)}/20</small></div>`)}
+
+/* ---- kebun bersama (Supabase) ---- */
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function tulis(f,gagal){if(!OWNER)return;pend++;rev++;const{error}=await f(sb.from('kebun_petak'));pend--;if(error){gagal&&gagal();sync()}}
+async function sync(){if(!OWNER||pend)return;const o=OWNER,v=rev;
+ const[a,b]=await Promise.all([sb.from('kebun_petak').select('*').eq('owner',o),sb.from('kebun_info').select('buka').eq('owner',o).maybeSingle()]);
+ if(o!==OWNER||v!==rev||pend||a.error||b.error)return;
+ S.plot={};a.data.forEach(r=>S.plot[r.i]={c:r.c,g:r.g,t:r.t,w:r.w});S.open=b.data?.buka||6;draw();save()}
+async function poin(){if(!OWNER||sentXp===S.xp)return;const x=S.xp;const{error}=await sb.rpc('kebun_poin_set',{p:x});if(!error)sentXp=x}
+async function kunjungi(id,name){shut();if(id===ME){mine=null}else if(!mine)mine={plot:S.plot,open:S.open};
+ OWNER=id;rev++;ownerName=name;S.plot={};S.open=6;draw();$('who').innerHTML=id===ME?'':`Kebun ${esc(name)} <button onclick="kunjungi(ME,'')">Pulang</button>`;await sync()}
+async function nama(ids){if(!ids.length)return[];return(await sb.from('profiles').select('id,name').in('id',ids)).data||[]}
+let daftar=[];
+async function teman(){if(!OWNER)return say('Kebun bersama belum aktif. Masuk akun dan jalankan SQL-nya dulu.');
+ show('<h3>Teman</h3><p>Memuat…</p>');
+ const[f,a,b]=await Promise.all([sb.from('friends').select('friend_id').eq('user_id',ME),sb.from('kebun_teman').select('friend').eq('owner',ME),sb.from('kebun_teman').select('owner').eq('friend',ME)]);
+ const fr=(f.data||[]).map(x=>x.friend_id),diajak=(a.data||[]).map(x=>x.friend),undang=(b.data||[]).map(x=>x.owner);
+ daftar=await nama([...new Set([...fr,...diajak,...undang])]);
+ const baris=(u,btn)=>`<div class="row"><span>${esc(u.name||'Anggota')}</span><span>${btn}</span></div>`,n=id=>daftar.findIndex(u=>u.id===id);
+ show('<h3>Kebun temanmu</h3>'+(daftar.filter(u=>undang.includes(u.id)).map(u=>baris(u,`<button onclick="kunjungi(daftar[${n(u.id)}].id,daftar[${n(u.id)}].name)">Berkunjung</button>`)).join('')||'<p>Belum ada yang mengajakmu.</p>')
+ +'<h3>Ajak ke kebunmu</h3>'+(daftar.filter(u=>fr.includes(u.id)||diajak.includes(u.id)).map(u=>baris(u,`<button onclick="ajak(daftar[${n(u.id)}].id,${diajak.includes(u.id)})">${diajak.includes(u.id)?'Keluarkan':'Ajak'}</button>`)).join('')||'<p>Tambahkan teman dulu di tab Teman.</p>'))}
+async function ajak(id,sudah){const t=sb.from('kebun_teman'),{error}=sudah?await t.delete().eq('owner',ME).eq('friend',id):await t.insert({owner:ME,friend:id});say(error?'Gagal, coba lagi':sudah?'Teman dikeluarkan':'Diajak! Minta dia buka menu 👫 Teman');teman()}
+async function mulai(){try{
+ const{createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+ sb=createClient('https://rojdbucohxpvgnygceie.supabase.co','sb_publishable__KXfm9Yv6VRXStTap-DFyQ_sNOPCLrG');
+ const u=(await sb.auth.getSession()).data.session?.user;if(!u)return;
+ const info=await sb.from('kebun_info').select('buka').eq('owner',u.id).maybeSingle();if(info.error)return;
+ if(!info.data){ // pertama kali: pindahkan petak lokal ke server
+  const rows=Object.entries(S.plot).map(([i,p])=>({owner:u.id,i:+i,c:p.c,g:p.g,t:p.t,w:p.w}));
+  if(rows.length&&(await sb.from('kebun_petak').upsert(rows)).error)return;
+  if((await sb.from('kebun_info').insert({owner:u.id,buka:S.open})).error)return}
+ const r=await sb.from('kebun_poin').select('poin').eq('user_id',u.id).maybeSingle();S.xp=Math.max(S.xp,r.data?.poin||0);
+ ME=OWNER=u.id;await sync();poin();setInterval(()=>{sync();poin()},4000)
+}catch(e){console.warn(e)}}
+// agar tidak macet bila koin habis dan kebun kosong
+if(S.coin<5&&!Object.keys(S.plot).length&&!mine&&!Object.values(S.bag).some(Boolean))S.coin=20;
+draw();save();setInterval(()=>{think();draw();save()},1000);mulai();
+</script></body></html>
