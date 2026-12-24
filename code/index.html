@@ -4004,6 +4004,9 @@ H.evEnter = async id => {
   const waiting = claims.filter(x => x.status === 'pending' && ms_.some(y => y.id === x.mission_id));
   const names = {};
   if (host && waiting.length) (await sb.from('profiles').select('id,name').in('id', waiting.map(x => x.user_id))).data?.forEach(u => names[u.id] = u.name);
+  const refs = (await sb.from('web_refs').select('created_at').eq('inviter', uid)).data || [];
+  if (evPage !== e) return;
+  const evRefN = () => refs.filter(r => Date.parse(r.created_at) >= Date.parse(e.created_at)).length;
   const card = x => {
     const mine = claims.find(y => y.mission_id === x.id && y.user_id === uid);
     const bd = x.reward_type === 'border' ? x.reward_value.split('|')[0] : '';
@@ -4013,7 +4016,9 @@ H.evEnter = async id => {
     return `<div class="evm evq${mine?.status === 'done' ? ' ok' : ''}" data-w="${/^\[M\]/.test(x.title) ? 1 : 0}"><div class="evqh"><b>${esc(x.title.replace(/^\[M\]\s*/, ''))}</b>${host ? '' : `<i>${mine ? 1 : 0}/1</i>`}</div>
       <div class="evqb">${art}<small>${esc(evRwText(x))}</small>
       ${host ? `<button class="sm o" onclick="H.evmDel(${x.id})">Hapus</button>` : mine ? `<em>${mine.status === 'done' ? 'Diterima ✅' : 'Dicek Host ⏳'}</em>` : ''}</div>
-      ${host || mine ? '' : `<div class="evqc"><input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm evgold" onclick="H.evmClaim(${x.id})">Klaim</button></div>`}</div>`;
+      ${!host && !mine && x.need_invite ? `<div class="evqc"><span style="flex:1">Teman daftar: <b>${Math.min(evRefN(x), x.need_invite)}/${x.need_invite}</b></span><button class="sm" onclick="H.evShare()">Bagikan link</button></div>` : ''}
+      ${!host && !mine && x.check_type ? `<div class="evqc"><span style="flex:1">Dicek otomatis oleh sistem</span><button class="sm evgold" onclick="H.evmCheck(${x.id})">Cek &amp; ambil hadiah</button></div>` : ''}
+      ${host || mine || x.check_type || (x.need_invite && evRefN(x) < x.need_invite) ? '' : `<div class="evqc"><input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm evgold" onclick="H.evmClaim(${x.id})">Klaim</button></div>`}</div>`;
   };
   const hero = e.image || ms_.find(x => x.reward_url)?.reward_url;
   sheet(`<button class="sm evx" onclick="H.close()" aria-label="Keluar">✕</button><div class="evpg"><div class="evhero${/^#/.test(e.bg || '') ? '' : (e.bg || hero) ? ' full' : ''}"${/^#[0-9a-f]{6}$/i.test(e.bg || '') ? ` style="background:${e.bg}"` : (/^https:/.test(e.bg || '') || hero) ? ` style="background:linear-gradient(#0000 55%,#000d),url('${esc(e.bg || hero)}') center/cover"` : ''}>${/^#/.test(e.bg || '') && hero ? `<img src="${esc(hero)}" alt="">` : e.bg || hero ? '' : '<span>🎁</span>'}<h3>${esc(e.title)}</h3><b class="evleft">⏳ ${Math.max(1, Math.ceil((Date.parse(e.expires_at) - Date.now()) / 864e5))} hari lagi</b><p>${esc(e.body || '')}</p>${host ? `<div class="evbgset"><button class="sm" onclick="H.evBgFile()">Ganti foto BG</button><label>Warna <input type="color" value="${/^#/.test(e.bg || '') ? esc(e.bg) : '#4a1d7a'}" onchange="H.evBgSave(this.value)"></label><button class="sm" onclick="H.evBgSave(null)">Reset</button></div>` : ''}</div>
@@ -4022,6 +4027,9 @@ H.evEnter = async id => {
     ${host ? `<h3 class="sec">Menunggu persetujuan</h3>${waiting.map(x => `<div class="evm"><b>${esc(names[x.user_id] || 'Anggota')}</b><small>${esc(ms_.find(y => y.id === x.mission_id).title)}: ${esc(x.proof || '-')}</small><div class="acts"><button class="sm o" onclick="H.evmNo(${x.mission_id},'${x.user_id}')">Tolak</button><button class="sm" onclick="H.evmOk(${x.mission_id},'${x.user_id}')">Beri hadiah</button></div></div>`).join('') || '<p class="sub">Belum ada klaim.</p>'}
     <h3 class="sec">Tambah misi</h3><input id="evmT" class="inp" maxlength="120" placeholder="Tugas misinya">
     <select id="evmW" class="inp" aria-label="Tab misi"><option value="">Tab Harian</option><option value="[M] ">Tab Mingguan</option></select>
+    <select id="evmC" class="inp" aria-label="Cara pengecekan"><option value="">Dicek Host (manual)</option><option value="invite">Otomatis: ajak teman daftar</option><option value="story">Otomatis: unggah story</option><option value="comment">Otomatis: komentari story berbeda</option><option value="follow">Otomatis: ikuti anggota</option><option value="visit">Otomatis: berkunjung di hari berbeda</option></select>
+    <input id="evmCN" class="inp" type="number" min="1" max="50" placeholder="Target untuk cek otomatis (mis. 3)">
+    <input id="evmN" class="inp" type="number" min="0" max="50" placeholder="Wajib ajak berapa teman daftar? (kosong = tidak)">
     <select id="evmK" class="inp"><option value="coin">Hadiah koin</option><option value="border">Hadiah border</option><option value="other">GIF atau hadiah lain</option></select>
     <input id="evmV" class="inp" placeholder="Jumlah koin, atau nama hadiah">
     <input type="hidden" id="evmB"><button class="sm o" id="evmBB" onclick="H.evmBorders()">🖼️ Pilih hadiah border</button>
@@ -4031,8 +4039,25 @@ H.evEnter = async id => {
   $('#sheet > div').classList.add('evsheet');
   H.evTab(evTabNow);
   evBagInto(host);
+  if (!host) evAutoCek(e, ms_.filter(x => x.check_type && !claims.some(y => y.mission_id === x.id && y.user_id === uid)));
 };
 let evTabNow = 0;
+const EV_WEB = 'https://penyelamat-bumi-code.vercel.app/';
+try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^[0-9a-f-]{36}$/i.test(r)) localStorage.setItem('evRef', r) } catch { }
+async function evRefSend() {
+  try {
+    const r = localStorage.getItem('evRef'); if (!r || !uid) return;
+    const { error } = await sb.rpc('catat_ref', { pengajak: r });
+    if (!error) localStorage.removeItem('evRef');
+  } catch { }
+}
+H.evShare = async () => {
+  const url = EV_WEB + '?ref=' + uid;
+  try {
+    if (navigator.share) await navigator.share({ title: 'Voice & Gift Room', text: 'Yuk gabung!', url });
+    else { await navigator.clipboard.writeText(url); toast('Link disalin') }
+  } catch (x) { if (x.name !== 'AbortError') prompt('Salin link ini:', url) }
+};
 H.evBgSave = async bg => {
   const e = evPage; if (!e) return;
   const { data, error } = await sb.from('web_events').update({ bg }).eq('id', e.id).select('id');
@@ -4146,23 +4171,40 @@ H.evmAdd = async () => {
   const title = $('#evmT').value.trim(), kind = $('#evmK').value, value = kind === 'border' ? $('#evmB').value : $('#evmV').value.trim();
   if (!title) return toast('Isi tugas misinya');
   const tab = $('#evmW')?.value || '';
+  const ajak = Math.min(50, Math.max(0, Math.floor(+$('#evmN')?.value || 0)));
   const gift = kind === 'gift' ? evGifts.find(g => String(g.id) === $('#evmG').value) : null;
   if (kind === 'gift' && !gift) return toast('Upload gift event dulu');
   if (kind === 'border' && !value) return toast('Pilih bordernya dulu');
   const days = kind === 'border' ? durRead() : 0; if (days === null) return;
   if (kind === 'coin' && !(Number.isInteger(+value) && +value > 0)) return toast('Isi jumlah koin');
   if (kind === 'other' && !value && !evFile) return toast('Isi nama hadiah atau pilih file');
+  const ct = $('#evmC').value, cn = Math.floor(+$('#evmCN').value || 0);
+  if (ct && (cn < 1 || cn > 50)) return toast('Isi target 1-50');
   let url = null;
   if (kind === 'other' && evFile) {
     const path = `${uid}/designs/hadiah-${Date.now()}.${evFile.name.split('.').pop().toLowerCase()}`;
     const up = await sb.storage.from('media').upload(path, evFile, { cacheControl: '31536000', contentType: evFile.type }); if (up.error) return toast(up.error.message);
     url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
   }
-  const { error } = await sb.from('web_event_missions').insert({ event_id: String(evPage.id), title: tab + title, reward_type: kind, reward_value: gift ? `${gift.id}|${gift.name}` : days ? `${value}|${days}` : value, reward_url: gift ? gift.url : url });
+  const { error } = await sb.from('web_event_missions').insert({ event_id: String(evPage.id), title: tab + title, ...(ct ? { check_type: ct, check_target: cn } : {}), ...(ajak && !ct ? { need_invite: ajak } : {}), reward_type: kind, reward_value: gift ? `${gift.id}|${gift.name}` : days ? `${value}|${days}` : value, reward_url: gift ? gift.url : url });
   evAgain(error, 'Misi ditambahkan');
 };
 H.evmDel = async id => { if (confirm('Hapus misi ini?')) evAgain((await sb.from('web_event_missions').delete().eq('id', id)).error, 'Misi dihapus') };
 H.evmClaim = async id => evAgain((await sb.from('web_event_claims').insert({ mission_id: id, user_id: uid, proof: $('#evp' + id).value.trim() })).error, 'Klaim terkirim');
+/* Pengecekan otomatis: server yang menghitung dan mengirim hadiah (cek_otomatis.sql) */
+const evCek = id => sb.rpc('evm_check', { p_mission: id });
+H.evmCheck = async id => {
+  const { data, error } = await evCek(id);
+  if (error) return toast(misNoFn(error) ? 'Host perlu menjalankan cek_otomatis.sql di Supabase.' : error.message);
+  if (data.ok) return evAgain(null, 'Misi selesai! Hadiah sudah dikirim 🎉');
+  alert(data.msg);
+};
+/* Saat halaman event dibuka, misi yang sudah terpenuhi langsung dibayar */
+const evAutoCek = async (e, list) => {
+  let paid = 0;
+  for (const m of list) { const { data, error } = await evCek(m.id); if (error) break; if (data.ok) paid++ }
+  if (paid && evPage === e) evAgain(null, `${paid} misi selesai, hadiah sudah dikirim 🎉`);
+};
 H.evmNo = async (id, u) => evAgain((await sb.from('web_event_claims').delete().eq('mission_id', id).eq('user_id', u)).error, 'Klaim ditolak');
 H.evmOk = async (id, u) => {
   const set = st => sb.from('web_event_claims').update({ status: st }).eq('mission_id', id).eq('user_id', u);
@@ -4189,6 +4231,7 @@ H.gameEvent = () => sheet(`<h3>Game & Event</h3>
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
 async function startEvents() {
   startEvTheme();
+  evRefSend();
   const { error } = await loadEvents(); if (error) return;
   if (evList.length) openEvents();
   if (startEvents.sub) return; startEvents.sub = true;
