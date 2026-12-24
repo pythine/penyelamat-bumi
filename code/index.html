@@ -869,6 +869,12 @@ html.lite #fx .bo{display:none}
 #botFab.hidden{display:none!important}
 #actFab{position:fixed;right:10px;bottom:calc(272px + env(safe-area-inset-bottom));z-index:28;width:44px;height:44px;border-radius:50%;background:linear-gradient(#ff9fcf,#e0457b);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 16px #000a,0 0 0 2px #ffffff22;opacity:.95;border:0;padding:0}
 #actFab.hidden{display:none!important}
+#actFab{background:radial-gradient(circle at 50% 30%,#4a2c60,#1a0f22);border:2px solid var(--gold)}
+#actFab svg{width:32px;height:32px;pointer-events:none}
+#actFab.new{animation:evWig 1.6s ease-in-out infinite}
+#actFab.new::after{content:"";position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:#ff2d3f;border:2px solid #fff}
+.evnewdot{width:11px;height:11px;border-radius:50%;background:#ff2d3f;border:2px solid #fff}
+@keyframes evWig{0%,55%,100%{transform:rotate(0)}10%,30%{transform:rotate(-14deg) scale(1.1)}20%,40%{transform:rotate(14deg) scale(1.1)}50%{box-shadow:0 0 16px var(--gold)}}
 #actFab img{width:30px;height:30px;object-fit:contain;display:block;pointer-events:none}
 #botHello{position:fixed;right:10px;bottom:calc(204px + env(safe-area-inset-bottom));z-index:29;width:min(84vw,290px);padding:14px;border-radius:18px;background:#150f0b;border:1.5px solid var(--gold2);box-shadow:0 8px 30px #000a;animation:svipPopIn .35s ease both}
 #botHello.hidden{display:none!important}
@@ -1958,6 +1964,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .seat.bn .ring:has(>.bdimg,>.bdx){margin:min(3.2vw,16px) 0}
 .seat>.nm,.seat>.nm2,.seat>.pill{position:relative;z-index:6}
 #evPop .evimg,#evPop .evtxt{cursor:pointer}
+#evPop .btn.evgo{background:linear-gradient(#fff6,#0002),var(--gold);color:#241400;border:2px solid #fff8;box-shadow:0 4px 18px #000a}
 #evPop .evgo{position:absolute;z-index:3;left:24px;right:24px;width:auto;bottom:calc(20px + env(safe-area-inset-bottom))}
 .evm{display:grid;gap:6px;padding:12px;margin-bottom:8px;border-radius:14px;background:#ffffff0f;overflow-wrap:anywhere}
 .evm>a>img{max-width:100%;max-height:160px}
@@ -2203,7 +2210,7 @@ body:has(#pgPosts.hidden) :is(#botFab,#actFab,#petiFab,#botHello){display:none!i
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><img id="actFabImg" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M7 42 17 15 33 31Z' fill='%23ffd34d'/><path d='M7 42 11.2 30.7 22.6 36.5 17.8 41.6Z' fill='%23ff8a1f' opacity='.85'/><ellipse cx='25.3' cy='23.4' rx='5.2' ry='12.2' transform='rotate(-45 25.3 23.4)' fill='none' stroke='%23fff' stroke-width='2.2' opacity='.9'/><circle cx='33' cy='11' r='2.6' fill='%237df9ff'/><circle cx='41' cy='20' r='2.2' fill='%23fff'/><circle cx='22' cy='7' r='2' fill='%23ffe66a'/><path d='M38 8l1.2 3 3 1.2-3 1.2L38 16.4l-1.2-3-3-1.2 3-1.2Z' fill='%23fff'/><path d='M30 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z' fill='%23ff9fcf'/><path d='M40 30c-3 1-4 4-7 4' stroke='%23ff5fb0' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M13 8c1 3 4 4 4 7' stroke='%237df9ff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>" alt="" draggable="false"></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -3947,8 +3954,12 @@ function evLeft(t) {
 async function loadEvents() {
   const { data, error } = await sb.from('web_events').select('*').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(20);
   if (error) { console.warn('Event web:', error.message); return { error } }
-  evList = (data || []).filter(evAlive); return {};
+  evList = (data || []).filter(evAlive); evDot(); return {};
 }
+const evSeen = () => { try { return JSON.parse(localStorage.getItem('evSeen_' + uid)) || [] } catch { return [] } };
+const evIsNew = () => { const seen = evSeen(); return evList.some(e => !seen.includes(String(e.id))) };
+function evDot() { $('#actFab')?.classList.toggle('new', evIsNew()) }
+function evMarkSeen(id) { try { localStorage.setItem('evSeen_' + uid, JSON.stringify([...new Set([...evSeen(), String(id)])].slice(-50))) } catch { } evDot() }
 const EV_SKIP_DELAY = 3; /* detik sebelum tombol Lewati bisa diklik */
 let evUnlockAt = 0;
 const evSkipLeft = () => Math.max(0, Math.ceil((evUnlockAt - Date.now()) / 1000));
@@ -3985,7 +3996,7 @@ const evRwText = m => m.reward_type === 'gift' ? `🎁 Gift eksklusif ${m.reward
 let evPage = null, evFile = null;
 H.evEnter = async id => {
   const e = evList.find(x => String(x.id) === String(id)); if (!e) return toast('Event sudah berakhir');
-  H.evClose(); evPage = e; evFile = null;
+  H.evClose(); evPage = e; evFile = null; evMarkSeen(e.id);
   sheet(`<button class="sm evx" onclick="H.close()" aria-label="Keluar">✕</button><h3>${esc(e.title)}</h3><p class="sub">Memuat misi…</p>`, true);
   const [m, c] = await Promise.all([sb.from('web_event_missions').select('*').eq('event_id', String(e.id)).order('id'), sb.from('web_event_claims').select('*')]);
   if (evPage !== e) return;
@@ -4169,10 +4180,10 @@ H.evmOk = async (id, u) => {
 };
 /* Ikon tombol Game & Event: isi dengan alamat gambar sendiri (mis. 'ikon-event.png'); kosong = ikon bawaan */
 const ACT_FAB_IMG = '';
-if (ACT_FAB_IMG) { const i = document.getElementById('actFabImg'); if (i) i.src = ACT_FAB_IMG }
+if (ACT_FAB_IMG) { const i = document.getElementById('actFabImg'); if (i) i.outerHTML = `<img id="actFabImg" src="${ACT_FAB_IMG}" alt="">` }
 H.gameEvent = () => sheet(`<h3>Game & Event</h3>
   <div style="display:grid;gap:10px;margin-top:8px">
-    <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.events()">${ms('celebration')} Event</button>
+    <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.events()">${ms('celebration')} Event${evIsNew() ? '<i class="evnewdot"></i>' : ''}</button>
     <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.games()">${ms('sports_esports')} Game Koin</button>
   </div>`);
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
@@ -6110,6 +6121,22 @@ addEventListener('popstate', () => {
   reelHide();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && reelOpen()) H.closeReel() });
+/* Penjaga tombol Kembali HP: tutup layar teratas, jangan keluar dari web */
+const jagaBack = () => { if (!history.state?.jaga && !history.state?.reel) history.pushState({ jaga: 1 }, '') };
+jagaBack();
+addEventListener('click', jagaBack, true);
+addEventListener('popstate', () => {
+  if (history.state?.jaga || history.state?.reel) return;
+  jagaBack();
+  const buka = id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden') };
+  if (buka('evPop')) H.evClose();
+  else if (document.getElementById('ckPop')) H.ckClose();
+  else if (buka('ratePop')) H.revClose();
+  else if (buka('fotoOv')) H.closeFoto();
+  else if (buka('storyView')) H.closeStory();
+  else if (buka('sheet')) H.close();
+  else if (buka('postView')) H.closePost();
+});
 document.addEventListener('visibilitychange', () => { const v = reelCur?.querySelector('video'); if (v) { if (document.hidden) v.pause(); else if (!reelCur.classList.contains('paused')) v.play().catch(() => {}) } });
 $('#reel').addEventListener('click', e => {
   const who = e.target.closest('.rwho'); if (who) { const id = who.dataset.user; H.closeReel(); H.view(id); return }
