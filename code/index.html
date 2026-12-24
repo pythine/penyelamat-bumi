@@ -2016,6 +2016,57 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pcMoreBox .stats{justify-content:center;gap:8px;margin:4px 0 8px}
 @media (max-width:360px){.pfacts button{font-size:10px}.pftabs button{font-size:10px}}
 </style>
+<style>
+/* ===== 10 efek cahaya border upload: hanya transform & opacity supaya ringan ===== */
+.coinimg{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.25em}
+.bdfx{display:none}
+.ring>.bdfx,.av9w>.bdfx{position:absolute;inset:calc((1 - var(--sc,1.28))*50%);width:calc(var(--sc,1.28)*100%);height:calc(var(--sc,1.28)*100%)}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx{display:block;pointer-events:none;border-radius:50%;z-index:3}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx::before,:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx::after{content:'';position:absolute;inset:0;border-radius:50%;-webkit-mask-image:radial-gradient(circle closest-side,transparent 58%,#000 72%,#000 92%,transparent 100%);mask-image:radial-gradient(circle closest-side,transparent 58%,#000 72%,#000 92%,transparent 100%)}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-aurora::before{background:conic-gradient(#0000,#3dffb0cc,#3fd0ff99,#0000 45%,#a86bffcc,#5effc099,#0000 90%);animation:ifSpin 7s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-aurora::after{background:conic-gradient(from 180deg,#0000,#7b5cffaa,#0000 35%,#2affd5aa,#0000 75%);animation:ifSpin 11s linear infinite reverse,xPulse 3s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-comet::before{background:conic-gradient(#0000 0 62%,#4aa8ff55 78%,#bfeaff 96%,#fff 99%,#0000);animation:ifSpin 2.2s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-comet::after{inset:6%;background:radial-gradient(circle at 50% 6%,#fff 0 2.5%,#9ddcff88 4%,#0000 8%);-webkit-mask-image:none;mask-image:none;animation:ifSpin 2.2s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-meteor::before{background:conic-gradient(#0000 0 34%,#ff8a3d 48%,#fff3c4 50%,#0000 50.5% 84%,#ff5a7a 98%,#fff);animation:ifSpin 1.6s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-meteor::after{background:conic-gradient(from 90deg,#0000 0 40%,#ffd36e99 50%,#0000 50.5% 90%,#ffd36e99);animation:ifSpin 3.1s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-galaxy::before,:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-galaxy::after{background:radial-gradient(circle at 50% 8%,#fff 0 1.6%,#0000 3%),radial-gradient(circle at 86% 30%,#cdb4ff 0 2%,#0000 3.6%),radial-gradient(circle at 80% 80%,#fff 0 1.2%,#0000 2.4%),radial-gradient(circle at 28% 88%,#8fe3ff 0 2%,#0000 3.6%),radial-gradient(circle at 10% 42%,#fff 0 1.4%,#0000 2.8%),conic-gradient(#0000,#6a3fd066,#0000 40%,#2b6dff55,#0000 80%);animation:ifSpin 12s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-galaxy::after{transform:scale(.9);animation:ifSpin 8s linear infinite reverse,xBlink 1.8s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-lightning::before{background:repeating-conic-gradient(#0000 0 16deg,#4aa8ff 20deg,#fff 23deg,#4aa8ff 26deg,#0000 30deg 47deg);animation:xZap 1.1s steps(1) infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-lightning::after{background:repeating-conic-gradient(from 13deg,#0000 0 36deg,#bfefff 40deg,#fff 42deg,#0000 46deg 71deg);animation:xZap 1.1s steps(1) -.45s infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-lava::before{background:conic-gradient(#ff2a00,#ffb000,#7a0f00,#ff5a00,#ffd84a,#8a1200,#ff2a00);opacity:.75;animation:ifSpin 9s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-lava::after{background:conic-gradient(from 60deg,#0000,#ffe27a,#0000 25%,#ff7a00,#0000 60%,#ffd000,#0000);animation:ifSpin 5s linear infinite reverse,xPulse 1.4s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-holo::before{background:repeating-conic-gradient(#00f0ff88 0 8deg,#ff3df288 16deg,#fff6 20deg,#0000 28deg 40deg);animation:ifSpin 10s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-holo::after{background:repeating-linear-gradient(0deg,#0000 0 5px,#9ff8ff99 6px);animation:xBlink 1.2s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-eclipse::before{background:radial-gradient(circle closest-side,#0000 62%,#fff 70%,#ffb52b 78%,#ff3b0044 92%,#0000);-webkit-mask-image:none;mask-image:none;animation:xPulse 2.4s ease-in-out infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-eclipse::after{background:conic-gradient(#0000 0 70%,#fff 84%,#0000 98%);animation:ifSpin 6s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-plasma::before{background:conic-gradient(#0000,#39ff88,#0000 30%,#0000 50%,#c04bff,#0000 80%);animation:ifSpin 2.8s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-plasma::after{background:conic-gradient(from 90deg,#0000,#00e5ff,#0000 30%,#0000 50%,#ff3df2,#0000 80%);animation:ifSpin 3.6s linear infinite reverse}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-petal::before,:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-petal::after{background:radial-gradient(ellipse 5% 3% at 50% 8%,#ffd1e8 60%,#0000),radial-gradient(ellipse 3% 5% at 90% 38%,#ff9fcf 60%,#0000),radial-gradient(ellipse 5% 3% at 76% 86%,#ffc1e0 60%,#0000),radial-gradient(ellipse 3% 5% at 20% 82%,#ff8ac2 60%,#0000),radial-gradient(ellipse 5% 3% at 10% 32%,#ffe4f2 60%,#0000);-webkit-mask-image:none;mask-image:none;animation:ifSpin 8s linear infinite}
+:is(.pcAv,.pf,#sheet,.gi.sel,#suPrev) .bdfx.x-petal::after{transform:scale(.88);animation:ifSpin 13s linear infinite reverse}
+@keyframes xPulse{50%{opacity:.35}}
+@keyframes xBlink{50%{opacity:.25}}
+@keyframes xZap{0%,100%{opacity:1;transform:rotate(0)}12%{opacity:.25}22%{opacity:1;transform:rotate(17deg)}45%{opacity:.15}60%{opacity:1;transform:rotate(-29deg)}80%{opacity:.35}}
+</style>
+<style>
+/* Tombol Pandu (AI), event, dan peti misi hanya tampil di menu Postingan */
+body:has(#pgPosts.hidden) :is(#botFab,#actFab,#petiFab,#botHello){display:none!important}
+/* Reaksi emoji chat */
+#chat .row :is(.bub,.gbub,.voicebubble),#dmFeed .dmline{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#chat .row img,#dmFeed .dmline img{-webkit-touch-callout:none}
+.rx{display:inline-flex;align-items:center;width:max-content;margin:2px 0 0 6px;padding:2px 8px;border-radius:999px;background:#2a1f16;border:1px solid #f5c15a44;font-size:13px;color:#f4e9dc}
+.dmline>.rx{display:flex;margin:4px 0 0}
+.rx.me{border-color:var(--gold);background:#4a3515}
+#rxPop{position:fixed;z-index:60;display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:calc(100vw - 16px)}
+#rxPop .rxbar,#rxPop .rxmore{display:flex;gap:2px;padding:5px;border-radius:26px;background:#221912;border:1px solid #f5c15a66;box-shadow:0 8px 24px #000a}
+#rxPop .rxmore{flex-wrap:wrap;width:min(280px,calc(100vw - 16px));border-radius:18px}
+#rxPop .rxmore[hidden]{display:none}
+#rxPop .rxbar button,#rxPop .rxmore button{width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;color:#fff}
+#rxPop button.on{background:#f5c15a55}
+#rxPop .rxcopy{padding:8px 14px;border-radius:999px;background:#221912;border:1px solid #f5c15a44;font-size:13px}
+#rxPop.sheetlike{left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,360px);align-items:stretch;padding:10px;border-radius:18px;background:#150f0b;border:1.5px solid var(--gold2);max-height:50dvh;overflow:auto}
+#rxPop .rxrow{display:flex;align-items:center;gap:10px;padding:6px 2px}#rxPop .rxrow span{flex:1}#rxPop .rxrow b{font-size:22px}
+#rxPop .rxrow button{font-size:12px;color:#ff9aa0}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2529,7 +2580,12 @@ let bdImg = b => BD_IMG[b] ? `<img class="bdimg fx-${BD_IMG[b].fx || 'none'}" st
 const CUSTOM = { border: {}, banner: {}, couple: {} };
 const BD_STD = 1.4; /* ukuran border standar: perbandingan bingkai terhadap foto di room, postingan, dan daftar */
 const customList = k => Object.values(CUSTOM[k]);
-const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker','wing','sway','twinkle','bloom','orbit'];
+const CUSTOM_FX = ['none','glow','shine','float','pulse','spin','rainbow','neon','fire','ice','sparkle','swing','beat','flicker','wing','sway','twinkle','bloom','orbit',
+  'aurora','comet','meteor','galaxy','lightning','lava','holo','eclipse','plasma','petal'];
+const XFX = ['aurora','comet','meteor','galaxy','lightning','lava','holo','eclipse','plasma','petal']; /* efek lapisan cahaya di atas border */
+const COIN = { url: '', rid: null };
+function coinIco() { return COIN.url ? `<img class="coinimg" src="${esc(COIN.url)}" alt="koin">` : '🪙' }
+function paintCoinIcon() { document.querySelectorAll('.coinchip .ci').forEach(e => e.innerHTML = coinIco()) }
 async function loadCustomDesigns() {
   const { data, error } = await sb.from('custom_designs').select('id,kind,name,url,sc,fx').order('created_at');
   if (error || !data) return false; /* tabel belum dibuat: fitur diam saja */
@@ -2537,15 +2593,18 @@ async function loadCustomDesigns() {
   if (sig === loadCustomDesigns.sig) return true; loadCustomDesigns.sig = sig;
   Object.keys(CUSTOM.couple).forEach(k => delete BD_IMG['cpl-' + k]); CUSTOM.couple = {};
   Object.keys(CUSTOM.border).forEach(id => { delete BD_IMG[id]; const i = BORDERS.findIndex(b => b.id === id); if (i >= 0) BORDERS.splice(i, 1) });
-  CUSTOM.border = {}; CUSTOM.banner = {};
+  CUSTOM.border = {}; CUSTOM.banner = {}; COIN.url = ''; COIN.rid = null;
   data.forEach(d => {
     if (!ownMediaUrl(d.url)) return;
-    const id = 'cb-' + d.id, o = { id, name: String(d.name || '').slice(0, 30), url: new URL(d.url).href, sc: Math.min(2.6, Math.max(1, Number(d.sc) || 1.5)), fx: CUSTOM_FX.includes(d.fx) ? d.fx : 'none' };
+    const id = 'cb-' + d.id, o = { id, name: String(d.name || '').slice(0, 30), url: new URL(d.url).href, sc: Math.min(2.6, Math.max(1, Number(d.sc) || 1.5)), fx: 'none' };
+    const hf = (/#fx=([a-z]+)$/.exec(o.url) || [])[1] || d.fx; if (CUSTOM_FX.includes(hf)) o.fx = hf;
     const cm = d.kind === 'border' && /^cpl:(pasangan|sahabat|saudara|duet)$/.exec(String(d.name || ''));
     if (cm) { CUSTOM.couple[cm[1]] = { ...o, rid: d.id }; BD_IMG['cpl-' + cm[1]] = { name: COUPLE_BD[cm[1]].name, desc: COUPLE_BD[cm[1]].desc, src: o.url, fx: o.fx, sc: o.sc } }
     else if (d.kind === 'border') { CUSTOM.border[id] = o; BD_IMG[id] = { name: o.name, desc: 'Desain buatan Host', src: o.url, fx: o.fx, sc: o.sc }; BORDERS.push({ id, name: o.name, desc: 'Desain buatan Host', custom: true }) }
+    else if (d.kind === 'banner' && d.name === 'coin:icon') { COIN.url = o.url; COIN.rid = d.id }
     else if (d.kind === 'banner') CUSTOM.banner[id] = o;
   });
+  paintCoinIcon();
   try { renderSeats(); renderTop(); new Set([...document.querySelectorAll('[data-au]')].map(e => e.dataset.au)).forEach(x => repaintAvatars(x)); if (me) renderProf() } catch {}
   return true;
 }
@@ -2553,6 +2612,7 @@ const ridp = () => RID ? { room_id: RID } : {};
 const replyCols = r => r ? { reply_user_id: r.user_id, reply_name: r.name, reply_preview: r.preview } : {};
 const LAYER_FX = ['wing','sway','twinkle','bloom','orbit'];
 { const _bd0 = bdImg; bdImg = b => { const h = _bd0(b), f = BD_IMG[b]?.fx; if (!h || !LAYER_FX.includes(f) || !h.startsWith('<img class="bdimg')) return h; return h + h.replace('class="bdimg ', 'class="bdimg bdl bdl-L ') + h.replace('class="bdimg ', 'class="bdimg bdl bdl-R ') } }
+{ const _bd1 = bdImg; bdImg = b => { const h = _bd1(b), d = BD_IMG[b]; return h && d && XFX.includes(d.fx) ? `${h}<span class="bdfx x-${d.fx}" style="--sc0:${d.sc || 1.28};--sc:min(var(--sc0),var(--cap,9))" aria-hidden="true"></span>` : h } }
 function avatarHTML(src, points, cls, size, attrs, border, host, who) {
   const tag = who ? ` data-au="${esc(who)}" data-sz="${size}"` : '';
   const im = `<img decoding="async"${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${tag}${attrs || ''}>`, b = bdOf(points, border, host);
@@ -2567,7 +2627,7 @@ function repaintAvatars(id) {
     if (!b) { if (w) w.replaceWith(im); return }
     if (w) {
       w.className = 'av9w bd-' + b; w.style.setProperty('--bsc', BD_IMG[b]?.sc || 1.28);
-      w.querySelectorAll(':scope>img.bdimg,:scope>.bdx').forEach(x => x.remove());
+      w.querySelectorAll(':scope>img.bdimg,:scope>.bdx,:scope>.bdfx').forEach(x => x.remove());
     } else {
       const nw = document.createElement('span');
       nw.className = 'av9w bd-' + b; nw.style.setProperty('--bsc', BD_IMG[b]?.sc || 1.28); nw.style.setProperty('--sz', ((+im.dataset.sz || 34) + 8) + 'px');
@@ -2606,6 +2666,25 @@ function syncBordersFromPresence() {
   if (ch.length) { renderSeats(); ch.forEach(repaintAvatars); setTimeout(syncBordersDb, 2500) }
   if (!syncBordersFromPresence.iv) syncBordersFromPresence.iv = setInterval(() => { if (!document.hidden) syncBordersDb() }, 60000);
 }
+/* Anti-lag kirim hadiah beruntun: gambar ulang room digabung jadi satu per 250ms, popup naik level diantre (tidak menumpuk) */
+let rrT = null; const rrIds = new Set();
+function queueRoomRender(id) {
+  if (id) rrIds.add(id);
+  if (rrT) return;
+  rrT = setTimeout(() => { rrT = null; const ids = [...rrIds]; rrIds.clear(); renderSeats(); renderTop(); ids.forEach(repaintAvatars) }, 250);
+}
+const lvQ = [], lvSeen = new Map(); let lvBusy = false, lvT = null;
+function announceLevel(id, name, level, mine) {
+  if ((lvSeen.get(id) || 0) >= level) return; lvSeen.set(id, level);
+  const q = lvQ.find(x => x.id === id);
+  if (q) Object.assign(q, { name, level }); else lvQ[mine ? 'unshift' : 'push']({ id, name, level, mine });
+  while (lvQ.length > 3) lvQ.pop();
+  if (!lvBusy && !lvT) lvT = setTimeout(pumpLevel, 900);
+}
+function pumpLevel() {
+  lvT = null; const x = lvQ.shift(); if (!x) { lvBusy = false; return }
+  lvBusy = true; showSvipPopup(x.name, x.level, x.mine); setTimeout(pumpLevel, 6200);
+}
 /* Poin & level SVIP diambil ulang setiap ada hadiah (dan berkala), jadi naik level tetap realtime
    walau event realtime tabel profiles terlambat / tidak terkirim. */
 let ptsBusy = false, ptsTimer = null;
@@ -2621,15 +2700,15 @@ async function syncPoints() {
       if (old === x.points) return;
       prof[x.id] = { ...prof[x.id], points: x.points, gifts_sent: x.gifts_sent };
       if (isMe) { me = { ...me, points: x.points, gifts_sent: x.gifts_sent }; mineChanged = true }
-      changed = true; repaintAvatars(x.id);
+      const up = old === undefined || old === null || lvl(x.points) !== lvl(old);
+      if (up) { changed = true; queueRoomRender(x.id) }
       if (old === undefined || old === null) return; /* belum tahu level sebelumnya: jangan tampilkan popup */
       const nl = lvl(x.points);
       if (nl > lvl(old)) {
-        showSvipPopup(x.name || (isMe ? me.name : 'Anggota'), nl, isMe);
+        announceLevel(x.id, x.name || (isMe ? me.name : 'Anggota'), nl, isMe);
         if (isMe) pushNotif({ key: 'lv:' + nl + ':' + new Date().toDateString(), type: 'level', icon: '⭐', title: 'Selamat! 🎉', text: `Kamu naik ke ${tierName(nl)}`, tab: 'me', act: { k: 'tab', t: 'me' } });
       }
     });
-    if (changed) { renderSeats(); renderTop() }
     if (mineChanged) { trackRoom(); renderProf() }
   } finally { ptsBusy = false }
 }
@@ -2756,7 +2835,7 @@ function showFx(g, who, to, giftIndex, qty = 1, force = false) {
   const video = named ? (giftVideos?.[giftIndex]?.url || '') : '', hasVid = /^https:\/\//i.test(video);
   if (named) { giftLane(g, who, to, qty); try { navigator.vibrate?.(tier >= 4 ? [60, 40, 90] : tier >= 3 ? 40 : 15) } catch {} }
   if (named && !hasVid && tier < 3) return; /* hadiah kecil: cukup pita di kiri, layar tidak tertutup (seperti TikTok) */
-  if (showFx.until > Date.now() && tier < (showFx.tier ?? 0)) return;
+  if (!force && showFx.until > Date.now() && (named ? tier <= (showFx.tier ?? 0) : tier < (showFx.tier ?? 0))) return; /* efek yang sedang main tidak diulang dari awal; kombo tetap terhitung di pita kiri */
   const gd = hasVid ? 12 : GFX_DUR[tier], [gc, gc2] = GFX_COL[tier], mot = hasVid ? 'vid' : (g?.anim && GIFT_ANIMS.some(a => a[0] === g.anim) ? g.anim : (g?.fx || 'pop'));
   showFx.tier = tier; showFx.until = Date.now() + gd * 1000;
   const rnd = (a, b) => a + Math.random() * (b - a), pick1 = a => a[Math.floor(Math.random() * a.length)];
@@ -3476,7 +3555,7 @@ const GUIDE_KB = [
   { k: ['tema', 'warna chat', 'theme'], a: 'Tema chat terkunci di awal. Chat Host dulu untuk meminta dibuka; setelah itu semua tema bebas dipakai lewat tombol tema di bar chat Room.' },
   { k: ['gif profil', 'gif', 'foto gif', 'foto gerak', 'avatar gif', 'foto bergerak', 'animasi', 'foto profil'], a: 'Foto profil sekarang bisa berupa GIF yang bergerak!\n1. Buka tab Profil, ketuk tombol ubah foto\n2. Pilih file GIF dari HP (maksimal 3 MB)\n3. GIF-mu langsung bergerak di kursi, daftar teman, dan kartu profil\nFormat lain (JPG/PNG) tetap dikecilkan otomatis dan tidak bergerak. Kalau GIF-nya terlalu besar, kecilkan dulu ukurannya. Di chat pribadi, kamu juga bisa kirim GIF ke teman (ikon GIF di kolom chat).' },
   { k: ['gif chat', 'kirim gif', 'cari gif', 'stiker'], a: 'Di chat pribadi (tab Teman, ketuk nama teman), ada tombol GIF di kolom chat: cari GIF atau pilih file GIF dari HP (maksimal 5 MB), lalu kirim. Untuk GIF di foto profilmu sendiri, ketik "gif profil".' },
-  { k: ['peti misi', 'misi', 'misi harian', 'klaim', 'hadiah misi', 'misi event', 'peti hadiah'], a: 'Peti Misi: ketuk ikon peti di layar. Ada tab misi harian dan misi event. Selesaikan tugasnya, lalu ketuk Klaim (atau Klaim Semua). Hadiahnya bisa koin, poin, atau border 7 hari. Misi harian diperbarui setiap hari, jadi cek rutin ya.' },
+  { k: ['peti misi', 'misi', 'misi harian', 'klaim', 'hadiah misi', 'misi event', 'peti hadiah'], a: 'Peti Misi: buka tab Postingan lalu ketuk ikon peti. Ada tab misi harian dan misi event. Selesaikan tugasnya, lalu ketuk Klaim (atau Klaim Semua). Hadiahnya bisa koin, poin, atau border 7 hari. Misi harian diperbarui setiap hari, jadi cek rutin ya.' },
   { k: ['event', 'acara', 'lomba', 'kompetisi', 'event aktif'], a: 'Event dibuat oleh Host. Kalau ada event aktif, banner atau tombol event muncul dan kamu bisa membukanya. Di halaman event ada daftar misi: kerjakan tugasnya, kirim buktinya, lalu tunggu Host menyetujui sebelum hadiah diberikan. Jika tidak ada event, akan muncul pesan "Belum ada event aktif".' },
   { k: ['hubungan', 'pasangan', 'sahabat', 'kakak adik', 'duet', 'couple', 'anniversary', 'jodoh'], a: 'Fitur Hubungan: buka profil seseorang lalu ketuk Ajak Hubungan. Pilihannya Sahabat 💛, Pasangan 💍 (maksimal 1), Kakak-Adik 🤝, dan Partner Duet 🎤. Setelah diterima, level hubungan naik saat kalian saling kirim gift, dari Baru Kenal sampai Takhta Tertinggi. Kamu juga bisa mengakhiri hubungan kapan saja.' },
   { k: ['grup', 'komunitas', 'klan', 'clan', 'guild', 'geng', 'mabar', 'gabung grup', 'buat grup'], a: 'Grup & Komunitas adalah tempat anggota berdiskusi, mabar, dan ngobrol dengan chat sendiri. Buka lewat kartu Grup di profil: lihat daftar grup (ada kategori Diskusi, Mabar, Santai, dll) lalu gabung. Gabung butuh gelar SVIP 1, membuat grup sendiri butuh gelar SVIP 3. Di dalam grup ada chat grup dan peran Pemilik, Admin, Anggota. Logo dan kategori grup diatur Host.' },
@@ -3503,7 +3582,7 @@ const GUIDE_TOUR = [
   { a: '3/8 · VIDEO\nFeed video pendek: geser ke atas untuk video berikutnya.' },
   { go: 'friends', a: '4/8 · TEMAN\nRadar menampilkan siapa saja yang online. Ketuk profilnya untuk berteman atau ikuti, lalu chat pribadi. Pesan yang sudah dibaca terhapus otomatis setelah 24 jam.' },
   { go: 'me', a: '5/8 · PROFIL\nDi sini ada fotomu, level, Border Avatar, dan Check-in Harian untuk koin gratis.' },
-  { a: '6/8 · FITUR BARU\nFoto profil boleh GIF bergerak (Profil > ubah foto). Ketuk ikon peti untuk Peti Misi: misi harian dan event dengan hadiah koin, poin, atau border.' },
+  { a: '6/8 · FITUR BARU\nFoto profil boleh GIF bergerak (Profil > ubah foto). Di tab Postingan, ketuk ikon peti untuk Peti Misi: misi harian dan event dengan hadiah koin, poin, atau border.' },
   { a: '7/8 · SOSIAL\nAjak hubungan (sahabat, pasangan, kakak-adik, duet) dari profil seseorang, gabung grup, dan main Ludo atau Catur bareng di room.' },
   { a: '8/8 · GIFT & LEVEL\nKirim gift memakai Koin Emas. Poin gift yang kamu TERIMA menaikkan level SVIP. Makin tinggi levelnya, makin megah efek masukmu!' }
 ];
@@ -3603,6 +3682,9 @@ H.panel = async () => {
     <button onclick="H.turnAdmin()"><span class="ms">dns</span>Server Suara</button>
     <button onclick="H.stuUpload()"><span class="ms">upload</span>Upload Border</button>
     <button onclick="H.stu.open('banner')"><span class="ms">brush</span>Studio Banner</button>
+    <button onclick="H.gifBanner()"><span class="ms">gif_box</span>Banner GIF</button>
+    <button onclick="H.gifCoin()"><span class="ms">paid</span>Koin GIF</button>
+    <button onclick="H.gifCoinReset()"><span class="ms">restart_alt</span>Koin bawaan</button>
    </div></div></div>
    <div class="hseat"><span><span class="ms">event_seat</span> Jumlah kursi</span><div class="cnt"><button onclick="H.seatN(-1)">−</button><b id="sc">${settings.seat_count}</b><button onclick="H.seatN(1)">+</button></div></div>
    <details class="hd"><summary><span class="ms">movie</span>Video Entrance SVIP<small>maks 30 MB</small></summary><div class="hdb">
@@ -4022,7 +4104,7 @@ H.evmOk = async (id, u) => {
   if (bd) r = bd.startsWith('cb-') ? await sb.rpc('gift_custom_border', { to_user: u, b: bd }) : await sb.rpc(bd.startsWith('lux-') ? 'give_lux_border' : 'give_border', { target: u, b: bd });
   if (m.reward_type === 'gift') r = await sb.rpc('give_event_gift', { target: u, gid: +m.reward_value.split('|')[0] });
   if (r.error) await set('pending');
-  else if (bd) await durApply(u, bd, days);
+  else if (bd) { await durApply(u, bd, days); announceBorderGift(u, bd, days) }
   evAgain(r.error, 'Hadiah diberikan 🎉');
 };
 /* Ikon tombol Game & Event: isi dengan alamat gambar sendiri (mis. 'ikon-event.png'); kosong = ikon bawaan */
@@ -4165,7 +4247,7 @@ H.evPick = () => pick(async f => {
   d.busy = false;
 });
 H.evDays = n => { $('#evExp').value = evLocal(Date.now() + n * 864e5) };
-const evDropImg = url => { const p = String(url || '').split('/object/public/media/')[1]; if (p) sb.storage.from('media').remove([decodeURIComponent(p.split('?')[0])]).then(() => {}, () => {}) };
+const evDropImg = url => { const p = String(url || '').split('/object/public/media/')[1]; if (p) sb.storage.from('media').remove([decodeURIComponent(p.split(/[?#]/)[0])]).then(() => {}, () => {}) };
 H.evSave = async () => {
   const d = evDraft, title = $('#evTitle').value.trim(), body = $('#evBody').value.trim(), exp = new Date($('#evExp').value);
   if (d.busy) return toast('Tunggu, gambar masih diunggah…');
@@ -4217,7 +4299,7 @@ async function startRoom() {
   if (inRoom) return;
   $('#setup').classList.add('hidden'); $('#room').style.display = 'flex'; $('#nav').classList.remove('hidden'); inRoom = true;
   prof[uid] = { ...prof[uid], ...me }; applyTheme(); nLoad(); logVisit();
-  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); botWelcome(); misBoot();
+  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); botWelcome(); misBoot(); rxStart(); bgStart();
   setTimeout(cleanupDMs, 6000); clearInterval(startRoom.dc); startRoom.dc = setInterval(cleanupDMs, 30 * 60 * 1000);
   settings = (await sb.from('room_settings').select('*').single()).data || settings;
   await loadTitleRules();
@@ -4340,17 +4422,19 @@ async function startRoom() {
       const previous = p.new.id === uid ? me : (prof[p.new.id] || null);
       const knownPts = previous?.points ?? pmeta(online[p.new.id])?.points;
       const oldLevel = lvl(knownPts), newLevel = lvl(p.new.points);
-      prof[p.new.id] = { ...prof[p.new.id], ...p.new }; if (bdKeep) prof[uid].avatar_border = me.avatar_border; delete pinfo[p.new.id]; refreshBubbles(p.new.id); repaintAvatars(p.new.id);
-      if ((previous?.seat_banner !== prof[p.new.id].seat_banner || oldLevel !== newLevel) && Object.values(seats).some(x => x.user_id === p.new.id)) renderSeats();
+      const viewKey = o => o ? [lvl(o.points), o.name, o.avatar, o.avatar_border || '', o.seat_banner || '', !!o.is_host, o.chat_theme || ''].join('|') : '';
+      const oldKey = viewKey(previous);
+      prof[p.new.id] = { ...prof[p.new.id], ...p.new }; if (bdKeep) prof[uid].avatar_border = me.avatar_border; delete pinfo[p.new.id];
+      const looksChanged = oldKey !== viewKey(prof[p.new.id]); /* poin/koin saja yang berubah: jangan gambar ulang seluruh room */
+      if (looksChanged) { refreshBubbles(p.new.id); queueRoomRender(p.new.id) }
       // Popup ditampilkan di tengah layar seluruh anggota yang sedang berada di room.
-      if (knownPts !== undefined && newLevel > oldLevel) { showSvipPopup(p.new.name || (p.new.id === uid ? me.name : 'Anggota'), newLevel, p.new.id === uid); if (p.new.id === uid) pushNotif({ key: 'lv:' + newLevel + ':' + new Date().toDateString(), type: 'level', icon: '⭐', title: 'Selamat! 🎉', text: `Kamu naik ke ${tierName(newLevel)}`, tab: 'me', act: { k: 'tab', t: 'me' } }) }
+      if (knownPts !== undefined && newLevel > oldLevel) { announceLevel(p.new.id, p.new.name || (p.new.id === uid ? me.name : 'Anggota'), newLevel, p.new.id === uid); if (p.new.id === uid) pushNotif({ key: 'lv:' + newLevel + ':' + new Date().toDateString(), type: 'level', icon: '⭐', title: 'Selamat! 🎉', text: `Kamu naik ke ${tierName(newLevel)}`, tab: 'me', act: { k: 'tab', t: 'me' } }) }
       if (p.new.id === uid) {
         if (p.new.gift_tickets > me.gift_tickets && Date.now() > chestQuiet) { const add = (p.new.gift_tickets - (me.gift_tickets || 0)).toLocaleString('id-ID'); showFx({ e: '🎉' }, `Kamu dapat +${add} Koin Emas 🪙 dari Host`); pushNotif({ type: 'host', icon: '🪙', title: 'Host 👑', text: `memberimu +${add} Koin Emas`, tab: 'me', act: { k: 'tab', t: 'me' } }) }
         if (p.new.theme_ok && !me.theme_ok) { showFx({ e: '🎨' }, 'Tema chat terbuka! Semua tema bebas dipakai'); pushNotif({ type: 'host', icon: '🎨', title: 'Host 👑', text: 'membuka semua tema chat untukmu', tab: 'me', act: { k: 'tab', t: 'me' } }) }
         if ((p.new.borders || []).length > (me.borders || []).length) pushNotif({ type: 'host', icon: '🖼️', title: 'Host 👑', text: 'membuka border baru untukmu', tab: 'me', act: { k: 'tab', t: 'me' } });
         me = { ...me, ...p.new, ...(bdKeep ? { avatar_border: me.avatar_border } : {}) }; trackRoom(); renderProf();
       }
-      renderSeats(); renderTop();
     }).subscribe(async status => {
       if (status === 'SUBSCRIBED') {
         await syncRecentMessages();
@@ -4388,7 +4472,7 @@ function openRoomChannel() {
     .on('broadcast', { event: 'mus' }, () => musicLoad())
     .on('broadcast', { event: 'bd' }, ({ payload }) => { if (payload?.uid === uid) refreshMyBorders() })
     .on('broadcast', { event: 'emo' }, ({ payload }) => payload?.uid && showEmo(String(payload.uid), Number(payload.i)))
-    .on('broadcast', { event: 'bgf' }, ({ payload }) => payload?.b && showBorderGift(String(payload.b), String(payload.from || 'Host'), String(payload.to || 'Anggota'), String(payload.av || ''), Number(payload.days) || 0))
+    .on('broadcast', { event: 'bgf' }, ({ payload }) => bgShow(payload))
     .on('broadcast', { event: 'ent' }, ({ payload }) => payload?.uid && entranceFor(payload.uid, String(payload.name || 'Anggota'), Number(payload.level) || 0))
     .subscribe(async s => {
       if (ch !== room || ch.__bye) return;
@@ -5369,6 +5453,138 @@ H.tab = t => {
   if (t === 'posts') { loadPosts(); loadStories(); } if (t === 'friends') { loadFriends(); gpTrack(); renderRadar(true) } if (t === 'me') { renderProf(); loadMyClan(); loadMyGifts(); refreshMySocialStats(); loadMyRelations(); if (pfTab === 'bd') loadMyBanner() } if (t === 'room') { const c = $('#chat'); c.scrollTop = c.scrollHeight }
   nMarkTab(t); if (t === 'me') refreshMyBorders();
 };
+
+const msgOwner = new Map();
+/* ===== Reaksi emoji di chat (tekan lama, seperti WhatsApp). Server: reaksi_emoji.sql ===== */
+const RX_QUICK = ['❤️', '👍', '😂', '😮', '😢', '🙏'], RX_MORE = ['🔥', '🥰', '😍', '😘', '🤣', '😭', '😡', '👏', '🎉', '💯', '😎', '🤔', '🙄', '😴', '🤝', '💔', '✨', '👀'];
+const RX_ALL = [...RX_QUICK, ...RX_MORE], rxData = new Map(), rxNeed = new Set();
+let rxT = null, rxChan = null, rxPop = null, rxPress = null, rxEat = 0;
+const rxKey = (s, id) => s + ':' + id;
+const rxNoTable = e => !!e && (e.code === 'PGRST205' || e.code === '42P01' || /message_reactions.*(does not exist|schema cache)|find the table/i.test(e.message || ''));
+/* Gelembung pesan yang bisa diberi reaksi, dari elemen mana pun di dalamnya */
+function rxTarget(el) {
+  if (!el?.closest || el.closest('button,a,audio,input,.msgtools,.rx,#rxPop')) return null;
+  const dm = el.closest('#dmFeed .dmline:not(.typ)');
+  if (dm) return dm.dataset.mid ? { scope: 'dm', id: dm.dataset.mid, box: dm } : null;
+  const b = el.closest('#chat .row .bub:not(.sys):not(.joinp),#chat .row .gbub,#chat .row .voicebubble');
+  const id = b?.closest('.row')?.dataset.messageId;
+  return id ? { scope: 'room', id, box: b } : null;
+}
+function rxFind(scope, id) {
+  const q = CSS.escape(String(id));
+  return scope === 'dm' ? document.querySelector(`#dmFeed .dmline[data-mid="${q}"]`) : document.querySelector(`#chat .row[data-message-id="${q}"] :is(.bub,.gbub,.voicebubble)`);
+}
+function rxPaint(scope, id) {
+  const box = rxFind(scope, id); if (!box) return;
+  let chip = scope === 'dm' ? box.querySelector(':scope>.rx') : box.parentElement.querySelector(':scope>.rx');
+  const m = rxData.get(rxKey(scope, id));
+  if (!m?.size) { chip?.remove(); return }
+  if (!chip) {
+    chip = document.createElement('button'); chip.type = 'button'; chip.className = 'rx'; chip.onclick = () => rxWho(scope, id);
+    if (scope === 'dm') box.insertBefore(chip, box.querySelector(':scope>.msgtools')); else box.after(chip);
+  }
+  const top = [...new Set(m.values())].slice(0, 4);
+  chip.classList.toggle('me', m.has(uid));
+  chip.textContent = top.join('') + (m.size > 1 ? ' ' + m.size : '');
+}
+/* Dipanggil setiap pesan digambar: tampilkan reaksi tersimpan, ambil yang belum dimuat (digabung per 300ms) */
+function rxSeen(scope, id) {
+  if (id == null) return;
+  const k = rxKey(scope, id);
+  if (rxData.has(k)) return rxPaint(scope, id);
+  rxData.set(k, new Map()); rxNeed.add(k);
+  clearTimeout(rxT); rxT = setTimeout(rxLoad, 300);
+}
+async function rxLoad() {
+  const keys = [...rxNeed]; rxNeed.clear();
+  for (const scope of ['room', 'dm']) {
+    const ids = keys.filter(k => k.startsWith(scope + ':')).map(k => k.slice(scope.length + 1));
+    for (let i = 0; i < ids.length; i += 60) {
+      const part = ids.slice(i, i + 60);
+      const { data, error } = await sb.from('message_reactions').select('msg_id,user_id,emoji').eq('scope', scope).in('msg_id', part);
+      if (error) { part.forEach(x => rxData.delete(rxKey(scope, x))); continue }
+      (data || []).forEach(r => rxData.get(rxKey(scope, r.msg_id))?.set(r.user_id, r.emoji));
+      part.forEach(x => rxPaint(scope, x));
+    }
+  }
+}
+function rxClose() { rxPop?.remove(); rxPop = null }
+function rxOpen(t) {
+  rxClose();
+  const mine = rxData.get(rxKey(t.scope, t.id))?.get(uid);
+  const btn = e => `<button type="button" data-e="${e}" class="${e === mine ? 'on' : ''}">${e}</button>`;
+  const p = document.createElement('div'); p.id = 'rxPop';
+  p.innerHTML = `<div class="rxbar">${RX_QUICK.map(btn).join('')}<button type="button" data-x="more">＋</button></div><div class="rxmore" hidden>${RX_MORE.map(btn).join('')}</div><button type="button" class="rxcopy" data-x="copy">📋 Salin teks</button>`;
+  const c = t.box.cloneNode(true); c.querySelectorAll('small,.msgtools,.rx,.replybox,button').forEach(x => x.remove());
+  const text = c.textContent.trim(); if (!text) p.querySelector('.rxcopy').remove();
+  const place = () => {
+    const r = t.box.getBoundingClientRect(), h = p.offsetHeight, w = p.offsetWidth;
+    p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px';
+    p.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.top - h - 8)) + 'px';
+  };
+  p.onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.x === 'more') { p.querySelector('.rxmore').hidden = false; return place() }
+    rxClose();
+    if (b.dataset.x === 'copy') return navigator.clipboard?.writeText(text).then(() => toast('Teks disalin'), () => toast('Gagal menyalin'));
+    rxSet(t.scope, t.id, b.dataset.e === mine ? null : b.dataset.e);
+  };
+  document.body.append(p); rxPop = p; place();
+}
+async function rxSet(scope, id, emoji) {
+  const k = rxKey(scope, id), m = rxData.get(k) || new Map(), prev = m.get(uid);
+  rxData.set(k, m);
+  if (emoji) m.set(uid, emoji); else m.delete(uid);
+  rxPaint(scope, id); /* langsung tampil, lalu disimpan */
+  let target = null;
+  if (scope === 'dm') target = dmPeer?.id;
+  else target = msgOwner.get(String(id));
+  const { error } = emoji
+    ? await sb.from('message_reactions').upsert({ scope, msg_id: String(id), user_id: uid, target_id: target, emoji }, { onConflict: 'scope,msg_id,user_id' })
+    : await sb.from('message_reactions').delete().eq('scope', scope).eq('msg_id', String(id)).eq('user_id', uid);
+  if (error) {
+    if (prev) m.set(uid, prev); else m.delete(uid); rxPaint(scope, id);
+    toast(rxNoTable(error) ? 'Jalankan reaksi_emoji.sql di Supabase dulu.' : 'Reaksi gagal: ' + error.message);
+  }
+}
+async function rxWho(scope, id) {
+  const m = rxData.get(rxKey(scope, id)); if (!m?.size) return;
+  const list = [...m], people = await Promise.all(list.map(([u]) => u === uid ? me : whoIs(u)));
+  const p = document.createElement('div'); p.id = 'rxPop'; p.className = 'sheetlike';
+  p.innerHTML = list.map(([u, e], i) => `<div class="rxrow"><span>${esc(people[i]?.name || 'Anggota')}</span><b>${esc(e)}</b>${u === uid ? '<button type="button" data-x="del">Hapus</button>' : ''}</div>`).join('') + '<button type="button" class="rxcopy" data-x="close">Tutup</button>';
+  p.onclick = ev => { const x = ev.target.closest('button')?.dataset.x; if (!x) return; rxClose(); if (x === 'del') rxSet(scope, id, null) };
+  rxClose(); document.body.append(p); rxPop = p;
+}
+/* Notifikasi untuk pemilik pesan */
+const rxNotice = r => ({ key: `rx:${r.scope}:${r.msg_id}:${r.user_id}:${r.emoji}`, type: 'react', icon: r.emoji, from: r.user_id,
+  text: r.scope === 'dm' ? 'bereaksi pada pesan pribadimu' : 'bereaksi pada pesanmu di room',
+  tab: r.scope === 'dm' ? 'friends' : 'chat', act: r.scope === 'dm' ? { k: 'dm', id: r.user_id } : { k: 'tab', t: 'room' } });
+function rxEvent(p) {
+  const r = p.eventType === 'DELETE' ? p.old : p.new; if (!r?.msg_id) return;
+  const m = rxData.get(rxKey(r.scope, r.msg_id));
+  if (m) { if (p.eventType === 'DELETE') m.delete(r.user_id); else m.set(r.user_id, r.emoji); rxPaint(r.scope, r.msg_id) }
+  if (p.eventType === 'DELETE' || r.target_id !== uid || r.user_id === uid || !RX_ALL.includes(r.emoji)) return;
+  if (r.scope === 'dm' && dmPeer?.id === r.user_id && dmVisible()) return; /* sudah terlihat di chat yang terbuka */
+  pushNotif(rxNotice(r));
+}
+function rxStart() {
+  if (rxChan) return;
+  rxChan = sb.channel('reactions').on('postgres_changes', { event: '*', schema: 'public', table: 'message_reactions' }, rxEvent).subscribe();
+}
+/* Tekan lama (HP) atau klik kanan (komputer) */
+const rxCancel = () => { clearTimeout(rxPress?.t); rxPress = null };
+document.addEventListener('pointerdown', e => {
+  if (rxPop && !e.target.closest('#rxPop')) rxClose();
+  rxCancel(); if (e.button) return;
+  const t = rxTarget(e.target); if (!t) return;
+  rxPress = { x: e.clientX, y: e.clientY, t: setTimeout(() => { rxPress = null; rxEat = Date.now() + 700; try { navigator.vibrate?.(30) } catch {} rxOpen(t) }, 450) };
+}, true);
+document.addEventListener('pointermove', e => { if (rxPress && Math.hypot(e.clientX - rxPress.x, e.clientY - rxPress.y) > 10) rxCancel() }, true);
+['pointerup', 'pointercancel', 'scroll'].forEach(n => document.addEventListener(n, rxCancel, true));
+/* lepas jari setelah tekan lama tidak boleh ikut mengeklik (mis. membuka foto) */
+document.addEventListener('pointerup', () => { if (rxEat) rxEat = Date.now() + 350 }, true);
+document.addEventListener('click', e => { if (Date.now() < rxEat && !e.target.closest('#rxPop')) { e.preventDefault(); e.stopPropagation() } rxEat = 0 }, true);
+document.addEventListener('contextmenu', e => { const t = rxTarget(e.target); if (!t) return; e.preventDefault(); rxCancel(); if (!rxPop) rxOpen(t) }, true);
 
 /* ---------- 5. Postingan ---------- */
 let stories=[],stGroups=[],stCur=null,stSeen=new Set();
@@ -6766,8 +6982,44 @@ function showBorderGift(b, from, to, av, days) {
 async function announceBorderGift(id, b, days) {
   const { data: pr } = await sb.from('profiles').select('name,avatar').eq('id', id).maybeSingle();
   const pl = { b, from: me.name, to: pr?.name || 'Anggota', av: pr?.avatar || '', days: days || 0 };
-  try { room?.send({ type: 'broadcast', event: 'bgf', payload: pl }) } catch {}
-  showBorderGift(pl.b, pl.from, pl.to, pl.av, pl.days);
+  pl.id = id; pl.rid = inRm ? String(RID || 'main') : '';
+  try { bgChan?.send({ type: 'broadcast', event: 'bgf', payload: pl }) } catch {}
+  try { room?.send({ type: 'broadcast', event: 'bgf', payload: pl }) } catch {} /* untuk yang masih memakai versi lama */
+  bgShow(pl);
+}
+/* Pop up border sampai ke penerima di menu mana pun, dan ke semua orang di room pengirim atau penerima */
+let bgChan = null; const bgDone = new Map();
+function bgShow(p) {
+  if (!p?.b) return;
+  const k = p.b + '|' + (p.id || p.to);
+  if (Date.now() - (bgDone.get(k) || 0) < 8000) return; bgDone.set(k, Date.now());
+  showBorderGift(String(p.b), String(p.from || 'Host'), String(p.to || 'Anggota'), String(p.av || ''), Number(p.days) || 0);
+}
+function bgGlobal(p) {
+  if (!p?.b) return;
+  const mine = p.id === uid;
+  if (!mine && !(inRm && (online[p.id] || p.rid === String(RID || 'main')))) return;
+  bgShow(p);
+  if (mine) { refreshMyBorders(); setTimeout(bgRemember, 4000) }
+}
+/* Border yang masuk saat penerima sedang offline: pop up muncul begitu dia masuk lagi */
+const bgSeenKey = () => 'bdseen_' + uid;
+function bgRemember() {
+  try { const old = JSON.parse(localStorage.getItem(bgSeenKey()) || '[]'); localStorage.setItem(bgSeenKey(), JSON.stringify([...new Set([...old, ...(me?.borders || [])])])) } catch {}
+}
+function bgMissed() {
+  let seen = null; try { seen = JSON.parse(localStorage.getItem(bgSeenKey())) } catch {}
+  if (Array.isArray(seen)) {
+    const b = (me?.borders || []).filter(x => !seen.includes(x)).pop(), end = b && me.border_exp?.[b];
+    const left = end ? Math.ceil((Date.parse(end) - Date.now()) / 864e5) : 0;
+    if (b && (!end || left > 0)) bgShow({ b, id: uid, from: 'Host', to: me.name, av: me.avatar, days: left });
+  }
+  bgRemember();
+}
+function bgStart() {
+  if (bgChan) return;
+  bgChan = sb.channel('bdgift', { config: { broadcast: { self: false } } }).on('broadcast', { event: 'bgf' }, ({ payload }) => bgGlobal(payload)).subscribe();
+  setTimeout(() => { bgMissed(); setInterval(bgRemember, 5000) }, 4000);
 }
 H.bgfTest = b => { H.close(); showBorderGift(b, me.name, me.name, me.avatar) };
 H.giveBorder = async (id, b) => {
@@ -6831,7 +7083,9 @@ function addMsg(m, live) {
     const body = rich(m.body);
     d.innerHTML = `${head}<div>${meta}<div class="bub"${bubStyle(m.user_id)} data-bu="${m.user_id}">${quoted}${body}</div><div class="msgtools"><button onclick="H.replyRoom(${Number(m.id)})">${ms('reply')} Balas</button><button onclick="H.forwardRoom(${Number(m.id)})">${ms('forward')} Teruskan</button></div></div>`;
   }
-  c.append(d); while (c.children.length > 80) c.firstChild.remove(); c.scrollTop = c.scrollHeight;
+  c.append(d); while (c.children.length > 80) c.firstChild.remove();
+  if (m.id != null && d.querySelector('.gbub,.voicebubble,.bub:not(.sys):not(.joinp)')) { msgOwner.set(String(m.id), m.user_id); rxSeen('room', m.id) }
+  c.scrollTop = c.scrollHeight;
 }
 /* Langkah 1: pilih penerima. Langkah 2: pilih gift. */
 H.gift = () => {
@@ -6868,7 +7122,7 @@ function paintGiftQty() {
     const g = GIFTS[+b.dataset.gi];
     b.classList.toggle('lk', !me.is_host && own < g.coin * giftQty);
     b.querySelector('.gx').textContent = `+${kfmt(g.points * giftQty)} EXP`;
-    b.querySelector('.tkc').textContent = `🪙 ${kfmt(g.coin * giftQty)}`;
+    b.querySelector('.tkc').innerHTML = `${coinIco()} ${kfmt(g.coin * giftQty)}`;
   });
   document.querySelectorAll('#sheet [data-q]').forEach(b => b.classList.toggle('on', +b.dataset.q === giftQty));
 }
@@ -6881,7 +7135,7 @@ function giftSheet() {
    <div class="mrow" style="border-top:0;padding-top:0"><img src="${esc(gT.avatar)}"><span>Untuk: <b>${esc(gT.name)}</b></span>${gT.dm ? '<button class="sm o" onclick="H.backToDM()">Kembali</button>' : '<button class="sm o" onclick="H.gift()">Ganti</button>'}</div>
    <p class="sub" style="margin:8px 0 0">Jumlah (maksimal ${MAX_QTY}), lalu ketuk gift</p>
    <div class="qtybar">${QTY_PRESET.map(n => `<button data-q="${n}" class="${n === 1 ? 'on' : ''}" onclick="H.setQty(${n})">${n}</button>`).join('')}<input id="qtyIn" type="number" inputmode="numeric" min="1" max="${MAX_QTY}" value="1" aria-label="Jumlah gift" oninput="H.typeQty(this)" onblur="H.setQty(this.value)"></div>
-   <div class="gg">${GIFTS.map((g, i) => { const lock = !me.is_host && own < g.coin; return `<button data-gi="${i}" class="gi ${lock ? 'lk' : ''}" onclick="H.send(${i})">${g.img ? `<img src="${esc(g.img)}">` : `<span class="e">${g.e}</span>`}<small>${g.name}</small>${i >= EXCLUSIVE_GIFT_START ? '<small style="display:block;color:#d7b6ff">✦ EKSKLUSIF</small>' : ''}<small class="gx" style="display:block;color:#ffd886">+${kfmt(g.points)} EXP</small><small class="tkc" style="display:block">🪙 ${kfmt(g.coin)}</small></button>` }).join('')}</div>
+   <div class="gg">${GIFTS.map((g, i) => { const lock = !me.is_host && own < g.coin; return `<button data-gi="${i}" class="gi ${lock ? 'lk' : ''}" onclick="H.send(${i})">${g.img ? `<img src="${esc(g.img)}">` : `<span class="e">${g.e}</span>`}<small>${g.name}</small>${i >= EXCLUSIVE_GIFT_START ? '<small style="display:block;color:#d7b6ff">✦ EKSKLUSIF</small>' : ''}<small class="gx" style="display:block;color:#ffd886">+${kfmt(g.points)} EXP</small><small class="tkc" style="display:block">${coinIco()} ${kfmt(g.coin)}</small></button>` }).join('')}</div>
    ${!me.is_host && own < cheapest ? `<button class="btn" onclick="H.wa('Hay Host, mau isi koin emas dong!')">Isi Koin Emas (Chat Owner)</button>` : ''}`);
 }
 H.send = async i => {
@@ -7312,7 +7566,7 @@ function renderDM(){
     const mine=m.sender_id===uid,quoted=m.reply_to_id?dmMessages.find(x=>x.id===m.reply_to_id):null;
     const isOnce=String(m.body||'').startsWith(ONCE_TAG),gif=gifUrl(m.body),isFoto=String(m.body||'').startsWith('[FOTO]');
     const body=isFoto?fotoBubble(String(m.body).slice(6),mine,m.created_at):gif?`<img class="gifmsg" src="${esc(gif)}" alt="GIF" onload="H.gifLoaded()">`:isOnce?onceBubble(String(m.body).slice(ONCE_TAG.length),mine,'dm',m.created_at):rich(m.body??'')||'<i style="opacity:.6">(pesan tanpa teks)</i>';
-    return `<div class="dmline ${mine?'mine':''}">${quoted?`<div class="replybox"><b>${ms('reply')} ${quoted.sender_id===uid?'Kamu':esc(dmPeer.name)}</b>${esc(dmText(quoted.body).slice(0,100))}</div>`:''}${m.forwarded_from_id?`<small>${ms('forward')} Pesan diteruskan</small>`:''}${body}<small>${new Date(m.created_at).toLocaleString('id-ID',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'})}${mine?`<span class="tk${m.read_at?' rd':''}" data-tk="${m.id}">${m.read_at?'✓✓ Dibaca':'✓ Terkirim'}</span>`:''}</small><div class="msgtools"><button onclick="H.replyDM('${m.id}')">${ms('reply')} Balas</button><button onclick="H.forwardDM('${m.id}')">${ms('forward')} Teruskan</button></div></div>`;
+    return `<div class="dmline ${mine?'mine':''}" data-mid="${esc(String(m.id))}">${quoted?`<div class="replybox"><b>${ms('reply')} ${quoted.sender_id===uid?'Kamu':esc(dmPeer.name)}</b>${esc(dmText(quoted.body).slice(0,100))}</div>`:''}${m.forwarded_from_id?`<small>${ms('forward')} Pesan diteruskan</small>`:''}${body}<small>${new Date(m.created_at).toLocaleString('id-ID',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'})}${mine?`<span class="tk${m.read_at?' rd':''}" data-tk="${m.id}">${m.read_at?'✓✓ Dibaca':'✓ Terkirim'}</span>`:''}</small><div class="msgtools"><button onclick="H.replyDM('${m.id}')">${ms('reply')} Balas</button><button onclick="H.forwardDM('${m.id}')">${ms('forward')} Teruskan</button></div></div>`;
   }catch(err){console.warn('DM render',m?.id,err);return ''}}).join('');
   /* Jika chat teman yang sama sudah terbuka: perbarui daftar pesan SAJA. Kolom ketik tidak dibuat ulang,
      jadi kursor tidak lompat ke awal (penyebab huruf terketik terbalik) dan keyboard tidak tertutup. */
@@ -7322,9 +7576,11 @@ function renderDM(){
       const typHidden=$('#dmTyp')?.classList.contains('hidden')!==false;
       feed.innerHTML=(lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>')+`<div class="dmline typ ${typHidden?'hidden':''}" id="dmTyp"><i></i><i></i><i></i></div>`;
       if(nearEnd||last?.sender_id===uid)feed.scrollTop=feed.scrollHeight;
+      dmMessages.forEach(m=>rxSeen('dm',m.id));
       renderDMReplyHint();refreshFriendStatus();return;
     } }
   sheet(`<div class="dmhead"><button class="ib" onclick="H.close()" title="Kembali"><span class="ms">arrow_back</span></button><img src="${esc(dmPeer.avatar||'')}"><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(dmPeer.name)}</h3><p class="sub fst off" id="dmStatus" data-fst="${esc(dmPeer.id)}" style="margin:0"></p></div><button class="sm" onclick="H.fotoInvite()" title="Ajak foto jarak jauh"><span class="ms">photo_camera</span> Foto</button><button class="sm" onclick="H.giftDM()" title="Kirim gift hadiah"><span class="ms">redeem</span> Gift</button></div><p class="dmnote">🧹 Pesan yang sudah dibaca terhapus otomatis setelah 24 jam</p><div class="dmfeed" id="dmFeed" data-peer="${esc(dmPeer.id)}">${lines||'<p class="empty-t">Belum ada pesan. Mulai percakapan! 👋</p>'}<div class="dmline typ hidden" id="dmTyp"><i></i><i></i><i></i></div></div><div id="dmReplyHint"></div><div id="gifPanel" class="hidden"></div><div class="dmcomposer"><button class="ib" onclick="H.tagDM()" title="Tag teman"><span class="ms">alternate_email</span></button><button class="ib" onclick="H.onceDM()" title="Kirim foto sekali lihat"><span class="ms">photo_camera</span></button><button class="ib gifbtn" onclick="H.gifDM()" title="Kirim GIF">GIF</button><input id="dmInput" class="inp" maxlength="200" placeholder="Tulis pesan..." oninput="H.dmTyping()" onkeydown="if(event.key==='Enter')H.sendDM()"><button class="ib sendb" onclick="H.sendDM()"><span class="ms">send</span></button></div>`, true);
+  dmMessages.forEach(m=>rxSeen('dm',m.id));
   const f=$('#dmFeed');if(f)f.scrollTop=f.scrollHeight;renderDMReplyHint();const di=$('#dmInput');if(di&&keep){di.value=keep;if(foc){di.focus();try{di.setSelectionRange(keep.length,keep.length)}catch{}}}
   refreshFriendStatus();
 }
@@ -8003,6 +8259,8 @@ async function catchUp() {
         await add({ key: 'dm:' + last.id, type: 'dm', icon: '💬', from, count, t: at(last), text: count > 1 ? `${count} pesan baru · ${text}` : text, tab: 'friends', act: { k: 'dm', id: from } });
       }
     },
+    async () => { for (const r of await rows('rx', sb.from('message_reactions').select('scope,msg_id,user_id,emoji,created_at').eq('target_id', me0).neq('user_id', me0).gte('created_at', since('rx')).order('created_at', { ascending: false }).limit(30)))
+      if (RX_ALL.includes(r.emoji)) await add({ ...rxNotice(r), t: at(r) }) },
     async () => { for (const r of await rows('', sb.from('friend_requests').select('id,sender_id,created_at').eq('recipient_id', me0).eq('status', 'pending').limit(30)))
       await add({ key: 'fr:' + r.id, type: 'friend', icon: '👥', from: r.sender_id, t: at(r), text: 'ingin berteman denganmu', tab: 'friends', act: { k: 'tab', t: 'friends' } }) },
     async () => { if (!HAS_REL) return; for (const r of await rows('', sb.from('relation_requests').select('id,sender_id,kind,created_at').eq('recipient_id', me0).limit(20)))
@@ -8850,7 +9108,7 @@ function customSectionHTML(k) {
     : `<button class="${cur === d.id ? 'sel' : ''}" onclick="H.setBanner('${d.id}')"><span class="sbprev">${seatBannerHTML(d.id)}<img src="${esc(me.avatar)}" alt=""></span><small>${esc(d.name)}</small><em>${cur === d.id ? 'Dipakai ✓' : 'Buatanku'}</em></button>`).join('');
   return `<h3 class="sec"><span class="ms">palette</span> ${label} ${host ? 'Buatanku' : 'dari Host'}</h3><p class="sub">${host ? (k === 'border' ? 'Border hasil upload. Muncul di sini dan bisa kamu kirim ke teman.' : 'Gambar sendiri di Studio. Hasilnya muncul di sini, dan bisa kamu kirim ke teman.') : 'Border hadiah dari Host. Ketuk untuk memakainya.'}</p>
     ${list.length ? `<div class="${k === 'border' ? 'gg' : 'sbg'}">${items}</div>` : '<p class="sub">Belum ada desain.</p>'}
-    ${host ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${k === 'banner' ? `<button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button>` : ''}${k === 'border' ? `<button class="sm" onclick="H.stuUpload()">${ms('upload')} Upload border</button>` : ''}${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>` : ''}`;
+    ${host ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${k === 'banner' ? `<button class="sm" onclick="H.stu.open('${k}')">${ms('brush')} Gambar ${label.toLowerCase()} baru</button><button class="sm" onclick="H.gifBanner()">${ms('gif_box')} Upload banner GIF</button>` : ''}${k === 'border' ? `<button class="sm" onclick="H.stuUpload()">${ms('upload')} Upload border</button>` : ''}${list.length ? `<button class="sm o" onclick="H.stuManage('${k}')">Kelola / hapus</button>` : ''}</div>` : ''}`;
 }
 { const _bg = borderGridHTML, _bn = bannerPickerHTML; borderGridHTML = () => _bg() + bdGroup('buat') + customSectionHTML('border') + '</div>'; bannerPickerHTML = () => _bn() + customSectionHTML('banner'); }
 H.cplReset = async k => {
@@ -8898,6 +9156,48 @@ H.stuDel = async (id, k) => {
   loadCustomDesigns.sig = ''; await loadCustomDesigns(); trackRoom(); toast('Desain dihapus');
   if (customList(k).length) H.stuManage(k); else H.close();
 };
+/* ===== Banner GIF & ikon koin GIF (khusus Host) ===== */
+const GIF_BANNER_MB = 4, GIF_COIN_MB = 1;
+function upGifDesign(coin) {
+  if (!me?.is_host) return toast('Khusus Host 👑');
+  const maxMb = coin ? GIF_COIN_MB : GIF_BANNER_MB;
+  pick(async f => {
+    if (f.type !== 'image/gif') return toast('Pilih file GIF');
+    if (f.size > maxMb * 1048576) return toast(`GIF maksimal ${maxMb} MB`);
+    const name = coin ? 'coin:icon' : (prompt('Nama banner GIF:', f.name.replace(/\.[^.]+$/, '').slice(0, 30)) || '').trim().slice(0, 30);
+    if (!name) return;
+    if (!coin && name === 'coin:icon') return toast('Nama itu dipakai sistem, pilih nama lain');
+    toast('Mengunggah…');
+    let url = '';
+    try {
+      const path = `${uid}/designs/${coin ? 'coin' : 'banner'}-${Date.now()}.gif`;
+      const up = await sb.storage.from('media').upload(path, f, { cacheControl: '31536000', contentType: 'image/gif' }); if (up.error) throw up.error;
+      url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+      const old = coin && COIN.rid ? { rid: COIN.rid, url: COIN.url } : null;
+      const r = await sb.rpc('save_custom_design', { k: 'banner', n: name, u: url, s: 1, f: 'none' });
+      if (r.error) throw r.error;
+      if (old && !(await sb.rpc('delete_custom_design', { i: old.rid })).error) evDropImg(old.url);
+      loadCustomDesigns.sig = ''; await loadCustomDesigns();
+      toast(coin ? 'Ikon koin GIF terpasang 🪙' : 'Banner GIF siap: cek di Profil › Tampilan ✨');
+      if (!coin) renderProf();
+    } catch (e) {
+      if (url) evDropImg(url);
+      const m = String(e?.message || e);
+      toast(/could not find the function|schema cache|relation .*does not exist/i.test(m) ? 'Jalankan custom_designs.sql di Supabase dulu.' : 'Gagal mengunggah: ' + m);
+    }
+  });
+}
+H.gifBanner = () => upGifDesign(false);
+H.gifCoin = () => upGifDesign(true);
+H.gifCoinReset = async () => {
+  if (!me?.is_host) return;
+  if (!COIN.rid) return toast('Ikon koin masih bawaan');
+  if (!confirm('Kembalikan ikon koin ke 🪙?')) return;
+  const url = COIN.url, r = await sb.rpc('delete_custom_design', { i: COIN.rid });
+  if (r.error) return toast(r.error.message);
+  evDropImg(url); loadCustomDesigns.sig = ''; await loadCustomDesigns(); toast('Kembali ke 🪙');
+};
+
 /* ===== Upload border jadi: Host unggah gambar bingkai (bulat/kotak), ukuran otomatis menyesuaikan foto profil =====
    Bagian tengah gambar yang bolong (transparan) dideteksi otomatis; kalau gambarnya tidak bolong, tengahnya dibolongkan
    (bulat/kotak) sesuai ukuran yang dipilih. Hasilnya dinormalkan ke kanvas 640x640 + skala 'sc' yang cocok dengan sistem border. */
@@ -9005,7 +9305,7 @@ function stuUPaint() {
   stuUBuild();
   const pv = document.getElementById('suPrev'); if (!pv) return;
   const W = 190, sc = stuU.sc, a = W / sc;
-  pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover">${(() => { const f = document.getElementById('suFx')?.value || 'none', u = stuU.canvas.toDataURL('image/png'), st = `--sc:${sc};position:absolute;inset:0;width:100%;height:100%`, im = c => `<img class="${c} fx-${esc(f)}" src="${u}" alt="" style="${st}">`; return LAYER_FX.includes(f) ? im('') + im('bdl bdl-L') + im('bdl bdl-R') : im('') })()}</div>`;
+  pv.innerHTML = `<div style="position:relative;width:${W}px;height:${W}px;margin:0 auto"><img src="${esc(me.avatar)}" alt="" style="position:absolute;left:50%;top:50%;width:${a}px;height:${a}px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover">${(() => { const f = document.getElementById('suFx')?.value || 'none', u = stuU.canvas.toDataURL('image/png'), st = `--sc:${sc};position:absolute;inset:0;width:100%;height:100%`, im = c => `<img class="${c} fx-${esc(f)}" src="${u}" alt="" style="${st}">`; return LAYER_FX.includes(f) ? im('') + im('bdl bdl-L') + im('bdl bdl-R') : im('') + (XFX.includes(f) ? `<span class="bdfx x-${f}" style="${st}" aria-hidden="true"></span>` : '') })()}</div>`;
   const m = document.getElementById('suMode'); if (m) m.value = stuU.mode;
   const r = document.getElementById('suPctRow'); if (r) r.style.display = (stuU.mode === 'circle' || stuU.mode === 'square') ? '' : 'none';
   for (const [id, k, t] of [['suTrimB', 'trim', 'Potong otomatis bagian kosong di pinggir'], ['suKeyB', 'key', 'Hapus latar polos (hitam/putih) di gambar']]) { const b = document.getElementById(id); if (b) { b.textContent = (stuU[k] ? '✅ ' : '⬜ ') + t; b.className = 'sm' + (stuU[k] ? '' : ' o') } }
@@ -9042,7 +9342,7 @@ H.stuUpload = cpl => {
       <div id="suTolRow" style="display:none;margin-bottom:8px"><label for="suTol">Kekuatan hapus latar</label><input id="suTol" type="range" min="10" max="120" value="40" oninput="H.stuUSet()"></div>
       <div id="suPctRow" style="display:none;margin-bottom:8px"><label for="suPct">Ukuran lubang</label><input id="suPct" type="range" min="30" max="90" value="62" oninput="H.stuUSet()"></div>
       <label for="suFx">Efek</label>
-      <select id="suFx" class="inp" style="margin-bottom:10px" onchange="H.stuUSet()"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option><option value="neon">Neon (biru–pink)</option><option value="fire">Api menyala</option><option value="ice">Es berkilau</option><option value="sparkle">Berkelip bintang</option><option value="swing">Mengayun</option><option value="beat">Detak jantung</option><option value="flicker">Kedip</option><optgroup label="Gerak per bagian (hiasan di luar cincin)"><option value="wing">Kepak sayap</option><option value="sway">Goyang menggantung</option><option value="twinkle">Kelip lampu tepi</option><option value="bloom">Mekar (bunga/hiasan)</option><option value="orbit">Putar hiasan tepi</option></optgroup></select>
+      <select id="suFx" class="inp" style="margin-bottom:10px" onchange="H.stuUSet()"><option value="none">Tanpa</option><option value="glow">Bercahaya</option><option value="shine">Berkilau</option><option value="float">Melayang</option><option value="pulse">Berdenyut</option><option value="spin">Berputar</option><option value="rainbow">Pelangi</option><option value="neon">Neon (biru–pink)</option><option value="fire">Api menyala</option><option value="ice">Es berkilau</option><option value="sparkle">Berkelip bintang</option><option value="swing">Mengayun</option><option value="beat">Detak jantung</option><option value="flicker">Kedip</option><optgroup label="Cahaya eksklusif"><option value="aurora">Aurora</option><option value="comet">Komet</option><option value="meteor">Hujan meteor</option><option value="galaxy">Galaksi</option><option value="lightning">Petir</option><option value="lava">Lava</option><option value="holo">Hologram</option><option value="eclipse">Gerhana</option><option value="plasma">Plasma</option><option value="petal">Sakura berputar</option></optgroup><optgroup label="Gerak per bagian (hiasan di luar cincin)"><option value="wing">Kepak sayap</option><option value="sway">Goyang menggantung</option><option value="twinkle">Kelip lampu tepi</option><option value="bloom">Mekar (bunga/hiasan)</option><option value="orbit">Putar hiasan tepi</option></optgroup></select>
       <div class="acts"><button class="sm o" onclick="H.stuUpload('${cpl}')">Ganti gambar</button><button class="btn" id="suOk" style="margin:0" onclick="H.stuUSave()">Simpan</button></div>`);
     stuUPaint();
   });
@@ -9057,7 +9357,8 @@ H.stuUSave = async () => {
     const path = `${uid}/designs/border-${Date.now()}.png`;
     const up = await sb.storage.from('media').upload(path, blob, { cacheControl: '31536000', contentType: 'image/png' }); if (up.error) throw up.error;
     url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
-    const r = await sb.rpc('save_custom_design', { k: 'border', n: name, u: url, s: stuU.sc, f: document.getElementById('suFx').value || 'none' });
+    const fx = document.getElementById('suFx').value || 'none', isX = XFX.includes(fx);
+    const r = await sb.rpc('save_custom_design', { k: 'border', n: name, u: isX ? url + '#fx=' + fx : url, s: stuU.sc, f: isX ? 'none' : fx });
     if (r.error) throw r.error;
     const oldC = cpl && CUSTOM.couple[cpl]; if (oldC) { try { await sb.rpc('delete_custom_design', { i: oldC.rid }); evDropImg(oldC.url) } catch {} } /* satu gambar per jenis couple */
     loadCustomDesigns.sig = ''; await loadCustomDesigns();
