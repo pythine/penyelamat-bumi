@@ -4241,11 +4241,33 @@ H.evmOk = async (id, u) => {
 /* Ikon tombol Game & Event: isi dengan alamat gambar sendiri (mis. 'ikon-event.png'); kosong = ikon bawaan */
 const ACT_FAB_IMG = '';
 if (ACT_FAB_IMG) { const i = document.getElementById('actFabImg'); if (i) i.outerHTML = `<img id="actFabImg" src="${ACT_FAB_IMG}" alt="">` }
-H.gameEvent = () => sheet(`<h3>Game & Event</h3>
+H.gameEvent = () => (sheet(`<h3>Game & Event</h3>
   <div style="display:grid;gap:10px;margin-top:8px">
+    <div id="kbRank" style="text-align:left">Memuat rank kebun…</div>
+    <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.kebun()">${ms('agriculture')} Kebun Ceria</button>
     <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.events()">${ms('celebration')} Event${evIsNew() ? '<i class="evnewdot"></i>' : ''}</button>
     <button class="btn" style="margin:0;display:flex;align-items:center;gap:10px;justify-content:center" onclick="H.close();H.games()">${ms('sports_esports')} Game Koin</button>
-  </div>`);
+  </div>`), kebunRank());
+/* Rank poin kebun, tampil di atas menu Kebun */
+async function kebunRank() {
+  const r = await sb.from('kebun_poin').select('user_id,poin').order('poin', { ascending: false }).limit(5);
+  const p = r.data?.length ? (await sb.from('profiles').select('id,name,avatar').in('id', r.data.map(x => x.user_id))).data || [] : [];
+  const el = document.getElementById('kbRank'); if (!el) return;
+  const gl = n => n >= 5000 ? 'Legenda Kebun' : n >= 2000 ? 'Raja Kebun' : n >= 800 ? 'Juragan Panen' : n >= 300 ? 'Petani Rajin' : n >= 100 ? 'Petani Muda' : 'Pemula Kebun';
+  el.innerHTML = '<b>🏆 Rank Kebun</b>' + (r.error ? '<p>Rank belum bisa dimuat.</p>' : !r.data.length ? '<p>Belum ada poin. Panen untuk masuk rank.</p>' : r.data.map((x, i) => {
+    const u = p.find(y => y.id === x.user_id) || {};
+    return `<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><b style="width:24px">${['🥇','🥈','🥉'][i] || i + 1}</b><img src="${esc(u.avatar || '')}" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"><span style="flex:1;min-width:0">${esc(u.name || 'Anggota')}<small style="display:block;opacity:.7">${gl(x.poin)}</small></span><b>${x.poin}</b></div>`;
+  }).join(''));
+}
+/* Game dibuka di lapisan penuh (iframe) supaya web utama dan room tetap jalan */
+H.kebun = () => {
+  if ($('#kebunBox')) return;
+  const d = document.createElement('div');
+  d.id = 'kebunBox';
+  d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;background:#6b4423';
+  d.innerHTML = `<button style="border:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:left;font-weight:800;background:#6b4423;color:#fff" onclick="this.parentNode.remove()">← Kembali</button><iframe src="kebun.html?u=${encodeURIComponent(uid)}" title="Kebun Ceria" style="flex:1;border:0;width:100%"></iframe>`;
+  document.body.appendChild(d);
+};
 H.events = async () => { const { error } = await loadEvents(); if (error) return toast(evErr(error)); if (!evList.length) return toast('Belum ada event aktif'); openEvents() };
 async function startEvents() {
   startEvTheme();
