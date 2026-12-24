@@ -614,6 +614,7 @@ html.lite #fx .bo{display:none}
 /* Chat pribadi layar penuh */
 #sheet.full{align-items:stretch;background:#0c0806}
 #sheet.full>div{max-width:520px;height:100dvh;max-height:100dvh;border:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+#sheet.full>div.evsheet{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #sheet.full .dmhead{flex:none;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid #ffffff14}
 #sheet.full .dmhead h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sheet.full .dmfeed{flex:1;min-height:0;max-height:none;padding:10px 2px}
@@ -1960,6 +1961,20 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #evPop .evgo{position:absolute;z-index:3;left:24px;right:24px;width:auto;bottom:calc(20px + env(safe-area-inset-bottom))}
 .evm{display:grid;gap:6px;padding:12px;margin-bottom:8px;border-radius:14px;background:#ffffff0f;overflow-wrap:anywhere}
 .evm>a>img{max-width:100%;max-height:160px}
+.evpg{display:grid;gap:14px}@media(min-width:700px){.evpg{grid-template-columns:1fr 1.2fr;align-items:start}}
+.evhero{text-align:center;padding:16px;border-radius:20px;background:radial-gradient(circle at 50% 30%,#ffb52e66,#4a1d7a55 70%)}
+.evhero>img{width:100%;max-height:220px;object-fit:contain}.evhero>span{font-size:90px}.evhero h3{margin:8px 0}.evhero p{white-space:pre-wrap;font-size:13px}
+.evleft{display:inline-block;padding:4px 12px;border-radius:8px;background:#0008;color:#7fe7ff;font-size:13px}
+.evtabs{display:flex;gap:4px;margin-bottom:8px}.evtabs button{flex:1;padding:11px;border:0;border-radius:12px;background:#7a3fc4;color:#fff;font-weight:700}
+.evtabs button.on{background:linear-gradient(#ffd45a,#ffac1f);color:#3a2100}
+.evm.evq{background:#fffaf0;color:#2e2140;border:3px solid #ffc12e}.evq.ok{opacity:.65}.evq[hidden]{display:none}
+.evqh,.evqb,.evqc{display:flex;align-items:center;gap:10px}.evqh b{flex:1}.evqh i{font-style:normal;font-weight:800;color:#b32bc4}
+.evqb small{flex:1;color:inherit}.evico{width:52px;height:52px;display:grid;place-items:center;border-radius:10px;background:#6d3fb022;font-size:28px}.evico img{max-width:100%;max-height:100%}
+.evqc .inp{flex:1;min-width:0;margin:0;background:#fff;color:#2e2140;border:1px solid #cbb8e6}.evgold{background:#ffb52e;color:#3a2100}
+.evbgset{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:10px}.evbgset input{width:40px;height:30px;vertical-align:middle;border:0;background:none}
+.evq button.o{color:#c0264b;border:2px solid #c0264b;background:#fff}
+.evhero.full{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;aspect-ratio:3/4;text-shadow:0 1px 4px #000}
+.evx{position:sticky;top:8px;z-index:4;display:flex;width:38px;height:38px;min-width:0;padding:0;border-radius:50%;justify-content:center;align-items:center;margin:0 6px -38px auto;background:#000a;color:#fff;font-size:18px}
 .evbd{display:grid;place-items:center;padding:18px 0 12px;--cap:1.4}
 #evBd{position:fixed;inset:0;z-index:5;overflow-y:auto;background:#160e09;padding:calc(14px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
 #sheet .inp{margin-bottom:8px}
@@ -1974,7 +1989,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .nfx-neon{color:#dffcff!important;text-shadow:0 0 5px #00e5ff,0 0 12px #c04bff;animation:nfxB 2s ease-in-out infinite}
 @keyframes nfxB{50%{filter:brightness(1.5)}}
 @keyframes nfxR{0%,100%{color:#ff6b8a}25%{color:#ffd45a}50%{color:#6bff9e}75%{color:#6bc8ff}}
-.evx{position:sticky;top:0;z-index:4;display:flex;margin:0 0 8px auto;box-shadow:0 2px 10px #000a}
+
 .pcBadges .pcRank{margin:0;width:auto;font-size:13px;padding:5px 14px}
 /* Badge SVIP 10+ di kartu profil: pakai versi 'big' supaya efek (kilau, glow, animasi) aktif, ukurannya diperkecil */
 .pcBadges .svip.big{font-size:12px;margin:8px 10px 6px;max-width:none}
@@ -3971,7 +3986,7 @@ let evPage = null, evFile = null;
 H.evEnter = async id => {
   const e = evList.find(x => String(x.id) === String(id)); if (!e) return toast('Event sudah berakhir');
   H.evClose(); evPage = e; evFile = null;
-  sheet(`<button class="sm evx" onclick="H.close()">✕ Keluar</button><h3>${esc(e.title)}</h3><p class="sub">Memuat misi…</p>`, true);
+  sheet(`<button class="sm evx" onclick="H.close()" aria-label="Keluar">✕</button><h3>${esc(e.title)}</h3><p class="sub">Memuat misi…</p>`, true);
   const [m, c] = await Promise.all([sb.from('web_event_missions').select('*').eq('event_id', String(e.id)).order('id'), sb.from('web_event_claims').select('*')]);
   if (evPage !== e) return;
   const err = m.error || c.error, host = !!me?.is_host, ms_ = m.data || [], claims = c.data || [];
@@ -3980,22 +3995,52 @@ H.evEnter = async id => {
   if (host && waiting.length) (await sb.from('profiles').select('id,name').in('id', waiting.map(x => x.user_id))).data?.forEach(u => names[u.id] = u.name);
   const card = x => {
     const mine = claims.find(y => y.mission_id === x.id && y.user_id === uid);
-    return `<div class="evm"><b>${esc(x.title)}</b><small>${esc(evRwText(x))}</small>
-      ${x.reward_type === 'border' && (BD_IMG[x.reward_value.split('|')[0]] || BORDERS.some(b => b.id === x.reward_value.split('|')[0])) ? `<div class="evbd">${avatarHTML(me.avatar, 0, 'bp', 52, '', x.reward_value.split('|')[0])}</div>` : ''}
-      ${x.reward_url ? `<a href="${esc(x.reward_url)}" target="_blank" rel="noopener"><img src="${esc(x.reward_url)}" alt="Hadiah"></a>` : ''}
-      ${host ? `<button class="sm o" onclick="H.evmDel(${x.id})">Hapus misi</button>` : mine ? `<em>${mine.status === 'done' ? 'Hadiah sudah diberikan ✅' : 'Menunggu dicek Host ⏳'}</em>` : `<input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm" onclick="H.evmClaim(${x.id})">Klaim hadiah</button>`}</div>`;
+    const bd = x.reward_type === 'border' ? x.reward_value.split('|')[0] : '';
+    const art = bd && (BD_IMG[bd] || BORDERS.some(b => b.id === bd)) ? `<div class="evbd">${avatarHTML(me.avatar, 0, 'bp', 44, '', bd)}</div>`
+      : x.reward_url ? `<a class="evico" href="${esc(x.reward_url)}" target="_blank" rel="noopener"><img src="${esc(x.reward_url)}" alt="Hadiah"></a>`
+      : `<span class="evico">${x.reward_type === 'coin' ? '🪙' : '🎁'}</span>`;
+    return `<div class="evm evq${mine?.status === 'done' ? ' ok' : ''}" data-w="${/^\[M\]/.test(x.title) ? 1 : 0}"><div class="evqh"><b>${esc(x.title.replace(/^\[M\]\s*/, ''))}</b>${host ? '' : `<i>${mine ? 1 : 0}/1</i>`}</div>
+      <div class="evqb">${art}<small>${esc(evRwText(x))}</small>
+      ${host ? `<button class="sm o" onclick="H.evmDel(${x.id})">Hapus</button>` : mine ? `<em>${mine.status === 'done' ? 'Diterima ✅' : 'Dicek Host ⏳'}</em>` : ''}</div>
+      ${host || mine ? '' : `<div class="evqc"><input id="evp${x.id}" class="inp" maxlength="300" placeholder="Bukti atau catatan"><button class="sm evgold" onclick="H.evmClaim(${x.id})">Klaim</button></div>`}</div>`;
   };
-  sheet(`<button class="sm evx" onclick="H.close()">✕ Keluar</button>${e.image ? `<img class="evprev" src="${esc(e.image)}" alt="">` : ''}<h3>${esc(e.title)}</h3><p class="sub">Sampai ${evDate(e.expires_at)}</p><p style="white-space:pre-wrap">${esc(e.body || '')}</p>
-    <h3 class="sec">Misi event</h3>${err ? '<p class="sub">Misi belum bisa dimuat. Host perlu menjalankan event_hadiah.sql di Supabase.</p>' : ms_.map(card).join('') || '<p class="sub">Belum ada misi.</p>'}
+  const hero = e.image || ms_.find(x => x.reward_url)?.reward_url;
+  sheet(`<button class="sm evx" onclick="H.close()" aria-label="Keluar">✕</button><div class="evpg"><div class="evhero${/^#/.test(e.bg || '') ? '' : (e.bg || hero) ? ' full' : ''}"${/^#[0-9a-f]{6}$/i.test(e.bg || '') ? ` style="background:${e.bg}"` : (/^https:/.test(e.bg || '') || hero) ? ` style="background:linear-gradient(#0000 55%,#000d),url('${esc(e.bg || hero)}') center/cover"` : ''}>${/^#/.test(e.bg || '') && hero ? `<img src="${esc(hero)}" alt="">` : e.bg || hero ? '' : '<span>🎁</span>'}<h3>${esc(e.title)}</h3><b class="evleft">⏳ ${Math.max(1, Math.ceil((Date.parse(e.expires_at) - Date.now()) / 864e5))} hari lagi</b><p>${esc(e.body || '')}</p>${host ? `<div class="evbgset"><button class="sm" onclick="H.evBgFile()">Ganti foto BG</button><label>Warna <input type="color" value="${/^#/.test(e.bg || '') ? esc(e.bg) : '#4a1d7a'}" onchange="H.evBgSave(this.value)"></label><button class="sm" onclick="H.evBgSave(null)">Reset</button></div>` : ''}</div>
+    <div><div class="evtabs"><button data-w="0" onclick="H.evTab(0)">Misi Harian</button><button data-w="1" onclick="H.evTab(1)">Misi Mingguan</button></div>
+    <div id="evList">${err ? '<p class="sub">Misi belum bisa dimuat. Host perlu menjalankan event_hadiah.sql di Supabase.</p>' : ms_.map(card).join('')}<p class="sub" id="evNone">Belum ada misi di tab ini.</p></div></div></div>
     ${host ? `<h3 class="sec">Menunggu persetujuan</h3>${waiting.map(x => `<div class="evm"><b>${esc(names[x.user_id] || 'Anggota')}</b><small>${esc(ms_.find(y => y.id === x.mission_id).title)}: ${esc(x.proof || '-')}</small><div class="acts"><button class="sm o" onclick="H.evmNo(${x.mission_id},'${x.user_id}')">Tolak</button><button class="sm" onclick="H.evmOk(${x.mission_id},'${x.user_id}')">Beri hadiah</button></div></div>`).join('') || '<p class="sub">Belum ada klaim.</p>'}
     <h3 class="sec">Tambah misi</h3><input id="evmT" class="inp" maxlength="120" placeholder="Tugas misinya">
+    <select id="evmW" class="inp" aria-label="Tab misi"><option value="">Tab Harian</option><option value="[M] ">Tab Mingguan</option></select>
     <select id="evmK" class="inp"><option value="coin">Hadiah koin</option><option value="border">Hadiah border</option><option value="other">GIF atau hadiah lain</option></select>
     <input id="evmV" class="inp" placeholder="Jumlah koin, atau nama hadiah">
     <input type="hidden" id="evmB"><button class="sm o" id="evmBB" onclick="H.evmBorders()">🖼️ Pilih hadiah border</button>
     ${durPickerHTML()}
     <button class="sm o" id="evmF" onclick="H.evmFile()">Pilih GIF / gambar hadiah (opsional)</button><button class="btn" onclick="H.evmAdd()">Tambah misi</button>
     ` : ''}`, true);
+  $('#sheet > div').classList.add('evsheet');
+  H.evTab(evTabNow);
   evBagInto(host);
+};
+let evTabNow = 0;
+H.evBgSave = async bg => {
+  const e = evPage; if (!e) return;
+  const { data, error } = await sb.from('web_events').update({ bg }).eq('id', e.id).select('id');
+  if (error || !data?.length) return toast('Gagal simpan. Jalankan event_bg.sql di Supabase.');
+  e.bg = bg; toast('Background tersimpan');
+  await loadEvents(); H.evEnter(e.id);
+};
+H.evBgFile = () => pick(async f => {
+  if (!/^image\//.test(f.type) || f.size > 5e6) return toast('Pakai gambar maksimal 5 MB');
+  const path = `${uid}/designs/evbg-${Date.now()}.${f.type.split('/')[1]}`;
+  const up = await sb.storage.from('media').upload(path, f, { cacheControl: '31536000', contentType: f.type });
+  if (up.error) return toast(up.error.message);
+  H.evBgSave(sb.storage.from('media').getPublicUrl(path).data.publicUrl);
+});
+H.evTab = w => {
+  evTabNow = w; let n = 0;
+  document.querySelectorAll('.evq').forEach(c => { c.hidden = +c.dataset.w !== w; if (!c.hidden) n++ });
+  document.querySelectorAll('.evtabs button').forEach(b => b.classList.toggle('on', +b.dataset.w === w));
+  const x = $('#evNone'); if (x) x.hidden = n > 0;
 };
 /* ---------- Gift eksklusif event + Ransel (server: event_gift.sql) ---------- */
 let evGifts = [];
@@ -4089,6 +4134,7 @@ H.evmFile = () => pick(f => { if (f.size > 5e6) return toast('Maksimal 5 MB'); e
 H.evmAdd = async () => {
   const title = $('#evmT').value.trim(), kind = $('#evmK').value, value = kind === 'border' ? $('#evmB').value : $('#evmV').value.trim();
   if (!title) return toast('Isi tugas misinya');
+  const tab = $('#evmW')?.value || '';
   const gift = kind === 'gift' ? evGifts.find(g => String(g.id) === $('#evmG').value) : null;
   if (kind === 'gift' && !gift) return toast('Upload gift event dulu');
   if (kind === 'border' && !value) return toast('Pilih bordernya dulu');
@@ -4101,7 +4147,7 @@ H.evmAdd = async () => {
     const up = await sb.storage.from('media').upload(path, evFile, { cacheControl: '31536000', contentType: evFile.type }); if (up.error) return toast(up.error.message);
     url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
   }
-  const { error } = await sb.from('web_event_missions').insert({ event_id: String(evPage.id), title, reward_type: kind, reward_value: gift ? `${gift.id}|${gift.name}` : days ? `${value}|${days}` : value, reward_url: gift ? gift.url : url });
+  const { error } = await sb.from('web_event_missions').insert({ event_id: String(evPage.id), title: tab + title, reward_type: kind, reward_value: gift ? `${gift.id}|${gift.name}` : days ? `${value}|${days}` : value, reward_url: gift ? gift.url : url });
   evAgain(error, 'Misi ditambahkan');
 };
 H.evmDel = async id => { if (confirm('Hapus misi ini?')) evAgain((await sb.from('web_event_missions').delete().eq('id', id)).error, 'Misi dihapus') };
