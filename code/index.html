@@ -7636,7 +7636,7 @@ window.VideoAPI = { close: closeVideo };
 H.games = () => { $('#gameFrame').src = 'game.html'; $('#gameOv').classList.remove('hidden') };
 function closeGame() { $('#gameOv').classList.add('hidden'); $('#gameFrame').src = 'about:blank' }
 /* ---------- Panel Host: gambar tanaman kebun ---------- */
-const KT_NAMA = ['Selada','Wortel','Timun','Stroberi','Terong','Jagung'], KT_TAHAP = ['Benih','Tunas','Muda','Siap panen'];
+const KT_NAMA = ['Selada','Wortel','Timun','Stroberi','Terong','Jagung','Stroberi Emas','Terong Kristal','Jagung Pelangi'], KT_TAHAP = ['Benih','Tunas','Muda','Siap panen'];
 async function ktLoad() {
   const box = $('#ktBox'); if (!box) return;
   const { data, error } = await sb.from('kebun_gambar').select('c,st,data');
@@ -7685,7 +7685,7 @@ const panelAsli = H.panel;
 H.panel = async (...a) => { await panelAsli(...a); ktLoad() };
 /* Bulatan merah di tombol 🌱: jumlah tanaman yang siap panen */
 let kbPetak = [], kbAmbil = 0, kbSiapa = null;
-const KB_DETIK = [30, 90, 240, 600, 1800, 3600];
+const KB_DETIK = [30, 90, 240, 600, 1800, 3600, 7200, 14400, 28800];
 async function kbCek() {
   const fab = $('#kebunFab'); if (!fab || !uid || document.hidden) return;
   if (kbSiapa !== uid || Date.now() - kbAmbil > 60000) { /* server dicek tiap 1 menit, hitungan waktunya di HP */
