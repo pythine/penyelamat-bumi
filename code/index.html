@@ -3745,8 +3745,8 @@ H.panel = async () => {
     <p class="sub">Ganti emoji gift dengan gambar sendiri (PNG/JPG/WebP). Latar belakang foto bisa dihapus otomatis.</p>
     ${GIFTS.map((g, i) => `<div class="hrow" style="flex-wrap:wrap"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.gimgPick(${i})"><span class="ms">upload</span></button>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center"><select class="inp" style="flex:1;margin:0;padding:7px 8px;font-size:13px" onchange="H.giftAnim(${i},this.value)">${GIFT_ANIMS.map(a => `<option value="${a[0]}" ${(g.anim || 'auto') === a[0] ? 'selected' : ''}>${a[1]}</option>`).join('')}</select><button class="ib2" title="Tes animasi" onclick="H.testAnim(${i})"><span class="ms">play_arrow</span></button></div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center;font-size:12px;color:#c9bdb2"><input id="gn${i}" class="inp" maxlength="24" value="${esc(g.name)}" placeholder="Nama gift" style="flex:1;min-width:0;margin:0;padding:7px 8px;font-size:13px">🪙<input id="gk${i}" class="inp" type="number" inputmode="numeric" min="1" value="${g.coin}" style="width:84px;margin:0;padding:7px 8px;font-size:13px"><button class="sm" onclick="H.giftInfo(${i})">Simpan</button></div></div>`).join('')}
    </div></div>
-   <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">potted_plant</span>Gambar Tanaman<small>Kebun Ceria</small><span class="ms">expand_more</span></button><div class="hdb" data-k="kt" ${H._hd?.kt ? '' : 'hidden'}>
-    <p class="sub">PNG atau WebP berlatar transparan. Cukup isi "Siap panen"; tunas dan muda akan mengikuti.</p><div id="ktBox"><p class="sub">Memuat…</p></div>
+   <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">potted_plant</span>Gambar Kebun<small>tanaman & hewan</small><span class="ms">expand_more</span></button><div class="hdb" data-k="kt" ${H._hd?.kt ? '' : 'hidden'}>
+    <p class="sub">PNG atau WebP berlatar transparan. Tanaman cukup isi "Siap panen". Hewan cukup isi "Bangun", menghadap ke kanan.</p><div id="ktBox"><p class="sub">Memuat…</p></div>
    </div></div>
    <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small><span class="ms">expand_more</span></button><div class="hdb" data-k="vg" ${H._hd?.vg ? '' : 'hidden'}>
     <p class="sub">Video MP4/WebM maks 30 MB. Atur <b>poin</b> dan <b>harga</b> sendiri, lalu tekan Simpan. Poin 1.000 ke atas tampil layar penuh + konfeti. <b>Transparan (WebM alpha)</b> untuk video yang memang sudah transparan; <b>Latar hitam</b> untuk video efek berlatar hitam (semua HP, termasuk iPhone).</p>
@@ -7642,9 +7642,12 @@ async function ktLoad() {
   const { data, error } = await sb.from('kebun_gambar').select('c,st,data');
   if (error) { box.innerHTML = '<p class="sub">Jalankan kebun_gambar.sql di Supabase dulu.</p>'; return }
   const ada = Object.fromEntries(data.map(r => [r.c + '_' + r.st, /^data:image\/(png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.data) ? r.data : '']));
-  box.innerHTML = KT_NAMA.map((n, c) => KT_TAHAP.map((t, st) => { const g = ada[c + '_' + st];
-    return `<div class="hrow"><span class="hn"><b>${g ? `<img src="${g}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle"> ` : ''}${n} · ${t}</b><small>${g ? 'Pakai gambar' : 'Gambar bawaan'}</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.ktPick(${c},${st})"><span class="ms">upload</span></button>${g ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.ktDel(${c},${st})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>` }).join('')).join('');
+  box.innerHTML = ktSlot.map(([c, st]) => { const g = ada[c + '_' + st];
+    return `<div class="hrow"><span class="hn"><b>${g ? `<img src="${g}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle"> ` : ''}${ktNama(c, st)}</b><small>${g ? 'Pakai gambar' : 'Gambar bawaan'}</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.ktPick(${c},${st})"><span class="ms">upload</span></button>${g ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.ktDel(${c},${st})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>` }).join('');
 }
+const KT_HEWAN = ['Anjing','Kucing','Kelinci','Ayam'], KT_POSE = ['Bangun','Tidur'];
+const ktNama = (c, st) => c >= 10 ? `${KT_HEWAN[c - 10]} · ${KT_POSE[st]}` : `${KT_NAMA[c]} · ${KT_TAHAP[st]}`;
+const ktSlot = [...KT_NAMA.flatMap((_, c) => KT_TAHAP.map((_, st) => [c, st])), ...KT_HEWAN.flatMap((_, i) => KT_POSE.map((_, st) => [10 + i, st]))];
 /* buang tepi kosong, lalu kecilkan ke maksimal 256 px */
 async function ktOlah(file) {
   const im = await createImageBitmap(file), f = Math.min(1, 1024 / Math.max(im.width, im.height));
@@ -7668,13 +7671,13 @@ H.ktPick = (c, st) => {
       if (d.length > 300000) return toast('Gambar terlalu besar, pakai yang lebih sederhana');
       const { error } = await sb.from('kebun_gambar').upsert({ c, st, data: d, v: Date.now() });
       if (error) return toast('Gagal menyimpan. Pastikan akunmu sudah masuk tabel kebun_host');
-      toast(tembus ? 'Gambar tanaman tersimpan ✅' : 'Tersimpan, tapi latarnya tidak transparan'); ktLoad();
+      toast(tembus ? 'Gambar tersimpan ✅' : 'Tersimpan, tapi latarnya tidak transparan'); ktLoad();
     } catch { toast('File gambar tidak bisa dibaca') }
   };
   inp.click();
 };
 H.ktDel = async (c, st) => {
-  if (!me?.is_host || !confirm(`Hapus gambar ${KT_NAMA[c]} (${KT_TAHAP[st]})?`)) return;
+  if (!me?.is_host || !confirm(`Hapus gambar ${ktNama(c, st)}?`)) return;
   const { data, error } = await sb.from('kebun_gambar').delete().eq('c', c).eq('st', st).select('c');
   if (error || !data.length) return toast('Gagal menghapus'); toast('Gambar dihapus.'); ktLoad();
 };
