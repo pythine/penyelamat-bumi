@@ -7687,11 +7687,11 @@ async function kbCek() {
   const fab = $('#kebunFab'); if (!fab || !uid || document.hidden) return;
   if (kbSiapa !== uid || Date.now() - kbAmbil > 60000) { /* server dicek tiap 1 menit, hitungan waktunya di HP */
     kbSiapa = uid; kbAmbil = Date.now();
-    const { data, error } = await sb.from('kebun_petak').select('c,g,t,w').eq('owner', uid);
+    const { data, error } = await sb.from('kebun_petak').select('*').eq('owner', uid);
     if (!error) kbPetak = data;
     else try { kbPetak = Object.values(JSON.parse(localStorage.getItem('kebun_' + uid))?.plot || {}) } catch { kbPetak = [] }
   }
-  const now = Date.now(), n = kbPetak.filter(p => p.g + (now - p.t) / 1000 + Math.max(0, Math.min(now, p.w) - p.t) / 1000 >= KB_DETIK[p.c]).length;
+  const now = Date.now(), n = kbPetak.filter(p => p.g + ((now - p.t) / 1000 + Math.max(0, Math.min(now, p.w) - p.t) / 1000) * (p.f || 1) >= KB_DETIK[p.c]).length;
   let b = fab.querySelector('.pn');
   if (!b) { b = document.createElement('b'); b.className = 'pn'; fab.appendChild(b) }
   b.textContent = n; b.style.display = n ? '' : 'none';
