@@ -7631,6 +7631,9 @@ function closeVideo() { $('#videoOv').classList.add('hidden'); $('#videoFrame').
 window.VideoAPI = { close: closeVideo };
 H.games = () => { $('#gameFrame').src = 'game.html'; $('#gameOv').classList.remove('hidden') };
 function closeGame() { $('#gameOv').classList.add('hidden'); $('#gameFrame').src = 'about:blank' }
+window.KebunAPI = { /* saldo baru dari kebun.html setelah koin ditukar */
+  saldo(bal) { me = { ...me, gift_tickets: Number(bal) }; if (prof[uid]) prof[uid] = { ...prof[uid], gift_tickets: Number(bal) }; try { renderProf() } catch {} }
+};
 window.GameAPI = {
   balance: () => Number(me?.gift_tickets || 0),
   close: closeGame,
