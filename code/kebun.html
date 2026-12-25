@@ -39,6 +39,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #a9680e}button:disabl
 .tidur .tail,.tidur .ear{animation:none}.tidur .breath{animation-duration:4s}.tidur .leg{display:none}.tidur .body{transform:translateY(8px)}
 #bubble{position:absolute;top:6px;background:#fff;border-radius:14px;padding:3px 9px;font-size:12px;font-weight:800;transform:translateX(-50%);white-space:nowrap;transition:left 2s linear}
 #dogbar{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px}#dogt{background:#fff6dc;border-radius:14px;padding:8px 12px;font-size:12px;font-weight:800}
+#jelajah{display:block;margin:10px auto 0}
 #all{display:block;margin:0 auto;background:linear-gradient(#8fdcff,#3fb0ee);box-shadow:0 3px 0 #1d6f9f}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:repeating-linear-gradient(#7a4d28 0 14px,#6b4423 14px 16px)}nav button{flex:1;font-size:10px;padding:8px 0;white-space:nowrap}
 #pop{position:fixed;inset:0;background:#0008;display:none;place-items:end center;z-index:5}#box{background:#fff6dc;width:100%;max-width:440px;max-height:75vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
@@ -64,6 +65,7 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 <div id="who"></div>
 <div id="bed"><div id="farm"></div></div>
 <button id="all" onclick="waterAll()">💧 Siram Semua</button>
+<button id="jelajah" onclick="jelajah()">🌍 Lihat Kebun Lain</button>
 <div id="yard"><div id="bubble"></div><div id="pet" onclick="pat()"></div></div>
 <div id="dogbar"><span id="dogt"></span><button id="feedb" onclick="feed()">🍖 Beri makan 15 🪙</button></div>
 <nav><button onclick="shop()">🛒 Toko</button><button onclick="store()">🧺 Gudang</button><button onclick="pets()">🐾 Hewan</button><button onclick="book()">📖 Galeri</button><button onclick="tasks()">📋 Tugas</button><button onclick="teman()">👫 Teman</button></nav>
@@ -77,7 +79,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 S.n.w=S.n.w||0;
 const $=id=>document.getElementById(id),now=()=>Date.now(),lv=()=>1+Math.floor(S.xp/50);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine?{...S,...mine}:S))}catch(e){}};
-let sb=null,ME=null,OWNER=null,mine=null,pend=0,rev=0,sentXp=-1,ownerName=''; // mine = petak sendiri saat berkunjung
+let sb=null,ME=null,OWNER=null,mine=null,pend=0,rev=0,sentXp=-1,ownerName='',lihat=false; // lihat = hanya melihat kebun orang // mine = petak sendiri saat berkunjung
 // simpanan versi lama {c,end} -> {c,g:detik tumbuh,t:waktu catat,w:basah sampai}
 for(const i in S.plot){const p=S.plot[i];if(p.end!==undefined)S.plot[i]={c:p.c,g:Math.max(0,C[p.c][4]-Math.max(0,(p.end-now())/1000)),t:now(),w:0}}
 // selama tanah basah, tanaman tumbuh 2x lebih cepat
@@ -129,6 +131,7 @@ const stage=p=>{const f=grown(p)/C[p.c][4];return f>=1?3:f>=.55?2:f>=.2?1:0};
 /* ---- petak: hanya digambar ulang bila berubah ---- */
 const plots=[...Array(16)].map((_,i)=>{const d=document.createElement('div');d.onclick=()=>tap(i,d);$('farm').appendChild(d);return d});
 function tap(i,el){
+ if(lihat){const q=S.plot[i];return say(q?C[q.c][1]+(stage(q)===3?' siap panen':' panen '+dur(left(q))+' lagi'):i<S.open?'Petak kosong':'Petak belum dibuka')}
  if(i>=S.open)return mine?say('Hanya pemilik kebun yang bisa membuka petak'):unlock();const p=S.plot[i];if(!p)return pick(i);
  if(stage(p)===3)return harvest(i,el);
  if(p.w>now())return say('Tanah masih basah. Panen '+dur(left(p))+' lagi');
@@ -136,19 +139,19 @@ function tap(i,el){
 // tanah basah selama 30% waktu tumbuh (minimal 10 detik)
 function water(i,el){const p=S.plot[i];p.g=grown(p);p.t=now();p.w=now()+Math.max(10,C[p.c][4]*.3)*1000;S.n.w++;if(el)burst(el,'💧',7,-30,40);tulis(q=>q.update({g:p.g,t:p.t,w:p.w}).eq('owner',OWNER).eq('i',i))}
 const thirsty=()=>Object.keys(S.plot).filter(i=>S.plot[i].w<=now()&&stage(S.plot[i])<3);
-function waterAll(){const a=thirsty();if(!a.length)return say(Object.keys(S.plot).length?'Semua tanaman sudah cukup air':'Belum ada tanaman');a.forEach(i=>water(i,plots[i]));bantu(a.length);snd.water();say(a.length+' petak disiram 💧');draw()}
+function waterAll(){if(lihat)return;const a=thirsty();if(!a.length)return say(Object.keys(S.plot).length?'Semua tanaman sudah cukup air':'Belum ada tanaman');a.forEach(i=>water(i,plots[i]));bantu(a.length);snd.water();say(a.length+' petak disiram 💧');draw()}
 function burst(el,ch,n,from,to){const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=ch;e.style.left=r.left+Math.random()*(r.width-18)+'px';e.style.top=r.top+r.height/3+'px';document.body.appendChild(e);if(!e.animate){e.remove();continue}e.animate([{transform:`translateY(${from}px)`,opacity:1},{transform:`translateY(${to}px)`,opacity:0}],{duration:600+i*60}).onfinish=()=>e.remove()}}
 
 const raining=()=>Math.floor(now()/18e4)%7===3; // hujan 3 menit tiap 21 menit
 let wasRain=false;
 function env(){const h=new Date().getHours(),r=raining();$('sky').className=r?'hujan':h>=18||h<5?'malam':h>=16?'sore':'';
  if(r!==wasRain){wasRain=r;$('rain').innerHTML=r?[...Array(40)].map(()=>`<i class="drop" style="left:${Math.random()*100}%;animation-delay:${-Math.random()}s"></i>`).join(''):'';if(r)say('🌧️ Hujan turun, kebunmu tersiram otomatis')}
- if(r)for(const i of thirsty()){const n=S.n.w;water(i);S.n.w=n}} // air hujan tidak dihitung untuk tugas
+ if(r&&!lihat)for(const i of thirsty()){const n=S.n.w;water(i);S.n.w=n}} // air hujan tidak dihitung untuk tugas
 
 function draw(){env();
  plots.forEach((d,i)=>{let key,cls='plot',h='';const p=S.plot[i];
-  if(i>=S.open){cls+=' lock';key='L'+(i==S.open);h=`<div>🔒${i==S.open?`<div class="tag" style="position:static">${unlockCost()} 🪙</div>`:''}</div>`}
-  else if(!p){key='E';h='<span class="tag" style="bottom:40%">+ Tanam</span>'}
+  if(i>=S.open){cls+=' lock';key='L'+(i==S.open)+lihat;h=`<div>🔒${i==S.open&&!lihat?`<div class="tag" style="position:static">${unlockCost()} 🪙</div>`:''}</div>`}
+  else if(!p){key='E'+lihat;h=lihat?'':'<span class="tag" style="bottom:40%">+ Tanam</span>'}
   else{const st=stage(p);if(st===3)cls+=' ready';else if(p.w>now())cls+=' wet';key=p.c+':'+st;
    h=svg(p.c,st)+(st<3?'<div class="meter"><i></i></div>':'')+'<span class="tag"></span>'}
   if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=h}
@@ -221,8 +224,22 @@ async function sync(){if(!OWNER||pend)return;const o=OWNER,v=rev;
  if(o!==OWNER||v!==rev||pend||a.error||b.error)return;
  S.plot={};a.data.forEach(r=>S.plot[r.i]={c:r.c,g:r.g,t:r.t,w:r.w});S.open=b.data?.buka||6;draw();save()}
 async function poin(){if(!OWNER||sentXp===S.xp)return;const x=S.xp;const{error}=await sb.rpc('kebun_poin_set',{p:x});if(!error)sentXp=x}
-async function kunjungi(id,name){shut();if(id===ME){mine=null}else if(!mine)mine={plot:S.plot,open:S.open};
- OWNER=id;rev++;ownerName=name;S.plot={};S.open=6;draw();$('who').innerHTML=id===ME?'':`Kebun ${esc(name)} <button onclick="kunjungi(ME,'')">Pulang</button>`;await sync()}
+async function kunjungi(id,name,ro){shut();
+ if(id===ME){if(mine){S.plot=mine.plot;S.open=mine.open}mine=null}else{if(!mine)mine={plot:S.plot,open:S.open};S.plot={};S.open=6}
+ OWNER=id;rev++;ownerName=name;lihat=!!ro&&id!==ME;$('all').style.display=lihat?'none':'';
+ $('who').innerHTML=id===ME?'':`${lihat?'👀 ':''}Kebun ${esc(name)}${lihat?' (lihat saja)':''} <button onclick="kunjungi(ME,'')">Pulang</button>`;draw();await sync()}
+let warga=[];
+async function jelajah(){if(!OWNER)return say('Kebun bersama belum aktif. Masuk akun dulu.');
+ show('<h3>Kebun pemain lain</h3><p>Memuat…</p>');
+ const[a,t]=await Promise.all([sb.from('kebun_info').select('owner').neq('owner',ME).limit(200),sb.from('kebun_teman').select('owner').eq('friend',ME)]);
+ if(a.error)return show('<h3>Kebun pemain lain</h3><p>Gagal memuat, coba lagi.</p>');
+ const ids=a.data.map(x=>x.owner),ajakan=(t.data||[]).map(x=>x.owner);
+ const[n,q]=ids.length?await Promise.all([nama(ids),sb.from('kebun_poin').select('user_id,poin').in('user_id',ids)]):[[],{data:[]}];
+ const pt={};(q.data||[]).forEach(x=>pt[x.user_id]=x.poin);
+ warga=ids.map(id=>({id,name:n.find(u=>u.id===id)?.name||'Anggota',poin:pt[id]||0,ajak:ajakan.includes(id)})).sort((x,y)=>y.poin-x.poin);
+ show('<h3>Kebun pemain lain</h3>'+(warga.map((u,i)=>`<div class="row"><span>${esc(u.name)}<br><small>${gelar(u.poin)} · ${u.poin} poin</small></span><button onclick="buka(${i})">${u.ajak?'Berkunjung':'👀 Lihat'}</button></div>`).join('')||'<p>Belum ada kebun lain yang bisa dilihat.</p>'))}
+// teman yang mengajakmu tetap bisa dibantu, selain itu hanya dilihat
+const buka=i=>{const u=warga[i];kunjungi(u.id,u.name,!u.ajak)};
 async function nama(ids){if(!ids.length)return[];return(await sb.from('profiles').select('id,name').in('id',ids)).data||[]}
 let daftar=[];
 async function teman(){if(!OWNER)return say('Kebun bersama belum aktif. Masuk akun dan jalankan SQL-nya dulu.');
