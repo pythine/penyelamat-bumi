@@ -52,6 +52,7 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 .kotak svg{width:100%;max-width:120px;aspect-ratio:1}.kotak small{opacity:.75}
 .kotak.gelap{border-color:#8d8474;background:#e4dccb;box-shadow:0 4px 0 #6d6557}.kotak.gelap svg{filter:brightness(0);opacity:.22}
 #tukar{display:block;margin:10px auto 0}
+#aksi{display:flex;gap:6px;max-width:430px;margin:0 auto;padding:0 8px}#aksi button{flex:1;margin:0;padding:11px 4px;font-size:13px;white-space:nowrap}
 </style></head><body>
 <div id="sky"><div id="stars"></div><div id="sun"></div>
 <div class="cloud" style="top:52px"></div><div class="cloud" style="top:82px;animation-delay:-22s;animation-duration:55s"></div>
@@ -65,9 +66,9 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 </div>
 <div id="who"></div>
 <div id="bed"><div id="farm"></div></div>
-<button id="all" onclick="waterAll()">💧 Siram Semua</button>
-<button id="jelajah" onclick="jelajah()">🌍 Lihat Kebun Lain</button>
-<button id="tukar" onclick="tukarPanel()">🔁 Tukar Koin ke Aplikasi</button>
+<div id="aksi"><button id="all" onclick="waterAll()">💧 Siram Semua</button>
+<button id="jelajah" onclick="jelajah()">🌍 Kebun Lain</button>
+<button id="tukar" onclick="tukarPanel()">🔁 Tukar Koin</button></div>
 <div id="yard"><div id="bubble"></div><div id="pet" onclick="pat()"></div></div>
 <div id="dogbar"><span id="dogt"></span><button id="feedb" onclick="feed()">🍖 Beri makan 15 🪙</button></div>
 <nav><button onclick="shop()">🛒 Toko</button><button onclick="store()">🧺 Gudang</button><button onclick="pets()">🐾 Hewan</button><button onclick="book()">📖 Galeri</button><button onclick="tasks()">📋 Tugas</button><button onclick="teman()">👫 Teman</button></nav>
@@ -85,8 +86,9 @@ let sb=null,ME=null,OWNER=null,mine=null,pend=0,rev=0,sentXp=-1,ownerName='',lih
 // simpanan versi lama {c,end} -> {c,g:detik tumbuh,t:waktu catat,w:basah sampai}
 for(const i in S.plot){const p=S.plot[i];if(p.end!==undefined)S.plot[i]={c:p.c,g:Math.max(0,C[p.c][4]-Math.max(0,(p.end-now())/1000)),t:now(),w:0}}
 // selama tanah basah, tanaman tumbuh 2x lebih cepat
-const grown=p=>p.g+(now()-p.t)/1000+Math.max(0,Math.min(now(),p.w)-p.t)/1000;
-const left=p=>{const r=C[p.c][4]-grown(p),wet=Math.max(0,(p.w-now())/1000);return Math.max(0,Math.ceil(wet*2>=r?r/2:r-wet))};
+// p.f = pengali kecepatan dari pupuk
+const grown=p=>p.g+((now()-p.t)/1000+Math.max(0,Math.min(now(),p.w)-p.t)/1000)*(p.f||1);
+const left=p=>{const r=C[p.c][4]-grown(p),wet=Math.max(0,(p.w-now())/1000);const f=p.f||1;return Math.max(0,Math.ceil(wet*2*f>=r?r/(2*f):r/f-wet))};
 let T;const say=t=>{$('msg').textContent=t;$('msg').style.display='block';clearTimeout(T);T=setTimeout(()=>$('msg').style.display='none',2000)};
 const show=h=>{$('box').innerHTML=h;$('pop').style.display='grid'},shut=()=>$('pop').style.display='none';
 const dur=s=>s>=3600?Math.floor(s/3600)+'j '+Math.floor(s%3600/60)+'m':s>=60?Math.floor(s/60)+'m '+s%60+'d':s+'d';
@@ -145,6 +147,7 @@ function tap(i,el){
  if(lihat){const q=S.plot[i];return say(q?C[q.c][1]+(stage(q)===3?' siap panen':' panen '+dur(left(q))+' lagi'):i<S.open?'Petak kosong':'Petak belum dibuka')}
  if(i>=S.open)return mine?say('Hanya pemilik kebun yang bisa membuka petak'):unlock();const p=S.plot[i];if(!p)return pick(i);
  if(stage(p)===3)return harvest(i,el);
+ if(PUPUK.some((u,k)=>S.pupuk?.[k]&&u[3]>(p.f||1)))return rawat(i);
  if(p.w>now())return say('Tanah masih basah. Panen '+dur(left(p))+' lagi');
  water(i,el);bantu(1);snd.water();say('Disiram! Tumbuh 2x lebih cepat 💧');draw()}
 // tanah basah selama 30% waktu tumbuh (minimal 10 detik)
@@ -167,7 +170,7 @@ function draw(){env();
    h=svg(p.c,st)+(st<3?'<div class="meter"><i></i></div>':'')+'<span class="tag"></span>'}
   if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=h}
   if(d.className!==cls)d.className=cls;
-  if(p){const st=stage(p),m=d.querySelector('.meter i');if(m)m.style.width=Math.min(100,grown(p)/C[p.c][4]*100)+'%';d.querySelector('.tag').textContent=st===3?'Panen!':(p.w>now()?'💧 ':'')+dur(left(p))}});
+  if(p){const st=stage(p),m=d.querySelector('.meter i');if(m)m.style.width=Math.min(100,grown(p)/C[p.c][4]*100)+'%';d.querySelector('.tag').textContent=st===3?'Panen!':(p.f>1?'⚡':'')+(p.w>now()?'💧 ':'')+dur(left(p))}});
  $('coin').textContent=S.coin;$('lv').textContent=lv();$('xp').firstChild.style.width=(S.xp%50)*2+'%';$('snd').textContent=S.mute?'🔇':'🔊';
  petUI()}
 
@@ -213,7 +216,16 @@ async function harvest(i,el){const p=S.plot[i],k=p.c;
  delete S.plot[i];S.bag[k]=(S.bag[k]||0)+1;S.got[k]=1;const x=(k+1)*(now()<S.fed?10:5),old=lv();S.xp+=x;S.n.p++;burst(el,C[k][0],4,0,-70);cheer('Hore, panen! 🎉');snd.harvest();say(lv()>old?'🎉 Naik ke level '+lv()+'!':C[k][1]+' masuk gudang (+'+x+' XP)');draw();save()}
 function unlock(){if(S.open<16&&pay(unlockCost())){S.open++;snd.coin();draw();save();tulis(()=>sb.from('kebun_info').upsert({owner:ME,buka:S.open}))}}
 function feed(){if(now()<S.fed)return say(P[S.pet].n+'mu masih kenyang');if(pay(15)){S.fed=now()+36e5;S.n.f++;snd[S.pet]();burst($('pet'),'❤️',5,0,-60);cheer('Nyam nyam! 😋');draw();save()}}
-function shop(){show('<h3>Toko bibit</h3><p>Ketuk petak kosong untuk menanam.</p>'+C.map((c,k)=>`<div class="row"><span class="item">${svg(k,3)}${c[1]} (Lv.${c[5]})</span><b>${c[2]} 🪙</b></div>`).join(''))}
+function shop(){show('<h3>Toko pupuk</h3><p>Beli di sini, lalu ketuk tanaman yang sedang tumbuh.</p>'+PUPUK.map((u,k)=>`<div class="row"><span>${u[0]} ${u[1]}<br><small>tumbuh ${String(u[3]).replace('.',',')}x lebih cepat · punya ${S.pupuk?.[k]||0}</small></span><button onclick="beliPupuk(${k})">${u[2]} 🪙</button></div>`).join('')+'<h3>Toko bibit</h3><p>Ketuk petak kosong untuk menanam.</p>'+C.map((c,k)=>`<div class="row"><span class="item">${svg(k,3)}${c[1]} (Lv.${c[5]})</span><b>${c[2]} 🪙</b></div>`).join(''))}
+
+/* ---- pupuk: [ikon, nama, harga, pengali kecepatan] ---- */
+const PUPUK=[['🍂','Pupuk Kompos',10,1.25],['🐄','Pupuk Kandang',25,1.5],['🧪','Pupuk NPK',60,2],['💧','Pupuk Organik Cair',150,3],['✨','Pupuk Super',350,5]];
+function beliPupuk(k){if(!pay(PUPUK[k][2]))return;S.pupuk=S.pupuk||{};S.pupuk[k]=(S.pupuk[k]||0)+1;snd.coin();draw();save();const y=$('box').scrollTop;shop();$('box').scrollTop=y;say(PUPUK[k][1]+' dibeli')}
+function rawat(i){const p=S.plot[i];show(`<h3>Rawat ${C[p.c][1]}</h3><p>Panen ${dur(left(p))} lagi</p><div class="row"><span>💧 Siram</span><button ${p.w>now()?'disabled':''} onclick="siramSatu(${i})">${p.w>now()?'Masih basah':'Siram'}</button></div>`+PUPUK.map((u,k)=>S.pupuk?.[k]&&u[3]>(p.f||1)?`<div class="row"><span>${u[0]} ${u[1]}<br><small>${String(u[3]).replace('.',',')}x · punya ${S.pupuk[k]}</small></span><button onclick="pupuki(${i},${k})">Pakai</button></div>`:'').join(''))}
+function siramSatu(i){const p=S.plot[i];shut();if(!p||p.w>now()||stage(p)===3)return;water(i,plots[i]);bantu(1);snd.water();draw();save()}
+function pupuki(i,k){const p=S.plot[i],u=PUPUK[k];shut();if(!p||!S.pupuk?.[k]||stage(p)===3||u[3]<=(p.f||1))return;
+ const lama={g:p.g,t:p.t,f:p.f};p.g=grown(p);p.t=now();p.f=u[3];S.pupuk[k]--;burst(plots[i],u[0],6,0,-50);snd.plant();draw();save();say(u[1]+' dipakai ⚡');
+ tulis(q=>q.update({g:p.g,t:p.t,f:p.f}).eq('owner',OWNER).eq('i',i),()=>{Object.assign(p,lama);S.pupuk[k]++;say('Pupuk gagal dipakai, sudah dikembalikan');save()})}
 function store(){const k=Object.keys(S.bag).filter(k=>S.bag[k]);show('<h3>Gudang</h3>'+(k.map(k=>`<div class="row"><span>${C[k][0]} ${C[k][1]} × ${S.bag[k]}</span><button onclick="sell(${k})">Jual ${S.bag[k]*C[k][3]} 🪙</button></div>`).join('')||'<p>Masih kosong. Panen dulu ya.</p>'))}
 function sell(k){S.coin+=(S.bag[k]||0)*C[k][3];S.bag[k]=0;snd.coin();draw();save();store()}
 function book(){show(`<h3>Galeri ${Object.keys(S.got).length}/${C.length}</h3><div class="galeri">`+C.map((c,i)=>`<div class="kotak${S.got[i]?'':' gelap'}">${svg(i,3)}<b>${S.got[i]?c[1]:'???'}</b><small>${S.got[i]?'Jual '+c[3]+' 🪙':'Belum dipanen'}</small></div>`).join('')+'</div>')}
@@ -264,7 +276,7 @@ async function tulis(f,gagal){if(!OWNER)return;pend++;rev++;const{error}=await f
 async function sync(){if(!OWNER||pend)return;const o=OWNER,v=rev;
  const[a,b]=await Promise.all([sb.from('kebun_petak').select('*').eq('owner',o),sb.from('kebun_info').select('buka').eq('owner',o).maybeSingle()]);
  if(o!==OWNER||v!==rev||pend||a.error||b.error)return;
- S.plot={};a.data.forEach(r=>S.plot[r.i]={c:r.c,g:r.g,t:r.t,w:r.w});S.open=b.data?.buka||6;draw();save()}
+ S.plot={};a.data.forEach(r=>S.plot[r.i]={c:r.c,g:r.g,t:r.t,w:r.w,f:r.f||1});S.open=b.data?.buka||6;draw();save()}
 async function poin(){if(!OWNER||sentXp===S.xp)return;const x=S.xp;const{error}=await sb.rpc('kebun_poin_set',{p:x});if(!error)sentXp=x}
 async function kunjungi(id,name,ro){shut();
  if(id===ME){if(mine){S.plot=mine.plot;S.open=mine.open}mine=null}else{if(!mine)mine={plot:S.plot,open:S.open};S.plot={};S.open=6}
