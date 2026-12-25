@@ -53,6 +53,8 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 .kotak.gelap{border-color:#8d8474;background:#e4dccb;box-shadow:0 4px 0 #6d6557}.kotak.gelap svg{filter:brightness(0);opacity:.22}
 #tukar{display:block;margin:10px auto 0}
 #aksi{display:flex;gap:6px;max-width:430px;margin:0 auto;padding:0 8px}#aksi button{flex:1;margin:0;padding:11px 4px;font-size:13px;white-space:nowrap}
+.walk .foto{animation:jalan .35s ease-in-out infinite alternate;transform-origin:50px 76px}@keyframes jalan{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-3px)}}
+#tanya{display:block;margin:8px auto 0;padding:8px 16px;font-size:13px}
 </style></head><body>
 <div id="sky"><div id="stars"></div><div id="sun"></div>
 <div class="cloud" style="top:52px"></div><div class="cloud" style="top:82px;animation-delay:-22s;animation-duration:55s"></div>
@@ -69,6 +71,7 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 <div id="aksi"><button id="all" onclick="waterAll()">💧 Siram Semua</button>
 <button id="jelajah" onclick="jelajah()">🌍 Kebun Lain</button>
 <button id="tukar" onclick="tukarPanel()">🔁 Tukar Koin</button></div>
+<button id="tanya" onclick="panduan()">❓ Panduan</button>
 <div id="yard"><div id="bubble"></div><div id="pet" onclick="pat()"></div></div>
 <div id="dogbar"><span id="dogt"></span><button id="feedb" onclick="feed()">🍖 Beri makan 15 🪙</button></div>
 <nav><button onclick="shop()">🛒 Toko</button><button onclick="store()">🧺 Gudang</button><button onclick="pets()">🐾 Hewan</button><button onclick="book()">📖 Galeri</button><button onclick="tasks()">📋 Tugas</button><button onclick="teman()">👫 Teman</button></nav>
@@ -178,7 +181,11 @@ function draw(){env();
 const P={anjing:{n:'Anjing',h:0,v:'Guk guk!'},kucing:{n:'Kucing',h:150,v:'Meong~'},kelinci:{n:'Kelinci',h:300,v:'Cit cit!'},ayam:{n:'Ayam',h:500,v:'Petok petok!'}};
 const eye=(x,y,tidur)=>tidur?`<path d="M${x-4} ${y}q4 4 8 0" stroke="#2b1a0c" stroke-width="2" fill="none"/>`:`<circle cx="${x}" cy="${y}" r="3.2" fill="#2b1a0c"/><circle cx="${x+1}" cy="${y-1}" r="1" fill="#fff"/>`;
 const legs=(c,w=7)=>[[28,'a'],[37,'b'],[50,'b'],[59,'a']].map(([x,k])=>`<path class="leg ${k}" d="M${x} 60v15" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
-function art(id,z){const e=eye(60,32,z)+eye(75,32,z);let g;
+// gambar hewan unggahan host: c 10-13, tahap 0 bangun, 1 tidur
+const HEWAN=['anjing','kucing','kelinci','ayam'];
+function art(id,z){const c=10+HEWAN.indexOf(id),tdr=z&&GBR[c+'_1'],g0=tdr||GBR[c+'_0'];
+ if(g0&&sah(g0.d))return `<svg viewBox="0 0 100 80"><ellipse cx="50" cy="76" rx="30" ry="4" fill="#0004"/><g id="face"><g class="foto"><image class="breath" href="${g0.d}" x="0" y="${z&&!tdr?12:0}" width="100" height="${z&&!tdr?66:78}" preserveAspectRatio="xMidYMax meet"/></g></g></svg>`;
+ const e=eye(60,32,z)+eye(75,32,z);let g;
  if(id==='anjing')g=`<path class="tail" d="M22 52Q6 46 11 30" stroke="#c98a3e" stroke-width="8" fill="none" stroke-linecap="round"/>${legs('#c98a3e')}<g class="body"><ellipse class="breath" cx="42" cy="55" rx="25" ry="17" fill="#d99a4b"/><circle cx="66" cy="34" r="19" fill="#e2a554"/><ellipse class="ear" cx="49" cy="33" rx="7" ry="15" fill="#8d5524" transform="rotate(18 49 33)"/><ellipse class="ear" cx="84" cy="33" rx="7" ry="15" fill="#8d5524" transform="rotate(-18 84 33)"/><ellipse cx="68" cy="43" rx="11" ry="8" fill="#f6dcae"/><ellipse cx="68" cy="39" rx="4" ry="3" fill="#2b1a0c"/><path d="M65 45q3 7 6 0" fill="${z?'none':'#f0727f'}"/><g class="blink">${e}</g></g>`;
  else if(id==='kucing')g=`<path class="tail" d="M20 55Q0 50 9 22" stroke="#7d8590" stroke-width="6" fill="none" stroke-linecap="round"/>${legs('#7d8590',6)}<g class="body"><ellipse class="breath" cx="42" cy="56" rx="24" ry="15" fill="#9aa2ad"/><path d="M34 43l4 12M44 41l2 13M54 43l-1 11" stroke="#6b727d" stroke-width="3"/><path class="ear" d="M50 26L52 5L66 18Z" fill="#8a929d"/><path class="ear" d="M70 18L84 5L85 27Z" fill="#8a929d"/><path d="M54 20l1-9 7 7ZM74 18l7-7 1 10Z" fill="#f3a7b5"/><circle cx="67" cy="34" r="18" fill="#a7afba"/><path d="M64 40h7l-3.5 4Z" fill="#e7788e"/><path d="M57 43L40 40M57 47L41 50M78 43l16-3M78 47l15 3" stroke="#fff" stroke-width="1"/><path d="M62 46q3 4 6 0q3 4 6 0" stroke="#4a4f57" fill="none"/><g class="blink">${e}</g></g>`;
  else if(id==='kelinci')g=`<circle class="tail" cx="17" cy="52" r="8" fill="#fff"/>${legs('#e8e2da',8)}<g class="body"><ellipse class="breath" cx="42" cy="56" rx="24" ry="17" fill="#f4efe8"/><g class="ear"><ellipse cx="56" cy="8" rx="6" ry="18" fill="#f4efe8" transform="rotate(-10 56 8)"/><ellipse cx="56" cy="9" rx="2.5" ry="12" fill="#f5b3bf" transform="rotate(-10 56 9)"/><ellipse cx="77" cy="8" rx="6" ry="18" fill="#f4efe8" transform="rotate(12 77 8)"/><ellipse cx="77" cy="9" rx="2.5" ry="12" fill="#f5b3bf" transform="rotate(12 77 9)"/></g><circle cx="66" cy="35" r="18" fill="#fbf8f3"/><ellipse cx="68" cy="41" rx="3.5" ry="2.5" fill="#e7788e"/><path d="M68 43v4M63 47q5 4 10 0" stroke="#8a7c70" fill="none"/><rect x="65" y="48" width="6" height="6" fill="#fff" stroke="#bbb" stroke-width=".7"/><g class="blink">${e}</g></g>`;
@@ -259,7 +266,7 @@ function bantu(n){if(!mine)return;S.xp+=n;S.n.h=(S.n.h||0)+n;if(S.n.h>=20&&S.n.h
 function titles(){const nx=G.find(g=>g[0]>S.xp);show(`<h3>Gelar</h3><p>Poinmu: <b>${S.xp}</b>${nx?` (${nx[0]-S.xp} lagi ke ${nx[1]})`:''}</p>`+G.map(g=>`<div class="row"><span>${S.xp>=g[0]?g[1]:'🔒 '+g[1].slice(3)}</span><small>${g[0]} poin</small></div>`).join('')+`<div class="row"><span>${(S.n.h||0)>=20?'🤝':'🔒'} Sahabat Tani</span><small>bantu siram teman ${Math.min(S.n.h||0,20)}/20</small></div>`)}
 
 /* ---- panel host: gambar tanaman ---- */
-function segarkan(){plots.forEach(d=>d.dataset.k='');draw()}
+function segarkan(){plots.forEach(d=>d.dataset.k='');drawn='';draw()}
 function simpanGbr(){try{localStorage.setItem('kebun_gbr',JSON.stringify(GBR))}catch(e){}}
 // hanya mengunduh gambar yang baru atau berubah
 async function muatGambar(){
@@ -321,5 +328,18 @@ async function mulai(){try{
 }catch(e){console.warn(e)}}
 // agar tidak macet bila koin habis dan kebun kosong
 if(S.coin<5&&!Object.keys(S.plot).length&&!mine&&!Object.values(S.bag).some(Boolean))S.coin=20;
-cekMisi();draw();save();setInterval(()=>{think();cekMisi();draw();save()},1000);mulai();
+/* ---- panduan & modal awal ---- */
+const MODAL=200;
+function panduan(baru){show('<h3>❓ Cara bermain</h3>'+(baru?`<p><b>🎁 Kamu dapat modal awal ${MODAL} koin!</b></p>`:'')+[
+['1️⃣ Tanam','Ketuk petak cokelat yang kosong, lalu pilih bibit. Mulai dari Selada, murah dan cepat.'],
+['2️⃣ Siram','Ketuk tanaman yang sedang tumbuh, atau tekan Siram Semua. Tanah basah membuatnya tumbuh lebih cepat.'],
+['3️⃣ Panen','Kalau tertulis "Panen!", ketuk tanamannya.'],
+['4️⃣ Jual','Buka 🧺 Gudang, jual hasil panen untuk dapat koin.'],
+['⚡ Pupuk','Beli di 🛒 Toko, lalu ketuk tanaman yang sedang tumbuh.'],
+['🔒 Petak baru','Ketuk petak bergembok untuk membukanya dengan koin.'],
+['📋 Tugas','Selesaikan misi harian untuk hadiah koin.'],
+['🔁 Tukar Koin','10 koin kebun jadi 1 koin aplikasi.'],
+['👫 Teman','Ajak teman dan bantu kebunnya.']
+].map(([j,t])=>`<div class="row"><span><b>${j}</b><br><small>${t}</small></span></div>`).join('')+'<button onclick="shut()">Mengerti, ayo berkebun</button>')}
+cekMisi();if(!S.modal){S.modal=1;S.coin+=MODAL;panduan(true)}draw();save();setInterval(()=>{think();cekMisi();draw();save()},1000);mulai();
 </script></body></html>
