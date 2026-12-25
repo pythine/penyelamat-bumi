@@ -51,6 +51,10 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 .kotak{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:16px;border:3px solid #a9680e;background:radial-gradient(#fffdf4,#f6dfa6);box-shadow:inset 0 0 0 2px #ffd86b,0 4px 0 #7a4d28}
 .kotak svg{width:100%;max-width:120px;aspect-ratio:1}.kotak small{opacity:.75}
 .kotak.gelap{border-color:#8d8474;background:#e4dccb;box-shadow:0 4px 0 #6d6557}.kotak.gelap svg{filter:brightness(0);opacity:.22}
+#host{display:none;margin:10px auto 0}
+.slot{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.slot .kotak{gap:6px}
+.up{border-radius:14px;padding:8px 12px;font-weight:800;font-size:13px;background:#59a832;color:#fff;cursor:pointer}
+#tukar{display:block;margin:10px auto 0}
 </style></head><body>
 <div id="sky"><div id="stars"></div><div id="sun"></div>
 <div class="cloud" style="top:52px"></div><div class="cloud" style="top:82px;animation-delay:-22s;animation-duration:55s"></div>
@@ -66,6 +70,8 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 <div id="bed"><div id="farm"></div></div>
 <button id="all" onclick="waterAll()">💧 Siram Semua</button>
 <button id="jelajah" onclick="jelajah()">🌍 Lihat Kebun Lain</button>
+<button id="host" onclick="panelHost()">🖼️ Panel Host: Gambar Tanaman</button>
+<button id="tukar" onclick="tukarPanel()">🔁 Tukar Koin ke Aplikasi</button>
 <div id="yard"><div id="bubble"></div><div id="pet" onclick="pat()"></div></div>
 <div id="dogbar"><span id="dogt"></span><button id="feedb" onclick="feed()">🍖 Beri makan 15 🪙</button></div>
 <nav><button onclick="shop()">🛒 Toko</button><button onclick="store()">🧺 Gudang</button><button onclick="pets()">🐾 Hewan</button><button onclick="book()">📖 Galeri</button><button onclick="tasks()">📋 Tugas</button><button onclick="teman()">👫 Teman</button></nav>
@@ -125,7 +131,16 @@ function crop(k,st){ // st: 0 benih, 1 tunas, 2 muda, 3 siap panen
  else if(k===4){h=`<path d="M50 86V35" stroke="#5b4a7a" stroke-width="4"/>`+at([[50,70,-65],[50,62,65],[50,48,-40],[50,44,40],[50,36,0]],([x,y,a])=>leaf(x,y,a,s*1.1,'#4f9a45'));if(big)h+=at([[33,60,20],[66,56,-20]],([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-3 0C-6 10-14 30 0 32C14 30 6 10 3 0Z" fill="#6d2a8c" stroke="#43145a"/><path d="M-7 4L0-4L7 4L2 2L0 7L-2 2Z" fill="#3d8b2f"/><path d="M-5 18q-1 7 3 10" stroke="#c99be0" stroke-width="2" fill="none"/></g>`)}
  else{h=`<path d="M50 88V${big?14:34}" stroke="#6b9b2f" stroke-width="6"/>`+at([[50,80,-60],[50,66,60],[50,52,-50],[50,42,48],[50,big?22:40,0]],([x,y,a])=>leaf(x,y,a,s*1.25,'#6fb53c'));if(big)h+=at([[42,62,-18],[60,54,18]],([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="8" ry="18" fill="#ffd23e" stroke="#c99410"/><path d="M-4-12v24M2-15v30M-7-6h14M-8 1h16M-7 8h14" stroke="#c99410" stroke-width=".9"/><path d="M-9 4Q-10 22 2 22Q-4 14-9 4Z" fill="#8cc24a"/></g>`)}
  return h}
-const svg=(k,st)=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="22" ry="6" fill="#0004"/><g class="pl">${crop(k,st)}</g></svg>`;
+/* gambar unggahan host: kunci "tanaman_tahap" */
+let GBR={};try{GBR=JSON.parse(localStorage.getItem('kebun_gbr'))||{}}catch(e){}
+const sah=d=>/^data:image\/(png|webp);base64,[A-Za-z0-9+/=]+$/.test(d);
+function gambar(k,st){
+ let g=GBR[k+'_'+st],u=1;
+ // tahap tunas/muda yang kosong memakai gambar siap panen, diperkecil
+ if(!g&&(st===1||st===2)){g=GBR[k+'_3'];u=st===2?.7:.45}
+ if(!g||!sah(g.d))return crop(k,st);
+ const w=92*u;return `<image href="${g.d}" x="${50-w/2}" y="${92-w}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`}
+const svg=(k,st)=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="22" ry="6" fill="#0004"/><g class="pl">${gambar(k,st)}</g></svg>`;
 const stage=p=>{const f=grown(p)/C[p.c][4];return f>=1?3:f>=.55?2:f>=.2?1:0};
 
 /* ---- petak: hanya digambar ulang bila berubah ---- */
@@ -206,15 +221,76 @@ function shop(){show('<h3>Toko bibit</h3><p>Ketuk petak kosong untuk menanam.</p
 function store(){const k=Object.keys(S.bag).filter(k=>S.bag[k]);show('<h3>Gudang</h3>'+(k.map(k=>`<div class="row"><span>${C[k][0]} ${C[k][1]} × ${S.bag[k]}</span><button onclick="sell(${k})">Jual ${S.bag[k]*C[k][3]} 🪙</button></div>`).join('')||'<p>Masih kosong. Panen dulu ya.</p>'))}
 function sell(k){S.coin+=(S.bag[k]||0)*C[k][3];S.bag[k]=0;snd.coin();draw();save();store()}
 function book(){show(`<h3>Galeri ${Object.keys(S.got).length}/${C.length}</h3><div class="galeri">`+C.map((c,i)=>`<div class="kotak${S.got[i]?'':' gelap'}">${svg(i,3)}<b>${S.got[i]?c[1]:'???'}</b><small>${S.got[i]?'Jual '+c[3]+' 🪙':'Belum dipanen'}</small></div>`).join('')+'</div>')}
-const Q=[['t',3,'Tanam 3 kali',20],['p',5,'Panen 5 kali',40],['f',1,'Beri makan anjing',20],['p',30,'Panen 30 kali',200],['w',10,'Siram 10 kali',30]];
-function tasks(){show('<h3>Tugas</h3><button onclick="titles()">🏅 '+gelar(S.xp)+'</button>'+Q.map((q,i)=>`<div class="row"><span>${q[2]} (${Math.min(S.n[q[0]],q[1])}/${q[1]})</span><button ${S.done[i]||S.n[q[0]]<q[1]?'disabled':''} onclick="claim(${i})">${S.done[i]?'Selesai':q[3]+' 🪙'}</button></div>`).join(''))}
-function claim(i){if(S.done[i]||S.n[Q[i][0]]<Q[i][1])return;S.done[i]=1;S.coin+=Q[i][3];snd.coin();draw();save();tasks()}
+/* ---- misi: diganti otomatis tiap hari, atau begitu semuanya selesai ---- */
+// jenis: [teks, pilihan target, hadiah per satuan]
+const M={t:['Tanam # kali',[3,5,8],7],p:['Panen # kali',[3,6,10],9],w:['Siram # kali',[5,8,12],3],f:['Beri makan peliharaan # kali',[1],20]};
+const hari=()=>new Date().toDateString();
+function misiBaru(){S.m={hari:hari(),list:Object.entries(M).map(([k,[,pil,r]])=>{const g=pil[Math.floor(Math.random()*pil.length)];return{k,g,r:g*r,b:S.n[k]||0,done:0}})}}
+function cekMisi(){if(!S.m||S.m.hari!==hari()){misiBaru();save()}}
+const maju=q=>Math.min(q.g,(S.n[q.k]||0)-q.b);
+function tasks(){cekMisi();show('<h3>Misi hari ini</h3><p>Selesaikan semua untuk dapat misi baru.</p><button onclick="titles()">🏅 '+gelar(S.xp)+'</button>'+S.m.list.map((q,i)=>`<div class="row"><span>${M[q.k][0].replace('#',q.g)} (${maju(q)}/${q.g})</span><button ${q.done||maju(q)<q.g?'disabled':''} onclick="claim(${i})">${q.done?'Selesai':q.r+' 🪙'}</button></div>`).join(''))}
+function claim(i){const q=S.m.list[i];if(!q||q.done||maju(q)<q.g)return;q.done=1;S.coin+=q.r;snd.coin();if(S.m.list.every(x=>x.done)){misiBaru();say('Semua selesai! Misi baru sudah datang 🎯')}draw();save();tasks()}
+
+/* ---- tukar koin kebun ke koin aplikasi ---- */
+const KURS=10;let akun=null,sibuk=false;
+function tukarPanel(){if(!akun)return say('Masuk akun dulu untuk menukar koin');
+ const max=Math.floor(S.coin/KURS)*KURS;
+ show(`<h3>Tukar koin</h3><p>${KURS} koin kebun = 1 koin aplikasi, untuk beli border dan item lain. Maksimal 100 koin aplikasi per hari.</p><p>Koin kebunmu: <b>${S.coin}</b></p>`+([100,500].filter(n=>n<max).concat(max?[max]:[]).map(n=>`<div class="row"><span>${n} koin kebun</span><button onclick="tukar(${n})">Tukar jadi ${n/KURS}</button></div>`).join('')||`<p>Kumpulkan minimal ${KURS} koin.</p>`))}
+async function tukar(n){if(sibuk||S.coin<n)return;sibuk=true;
+ const{data,error}=await sb.rpc('kebun_tukar',{p_koin:n});sibuk=false;
+ if(error)return say('Gagal menukar. Cek SQL dan koneksi');
+ if(!data.dapat)return say('Batas tukar hari ini sudah habis');
+ S.coin-=data.dapat*KURS;snd.coin();save();draw();
+ try{parent.KebunAPI?.saldo(data.saldo)}catch(e){}
+ tukarPanel();say(`+${data.dapat} koin aplikasi`)}
 
 /* ---- gelar ---- */
 const G=[[0,'🌱 Pemula Kebun'],[100,'🌿 Petani Muda'],[300,'🌾 Petani Rajin'],[800,'🧺 Juragan Panen'],[2000,'👑 Raja Kebun'],[5000,'🏆 Legenda Kebun']];
 const gelar=x=>G.filter(g=>x>=g[0]).pop()[1];
 function bantu(n){if(!mine)return;S.xp+=n;S.n.h=(S.n.h||0)+n;if(S.n.h>=20&&S.n.h-n<20)say('Gelar baru: 🤝 Sahabat Tani');save()}
 function titles(){const nx=G.find(g=>g[0]>S.xp);show(`<h3>Gelar</h3><p>Poinmu: <b>${S.xp}</b>${nx?` (${nx[0]-S.xp} lagi ke ${nx[1]})`:''}</p>`+G.map(g=>`<div class="row"><span>${S.xp>=g[0]?g[1]:'🔒 '+g[1].slice(3)}</span><small>${g[0]} poin</small></div>`).join('')+`<div class="row"><span>${(S.n.h||0)>=20?'🤝':'🔒'} Sahabat Tani</span><small>bantu siram teman ${Math.min(S.n.h||0,20)}/20</small></div>`)}
+
+/* ---- panel host: gambar tanaman ---- */
+const TAHAP=['Benih','Tunas','Muda','Siap panen'];
+function segarkan(){plots.forEach(d=>d.dataset.k='');draw()}
+function simpanGbr(){try{localStorage.setItem('kebun_gbr',JSON.stringify(GBR))}catch(e){}}
+// hanya mengunduh gambar yang baru atau berubah
+async function muatGambar(){
+ const a=await sb.from('kebun_gambar').select('c,st,v');if(a.error)return;
+ const ada={},baru={};a.data.forEach(r=>ada[r.c+'_'+r.st]=r.v);
+ await Promise.all(a.data.filter(r=>GBR[r.c+'_'+r.st]?.v!==r.v).map(async r=>{
+  const b=await sb.from('kebun_gambar').select('data,v').eq('c',r.c).eq('st',r.st).maybeSingle();
+  if(b.data)baru[r.c+'_'+r.st]={v:b.data.v,d:b.data.data}}));
+ for(const k in GBR)if(!(k in ada))delete GBR[k];
+ Object.assign(GBR,baru);simpanGbr();segarkan()}
+async function cekHost(id){const r=await sb.from('kebun_host').select('user_id').eq('user_id',id).maybeSingle();if(r.data)$('host').style.display='block'}
+function panelHost(){
+ show('<h3>Panel host: gambar tanaman</h3><p>Pakai PNG atau WebP dengan latar transparan. Cukup unggah "Siap panen"; tunas dan muda akan mengikuti.</p>'+C.map((c,k)=>`<h4>${c[1]}</h4><div class="slot">`+TAHAP.map((t,st)=>`<div class="kotak">${svg(k,st)}<small>${t}</small><label class="up">Unggah<input type="file" accept="image/png,image/webp" hidden onchange="unggah(${k},${st},this)"></label>${GBR[k+'_'+st]?`<button onclick="hapusGbr(${k},${st})">Hapus</button>`:''}</div>`).join('')+'</div>').join(''))}
+// buang tepi kosong, lalu kecilkan ke maksimal 256 px
+async function olah(file){
+ const im=await createImageBitmap(file),f=Math.min(1,1024/Math.max(im.width,im.height));
+ const a=document.createElement('canvas'),W=a.width=Math.max(1,Math.round(im.width*f)),H=a.height=Math.max(1,Math.round(im.height*f));
+ const x=a.getContext('2d');x.drawImage(im,0,0,W,H);
+ const p=x.getImageData(0,0,W,H).data;let l=W,t=H,r=-1,b=-1,tembus=false;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const al=p[(j*W+i)*4+3];if(al<250)tembus=true;if(al>10){if(i<l)l=i;if(i>r)r=i;if(j<t)t=j;if(j>b)b=j}}
+ if(r<0)throw new Error('kosong');
+ const w=r-l+1,h=b-t+1,s=Math.min(1,256/Math.max(w,h)),o=document.createElement('canvas');
+ o.width=Math.max(1,Math.round(w*s));o.height=Math.max(1,Math.round(h*s));
+ o.getContext('2d').drawImage(a,l,t,w,h,0,0,o.width,o.height);
+ return{d:o.toDataURL('image/webp',.9),tembus}}
+async function unggah(c,st,inp){
+ const file=inp.files[0];if(!file)return;
+ try{const{d,tembus}=await olah(file);
+  if(d.length>300000)return say('Gambar terlalu besar, pakai yang lebih sederhana');
+  const v=now(),{error}=await sb.from('kebun_gambar').upsert({c,st,data:d,v});
+  if(error)return say('Gagal unggah. Cek SQL dan akun host');
+  GBR[c+'_'+st]={v,d};simpanGbr();segarkan();panelHost();
+  say(tembus?'Gambar tersimpan':'Tersimpan, tapi latarnya tidak transparan')
+ }catch(e){say('File gambar tidak bisa dibaca')}}
+async function hapusGbr(c,st){
+ const{error}=await sb.from('kebun_gambar').delete().eq('c',c).eq('st',st);
+ if(error)return say('Gagal menghapus');
+ delete GBR[c+'_'+st];simpanGbr();segarkan();panelHost()}
 
 /* ---- kebun bersama (Supabase) ---- */
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -254,7 +330,9 @@ async function ajak(id,sudah){const t=sb.from('kebun_teman'),{error}=sudah?await
 async function mulai(){try{
  const{createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
  sb=createClient('https://rojdbucohxpvgnygceie.supabase.co','sb_publishable__KXfm9Yv6VRXStTap-DFyQ_sNOPCLrG');
+ muatGambar();
  const u=(await sb.auth.getSession()).data.session?.user;if(!u)return;
+ akun=u.id;cekHost(u.id);
  const info=await sb.from('kebun_info').select('buka').eq('owner',u.id).maybeSingle();if(info.error)return;
  if(!info.data){ // pertama kali: pindahkan petak lokal ke server
   const rows=Object.entries(S.plot).map(([i,p])=>({owner:u.id,i:+i,c:p.c,g:p.g,t:p.t,w:p.w}));
@@ -265,5 +343,5 @@ async function mulai(){try{
 }catch(e){console.warn(e)}}
 // agar tidak macet bila koin habis dan kebun kosong
 if(S.coin<5&&!Object.keys(S.plot).length&&!mine&&!Object.values(S.bag).some(Boolean))S.coin=20;
-draw();save();setInterval(()=>{think();draw();save()},1000);mulai();
+cekMisi();draw();save();setInterval(()=>{think();cekMisi();draw();save()},1000);mulai();
 </script></body></html>
