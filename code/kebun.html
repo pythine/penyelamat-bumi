@@ -51,9 +51,6 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 .kotak{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:16px;border:3px solid #a9680e;background:radial-gradient(#fffdf4,#f6dfa6);box-shadow:inset 0 0 0 2px #ffd86b,0 4px 0 #7a4d28}
 .kotak svg{width:100%;max-width:120px;aspect-ratio:1}.kotak small{opacity:.75}
 .kotak.gelap{border-color:#8d8474;background:#e4dccb;box-shadow:0 4px 0 #6d6557}.kotak.gelap svg{filter:brightness(0);opacity:.22}
-#host{display:none;margin:10px auto 0}
-.slot{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.slot .kotak{gap:6px}
-.up{border-radius:14px;padding:8px 12px;font-weight:800;font-size:13px;background:#59a832;color:#fff;cursor:pointer}
 #tukar{display:block;margin:10px auto 0}
 </style></head><body>
 <div id="sky"><div id="stars"></div><div id="sun"></div>
@@ -70,7 +67,6 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 <div id="bed"><div id="farm"></div></div>
 <button id="all" onclick="waterAll()">💧 Siram Semua</button>
 <button id="jelajah" onclick="jelajah()">🌍 Lihat Kebun Lain</button>
-<button id="host" onclick="panelHost()">🖼️ Panel Host: Gambar Tanaman</button>
 <button id="tukar" onclick="tukarPanel()">🔁 Tukar Koin ke Aplikasi</button>
 <div id="yard"><div id="bubble"></div><div id="pet" onclick="pat()"></div></div>
 <div id="dogbar"><span id="dogt"></span><button id="feedb" onclick="feed()">🍖 Beri makan 15 🪙</button></div>
@@ -251,7 +247,6 @@ function bantu(n){if(!mine)return;S.xp+=n;S.n.h=(S.n.h||0)+n;if(S.n.h>=20&&S.n.h
 function titles(){const nx=G.find(g=>g[0]>S.xp);show(`<h3>Gelar</h3><p>Poinmu: <b>${S.xp}</b>${nx?` (${nx[0]-S.xp} lagi ke ${nx[1]})`:''}</p>`+G.map(g=>`<div class="row"><span>${S.xp>=g[0]?g[1]:'🔒 '+g[1].slice(3)}</span><small>${g[0]} poin</small></div>`).join('')+`<div class="row"><span>${(S.n.h||0)>=20?'🤝':'🔒'} Sahabat Tani</span><small>bantu siram teman ${Math.min(S.n.h||0,20)}/20</small></div>`)}
 
 /* ---- panel host: gambar tanaman ---- */
-const TAHAP=['Benih','Tunas','Muda','Siap panen'];
 function segarkan(){plots.forEach(d=>d.dataset.k='');draw()}
 function simpanGbr(){try{localStorage.setItem('kebun_gbr',JSON.stringify(GBR))}catch(e){}}
 // hanya mengunduh gambar yang baru atau berubah
@@ -263,35 +258,6 @@ async function muatGambar(){
   if(b.data)baru[r.c+'_'+r.st]={v:b.data.v,d:b.data.data}}));
  for(const k in GBR)if(!(k in ada))delete GBR[k];
  Object.assign(GBR,baru);simpanGbr();segarkan()}
-async function cekHost(id){const r=await sb.from('kebun_host').select('user_id').eq('user_id',id).maybeSingle();if(r.data)$('host').style.display='block'}
-function panelHost(){
- show('<h3>Panel host: gambar tanaman</h3><p>Pakai PNG atau WebP dengan latar transparan. Cukup unggah "Siap panen"; tunas dan muda akan mengikuti.</p>'+C.map((c,k)=>`<h4>${c[1]}</h4><div class="slot">`+TAHAP.map((t,st)=>`<div class="kotak">${svg(k,st)}<small>${t}</small><label class="up">Unggah<input type="file" accept="image/png,image/webp" hidden onchange="unggah(${k},${st},this)"></label>${GBR[k+'_'+st]?`<button onclick="hapusGbr(${k},${st})">Hapus</button>`:''}</div>`).join('')+'</div>').join(''))}
-// buang tepi kosong, lalu kecilkan ke maksimal 256 px
-async function olah(file){
- const im=await createImageBitmap(file),f=Math.min(1,1024/Math.max(im.width,im.height));
- const a=document.createElement('canvas'),W=a.width=Math.max(1,Math.round(im.width*f)),H=a.height=Math.max(1,Math.round(im.height*f));
- const x=a.getContext('2d');x.drawImage(im,0,0,W,H);
- const p=x.getImageData(0,0,W,H).data;let l=W,t=H,r=-1,b=-1,tembus=false;
- for(let j=0;j<H;j++)for(let i=0;i<W;i++){const al=p[(j*W+i)*4+3];if(al<250)tembus=true;if(al>10){if(i<l)l=i;if(i>r)r=i;if(j<t)t=j;if(j>b)b=j}}
- if(r<0)throw new Error('kosong');
- const w=r-l+1,h=b-t+1,s=Math.min(1,256/Math.max(w,h)),o=document.createElement('canvas');
- o.width=Math.max(1,Math.round(w*s));o.height=Math.max(1,Math.round(h*s));
- o.getContext('2d').drawImage(a,l,t,w,h,0,0,o.width,o.height);
- return{d:o.toDataURL('image/webp',.9),tembus}}
-async function unggah(c,st,inp){
- const file=inp.files[0];if(!file)return;
- try{const{d,tembus}=await olah(file);
-  if(d.length>300000)return say('Gambar terlalu besar, pakai yang lebih sederhana');
-  const v=now(),{error}=await sb.from('kebun_gambar').upsert({c,st,data:d,v});
-  if(error)return say('Gagal unggah. Cek SQL dan akun host');
-  GBR[c+'_'+st]={v,d};simpanGbr();segarkan();panelHost();
-  say(tembus?'Gambar tersimpan':'Tersimpan, tapi latarnya tidak transparan')
- }catch(e){say('File gambar tidak bisa dibaca')}}
-async function hapusGbr(c,st){
- const{error}=await sb.from('kebun_gambar').delete().eq('c',c).eq('st',st);
- if(error)return say('Gagal menghapus');
- delete GBR[c+'_'+st];simpanGbr();segarkan();panelHost()}
-
 /* ---- kebun bersama (Supabase) ---- */
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function tulis(f,gagal){if(!OWNER)return;pend++;rev++;const{error}=await f(sb.from('kebun_petak'));pend--;if(error){gagal&&gagal();sync()}}
@@ -332,7 +298,7 @@ async function mulai(){try{
  sb=createClient('https://rojdbucohxpvgnygceie.supabase.co','sb_publishable__KXfm9Yv6VRXStTap-DFyQ_sNOPCLrG');
  muatGambar();
  const u=(await sb.auth.getSession()).data.session?.user;if(!u)return;
- akun=u.id;cekHost(u.id);
+ akun=u.id;
  const info=await sb.from('kebun_info').select('buka').eq('owner',u.id).maybeSingle();if(info.error)return;
  if(!info.data){ // pertama kali: pindahkan petak lokal ke server
   const rows=Object.entries(S.plot).map(([i,p])=>({owner:u.id,i:+i,c:p.c,g:p.g,t:p.t,w:p.w}));
