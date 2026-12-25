@@ -1653,6 +1653,7 @@ body:has(#sheet) .pfbody .gi:has(.av9w) *{animation-play-state:paused!important}
 <style id="misCss">
 /* ===== Peti Misi Event ===== */
 #petiFab{position:fixed;right:10px;bottom:calc(202px + env(safe-area-inset-bottom));z-index:28;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff0b8,#f2b53d 55%,#b9780f);display:grid;place-items:center;box-shadow:0 4px 16px #000a,0 0 0 2px #fff3c066;color:#3a1c0a}
+#kebunFab .pn{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:#ff3b52;color:#fff;font:900 11px/19px system-ui,sans-serif;text-align:center;padding:0 5px;border:1.5px solid #fff}
 #petiFab.hidden{display:none!important}
 #petiFab svg{filter:drop-shadow(0 1px 1px #0006)}
 #petiFab .pn{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:#ff3b52;color:#fff;font:900 11px/19px inherit;text-align:center;padding:0 5px;border:1.5px solid #fff}
@@ -3743,6 +3744,9 @@ H.panel = async () => {
    <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">image</span>Gambar Gift<small>semua gift</small><span class="ms">expand_more</span></button><div class="hdb" data-k="gi" ${H._hd?.gi ? '' : 'hidden'}>
     <p class="sub">Ganti emoji gift dengan gambar sendiri (PNG/JPG/WebP). Latar belakang foto bisa dihapus otomatis.</p>
     ${GIFTS.map((g, i) => `<div class="hrow" style="flex-wrap:wrap"><span class="hn"><b>${g.img ? `<img src="${esc(g.img)}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle">` : g.e} ${esc(g.name)}</b><small>${g.img ? 'Pakai gambar' : 'Pakai emoji'} · ${kfmt(g.points)} poin</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.gimgPick(${i})"><span class="ms">upload</span></button>${g.img ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.gimgDel(${i})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center"><select class="inp" style="flex:1;margin:0;padding:7px 8px;font-size:13px" onchange="H.giftAnim(${i},this.value)">${GIFT_ANIMS.map(a => `<option value="${a[0]}" ${(g.anim || 'auto') === a[0] ? 'selected' : ''}>${a[1]}</option>`).join('')}</select><button class="ib2" title="Tes animasi" onclick="H.testAnim(${i})"><span class="ms">play_arrow</span></button></div><div style="flex-basis:100%;display:flex;gap:6px;align-items:center;font-size:12px;color:#c9bdb2"><input id="gn${i}" class="inp" maxlength="24" value="${esc(g.name)}" placeholder="Nama gift" style="flex:1;min-width:0;margin:0;padding:7px 8px;font-size:13px">🪙<input id="gk${i}" class="inp" type="number" inputmode="numeric" min="1" value="${g.coin}" style="width:84px;margin:0;padding:7px 8px;font-size:13px"><button class="sm" onclick="H.giftInfo(${i})">Simpan</button></div></div>`).join('')}
+   </div></div>
+   <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">potted_plant</span>Gambar Tanaman<small>Kebun Ceria</small><span class="ms">expand_more</span></button><div class="hdb" data-k="kt" ${H._hd?.kt ? '' : 'hidden'}>
+    <p class="sub">PNG atau WebP berlatar transparan. Cukup isi "Siap panen"; tunas dan muda akan mengikuti.</p><div id="ktBox"><p class="sub">Memuat…</p></div>
    </div></div>
    <div class="hd2"><button type="button" class="hds" onclick="H.hdTog(this)"><span class="ms">redeem</span>Video Gift Eksklusif<small>gift ${EXCLUSIVE_GIFT_START + 1}–${GIFTS.length}</small><span class="ms">expand_more</span></button><div class="hdb" data-k="vg" ${H._hd?.vg ? '' : 'hidden'}>
     <p class="sub">Video MP4/WebM maks 30 MB. Atur <b>poin</b> dan <b>harga</b> sendiri, lalu tekan Simpan. Poin 1.000 ke atas tampil layar penuh + konfeti. <b>Transparan (WebM alpha)</b> untuk video yang memang sudah transparan; <b>Latar hitam</b> untuk video efek berlatar hitam (semua HP, termasuk iPhone).</p>
@@ -7631,6 +7635,69 @@ function closeVideo() { $('#videoOv').classList.add('hidden'); $('#videoFrame').
 window.VideoAPI = { close: closeVideo };
 H.games = () => { $('#gameFrame').src = 'game.html'; $('#gameOv').classList.remove('hidden') };
 function closeGame() { $('#gameOv').classList.add('hidden'); $('#gameFrame').src = 'about:blank' }
+/* ---------- Panel Host: gambar tanaman kebun ---------- */
+const KT_NAMA = ['Selada','Wortel','Timun','Stroberi','Terong','Jagung'], KT_TAHAP = ['Benih','Tunas','Muda','Siap panen'];
+async function ktLoad() {
+  const box = $('#ktBox'); if (!box) return;
+  const { data, error } = await sb.from('kebun_gambar').select('c,st,data');
+  if (error) { box.innerHTML = '<p class="sub">Jalankan kebun_gambar.sql di Supabase dulu.</p>'; return }
+  const ada = Object.fromEntries(data.map(r => [r.c + '_' + r.st, /^data:image\/(png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.data) ? r.data : '']));
+  box.innerHTML = KT_NAMA.map((n, c) => KT_TAHAP.map((t, st) => { const g = ada[c + '_' + st];
+    return `<div class="hrow"><span class="hn"><b>${g ? `<img src="${g}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle"> ` : ''}${n} · ${t}</b><small>${g ? 'Pakai gambar' : 'Gambar bawaan'}</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.ktPick(${c},${st})"><span class="ms">upload</span></button>${g ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.ktDel(${c},${st})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>` }).join('')).join('');
+}
+/* buang tepi kosong, lalu kecilkan ke maksimal 256 px */
+async function ktOlah(file) {
+  const im = await createImageBitmap(file), f = Math.min(1, 1024 / Math.max(im.width, im.height));
+  const a = document.createElement('canvas'), W = a.width = Math.max(1, Math.round(im.width * f)), H_ = a.height = Math.max(1, Math.round(im.height * f));
+  const x = a.getContext('2d'); x.drawImage(im, 0, 0, W, H_);
+  const p = x.getImageData(0, 0, W, H_).data; let l = W, t = H_, r = -1, b = -1, tembus = false;
+  for (let j = 0; j < H_; j++) for (let i = 0; i < W; i++) { const al = p[(j * W + i) * 4 + 3]; if (al < 250) tembus = true; if (al > 10) { if (i < l) l = i; if (i > r) r = i; if (j < t) t = j; if (j > b) b = j } }
+  if (r < 0) throw new Error('kosong');
+  const w = r - l + 1, h = b - t + 1, s = Math.min(1, 256 / Math.max(w, h)), o = document.createElement('canvas');
+  o.width = Math.max(1, Math.round(w * s)); o.height = Math.max(1, Math.round(h * s));
+  o.getContext('2d').drawImage(a, l, t, w, h, 0, 0, o.width, o.height);
+  return { d: o.toDataURL('image/webp', .9), tembus };
+}
+H.ktPick = (c, st) => {
+  if (!me?.is_host) return;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/png,image/webp';
+  inp.onchange = async () => {
+    const file = inp.files[0]; if (!file) return;
+    try {
+      const { d, tembus } = await ktOlah(file);
+      if (d.length > 300000) return toast('Gambar terlalu besar, pakai yang lebih sederhana');
+      const { error } = await sb.from('kebun_gambar').upsert({ c, st, data: d, v: Date.now() });
+      if (error) return toast('Gagal menyimpan. Pastikan akunmu sudah masuk tabel kebun_host');
+      toast(tembus ? 'Gambar tanaman tersimpan ✅' : 'Tersimpan, tapi latarnya tidak transparan'); ktLoad();
+    } catch { toast('File gambar tidak bisa dibaca') }
+  };
+  inp.click();
+};
+H.ktDel = async (c, st) => {
+  if (!me?.is_host || !confirm(`Hapus gambar ${KT_NAMA[c]} (${KT_TAHAP[st]})?`)) return;
+  const { data, error } = await sb.from('kebun_gambar').delete().eq('c', c).eq('st', st).select('c');
+  if (error || !data.length) return toast('Gagal menghapus'); toast('Gambar dihapus.'); ktLoad();
+};
+const panelAsli = H.panel;
+H.panel = async (...a) => { await panelAsli(...a); ktLoad() };
+/* Bulatan merah di tombol 🌱: jumlah tanaman yang siap panen */
+let kbPetak = [], kbAmbil = 0, kbSiapa = null;
+const KB_DETIK = [30, 90, 240, 600, 1800, 3600];
+async function kbCek() {
+  const fab = $('#kebunFab'); if (!fab || !uid || document.hidden) return;
+  if (kbSiapa !== uid || Date.now() - kbAmbil > 60000) { /* server dicek tiap 1 menit, hitungan waktunya di HP */
+    kbSiapa = uid; kbAmbil = Date.now();
+    const { data, error } = await sb.from('kebun_petak').select('c,g,t,w').eq('owner', uid);
+    if (!error) kbPetak = data;
+    else try { kbPetak = Object.values(JSON.parse(localStorage.getItem('kebun_' + uid))?.plot || {}) } catch { kbPetak = [] }
+  }
+  const now = Date.now(), n = kbPetak.filter(p => p.g + (now - p.t) / 1000 + Math.max(0, Math.min(now, p.w) - p.t) / 1000 >= KB_DETIK[p.c]).length;
+  let b = fab.querySelector('.pn');
+  if (!b) { b = document.createElement('b'); b.className = 'pn'; fab.appendChild(b) }
+  b.textContent = n; b.style.display = n ? '' : 'none';
+}
+let kbBuka = false;
+setInterval(() => { const buka = !!$('#kebunBox'); if (kbBuka && !buka) kbAmbil = 0; kbBuka = buka; if (!buka) kbCek().catch(() => {}) }, 3000);
 window.KebunAPI = { /* saldo baru dari kebun.html setelah koin ditukar */
   saldo(bal) { me = { ...me, gift_tickets: Number(bal) }; if (prof[uid]) prof[uid] = { ...prof[uid], gift_tickets: Number(bal) }; try { renderProf() } catch {} }
 };
