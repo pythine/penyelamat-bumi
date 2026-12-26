@@ -7636,7 +7636,7 @@ window.VideoAPI = { close: closeVideo };
 H.games = () => { $('#gameFrame').src = 'game.html'; $('#gameOv').classList.remove('hidden') };
 function closeGame() { $('#gameOv').classList.add('hidden'); $('#gameFrame').src = 'about:blank' }
 /* ---------- Panel Host: gambar tanaman kebun ---------- */
-const KT_NAMA = ['Selada','Wortel','Timun','Stroberi','Terong','Jagung','Stroberi Emas','Terong Kristal','Jagung Pelangi'], KT_TAHAP = ['Benih','Tunas','Muda','Siap panen'];
+const KT_NAMA = ['Selada','Wortel','Timun','Stroberi','Terong','Jagung','Stroberi Emas','Terong Kristal','Jagung Pelangi','Padi'], KT_TAHAP = ['Benih','Tunas','Muda','Siap panen'];
 async function ktLoad() {
   const box = $('#ktBox'); if (!box) return;
   const { data, error } = await sb.from('kebun_gambar').select('c,st,data');
@@ -7646,8 +7646,18 @@ async function ktLoad() {
     return `<div class="hrow"><span class="hn"><b>${g ? `<img src="${g}" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:middle"> ` : ''}${ktNama(c, st)}</b><small>${g ? 'Pakai gambar' : 'Gambar bawaan'}</small></span><div class="hbt"><button class="ib2 pr" title="Upload gambar" onclick="H.ktPick(${c},${st})"><span class="ms">upload</span></button>${g ? `<button class="ib2 dg" title="Hapus gambar" onclick="H.ktDel(${c},${st})"><span class="ms">delete</span></button>` : '<span class="ib2 ph"></span>'}</div></div>` }).join('');
 }
 const KT_HEWAN = ['Anjing','Kucing','Kelinci','Ayam'], KT_POSE = ['Bangun','Tidur'];
-const ktNama = (c, st) => c >= 10 ? `${KT_HEWAN[c - 10]} · ${KT_POSE[st]}` : `${KT_NAMA[c]} · ${KT_TAHAP[st]}`;
-const ktSlot = [...KT_NAMA.flatMap((_, c) => KT_TAHAP.map((_, st) => [c, st])), ...KT_HEWAN.flatMap((_, i) => KT_POSE.map((_, st) => [10 + i, st]))];
+const KT_TANAH = ['Petak tanah', 'Rumput desa', 'Jalan desa'];
+/* tanah: potong persegi tengah, 512 px, tanpa memotong tepi transparan */
+async function ktUbin(file) {
+  const im = await createImageBitmap(file), n = Math.min(im.width, im.height), o = document.createElement('canvas');
+  o.width = o.height = 512;
+  o.getContext('2d').drawImage(im, (im.width - n) / 2, (im.height - n) / 2, n, n, 0, 0, 512, 512);
+  let d = o.toDataURL('image/webp', .82);
+  if (d.length > 300000) d = o.toDataURL('image/webp', .6);
+  return { d, tembus: true };
+}
+const ktNama = (c, st) => c === 14 ? `Tanah · ${KT_TANAH[st]}` : c >= 10 ? `${KT_HEWAN[c - 10]} · ${KT_POSE[st]}` : `${KT_NAMA[c]} · ${KT_TAHAP[st]}`;
+const ktSlot = [[14, 0], [14, 1], [14, 2], ...KT_NAMA.flatMap((_, c) => KT_TAHAP.map((_, st) => [c, st])), ...KT_HEWAN.flatMap((_, i) => KT_POSE.map((_, st) => [10 + i, st]))];
 /* buang tepi kosong, lalu kecilkan ke maksimal 256 px */
 async function ktOlah(file) {
   const im = await createImageBitmap(file), f = Math.min(1, 1024 / Math.max(im.width, im.height));
@@ -7667,7 +7677,7 @@ H.ktPick = (c, st) => {
   inp.onchange = async () => {
     const file = inp.files[0]; if (!file) return;
     try {
-      const { d, tembus } = await ktOlah(file);
+      const { d, tembus } = await (c === 14 ? ktUbin : ktOlah)(file);
       if (d.length > 300000) return toast('Gambar terlalu besar, pakai yang lebih sederhana');
       const { error } = await sb.from('kebun_gambar').upsert({ c, st, data: d, v: Date.now() });
       if (error) return toast('Gagal menyimpan. Pastikan akunmu sudah masuk tabel kebun_host');
@@ -7685,7 +7695,7 @@ const panelAsli = H.panel;
 H.panel = async (...a) => { await panelAsli(...a); ktLoad() };
 /* Bulatan merah di tombol 🌱: jumlah tanaman yang siap panen */
 let kbPetak = [], kbAmbil = 0, kbSiapa = null;
-const KB_DETIK = [30, 90, 240, 600, 1800, 3600, 7200, 14400, 28800];
+const KB_DETIK = [30, 90, 240, 600, 1800, 3600, 7200, 14400, 28800, 900];
 async function kbCek() {
   const fab = $('#kebunFab'); if (!fab || !uid || document.hidden) return;
   if (kbSiapa !== uid || Date.now() - kbAmbil > 60000) { /* server dicek tiap 1 menit, hitungan waktunya di HP */
