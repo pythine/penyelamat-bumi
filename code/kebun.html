@@ -983,7 +983,7 @@ function mainDesa({alat,ladangD,hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,mi
  function terluka(p){const now_=Date.now(),d=Math.min(14,Math.max(0,+p.d||0));if(!d||now_<kebal||ini.diDalam||now_-(korban.get(p.id)||0)<300)return false;if(p.zombi){if(now_-(korban.get('zombi')||0)<900)return false;korban.set('zombi',now_)}korban.set(p.id,now_);lukaAkhir=now_;nyawa=Math.max(0,nyawa-d);tampilNyawa();merah(aku.g);tone(180,.16,'square',0,90);
   el.querySelector('canvas')?.animate([{transform:'none'},{transform:'rotate(-5deg) scale(1.09)'},{transform:'none'}],280);
   kilat.animate([{opacity:1},{opacity:0}],420);elHati.animate([{transform:'translateX(-50%)'},{transform:'translateX(calc(-50% - 7px))'},{transform:'translateX(calc(-50% + 7px))'},{transform:'translateX(-50%)'}],280);
-  const nm=p.zombi?'Zombi':lain.get(p.id)?.nama||'Seseorang';if(nyawa){info.textContent=nm+' menyerangmu!';return true}
+  const nm=p.zombi?namaMusuh():lain.get(p.id)?.nama||'Seseorang';if(nyawa){info.textContent=nm+' menyerangmu!';return true}
   turun();setEmote('');const mx=aku.g.position.x,mz=aku.g.position.z;kabar(`${namaKu||'Warga'} dibunuh oleh ${nm}`);efekMati(mx,mz);layar.hidden=false;clearTimeout(layar.jam);layar.jam=setTimeout(()=>layar.hidden=true,2200);navigator.vibrate?.([150,80,250]);mengemudi=false;teropong(false);aku.g.position.set(rumahX,0,rumahZ);lihatKe.set(rumahX,1.2,rumahZ);nyawa=20;kebal=now_+5000;tampilNyawa();info.textContent=`💀 Kamu dikalahkan ${nm}. Hidup lagi di rumah (kebal 5 detik).`;
   saluran?.send({type:'broadcast',event:'mati',payload:{id:ME,ke:p.id,n:namaKu||'Warga',x:mx,z:mz}});return true}
  const pesan=()=>saluran?.send({type:'broadcast',event:'pos',payload:{id:ME,n:namaKu||'Warga',x:+aku.g.position.x.toFixed(2),z:+aku.g.position.z.toFixed(2),a:+aku.g.rotation.y.toFixed(2),r:aksi.dalam,y:+(aku.g.position.y-tinggiJembatan(aku.g.position.x,aku.g.position.z)).toFixed(2),j:jongkok?1:0,e:emote,h:nyawa,w:pegang,m:aku.mobil||0,pg:sudahPagi()?1:0}});
@@ -999,7 +999,7 @@ function mainDesa({alat,ladangD,hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,mi
    .on('broadcast',{event:'pukul'},({payload:p})=>{if(!aktif||!aku||p?.ke!==ME||![p.x,p.z].every(Number.isFinite)||ini.diDalam||Date.now()<kebal)return;const q=aku.g.position,dx=q.x-p.x,dz=q.z-p.z,n=Math.hypot(dx,dz)||1;if(n>65)return;
     if(bisaLewat(q.x+dx/n,q.z+dz/n)){q.x+=dx/n;q.z+=dz/n}terluka(p);navigator.vibrate?.(80)})
    .on('broadcast',{event:'tembak'},({payload:p})=>{if(aktif&&peluru.length<30&&p&&[p.x,p.y,p.z,p.a,p.p,p.j].every(Number.isFinite)&&SENJATA[p.w])tembak({...p,j:Math.min(60,p.j)})})
-   .on('broadcast',{event:'mati'},({payload:p})=>{if(!p)return;kabar(`${String(p.n).slice(0,16)} dibunuh oleh ${p.ke===ME?namaKu||'Warga':String(p.ke).startsWith('z')?'Zombi':lain.get(p.ke)?.nama||'Seseorang'}`);if([p.x,p.z].every(Number.isFinite)&&aktif)efekMati(p.x,p.z);if(p?.ke===ME){let hadiah='';if(lain.has(p.id)&&Date.now()-(korbanKoin.get(p.id)||0)>300000){korbanKoin.set(p.id,Date.now());S.coin+=20;snd.coin();draw();save();hadiah=' +20 koin'}info.textContent=`🏆 Kamu mengalahkan ${String(p.n).slice(0,16)}!${hadiah}`}})
+   .on('broadcast',{event:'mati'},({payload:p})=>{if(!p)return;kabar(`${String(p.n).slice(0,16)} dibunuh oleh ${p.ke===ME?namaKu||'Warga':String(p.ke).startsWith('z')?namaMusuh():lain.get(p.ke)?.nama||'Seseorang'}`);if([p.x,p.z].every(Number.isFinite)&&aktif)efekMati(p.x,p.z);if(p?.ke===ME){let hadiah='';if(lain.has(p.id)&&Date.now()-(korbanKoin.get(p.id)||0)>300000){korbanKoin.set(p.id,Date.now());S.coin+=20;snd.coin();draw();save();hadiah=' +20 koin'}info.textContent=`🏆 Kamu mengalahkan ${String(p.n).slice(0,16)}!${hadiah}`}})
    .on('broadcast',{event:'chat'},({payload:p})=>terima(p))
    .on('broadcast',{event:'pergi'},({payload:p})=>{const o=lain.get(p?.id);if(o){S3.remove(o.g);ketuk.splice(ketuk.indexOf(o.g)>>>0,1);lain.delete(p.id)}}).subscribe()}
  ini.bersih=()=>{clearInterval(jamTani);if(aktif)saluran?.send({type:'broadcast',event:'pergi',payload:{id:ME}});if(saluran)sb.removeChannel(saluran)};
@@ -1010,14 +1010,19 @@ function mainDesa({alat,ladangD,hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,mi
   const tiang=new THREE.Mesh(new THREE.BoxGeometry(.12,1.2,.12),bhn({color:0x6a4a2a}));tiang.position.y=.6;g.add(tiang);
   [[.55,0xf4f4f4],[.37,0xd1495b],[.18,0xffd23f]].forEach(([j,c],i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(j,j,.08+i*.02,24),new THREE.MeshBasicMaterial({color:c}));m.rotation.x=Math.PI/2;m.position.y=1.4;g.add(m)});S3.add(g);return{g,balik:0}});
  const zombi=[],munculkan=o=>{let x,z,n=0;do{x=-55+Math.random()*55;z=-32+Math.random()*64}while((!bisaLewat(x,z)||Math.hypot(x-rumahX,z-rumahZ)<20)&&++n<50);o.position.set(x,0,z)};
- const pos=[],nor=[],war=[],kotakZ=(l,t,d,c,x,y,z)=>{const g=new THREE.BoxGeometry(l,t,d).toNonIndexed(),w=new THREE.Color(c);g.translate(x,y,z);pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)war.push(w.r,w.g,w.b);g.dispose()};
- for(const x of[-.14,.14])kotakZ(.2,.6,.22,0x2f3b4a,x,.3,0);kotakZ(.55,.65,.3,0x56683a,0,.93,0);kotakZ(.44,.44,.42,0x8fbf6a,0,1.48,0);for(const x of[-.1,.1])kotakZ(.08,.08,.02,0xff2a2a,x,1.52,.22);for(const x of[-.37,.37])kotakZ(.16,.16,.66,0x8fbf6a,x,1.15,.3);
- const geoZ=new THREE.BufferGeometry();for(const[n,v]of[['position',pos],['normal',nor],['color',war]])geoZ.setAttribute(n,new THREE.Float32BufferAttribute(v,3));const bahanZ=new THREE.MeshLambertMaterial({vertexColors:true});
+ const buatGeo=daftar=>{const pos=[],nor=[],war=[];for(const[l,t,d,c,x,y,z]of daftar){const g=new THREE.BoxGeometry(l,t,d).toNonIndexed(),w=new THREE.Color(c);g.translate(x,y,z);pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)war.push(w.r,w.g,w.b);g.dispose()}
+  const geo=new THREE.BufferGeometry();for(const[n,v]of[['position',pos],['normal',nor],['color',war]])geo.setAttribute(n,new THREE.Float32BufferAttribute(v,3));return geo};
+ const badan=(celana,baju,kulit,mata,ty)=>[...[-.14,.14].map(x=>[.2,.6,.22,celana,x,.3,0]),[.55,.65,.3,baju,0,.93,0],[.44,.44,.42,kulit,0,1.48,0],...[-.1,.1].map(x=>[.08,.08,.02,mata,x,1.52,.22]),...ty];
+ const geoZ=buatGeo(badan(0x2f3b4a,0x56683a,0x8fbf6a,0xff2a2a,[-.37,.37].map(x=>[.16,.16,.66,0x8fbf6a,x,1.15,.3])));
+ /* preman: jaket hitam, ikat kepala merah, kumis, pentungan */
+ const geoP=buatGeo(badan(0x25406b,0x1d1d22,0xc68b5e,0x1a1a1a,[[.47,.12,.45,0xc0262c,0,1.67,0],[.24,.06,.02,0x1a1a1a,0,1.37,.22],...[-.37,.37].map(x=>[.16,.62,.18,0x1d1d22,x,.92,0]),[.09,.09,.6,0x8a5a2c,.37,.66,.26]]));
+ const bahanZ=new THREE.MeshLambertMaterial({vertexColors:true});
  for(let i=0;i<18;i++){const g=new THREE.Group();g.add(new THREE.Mesh(geoZ,bahanZ));
-  g.userData={zombi:true,id:'z'+i,npc:{nama:'Zombi',kata:'Grrr…'},jeda:0,arah:Math.random()*6.28};S3.add(g);munculkan(g);zombi.push(g)}
+  g.userData={zombi:true,id:'z'+i,npc:{nama:namaMusuh(),kata:'…'},jeda:0,arah:Math.random()*6.28};S3.add(g);munculkan(g);zombi.push(g)}
  S3.userData.zombi=zombi;const posNpc=new THREE.Vector3();
  let daftarNpc=[],segar=0;
- const gerakZombi=(t,dt)=>{const ikut=aktif&&aku&&!aksi.dalam&&tinggi<2&&Date.now()>=kebal;
+ let waktuMalam=null;
+ const gerakZombi=(t,dt)=>{if(waktuMalam!==malamKini()){waktuMalam=malamKini();for(const z of zombi){z.children[0].geometry=waktuMalam?geoZ:geoP;z.userData.npc.nama=namaMusuh();z.userData.luka=0}info.textContent=waktuMalam?'🧟 Malam tiba, zombi berkeliaran!':'🕶️ Siang hari, awas preman!'}const ikut=aktif&&aku&&!aksi.dalam&&tinggi<2&&Date.now()>=kebal;
   if(t-segar>600){segar=t;daftarNpc=ketuk.filter(o=>o.userData.npc&&o.visible).map(o=>{const v=o.getWorldPosition(new THREE.Vector3());return{o,x:v.x,z:v.z}})}
   for(const z of zombi){if(!z.visible)continue;const q=z.position,u=z.userData;let sasar=null,jd=14,sx,sz;
    if(ikut){const d=Math.hypot(aku.g.position.x-q.x,aku.g.position.z-q.z);if(d<jd){jd=d;sasar=aku;sx=aku.g.position.x;sz=aku.g.position.z}}
@@ -1026,7 +1031,7 @@ function mainDesa({alat,ladangD,hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,mi
    if(!sasar||jd>1){const nx=q.x+Math.sin(a)*v,nz=q.z+Math.cos(a)*v;if(bisaLewat(nx,nz)){q.x=nx;q.z=nz}else u.arah=Math.random()*6.28;z.rotation.z=Math.sin(t/160)*.08}
    if(sasar&&jd<1.2&&Date.now()>u.jeda){u.jeda=Date.now()+1300;
     if(sasar===aku)terluka({id:u.id,d:2,x:q.x,z:q.z,zombi:true});
-    else{const n=sasar.userData;n.digigit=(n.digigit||0)+1;merah(sasar);if(n.digigit>=6){n.digigit=0;efekMati(sx,sz);sasar.visible=false;S3.userData.pingsan.push({o:sasar,balik:Date.now()+30000});kabar(`${n.npc.nama} dibunuh oleh Zombi`)}}}}};
+    else{const n=sasar.userData;n.digigit=(n.digigit||0)+1;merah(sasar);if(n.digigit>=6){n.digigit=0;efekMati(sx,sz);sasar.visible=false;S3.userData.pingsan.push({o:sasar,balik:Date.now()+30000});kabar(`${n.npc.nama} dibunuh oleh ${namaMusuh()}`)}}}}};
  S3.userData.efek=efekMati;S3.userData.pingsan=[];const korbanKoin=new Map();
  ini.main=t=>{const dt=Math.min(.1,(t-(dulu||t))/1000);dulu=t;
   S3.userData.pingsan=S3.userData.pingsan.filter(q=>{if(Date.now()<q.balik){q.o.visible=false;return true}q.o.visible=true;if(q.o.userData.zombi)munculkan(q.o);return false});
@@ -1266,6 +1271,7 @@ function pasangMobil(o,i){if((o.mobil||0)===i)return;o.mobil=i;o.baling=null;if(
  g.position.y=.34;o.g.add(g);o.roda=g}
 /* kedip merah ala Minecraft: material ditukar sebentar lalu dikembalikan */
 let bahanMerah;
+function namaMusuh(){return malamKini()?'Zombi':'Preman'}
 function merah(g){if(!g)return;bahanMerah=bahanMerah||new THREE.MeshBasicMaterial({color:0xff3b3b});
  g.traverse(m=>{if(m.isMesh&&m.material!==bahanMerah&&!m.material.map){m.userData.asli=m.material;m.material=bahanMerah}});
  clearTimeout(g.userData.jamMerah);g.userData.jamMerah=setTimeout(()=>g.traverse(m=>{if(m.userData.asli){m.material=m.userData.asli;delete m.userData.asli}}),220)}
