@@ -94,6 +94,9 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 #desa #hud button[aria-label="Lompat"]{bottom:24px}#desa #hud button[aria-label="Pukul"]{bottom:98px}#desa #hud button[aria-label="Lari"]{bottom:172px}
 #desa #desaInfo.redup{display:none}
 #tanam{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,380px);max-height:80%;overflow:auto;background:#fff8e6;color:#4a2a12;border-radius:12px;padding:12px}#tanam[hidden]{display:none}
+/* tekan lama tidak memilih teks atau memunculkan menu salin */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style></head><body>
 <div id="sky" onclick="if(!event.target.closest('.bar'))desa()"><div id="stars"></div><div id="sun"></div>
 <div class="cloud" style="top:52px"></div><div class="cloud" style="top:82px;animation-delay:-22s;animation-duration:55s"></div>
@@ -1138,6 +1141,7 @@ const sudahPagi=()=>Date.now()<pagiSampai, malamKini=()=>{const h=new Date().get
 function jadiPagi(S3){if(!malamKini())return false;const d=new Date();if(d.getHours()>=18)d.setDate(d.getDate()+1);d.setHours(5,0,0,0);pagiSampai=+d;try{localStorage.setItem('desa_pagi',pagiSampai)}catch(e){}
  S3.background=new THREE.Color(0xa9daf5);S3.fog.color.set(0xcfe4ee);
  S3.children.forEach(o=>{if(o.isHemisphereLight){o.color.set(0xffe9c2);o.intensity=.66}if(o.isDirectionalLight){o.color.set(0xffd9a0);o.intensity=1.1}});return true}
+['contextmenu','selectstart','dragstart'].forEach(n=>document.addEventListener(n,e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()}));
 /* ---- ladang 3D ---- */
 function alatLadang(B){
  const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');
