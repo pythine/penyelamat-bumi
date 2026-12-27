@@ -693,7 +693,7 @@ function pose(o,e,t){const g=o.g,[ka,kb]=o.kaki,[ta,tb]=o.tangan,s=t/130;g.rotat
  else if(e==='putar'){g.rotation.y=t/150;ta.rotation.z=-1.57;tb.rotation.z=1.57}
  else if(e==='salto'){const f=(t%1100)/1100;g.rotation.x=-f*6.2832;g.position.y+=Math.sin(f*3.1416)*1.3;ta.rotation.x=tb.rotation.x=-2.8}}
 /* ---- pukul, tebang pohon, masuk rumah ---- */
-function aksi3D({tidur,el,ini,S3,info,rumah,lain,lihatKe,kirim,atur}){
+function aksi3D({dinding,tidur,el,ini,S3,info,rumah,lain,lihatKe,kirim,atur}){
  const DX=200,pohon=S3.userData.pohon||[],tumbang=new Map(),nol=new THREE.Matrix4().makeScale(0,0,0),m=new THREE.Matrix4();
  const bagian=S3.children.filter(o=>o.isInstancedMesh&&(o.count===45||o.count===180||o.count===45*110||o.asli===45*110||o.count===45*55)).map(o=>[o,o.instanceMatrix.array.slice()]);
  const isiPohon=(n,hidup)=>{for(const[o,asal]of bagian){for(let i=n;i*16<asal.length;i+=45)o.setMatrixAt(i,hidup?m.fromArray(asal,i*16):nol);o.instanceMatrix.needsUpdate=true}};
@@ -728,34 +728,79 @@ function aksi3D({tidur,el,ini,S3,info,rumah,lain,lihatKe,kirim,atur}){
   pintu=new THREE.Mesh(new THREE.BoxGeometry(1.3,1.1,.18),tek('#7a4a20','papan'));pintu.position.set(DX,.55,3.1);g.add(pintu);
   const gagang=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.08),tek('#e0b04a',''));gagang.position.set(DX+.4,.6,2.98);g.add(gagang);
   return g}
- function masuk(u,aku){luar=[aku.g.position.x,aku.g.position.z];dalamId=String(u.id||'aku');isiRuang=buatRuang(u.l);S3.add(isiRuang);aku.g.position.set(DX,0,2.2);ini.tinggi=1.05;atur(8);lihatKe.set(DX,.5,0);info.textContent='Di dalam rumah '+(u.judul||u.name)+'. Ketuk pintu untuk keluar.';ini.ulang()}
- function keluar(aku){S3.remove(isiRuang);isiRuang.traverse(o=>o.geometry?.dispose());dalamId='';aku.g.position.set(luar[0],0,luar[1]);ini.tinggi=.3;atur(6.5);info.textContent='Di luar rumah.';ini.ulang()}
+ // isi bangunan kampung & rumah 10 lantai
+ let tNaik=null,tTurun=null,lantai=1;
+ function buatKhusus(u){const g=new THREE.Group();rintang=[];pintu=kasur=tNaik=tTurun=null;
+  const k=(l,t,d,mat,x,y,z,padat)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(l,t,d),mat);o.position.set(DX+x,y,z);g.add(o);if(padat)rintang.push([DX+x-l/2-.2,DX+x+l/2+.2,z-d/2-.2,z+d/2+.2]);return o};
+  const kayu=tek('#a8773f','papan'),gelap=tek('#6b4522','papan'),putih=tek('#f0f0ea',''),merah=tek('#b3332e',''),hijau=tek('#2f8f5a',''),biru=tek('#2d6f9f',''),kuning=tek('#e0b83a',''),abu=tek('#8a8a86',''),hitam=tek('#26262a',''),air=tek('#8fd0ea',''),daun=tek('#3f8a2e',''),buku=tek('#8a5c2c','buku');
+  const jenis=u.jenis==='menara'?['tamu','makan','tidur','mandi','buku','main','musik','kerja','olahraga','taman'][lantai-1]:u.jenis;
+  k(8,.2,6,jenis==='surau'?hijau:jenis==='mandi'?air:jenis==='taman'?daun:kayu,0,-.1,0);
+  const dinding=jenis==='taman'?abu:putih,tinggi=jenis==='taman'?.7:2.6;k(8,tinggi,.2,dinding,0,tinggi/2,-3.1);for(const s of[-1,1]){k(.2,tinggi,6,dinding,s*4.1,tinggi/2,0);k(3,.4,.2,dinding,s*2.5,.2,3.1)}
+  if(jenis!=='taman')for(const x of[-2,2]){k(1.3,.9,.05,air,x,1.7,-2.98);k(.08,1,.08,gelap,x,1.7,-2.95)}
+  const meja=(x,z,l=1.4,d=.9)=>{k(l,.12,d,kayu,x,.72,z,1);for(const a of[-1,1])k(.12,.66,d-.2,gelap,x+a*(l/2-.12),.33,z)},kursi=(x,z,m=kayu)=>{k(.45,.12,.45,m,x,.45,z);k(.45,.6,.1,m,x,.8,z+.2)};
+  const ranjang=(x,m)=>{k(1.4,.4,2.2,gelap,x,.2,-1.8,1);k(1.3,.22,1.5,m,x,.5,-1.45);k(1.2,.22,.55,putih,x,.52,-2.55)};
+  if(jenis==='surau'){for(let z=-1.6;z<=2;z+=1.2)for(let x=-2.8;x<=2.9;x+=1.4){k(1.1,.04,.95,merah,x,.02,z);k(.5,.05,.5,kuning,x,.03,z-.1)}k(1.6,2,.25,hijau,0,1,-2.95);k(.9,1.6,.1,hitam,0,.8,-2.8);k(.8,.5,1,gelap,2.6,.25,-2.4,1);k(.8,.9,.3,gelap,2.6,.75,-2.75);k(1,1.4,.5,buku,-3.5,.7,-2.6,1)}
+  else if(jenis==='sekolah'){k(3.6,1.3,.08,tek('#1f4a36',''),0,1.6,-2.96);meja(-2.7,-2.1);for(const z of[-.6,1.1])for(const x of[-2.4,0,2.4]){meja(x,z,1.1,.6);kursi(x,z+.65,biru)}k(1,1.5,.5,buku,3.5,.75,-2.6,1)}
+  else if(jenis==='balai'){meja(0,-.3,3.6,1.3);for(const x of[-1.3,0,1.3]){kursi(x,.75,merah);k(.45,.12,.45,merah,x,.45,-1.35)}k(1.6,.9,.06,merah,0,2,-2.96);k(1.6,.3,.07,putih,0,1.75,-2.95);k(.9,1.6,.6,gelap,-3.5,.8,-2.5,1);k(.9,1.6,.6,gelap,3.5,.8,-2.5,1)}
+  else if(jenis==='warung'){k(4,.9,.6,kayu,0,.45,-1.3,1);for(let i=0;i<9;i++)k(.25,.32,.25,[merah,kuning,hijau,biru][i%4],-1.7+i*.42,1.06,-1.3);for(const y of[1,1.7]){k(5,.08,.4,gelap,0,y,-2.8);for(let i=0;i<11;i++)k(.3,.38,.25,[kuning,biru,merah][i%3],-2.3+i*.46,y+.23,-2.78)}meja(-2.4,1,1.2,.7);kursi(-2.4,1.7);meja(2.4,1,1.2,.7);kursi(2.4,1.7)}
+  else if(jenis==='tamu'){k(2.6,.5,.8,biru,-1.6,.25,-2.2,1);k(2.6,.6,.2,biru,-1.6,.75,-2.6);k(.8,.5,2,biru,-3.4,.25,-.6,1);meja(-1.6,-.8,1.2,.6);k(1.8,.5,.5,gelap,1.8,.25,-2.6,1);k(1.6,.9,.08,hitam,1.8,1,-2.65);k(3,.04,2,merah,-1,.02,-.6)}
+  else if(jenis==='makan'){meja(-.8,.2,2.6,1.1);for(const x of[-1.6,-.8,0]){kursi(x,1.05);k(.45,.12,.45,kayu,x,.45,-.7)}for(let i=0;i<5;i++)k(.3,.05,.3,putih,-1.7+i*.45,.81,.2);k(3,.9,.7,abu,-1,.45,-2.6,1);k(.5,.06,.5,hitam,-1.6,.93,-2.6);k(.5,.06,.4,air,-.5,.93,-2.6);k(.9,1.8,.8,putih,2.2,.9,-2.5,1)}
+  else if(jenis==='tidur'){ranjang(-3,merah);ranjang(-1,biru);k(1.6,2,.7,gelap,2,1,-2.55,1);k(.6,.6,.6,kayu,.3,.3,-2.6,1);k(.3,.35,.3,kuning,.3,.8,-2.6);meja(3.2,0,.9,1.2)
+   kasur=new THREE.Mesh(new THREE.BoxGeometry(1.5,.8,2.3),bhn({visible:false}));kasur.position.set(DX-3,.45,-1.8);g.add(kasur)}
+  else if(jenis==='mandi'){k(2.4,.6,1.2,putih,-2.6,.3,-2.2,1);k(2,.06,.9,air,-2.6,.62,-2.2);k(.6,.45,.7,putih,2.8,.22,-2.4,1);k(.6,.6,.2,putih,2.8,.7,-2.8);k(1.2,.85,.55,putih,.3,.42,-2.6,1);k(1,1,.05,air,.3,1.6,-2.96);k(.1,2,.1,abu,-3.6,1,-2.8);k(.4,.12,.4,abu,-3.5,2,-2.6)}
+  else if(jenis==='buku'){for(const x of[-3.2,-1.8,1.8,3.2])k(1.2,2.2,.5,buku,x,1.1,-2.7,1);for(const x of[-3.6,3.6])k(.5,2.2,1.6,buku,x,1.1,-.6,1);meja(0,.2,1.8,1);kursi(0,1);k(.3,.5,.3,kuning,.6,1,.2)}
+  else if(jenis==='main'){k(2.4,.2,1.4,hijau,-1.6,.8,-1,1);for(const x of[-2.6,-.6])for(const z of[-1.5,-.5])k(.14,.7,.14,gelap,x,.35,z);for(let i=0;i<6;i++)k(.14,.14,.14,[merah,kuning,putih][i%3],-2.2+i*.25,.97,-1+(i%2)*.2);for(const x of[1.4,2.6]){k(.8,1.7,.7,x<2?merah:biru,x,.85,-2.5,1);k(.6,.45,.05,air,x,1.3,-2.12)}k(1.4,.5,.8,merah,2,.25,.6,1)}
+  else if(jenis==='musik'){k(2.2,1,.9,hitam,-2.4,.5,-2.3,1);k(2,.08,.25,putih,-2.4,.92,-1.75);for(let i=0;i<3;i++){const x=.6+i*1.1;k(.7,.6,.7,[merah,biru,kuning][i],x,.6+(i===1?.2:0),-2.2,1);k(.75,.06,.75,putih,x,.93+(i===1?.2:0),-2.2)}for(const x of[-3.5,3.6])k(.6,1.4,.5,hitam,x,.7,.4,1)}
+  else if(jenis==='kerja'){meja(-2,-2,2,.9);k(1,.65,.07,hitam,-2,1.25,-2.2);k(.8,.05,.3,abu,-2,.8,-1.8);kursi(-2,-1.1,hitam);meja(1.8,-2,1.8,.9);k(.7,.45,.07,hitam,1.8,1.15,-2.2);kursi(1.8,-1.1,hitam);k(.8,1.6,.6,abu,3.6,.8,-2.5,1);k(1.2,1.8,.4,buku,0,.9,-2.75,1)}
+  else if(jenis==='olahraga'){for(const x of[-2.8,-1.4]){k(.7,.2,1.5,hitam,x,.1,-1.8,1);k(.08,1,.08,abu,x,.6,-2.4);k(.6,.3,.1,abu,x,1.2,-2.4)}for(let i=0;i<4;i++){const x=1+i*.7;k(.35,.08,.08,abu,x,.3,-2.6);for(const s of[-1,1])k(.1,.28,.28,hitam,x+s*.2,.3,-2.6)}k(1.8,.08,1,biru,2,.04,0);k(.5,1.2,.5,merah,3.5,1.4,1,1)}
+  else if(jenis==='taman'){for(const x of[-3.2,-1.6,1.6,3.2]){k(.8,.4,.8,tek('#a9542f',''),x,.2,-2.4,1);k(.7,.7,.7,daun,x,.75,-2.4);k(.2,.2,.2,[merah,kuning][x>0?1:0],x,1.2,-2.4)}k(2,.15,.6,kayu,0,.45,-.5,1);k(.12,1.2,.12,abu,3.2,.6,.6,1);k(.2,.2,1,hitam,3.2,1.3,.6)}
+  if(u.jenis==='menara'){const tangga=(x,warna,naik)=>{const t=new THREE.Group();for(let i=0;i<4;i++){const o=new THREE.Mesh(new THREE.BoxGeometry(.9,.2*(i+1),.3),warna);o.position.set(DX+x,.1*(i+1),naik?2.2-i*.3:1.3+i*.3);t.add(o)}g.add(t);return t};
+   if(lantai<10)tNaik=tangga(3.45,hijau,true);if(lantai>1)tTurun=tangga(-3.45,merah,false)}
+  if(lantai===1){pintu=k(1.3,1.1,.18,tek('#7a4a20','papan'),0,.55,3.1);k(.1,.1,.08,kuning,.4,.6,2.98)}
+  return g}
+ // masuk langsung di tempat: dinding luar disembunyikan, isi muncul di posisi yang sama
+ const H=2.7,daftarB=rumah.map(g=>{const u=g.userData.u,besar=!!u.jenis,s=besar?1:.7;return{u,g,s,x:g.position.x,z:g.position.z,hw:4*s,hd:3*s,luar:u.luar||g.userData.luar,n:u.jenis==='menara'?10:1,isi:null}});
+ for(const b of daftarB){const t=.15,kotakB=(x1,x2,z1,z2)=>dinding.push({min:{x:b.x+x1,z:b.z+z1},max:{x:b.x+x2,z:b.z+z2}});
+  kotakB(-b.hw,b.hw,-b.hd-t,-b.hd+t);for(const a of[-1,1]){kotakB(a*b.hw-t,a*b.hw+t,-b.hd,b.hd);kotakB(a<0?-b.hw:1,a<0?-1:b.hw,b.hd-t,b.hd+t)}}
+ let kini=null,dasar=0,lantaiKini=1,sebelum=0;
+ function bangunIsi(b){const semua=[];for(let i=1;i<=b.n;i++){lantai=i;const gr=b.u.jenis?buatKhusus(b.u):buatRuang(b.u.l);if(pintu)pintu.visible=false;if(tNaik)tNaik.visible=false;if(tTurun)tTurun.visible=false;
+   if(i<b.n)for(let j=0;j<9;j++){const o=new THREE.Mesh(new THREE.BoxGeometry(.9,H*(j+1)/9,.39),tek('#6b4522','papan'));o.position.set(DX+3.45,H*(j+1)/18,1.75-j*.39);gr.add(o)}
+   gr.position.set(b.x-DX*b.s,(i-1)*H+.04,b.z);gr.scale.setScalar(b.s);S3.add(gr);semua.push({gr,rintang,kasur})}return semua}
+ function keluarB(){if(!kini)return;for(const l of kini.isi){S3.remove(l.gr);l.gr.traverse(o=>o.geometry?.dispose())}kini.isi=null;if(kini.luar)kini.luar.visible=true;kini=null;dasar=0;ini.diDalam=false;ini.ulang()}
+ function cekMasuk(p){const b=daftarB.find(b=>Math.abs(p.x-b.x)<b.hw&&Math.abs(p.z-b.z)<b.hd)||null;
+  if(b!==kini){keluarB();if(b){kini=b;b.isi=bangunIsi(b);if(b.luar)b.luar.visible=false;ini.diDalam=true;sebelum=p.z;info.textContent='Di '+(b.u.judul||b.u.name)+(b.n>1?'. Jalan ke tangga kanan ke arah belakang untuk naik.':'');ini.ulang()}}
+  if(!kini)return;
+  // tangga: di sisi kanan, jalan ke belakang = naik, ke depan = turun
+  const lx=(p.x-kini.x)/kini.s,lz=(p.z-kini.z)/kini.s,diTangga=kini.n>1&&lx>2.9&&lz<2&&lz>-1.7;
+  if(diTangga)dasar=Math.min((kini.n-1)*H,Math.max(0,dasar+(sebelum-p.z)*H/3.4));else dasar=Math.round(dasar/H)*H;
+  sebelum=p.z;const l=Math.round(dasar/H)+1;if(l!==lantaiKini){lantaiKini=l;info.textContent=l===kini.n&&l>1?'Atap! Lihat pemandangan desa di bawah. 🌄':`Lantai ${l} dari ${kini.n}`}
+  kini.isi.forEach((f,i)=>f.gr.visible=i<=Math.ceil(dasar/H-.01))}
+ function halang(x,z){if(!kini)return false;const lx=(x-kini.x)/kini.s,lz=(z-kini.z)/kini.s;
+  if(dasar>.1&&(Math.abs(lx)>3.8||Math.abs(lz)>2.8))return true; // di lantai atas tidak bisa jatuh keluar
+  if(kini.n>1&&lx>2.9&&lz<2.3&&lz>-2)return false;
+  return kini.isi[Math.round(dasar/H)].rintang.some(([a,b,c,d])=>DX+lx>a&&DX+lx<b&&lz>c&&lz<d)}
  // ketuk benda yang dituju, seperti di Minecraft
  let saya=null,pukulSampai=0;
  function ketuk(ray,lainnya){if(!saya)return false;const p=saya.g.position,ayun=()=>{pukulSampai=Date.now()+220};
-  if(dalamId){ayun();if(ray.intersectObject(pintu)[0])keluar(saya);else if(ray.intersectObject(kasur)[0])tidur(saya,DX-3,-.9);else for(const[id,o]of lain)if(o.g.visible&&ray.intersectObject(o.g,true)[0])pukul(id,o);return true}
+  const bed=kini&&kini.isi[Math.round(dasar/H)].kasur;if(bed&&ray.intersectObject(bed)[0]){tidur(saya,kini.x-3*kini.s,kini.z-.9*kini.s);return true}
   for(const[id,o]of lain)if(o.g.visible&&ray.intersectObject(o.g,true)[0]){ayun();pukul(id,o);return true}
   if(ray.intersectObjects(lainnya,true)[0])return false; // penjual dan warga: tetap seperti biasa
-  const kenaRumah=ray.intersectObjects(rumah,true)[0];
-  if(kenaRumah){let g=kenaRumah.object;while(!g.userData.u)g=g.parent;if(Math.hypot(g.position.x-p.x,g.position.z-p.z)<5){masuk(g.userData.u,saya);return true}info.textContent='Dekati rumahnya dulu, lalu ketuk.';return true}
   ayun();if(Date.now()<jeda)return true;jeda=Date.now()+300;
   const titik=new THREE.Vector3();let n=-1,dekat=1.5;
   pohon.forEach(([x,z],i)=>{if(tumbang.has(i)||Math.hypot(x-p.x,z-p.z)>3)return;for(const y of[.8,1.6,2.5]){const d=ray.ray.distanceToPoint(titik.set(x,y,z))-(y>2?.8:0);if(d<dekat){dekat=d;n=i}}});
-  if(n<0)return true;
+  if(n<0||kini)return true;
   const h=(kena.get(n)||0)+1;kena.set(n,h);snd.plant();if(h<5){info.textContent=`Menebang… ${h}/5 🪓`;return true}
   kena.delete(n);roboh(n);S.kayu=(S.kayu||0)+2;save();info.textContent=`Pohon tumbang! Kayu: ${S.kayu} 🪵 (jual di Koh Sembako)`;kirim('tebang',{n});return true}
  function pukul(id,o){const p=saya.g.position;if(Math.hypot(o.g.position.x-p.x,o.g.position.z-p.z)>1.8){info.textContent='Terlalu jauh untuk dipukul.';return}
   if(Date.now()<jeda)return;jeda=Date.now()+450;pukulSampai=Date.now()+220;kirim('pukul',{ke:id,x:p.x,z:p.z});info.textContent='Kena! 👊'}
- return{DX,roboh,ketuk,get dalam(){return dalamId},bisaDalam:(x,z)=>Math.abs(x-DX)<3.75&&Math.abs(z)<2.75&&!rintang.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d),
-  tiap(aku,aktif){if(!aktif){if(dalamId)keluar(aku);saya=null;return}saya=aku;
-   if(Date.now()<pukulSampai)aku.tangan[1].rotation.x=-1.8;
-   if(dalamId)lihatKe.set(DX,.5,0)}}}
+ return{roboh,ketuk,halang,cekMasuk,dalam:'',get dasar(){return dasar},
+  tiap(aku,aktif){if(!aktif){keluarB();saya=null;return}saya=aku;if(Date.now()<pukulSampai)aku.tangan[1].rotation.x=-1.8}}}
 /* ---- jalan-jalan: karakter sendiri + pemain lain ---- */
 function mainDesa({hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,minta,orang,kotak,atur,rumahX,rumahZ}){
  const BAJU=['#d1495b','#2d6ca8','#2f8f6b','#e0a526','#7a4fb5','#e8761c','#c2477a','#3d8ea0'];
  const buat=(id,nama)=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const o=orang(BAJU[h%8],'#2b3550','#d9a374','#2a170c');const n=papanNama(nama,id===ME);n.scale.set(1.3,.32,1);n.position.y=2;o.g.add(n);S3.add(o.g);return o};
  const ayun=(o,t,gerak)=>{const a=gerak?Math.sin(t/90)*.7:0;o.kaki[0].rotation.x=o.tangan[1].rotation.x=a;o.kaki[1].rotation.x=o.tangan[0].rotation.x=-a};
- const bisaLewat=(x,z)=>aksi.dalam?aksi.bisaDalam(x,z):x>-95&&x<95&&Math.abs(z)<40&&(Math.abs(x-sungaiX(z))>2.4||jembatanZ.some(j=>Math.abs(z-j)<.9))&&!kotak.some(b=>x>b.min.x-.25&&x<b.max.x+.25&&z>b.min.z-.25&&z<b.max.z+.25);
+ const bisaLewat=(x,z)=>!aksi.halang(x,z)&&x>-95&&x<95&&Math.abs(z)<40&&(Math.abs(x-sungaiX(z))>2.4||jembatanZ.some(j=>Math.abs(z-j)<.9))&&!kotak.some(b=>x>b.min.x-.25&&x<b.max.x+.25&&z>b.min.z-.25&&z<b.max.z+.25);
  // tiga jembatan kayu melengkung
  const kayu=bhn({color:0x7a4a24}),papan=(l,t,d,x,y,z,m=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(l,t,d),kayu);o.position.set(x,y,z);o.rotation.z=m;o.castShadow=o.receiveShadow=true;S3.add(o)};
  for(const z of jembatanZ){const jx=sungaiX(z),y=a=>.14+.45*(1-(a/3.1)**2);
@@ -768,7 +813,7 @@ function mainDesa({hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,minta,orang,kot
  const lepas=()=>{stik.x=stik.y=0;bola.style.transform=''};
  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);geser(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))geser(e)};pad.onpointerup=pad.onpointercancel=lepas;
  const kirimAcara=(event,payload)=>saluran?.send({type:'broadcast',event,payload:{...payload,id:ME}});
- const aksi=aksi3D({tidur:(o,x,z)=>tidur(o,x,z),el,ini,S3,info,rumah:ketuk.filter(o=>o.userData.u&&!o.userData.rumah),lain,lihatKe,kirim:kirimAcara,atur});
+ const aksi=aksi3D({dinding:kotak,tidur:(o,x,z)=>tidur(o,x,z),el,ini,S3,info,rumah:ketuk.filter(o=>o.userData.u&&!o.userData.rumah),lain,lihatKe,kirim:kirimAcara,atur});
  ini.ketuk=ray=>aktif&&aku?aksi.ketuk(ray,ketuk.filter(o=>o.userData.npc||o.userData.pasar||o.userData.wahana)):false;
  // tombol lompat, jongkok, lari
  let tinggi=0,vy=0,jongkok=false,lari=false;
@@ -837,11 +882,11 @@ function mainDesa({hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,minta,orang,kot
   if(aktif&&aku){const p=aku.g.position,s=atur(),dx=Math.cos(s)*stik.x+Math.sin(s)*stik.y,dz=-Math.sin(s)*stik.x+Math.cos(s)*stik.y,jalan=Math.hypot(stik.x,stik.y)>.15;
    if(jalan){const v=(Date.now()<dagang.cepat?5.6:3.4)*(jongkok?.45:lari?1.7:1)*dt;if(bisaLewat(p.x+dx*v,p.z))p.x+=dx*v;if(bisaLewat(p.x,p.z+dz*v))p.z+=dz*v;aku.g.rotation.y=Math.atan2(dx,dz)}
    if(vy||tinggi){tinggi=Math.max(0,tinggi+vy*dt);vy=tinggi?vy-18*dt:0}
-   p.y=tinggiJembatan(p.x,p.z)+tinggi;aku.g.scale.y=jongkok?.78:1;ayun(aku,t,jalan);
+   aksi.cekMasuk(p);p.y=tinggiJembatan(p.x,p.z)+tinggi+aksi.dasar;aku.g.scale.y=jongkok?.78:1;ayun(aku,t,jalan);
    if(naik){if(jalan||tinggi||emote!=='duduk'||Date.now()>naik.sampai)turun();else{naik.k.getWorldPosition(titik);p.copy(titik);p.y+=.34}}
-   if(emote&&(!naik&&(jalan||tinggi)||(emote!=='duduk'&&emote!=='tidur'&&t-mulai>6000)))setEmote('');pose(aku,emote,t-mulai);if(!aksi.dalam)lihatKe.set(p.x,1.2+(naik?p.y:0),p.z);aksi.tiap(aku,true);const mode=ini.mode??1;ini.mata={x:aku.g.position.x,y:aku.g.position.y+(jongkok?1.05:1.4),z:aku.g.position.z};aku.g.visible=mode!==0;bidik.hidden=mode!==0;cekHantu(t,aku.g.position);
+   if(emote&&(!naik&&(jalan||tinggi)||(emote!=='duduk'&&emote!=='tidur'&&t-mulai>6000)))setEmote('');pose(aku,emote,t-mulai);lihatKe.set(p.x,1.2+p.y,p.z);aksi.tiap(aku,true);const mode=ini.mode??1;ini.mata={x:aku.g.position.x,y:aku.g.position.y+(jongkok?1.05:1.4),z:aku.g.position.z};aku.g.visible=mode!==0;bidik.hidden=mode!==0;cekHantu(t,aku.g.position);
    if(t-kirim>(jalan||tinggi?150:emote?500:2000)){kirim=t;pesan()}}
-  for(const[id,o]of lain){if(Date.now()-o.lihat>7000){S3.remove(o.g);ketuk.splice(ketuk.indexOf(o.g)>>>0,1);lain.delete(id);continue}const p=o.g.position,q=o.tuju,j=Math.hypot(q.x-p.x,q.z-p.z);p.x+=(q.x-p.x)*.2;p.z+=(q.z-p.z)*.2;p.y=tinggiJembatan(p.x,p.z)+Math.min(8,Math.max(0,+q.y||0));o.g.scale.y=q.j?.78:1;const gaya=q.e==='duduk'||q.e==='tidur'||Object.hasOwn(EMOTE,q.e)?q.e:'';o.g.rotation.y=q.a;ayun(o,t,j>.05);pose(o,gaya,t);o.g.visible=(q.r||'')===aksi.dalam}}}
+  for(const[id,o]of lain){if(Date.now()-o.lihat>7000){S3.remove(o.g);ketuk.splice(ketuk.indexOf(o.g)>>>0,1);lain.delete(id);continue}const p=o.g.position,q=o.tuju,j=Math.hypot(q.x-p.x,q.z-p.z);p.x+=(q.x-p.x)*.2;p.z+=(q.z-p.z)*.2;p.y=tinggiJembatan(p.x,p.z)+Math.min(30,Math.max(0,+q.y||0));o.g.scale.y=q.j?.78:1;const gaya=q.e==='duduk'||q.e==='tidur'||Object.hasOwn(EMOTE,q.e)?q.e:'';o.g.rotation.y=q.a;ayun(o,t,j>.05);pose(o,gaya,t);o.g.visible=(q.r||'')===aksi.dalam}}}
 /* ---- pasar malam & kebun binatang ---- */
 const MALAM=[-68,0],ZOO=[-28,11];
 function alatBalok(induk){return(l,t,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(l,t,d),m);o.position.set(x,y,z);induk.add(o);return o}}
@@ -915,22 +960,25 @@ function zoo3D(S3,B,daftar){const[X,Z]=ZOO,w=c=>bhn({color:c}),hitam=w(0x1c1c1c)
 /* ---- Kampung Ceria: surau, sekolah, balai, pos ronda, lapangan, warung, kolam ---- */
 const KAMPUNG=[72,0];
 function kampung3D(S3,B,daftar,orang,A){const[X,Z]=KAMPUNG,w=c=>bhn({color:c}),putih=w(0xf4f1ea),hijau=w(0x2f8f5a),merah=w(0xb3402e),kuning=w(0xf2c230),biru=w(0x2d7fd0),diam=new THREE.Group(),npc=[],kotak=[];S3.add(diam);
- const k=(l,t,d,m,x,y,z,padat)=>{alatBalok(diam)(l,t,d,m,X+x,y,Z+z);if(padat)kotak.push({min:{x:X+x-l/2,z:Z+z-d/2},max:{x:X+x+l/2,z:Z+z+d/2}})};
- const atap=(l,d,t,x,y,z,m)=>{const geo=new THREE.CylinderGeometry(.12,.7071,1,4,1);geo.rotateY(Math.PI/4);const o=new THREE.Mesh(geo,m);o.scale.set(l,t,d);o.position.set(X+x,y+t/2,Z+z);diam.add(o)};
+ const luar={};let wadah=diam;const mulaiB=id=>{wadah=luar[id]=new THREE.Group();S3.add(wadah)};
+ const k=(l,t,d,m,x,y,z,padat)=>{alatBalok(wadah)(l,t,d,m,X+x,y,Z+z);if(padat)kotak.push({min:{x:X+x-l/2,z:Z+z-d/2},max:{x:X+x+l/2,z:Z+z+d/2}})};
+ const atap=(l,d,t,x,y,z,m)=>{const geo=new THREE.CylinderGeometry(.12,.7071,1,4,1);geo.rotateY(Math.PI/4);const o=new THREE.Mesh(geo,m);o.scale.set(l,t,d);o.position.set(X+x,y+t/2,Z+z);wadah.add(o)};
  // rumah/bangunan: badan, atap, pintu, jendela, papan nama
  const bangun=(nama,x,z,l,d,dinding,warnaAtap,panggung=0)=>{if(panggung)for(const a of[-1,1])for(const b of[-1,1])k(.25,panggung,.25,B.kayu,x+a*(l/2-.2),panggung/2,z+b*(d/2-.2));
-  k(l,2.2,d,dinding,x,panggung+1.1,z,1);atap(l+1,d+1,1.5,x,panggung+2.2,z,warnaAtap);k(.9,1.4,.08,B.kayu,x,panggung+.7,z+d/2+.02);
+  k(l,2.2,d,dinding,x,panggung+1.1,z);atap(l+1,d+1,1.5,x,panggung+2.2,z,warnaAtap);k(.9,1.4,.08,B.kayu,x,panggung+.7,z+d/2+.02);
   for(const s of[-1,1]){k(.8,.7,.08,B.kayu,x+s*l*.3,panggung+1.35,z+d/2+.02);k(.62,.52,.1,B.kaca,x+s*l*.3,panggung+1.35,z+d/2+.03)}
   if(panggung)for(let i=0;i<3;i++)k(1.1,.12,.35,B.papan,x,panggung-.15-i*.22,z+d/2+.3+i*.32);
   if(nama)papanBesar(S3,nama,X+x,panggung+4.4,Z+z)};
  const tanah=new THREE.Mesh(new THREE.PlaneGeometry(42,38),B.rumput);tanah.rotation.x=-Math.PI/2;tanah.position.set(X,.025,Z);tanah.receiveShadow=true;S3.add(tanah);
  k(42,.04,2.2,B.tanah,0,.05,4.6);k(2.2,.04,34,B.tanah,-2,.052,0);
  // surau berkubah
- bangun('Surau',-13,-11,6,4.5,putih,hijau);{const kubah=new THREE.Mesh(new THREE.SphereGeometry(.9,20,12,0,6.29,0,1.75),hijau);kubah.position.set(X-13,3.9,Z-11);diam.add(kubah);k(.08,.8,.08,kuning,-13,5,-11);k(1,4,1,putih,-17,2,-11,1);atap(1.5,1.5,1,-17,4,-11,hijau)}
- bangun('Sekolah',7,-12,10,4,w(0xf6e3b0),merah);k(.1,3.6,.1,putih,14,1.8,-8);k(1,.3,.05,merah,14.55,3.4,-8);k(1,.3,.05,putih,14.55,3.1,-8);
- bangun('Balai Desa',-13,0,7,4.5,B.papan,B.genteng);bangun('',15,-2,4,3,B.bambu,B.jerami,.8);bangun('',-15,12,4.2,3.2,B.papan,B.sirap,.9);bangun('',-7,13,4,3,B.tembok,B.genteng);
+ mulaiB('surau');bangun('Surau',-13,-11,8,6,putih,hijau);{const kubah=new THREE.Mesh(new THREE.SphereGeometry(.9,20,12,0,6.29,0,1.75),hijau);kubah.position.set(X-13,3.9,Z-11);wadah.add(kubah);k(.08,.8,.08,kuning,-13,5,-11);wadah=diam;k(1,4,1,putih,-18.5,2,-11,1);atap(1.5,1.5,1,-18.5,4,-11,hijau)}
+ mulaiB('sekolah');bangun('Sekolah',7,-12,8,6,w(0xf6e3b0),merah);wadah=diam;k(.1,3.6,.1,putih,14,1.8,-8);k(1,.3,.05,merah,14.55,3.4,-8);k(1,.3,.05,putih,14.55,3.1,-8);
+ mulaiB('balai');bangun('Balai Desa',-13,0,8,6,B.papan,B.genteng);mulaiB('r1');bangun('',17,0,8,6,B.bambu,B.jerami);mulaiB('r2');bangun('',-15,12,8,6,B.papan,B.sirap);mulaiB('r3');bangun('',-6,13,8,6,B.tembok,B.genteng);wadah=diam;
+ // rumah 10 lantai (tampak luar; isinya muncul saat dimasuki)
+ mulaiB('menara');for(let i=0;i<10;i++){const y=i*2.7,m=i%2?putih:B.tembok;k(8,2.7,.2,m,17,y+1.35,-17);for(const a of[-1,1]){k(.2,2.7,6,m,17+a*4,y+1.35,-14);k(3,i<9?2.7:.7,.2,m,17+a*2.5,y+(i<9?1.35:.35),-11)}if(i){k(2,2.7,.2,B.kaca,17,y+1.35,-11)}k(8.3,.15,6.3,B.kayu,17,y+2.7,-14)}wadah=diam;papanBesar(S3,'Rumah 10 Lantai',X+17,29,Z-14);
  // warung jajan
- bangun('Warung Jajan',5,0,3.4,2,B.papan,merah);k(3.2,.1,.7,B.papan,5,.85,1.5);for(let i=0;i<8;i++)k(.22,.28,.22,[kuning,merah,hijau,biru][i%4],3.7+i*.37,1.05,1.5);
+ mulaiB('warung');bangun('Warung Jajan',3.5,0,8,6,B.papan,merah);wadah=diam;
  // pos ronda + kentongan
  for(const a of[-1,1])for(const b of[-1,1])k(.16,2.2,.16,B.kayu,4+a,1.1,11+b*.8);k(2.3,.15,1.9,B.papan,4,.6,11,1);atap(3,2.6,.9,4,2.2,11,B.jerami);k(.25,.9,.25,B.bambu,5.4,1.4,11.9);papanBesar(S3,'Pos Ronda',X+4,4,Z+11);
  // lapangan bola
@@ -961,7 +1009,7 @@ function kampung3D(S3,B,daftar,orang,A){const[X,Z]=KAMPUNG,w=c=>bhn({color:c}),p
  // rumput, bunga, semak, pohon: tidak tumbuh di bangunan, jalan, lapangan, kolam
  const acak=(a,b)=>a+Math.random()*(b-a),d=new THREE.Object3D();
  const banyak=(geo,mat,n,atur,bayang)=>{const o=new THREE.InstancedMesh(geo,mat,n);for(let i=0;i<n;i++){d.position.set(0,0,0);d.rotation.set(0,0,0);d.scale.set(1,1,1);atur(i);d.updateMatrix();o.setMatrixAt(i,d.matrix)}o.castShadow=!!bayang;o.receiveShadow=true;S3.add(o)};
- const bebas=(x,z,r)=>Math.abs(z-4.6)>1.3+r&&Math.abs(x+2)>1.3+r&&!(x>8.5&&x<19.5&&z>6&&z<14)&&Math.hypot(x-10,z+5)>3.7+r&&!kotak.some(b=>X+x>b.min.x-r-.8&&X+x<b.max.x+r+.8&&Z+z>b.min.z-r-.8&&Z+z<b.max.z+r+.8);
+ const bebas=(x,z,r)=>![[-13,-11],[7,-12],[-13,0],[3.5,0],[17,0],[-15,12],[-6,13],[17,-14]].some(([a,b])=>Math.abs(x-a)<4.3+r&&Math.abs(z-b)<3.6+r)&&Math.abs(z-4.6)>1.3+r&&Math.abs(x+2)>1.3+r&&!(x>8.5&&x<19.5&&z>6&&z<14)&&Math.hypot(x-10,z+5)>3.7+r&&!kotak.some(b=>X+x>b.min.x-r-.8&&X+x<b.max.x+r+.8&&Z+z>b.min.z-r-.8&&Z+z<b.max.z+r+.8);
  const cari=r=>{for(let i=0;i<60;i++){const x=acak(-20,20),z=acak(-18,18);if(bebas(x,z,r))return[x,z]}return[-20,-18]};
  const bilah=new THREE.ConeGeometry(.05,.36,3);bilah.translate(0,.18,0);let q;
  banyak(bilah,w(0x5d9a34),2600,i=>{if(i%6===0)q=cari(0);d.position.set(X+q[0]+acak(-.22,.22),.03,Z+q[1]+acak(-.22,.22));d.rotation.set(acak(-.4,.4),acak(0,6),acak(-.4,.4));d.scale.setScalar(acak(.6,1.4))});
@@ -974,6 +1022,9 @@ function kampung3D(S3,B,daftar,orang,A){const[X,Z]=KAMPUNG,w=c=>bhn({color:c}),p
  banyak(new THREE.IcosahedronGeometry(.75,1),bhn({color:0x3f7426,flatShading:true}),54,i=>{const[x,z]=pohon[i%18],n=i/18|0;d.position.set(X+x+[0,.6,-.55][n],[2.9,2.45,2.55][n],Z+z+[0,.25,-.2][n]);d.rotation.set(acak(0,3),acak(0,3),0)},true);
  banyak(A.L,A.daun[0],1080,i=>{const[x,z]=pohon[i%18],a=acak(0,6.28),r=Math.sqrt(Math.random())*1.3;d.position.set(X+x+Math.cos(a)*r,2.7+acak(-.7,.9),Z+z+Math.sin(a)*r);d.rotation.set(acak(-1.4,1.4),acak(0,6),acak(-1.4,1.4));d.scale.setScalar(acak(.4,.65))},true);
  pohon.forEach(([x,z])=>kotak.push({min:{x:X+x-.1,z:Z+z-.1},max:{x:X+x+.1,z:Z+z+.1}}));
+ // area ketuk tiap bangunan supaya bisa dimasuki
+ [['surau','Surau','surau',-13,-11],['sekolah','Sekolah','sekolah',7,-12],['balai','Balai Desa','balai',-13,0],['warung','Warung Jajan','warung',3.5,0],['r1','Rumah Timur','tamu',17,0],['r2','Rumah Barat','tamu',-15,12],['r3','Rumah Bu Ratih','tamu',-6,13],['menara','Rumah 10 Lantai','menara',17,-14]].forEach(([id,name,jenis,x,z])=>{
+  const gr=new THREE.Group();gr.position.set(X+x,0,Z+z);gr.userData.u={id:'k-'+id,name,jenis,l:1,luar:luar[id]};S3.add(gr);npc.push(gr);kotak.push({min:{x:X+x,z:Z+z},max:{x:X+x,z:Z+z}})});
  gabung(S3,[diam]);return{npc,kotak}}
 /* ---- ladang 3D ---- */
 function alatLadang(B){
@@ -1073,8 +1124,10 @@ async function desa(){
   {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,8,64,64,63);g.addColorStop(0,'#000a');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,128,128);
    const m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.6}),geo=new THREE.PlaneGeometry(1,1);geo.rotateX(-Math.PI/2);S3.updateMatrixWorld(true);
    for(const o of[...bisaDiketuk.filter(o=>!o.userData.rumah),...latar]){const b=new THREE.Box3().setFromObject(o),u=b.getSize(new THREE.Vector3()),t=b.getCenter(new THREE.Vector3()),a=new THREE.Mesh(geo,m);a.position.set(t.x,.045,t.z);a.scale.set(u.x*1.35,1,u.z*1.35);S3.add(a)}}
-  S3.updateMatrixWorld(true);const kotak=[...bisaDiketuk.filter(o=>!o.userData.rumah),...latar].map(o=>new THREE.Box3().setFromObject(o));
-  gabung(S3,[...bisaDiketuk,...latar]);
+  S3.updateMatrixWorld(true);const kotak=[...bisaDiketuk.filter(o=>!o.userData.rumah&&!o.userData.u),...latar].map(o=>new THREE.Box3().setFromObject(o));
+  const rumahG=bisaDiketuk.filter(o=>o.userData.u&&!o.userData.rumah);
+  for(const g of rumahG){const L=new THREE.Group();S3.add(L);gabung(L,[g]);g.userData.luar=L}
+  gabung(S3,[...bisaDiketuk.filter(o=>!rumahG.includes(o)),...latar]);
   const npc=warga3D(S3,jalanHewan);const pasarMalam=malam3D(S3,B,jalanHewan);kotak.push(...pasarMalam.pagar);const kampung=kampung3D(S3,B,jalanHewan,npc.orang,A);kotak.push(...kampung.kotak);bisaDiketuk.push(...kampung.npc);bisaDiketuk.push(...npc,...pasarMalam,...zoo3D(S3,B,jalanHewan)); // setelah digabung, supaya tetap bisa bergerak
   const kam=new THREE.PerspectiveCamera(48,1,.1,200),lihatKe=new THREE.Vector3(3,1.8,-3);let sudut=.1,jarak=20;lihatKe.set(rumahX+4,1.8,rumahZ-7.2); // mulai di rumah sendiri
 
@@ -1088,7 +1141,8 @@ async function desa(){
    const k=kanvas.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-k.left)/k.width*2-1,y:1-(e.clientY-k.top)/k.height*2},kam);
    if(ini.ketuk&&ini.ketuk(ray)){minta();return}
    const kena=ray.intersectObjects(bisaDiketuk,true)[0];if(!kena)return;let o=kena.object;while(!o.userData.u&&!o.userData.pasar&&!o.userData.npc&&!o.userData.pemain&&!o.userData.wahana)o=o.parent;pilih(o.userData.rumah||o);minta()};
-  function pilih(o){if(o.userData.wahana){const w=o.userData.wahana;info.innerHTML=`<b>${w.nama}</b><br><small>Sekali naik 10 🪙</small><br><button>🎟️ Naik</button>`;info.querySelector('button').onclick=()=>ini.naik&&ini.naik(o);return}
+  function pilih(o){if(o.userData.u?.jenis){info.innerHTML=`<b>${o.userData.u.name}</b><br><small>Tekan 🚶 Jalan-jalan, lalu jalan masuk lewat pintunya.</small>`;lihatKe.set(o.position.x,1.5,o.position.z);jarak=o.userData.u.jenis==='menara'?30:13;return}
+   if(o.userData.wahana){const w=o.userData.wahana;info.innerHTML=`<b>${w.nama}</b><br><small>Sekali naik 10 🪙</small><br><button>🎟️ Naik</button>`;info.querySelector('button').onclick=()=>ini.naik&&ini.naik(o);return}
    if(o.userData.pemain)return dagang.lapak(o.userData.pemain.id);
    const npc=o.userData.npc;
    const jual={'Bu Sayur':'sayur','Bu Buah':'sayur','Koh Sembako':'sembako','Bang Ketoprak':'ketoprak','Pak Slamet':'warkop'}[npc?.nama]||{warkop:'warkop',ketoprak:'ketoprak',mart:'sembako'}[o.userData.pasar?.jenis];
@@ -1107,10 +1161,10 @@ async function desa(){
    kam.position.set(lihatKe.x+Math.sin(sudut)*jarak,jarak*(ini.tinggi||.3),lihatKe.z+Math.cos(sudut)*jarak);kam.lookAt(lihatKe);kameraMain();sinar.target.position.copy(lihatKe);sinar.position.set(lihatKe.x+22,14,lihatKe.z+6);r.render(S3,kam)}
   // kamera ala Minecraft: 0 orang pertama, 1 dari belakang, 2 dari depan
   function kameraMain(){const m=ini.mata,mode=ini.mode??1,fov=m&&mode===0?72:m?60:48;if(kam.fov!==fov){kam.fov=fov;kam.updateProjectionMatrix()}
-   if(!m||(ini.tinggi>1&&mode!==0))return; // di luar mode jalan, atau dalam rumah dilihat dari atas
+   if(!m)return;
    const p=ini.pitch??-.2,dx=-Math.sin(sudut)*Math.cos(p),dy=Math.sin(p),dz=-Math.cos(sudut)*Math.cos(p);
    if(mode===0){kam.position.set(m.x,m.y,m.z);kam.lookAt(m.x+dx,m.y+dy,m.z+dz);return}
-   const j=Math.min(9,Math.max(2.5,jarak*.65))*(mode===2?-1:1);kam.position.set(m.x-dx*j,Math.max(.3,m.y-dy*Math.abs(j)),m.z-dz*j);kam.lookAt(m.x,m.y,m.z)}
+   const j=Math.min(ini.diDalam?3.8:9,Math.max(2.5,jarak*.65))*(mode===2?-1:1);kam.position.set(m.x-dx*j,Math.max(.3,m.y-dy*Math.abs(j)),m.z-dz*j);kam.lookAt(m.x,m.y,m.z)}
   function minta(bayang){if(bayang!==false)r.shadowMap.needsUpdate=true;if(D3===ini&&!ini.raf)ini.raf=requestAnimationFrame(gambar)}
   ini.ulang=minta;
   const banyak=S3.children.filter(o=>o.isInstancedMesh&&o.count===3000||o.count===2600||o.count===45*110) /* rumput dan daun */.map(o=>[o,o.count]);
@@ -1151,7 +1205,7 @@ function panduan(baru){show('<h3>❓ Cara bermain</h3>'+(baru?`<p><b>🎁 Kamu d
 ['⬆️ Upgrade Ladang','Harga jual naik dan tanaman baru mulai lebih maju.'],
 ['✨ Tanaman langka','Stroberi Emas (Ladang Lv.2), Terong Kristal (Lv.3), dan Jagung Pelangi (Lv.4). Harga jualnya tinggi.'],
 ['🏡 Rumah','Tekan 🏡 Rumah untuk memberi nama dan upgrade dari Gubuk Bambu sampai Joglo.'],
-['🏘️ Desa 3D','Ketuk pemandangan di atas. Geser untuk memutar, cubit untuk memperbesar, ketuk rumah atau ladang untuk berkunjung. Tombol 🏪 Pasar menuju warkop, ketoprak, dan lapak. Ketuk warga untuk menyapa. Tekan 🚶 Jalan-jalan untuk menggerakkan karaktermu; pemain lain yang sedang di desa juga terlihat. Ketuk penjual untuk jual beli, ketuk pemain atau 🤝 Lapak untuk berdagang antar pemain. Saat jalan-jalan, ketuk langsung: pemain untuk memukul, pohon 5 kali untuk menebang, rumah untuk masuk, dan pintu untuk keluar. Geser layar untuk melihat sekeliling. Tombol kanan: 👁 ganti kamera, ▲ lompat, ▼ jongkok, » lari, 🪑 duduk, 😀 emote. Malam hari, ketuk kasur di dalam rumah untuk tidur. 🗺️ Tempat menuju Pasar Malam (13 wahana, 10 koin), Rumah Hantu, Kampung Ceria, dan Kebun Binatang; saat jalan-jalan kamu langsung dipindahkan. 💬 Chat untuk mengobrol; ketuk pesan orang untuk membisukannya.'],
+['🏘️ Desa 3D','Ketuk pemandangan di atas. Geser untuk memutar, cubit untuk memperbesar, ketuk rumah atau ladang untuk berkunjung. Tombol 🏪 Pasar menuju warkop, ketoprak, dan lapak. Ketuk warga untuk menyapa. Tekan 🚶 Jalan-jalan untuk menggerakkan karaktermu; pemain lain yang sedang di desa juga terlihat. Ketuk penjual untuk jual beli, ketuk pemain atau 🤝 Lapak untuk berdagang antar pemain. Saat jalan-jalan, ketuk langsung: pemain untuk memukul, pohon 5 kali untuk menebang, Jalan lewat pintu untuk masuk rumah. Di Rumah 10 Lantai, jalan di tangga kanan ke belakang untuk naik sampai atap. Geser layar untuk melihat sekeliling. Tombol kanan: 👁 ganti kamera, ▲ lompat, ▼ jongkok, » lari, 🪑 duduk, 😀 emote. Malam hari, ketuk kasur di dalam rumah untuk tidur. 🗺️ Tempat menuju Pasar Malam (13 wahana, 10 koin), Rumah Hantu, Kampung Ceria, dan Kebun Binatang; saat jalan-jalan kamu langsung dipindahkan. 💬 Chat untuk mengobrol; ketuk pesan orang untuk membisukannya.'],
 ['🐾 Hewan','Buka Hewan untuk memilih peliharaan. Beri makan dan ketuk hewannya. Hewan pilihanmu juga berjalan di ladang desa.'],
 ['📋 Tugas','Selesaikan misi untuk hadiah koin. Misi berganti tiap hari atau setelah semua selesai.'],
 ['📖 Galeri','Lihat tanaman yang sudah pernah kamu panen.'],
