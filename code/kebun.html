@@ -88,10 +88,8 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px 
 #desa.main #desaInfo button{margin-top:4px}
 #desa #chatLog{top:158px}#desa #peta{top:60px}#desa #emote{top:114px;bottom:auto;right:auto;left:50%;transform:translateX(-50%);z-index:6}
 @media (orientation:landscape){#desa #hud button[aria-label="Ganti kamera"],#desa #hud button[aria-label="Emote"],#desa #hud button[aria-label="Duduk"],#desa #desaChat{top:10px}#desa.main #desaInfo{top:62px}#desa #emote,#desa #chatLog{top:100px}}
-#desa #stik{left:14px;bottom:24px;width:174px;height:174px;border:0;border-radius:0;background:none;display:grid;grid-template:repeat(3,58px)/repeat(3,58px)}#desa #stik[hidden]{display:none}
-#desa #stik b{display:flex;align-items:center;justify-content:center;background:#0007;color:#fff;font-size:22px;border:2px solid;border-color:#ffffff90 #0009 #0009 #ffffff90;pointer-events:none;user-select:none}
-#desa #stik b:nth-child(1){grid-area:1/2}#desa #stik b:nth-child(2){grid-area:2/1}#desa #stik b:nth-child(3){grid-area:2/2}#desa #stik b:nth-child(4){grid-area:2/3}#desa #stik b:nth-child(5){grid-area:3/2}#desa #stik.jongkok b:nth-child(3){background:#3f8a2ecc}
-#desa #hud button[aria-label="Jongkok"]{display:none!important}
+#desa #stik{left:20px;bottom:36px}
+#desa #hud button[aria-label="Jongkok"]{width:56px!important;height:56px!important;right:92px;bottom:24px}
 #desa #hud button[aria-label="Lompat"],#desa #hud button[aria-label="Lari"],#desa #hud button[aria-label="Pukul"]{position:absolute;z-index:3;right:16px;width:66px!important;height:66px!important;font-size:28px}
 #desa #hud button[aria-label="Lompat"]{bottom:24px}#desa #hud button[aria-label="Pukul"]{bottom:98px}#desa #hud button[aria-label="Lari"]{bottom:172px}
 #desa #desaInfo.redup{display:none}
@@ -856,10 +854,10 @@ function mainDesa({alat,ladangD,hantu,el,ini,dagang,ketuk,S3,kam,lihatKe,info,mi
   for(let a=-3;a<=3.01;a+=1)for(const s of[-1,1])papan(.1,.7,.1,jx+a,y(a)+.3,z+s*.98)}
  let aku=null,saluran=null,kirim=0,dulu=0,aktif=false;const lain=new Map(),stik={x:0,y:0};
  const tombol=document.createElement('button');tombol.id='desaJalan';tombol.textContent='🚶 Jalan-jalan';el.appendChild(tombol);
- const pad=document.createElement('div');pad.id='stik';pad.innerHTML='<b>▲</b><b>◀</b><b>◆</b><b>▶</b><b>▼</b>';pad.hidden=true;el.appendChild(pad);const bola=pad.firstChild;
- const geser=e=>{const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,x=Math.abs(dx)>28?Math.sign(dx):0,y=Math.abs(dy)>28?Math.sign(dy):0,n=Math.hypot(x,y)||1;stik.x=x/n;stik.y=y/n};
+ const pad=document.createElement('div');pad.id='stik';pad.innerHTML='<i></i>';pad.hidden=true;el.appendChild(pad);const bola=pad.firstChild;
+ const geser=e=>{const r=pad.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/45,y=(e.clientY-r.top-r.height/2)/45;const n=Math.max(1,Math.hypot(x,y));stik.x=x/n;stik.y=y/n;bola.style.transform=`translate(${stik.x*34}px,${stik.y*34}px)`};
  const lepas=()=>{stik.x=stik.y=0;bola.style.transform=''};
- pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);geser(e);if(!stik.x&&!stik.y){jongkok=!jongkok;lari=false;warnai();pad.classList.toggle('jongkok',jongkok)}};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))geser(e)};pad.onpointerup=pad.onpointercancel=lepas;
+ pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);geser(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))geser(e)};pad.onpointerup=pad.onpointercancel=lepas;
  const kirimAcara=(event,payload)=>saluran?.send({type:'broadcast',event,payload:{...payload,id:ME}});
  const aksi=aksi3D({duduk:(o,x,z)=>duduk(o,x,z),dinding:kotak,tidur:(o,x,z)=>tidur(o,x,z),el,ini,S3,info,rumah:ketuk.filter(o=>o.userData.u&&!o.userData.rumah),lain,lihatKe,kirim:kirimAcara,atur});
   // ---- berkebun di desa: ketuk petak ----
@@ -1325,7 +1323,7 @@ function panduan(baru){show('<h3>❓ Cara bermain</h3>'+(baru?`<p><b>🎁 Kamu d
 ['⬆️ Upgrade Ladang','Harga jual naik dan tanaman baru mulai lebih maju.'],
 ['✨ Tanaman langka','Stroberi Emas (Ladang Lv.2), Terong Kristal (Lv.3), dan Jagung Pelangi (Lv.4). Harga jualnya tinggi.'],
 ['🏡 Rumah','Tekan 🏡 Rumah untuk memberi nama dan upgrade dari Gubuk Bambu sampai Joglo.'],
-['🏘️ Desa 3D','Ketuk pemandangan di atas. Geser untuk memutar, cubit untuk memperbesar, ketuk rumah atau ladang untuk berkunjung. Tombol 🏪 Pasar menuju warkop, ketoprak, dan lapak. Ketuk warga untuk menyapa. Tekan 🚶 Jalan-jalan untuk menggerakkan karaktermu; pemain lain yang sedang di desa juga terlihat. Ketuk penjual untuk jual beli, ketuk pemain atau 🤝 Lapak untuk berdagang antar pemain. Saat jalan-jalan, ketuk langsung: pemain untuk memukul, pohon 5 kali untuk menebang, Jalan lewat pintu untuk masuk rumah; ketuk kursi atau sofa untuk duduk dan kasur untuk tidur (malam). Di Rumah 10 Lantai, jalan di tangga kanan ke belakang untuk naik sampai atap. Geser layar untuk melihat sekeliling. Tombol arah di kiri (◆ jongkok), 👊 pukul. Ketuk petakmu untuk menanam atau panen; ketuk tanaman matang orang lain untuk mengambilnya (5 per hari). Tombol kanan: 👁 ganti kamera, ▲ lompat, ▼ jongkok, » lari, 🪑 duduk, 😀 emote. Malam hari, ketuk kasur di dalam rumah untuk tidur. Kalau semua pemain yang sedang jalan-jalan tidur, desa jadi pagi. 🗺️ Tempat menuju Pasar Malam (13 wahana, 10 koin), Rumah Hantu, Kampung Ceria, dan Kebun Binatang; saat jalan-jalan kamu langsung dipindahkan. 💬 Chat untuk mengobrol; ketuk pesan orang untuk membisukannya.'],
+['🏘️ Desa 3D','Ketuk pemandangan di atas. Geser untuk memutar, cubit untuk memperbesar, ketuk rumah atau ladang untuk berkunjung. Tombol 🏪 Pasar menuju warkop, ketoprak, dan lapak. Ketuk warga untuk menyapa. Tekan 🚶 Jalan-jalan untuk menggerakkan karaktermu; pemain lain yang sedang di desa juga terlihat. Ketuk penjual untuk jual beli, ketuk pemain atau 🤝 Lapak untuk berdagang antar pemain. Saat jalan-jalan, ketuk langsung: pemain untuk memukul, pohon 5 kali untuk menebang, Jalan lewat pintu untuk masuk rumah; ketuk kursi atau sofa untuk duduk dan kasur untuk tidur (malam). Di Rumah 10 Lantai, jalan di tangga kanan ke belakang untuk naik sampai atap. Geser layar untuk melihat sekeliling. Stik di kiri untuk berjalan, 👊 pukul. Ketuk petakmu untuk menanam atau panen; ketuk tanaman matang orang lain untuk mengambilnya (5 per hari). Tombol kanan: 👁 ganti kamera, ▲ lompat, ▼ jongkok, » lari, 🪑 duduk, 😀 emote. Malam hari, ketuk kasur di dalam rumah untuk tidur. Kalau semua pemain yang sedang jalan-jalan tidur, desa jadi pagi. 🗺️ Tempat menuju Pasar Malam (13 wahana, 10 koin), Rumah Hantu, Kampung Ceria, dan Kebun Binatang; saat jalan-jalan kamu langsung dipindahkan. 💬 Chat untuk mengobrol; ketuk pesan orang untuk membisukannya.'],
 ['🐾 Hewan','Buka Hewan untuk memilih peliharaan. Beri makan dan ketuk hewannya. Hewan pilihanmu juga berjalan di ladang desa.'],
 ['📋 Tugas','Selesaikan misi untuk hadiah koin. Misi berganti tiap hari atau setelah semua selesai.'],
 ['📖 Galeri','Lihat tanaman yang sudah pernah kamu panen.'],
