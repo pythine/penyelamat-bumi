@@ -7633,76 +7633,73 @@ function fotoBubble(code, mine, at) {
 const GAMES_LIST = [
   { id: 'pipo', emoji: '🐾', title: 'Pipo, Peliharaan Bicara', desc: 'Beri makan, mandi, tidur, main tangkap bintang, dan ajak Pipo bicara', src: 'pipo.html' }
 ];
-/* ---------- Suara Pipo: rekaman di-upload di sini, disimpan di IndexedDB, lalu dikirim ke game (pipo.html) ---------- */
+/* ---------- Suara Pipo: rekaman di-upload Host ke Supabase Storage (bucket pipo-voice), dipakai semua pemain ---------- */
 const PIPO_CATS = [['halo','Sapa saat dibuka'],['sentuh','Saat disentuh'],['lapar','Saat lapar'],['ngantuk','Saat ngantuk'],['makan','Saat makan'],['main','Mulai main'],['menang','Selesai main'],['mandi','Mulai mandi'],['kotor','Saat kotor'],['bersih','Selesai mandi'],['tidur','Saat tidur'],['bangun','Saat bangun'],['lainnya','Lainnya (cadangan)']];
-const PIPO_DB = new Promise((res, rej) => {
-  const r = indexedDB.open('pipo-audio', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('clips', { keyPath: 'key' });
-  r.onsuccess = () => res(r.result);
-  r.onerror = () => rej(r.error);
-});
-async function pipoAll() {
-  const db = await PIPO_DB;
-  return new Promise((res, rej) => {
-    const q = db.transaction('clips').objectStore('clips').getAll();
-    q.onsuccess = () => res(q.result);
-    q.onerror = () => rej(q.error);
-  });
-}
-async function pipoWrite(fn) {
-  const db = await PIPO_DB;
-  return new Promise((res, rej) => {
-    const tx = db.transaction('clips', 'readwrite');
-    fn(tx.objectStore('clips'));
-    tx.oncomplete = () => res();
-    tx.onerror = () => rej(tx.error);
-  });
+async function pipoList() {
+  const { data, error } = await sb.from('pipo_voice').select('id,cat,name,path').order('created_at', { ascending: true });
+  if (error) throw error;
+  return (data || []).map(r => ({ ...r, url: sb.storage.from('pipo-voice').getPublicUrl(r.path).data.publicUrl }));
 }
 function pipoAudioHTML() {
-  return `<div class="pp-box"><b>🔊 Suara Pipo</b><small>Upload rekaman suara (mp3, wav, m4a, ogg). Saat sebuah kategori dipicu, Pipo memutar salah satu rekamannya secara acak. Kategori yang kosong memakai rekaman "Lainnya".</small>` +
+  return `<div class="pp-box"><b>🔊 Suara Pipo</b><small>Upload rekaman suara (mp3, wav, m4a, ogg). Semua pemain akan mendengar suara ini. Saat sebuah kategori dipicu, Pipo memutar salah satu rekamannya secara acak. Kategori yang kosong memakai rekaman "Lainnya".</small>` +
     PIPO_CATS.map(([c, l]) => `<div class="pp-row"><span class="pp-lbl">${l}</span><span class="pp-cnt" id="pc-${c}">0 file</span><label class="pp-btn">+ Upload<input type="file" accept="audio/*" multiple hidden onchange="H.pipoUpload('${c}',this)"></label><button class="pp-btn o" onclick="H.pipoClear('${c}')">Hapus</button></div>`).join('') +
     `</div>`;
 }
-function pipoPost(all) {
+function pipoPost(list) {
   const f = document.getElementById('gameFrame');
   if (!f || !f.contentWindow) return;
-  try { f.contentWindow.postMessage({ type: 'pipo-clips', uid: (typeof uid !== 'undefined' && uid) || null, clips: all.map(r => ({ cat: r.cat, name: r.name, blob: r.blob })) }, '*'); } catch (e) {}
+  try { f.contentWindow.postMessage({ type: 'pipo-clips', uid: (typeof uid !== 'undefined' && uid) || null, clips: list.map(r => ({ cat: r.cat, name: r.name, url: r.url })) }, '*'); } catch (e) {}
 }
 async function pipoRefresh() {
-  const all = await pipoAll();
+  let list = [];
+  try { list = await pipoList(); } catch (e) { list = []; }
   for (const [c] of PIPO_CATS) {
     const el = document.getElementById('pc-' + c);
-    if (el) el.textContent = all.filter(r => r.cat === c).length + ' file';
+    if (el) el.textContent = list.filter(r => r.cat === c).length + ' file';
   }
-  pipoPost(all);
+  pipoPost(list);
 }
 H.pipoUpload = async (cat, input) => {
+  if (!me?.is_host) { input.value = ''; return toast('Hanya Host yang bisa mengupload suara Pipo'); }
   const files = [...input.files];
-  if (!files.length) return;
-  try {
-    await pipoWrite(st => files.forEach((f, i) => st.put({ key: cat + '|' + Date.now() + '|' + i + '|' + Math.random().toString(36).slice(2, 6), cat, name: f.name, blob: f })));
-    toast(`${files.length} suara ditambahkan`);
-  } catch (e) { toast('Gagal menyimpan suara'); }
   input.value = '';
-  pipoRefresh().catch(() => {});
+  if (!files.length) return;
+  let ok = 0;
+  for (const [i, f] of files.entries()) {
+    const path = `${cat}/${Date.now()}-${i}-${f.name.replace(/[^A-Za-z0-9._-]/g, '_')}`;
+    const up = await sb.storage.from('pipo-voice').upload(path, f, { contentType: f.type || 'audio/mpeg', upsert: false });
+    if (up.error) { toast('Gagal upload: ' + up.error.message); continue; }
+    const ins = await sb.from('pipo_voice').insert({ cat, name: f.name.slice(0, 120), path });
+    if (ins.error) { toast('Gagal menyimpan: ' + ins.error.message); continue; }
+    ok++;
+  }
+  if (ok) toast(`${ok} suara ditambahkan`);
+  pipoRefresh();
 };
 H.pipoClear = async cat => {
+  if (!me?.is_host) return toast('Hanya Host yang bisa menghapus suara Pipo');
   try {
-    const all = await pipoAll();
-    await pipoWrite(st => all.filter(r => r.cat === cat).forEach(r => st.delete(r.key)));
+    const { data, error } = await sb.from('pipo_voice').select('id,path').eq('cat', cat);
+    if (error) throw error;
+    if (data.length) {
+      await sb.storage.from('pipo-voice').remove(data.map(r => r.path));
+      const del = await sb.from('pipo_voice').delete().in('id', data.map(r => r.id));
+      if (del.error) throw del.error;
+    }
     toast('Suara dihapus');
-  } catch (e) { toast('Gagal menghapus suara'); }
-  pipoRefresh().catch(() => {});
+  } catch (e) { toast('Gagal menghapus suara: ' + (e.message || e)); }
+  pipoRefresh();
 };
-window.addEventListener('message', async e => {
+window.addEventListener('message', e => {
   const f = document.getElementById('gameFrame');
   if (!f || e.source !== f.contentWindow) return;
-  if (e.data && e.data.type === 'pipo-ready') pipoPost(await pipoAll());
+  if (e.data && e.data.type === 'pipo-ready') pipoRefresh();
+  if (e.data && e.data.type === 'pipo-exit') { closeGame(); H.gameMenu(); }
 });
 
 H.gameMenu = () => {
   pauseVids();
-  $('#mainIsi').innerHTML = pipoAudioHTML() + GAMES_LIST.map(g => `<button class="gcard" onclick="H.openGame('${g.id}')"><span class="gem">${g.emoji}</span><span class="gtx"><b>${g.title}</b><small>${g.desc}</small></span></button>`).join('');
+  $('#mainIsi').innerHTML = (me?.is_host ? pipoAudioHTML() : '') + GAMES_LIST.map(g => `<button class="gcard" onclick="H.openGame('${g.id}')"><span class="gem">${g.emoji}</span><span class="gtx"><b>${g.title}</b><small>${g.desc}</small></span></button>`).join('');
   $('#mainOv').classList.remove('hidden');
   pipoRefresh().catch(() => {});
 };
