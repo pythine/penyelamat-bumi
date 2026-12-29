@@ -36,10 +36,13 @@ input[type=text]{flex:1;font:inherit;border:2px solid #e6d5b8;border-radius:12px
 .hidden{display:none!important}
 .foot{display:flex;justify-content:flex-end}
 .foot button{font-size:12px;padding:6px 12px;opacity:.85}
+.exitb{position:fixed;top:8px;left:8px;z-index:10;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:#3b2a4d;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+body.inframe{padding-top:56px}
 #earPill{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#3b2a4d;box-shadow:0 2px 0 rgba(0,0,0,.1);pointer-events:none}
 </style>
 </head>
 <body>
+<button id="bExit" class="exitb" style="display:none">← Keluar</button>
 <div id="app">
   <header>
     <h1>🐾 Pipo</h1>
@@ -143,11 +146,14 @@ let clips={};   // { kategori: [url, ...] }
 const audio=new Audio();
 let clipOn=false;
 function setClips(list){
-  for(const k in clips) clips[k].forEach(u=>{ try{ URL.revokeObjectURL(u); }catch(e){} });
+  for(const k in clips) clips[k].forEach(u=>{ if(u.startsWith('blob:')) { try{ URL.revokeObjectURL(u); }catch(err){} } });
   clips={};
   for(const c of list){
-    if(!c||!c.blob||!CATS.includes(c.cat)) continue;
-    try{ (clips[c.cat]=clips[c.cat]||[]).push(URL.createObjectURL(c.blob)); }catch(e){}
+    if(!c||!CATS.includes(c.cat)) continue;
+    let u=null;
+    if(typeof c.url==='string' && c.url) u=c.url;
+    else if(c.blob){ try{ u=URL.createObjectURL(c.blob); }catch(err){} }
+    if(u) (clips[c.cat]=clips[c.cat]||[]).push(u);
   }
 }
 function hasClip(cat){
@@ -161,10 +167,11 @@ function speakClip(cat){
     audio.pause();
     audio.src=url;
     clipOn=true; pet.talk=0.3;
-    audio.onended=()=>{ clipOn=false; pet.talk=0; };
-    audio.onerror=()=>{ clipOn=false; pet.talk=0; };
+    audio.onended=()=>{ clipOn=false; pet.talk=0; endSpeak(); };
+    audio.onerror=()=>{ clipOn=false; pet.talk=0; endSpeak(); };
+    beginSpeak();
     const p=audio.play();
-    if(p&&p.catch) p.catch(()=>{ clipOn=false; pet.talk=0; });
+    if(p&&p.catch) p.catch(()=>{ clipOn=false; pet.talk=0; endSpeak(); });
     return true;
   }catch(e){ clipOn=false; return false; }
 }
@@ -212,7 +219,7 @@ function startListen(){
     listenRec.lang='id-ID'; listenRec.continuous=true; listenRec.interimResults=false;
     listenRec.onresult=ev=>{
       for(let i=ev.resultIndex;i<ev.results.length;i++){
-        if(ev.results[i].isFinal){ addMemory(ev.results[i][0].transcript); reactHear(true); }
+        if(ev.results[i].isFinal){ const t=ev.results[i][0].transcript; addMemory(t); reactHear(true,t); }
       }
     };
     listenRec.onspeechstart=()=>reactHear(false);
@@ -221,7 +228,7 @@ function startListen(){
     };
     listenRec.onend=()=>{
       listenOn=false; setEar(false);
-      if(listenWanted && !tiruActive) setTimeout(startListen,800);
+      if(listenWanted && !tiruActive && !speakingNow) setTimeout(startListen,800);
     };
   }
   try{ listenRec.start(); listenOn=true; setEar(true); }catch(e){ listenOn=false; }
@@ -230,15 +237,34 @@ function stopListen(){
   if(listenRec){ try{ listenRec.stop(); }catch(e){} }
   listenOn=false; setEar(false);
 }
-function speakText(s){
+// ---------- Pipo bicara: mikrofon dijeda saat Pipo bersuara supaya tidak mendengar suaranya sendiri ----------
+let speakingNow=false, lastParrotAt=0, speakId=0;
+function beginSpeak(){ speakingNow=true; try{ if(listenRec) listenRec.stop(); }catch(e){} }
+function endSpeak(){ speakingNow=false; startListen(); }
+function speakPipo(s){
+  if(!('speechSynthesis' in window)) return;
+  const id=++speakId;
+  beginSpeak();
   try{
-    if(!('speechSynthesis' in window)) return;
     const u=new SpeechSynthesisUtterance(s);
     u.pitch=1.9; u.rate=1.1; u.lang='id-ID';
     const v=pickVoice(); if(v) u.voice=v;
+    u.onend=()=>{ if(id===speakId) endSpeak(); };
+    u.onerror=()=>{ if(id===speakId) endSpeak(); };
     speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }catch(e){}
+    setTimeout(()=>{ if(id===speakId && speakingNow) endSpeak(); }, Math.min(15000,1500+s.length*200)); // jaga-jaga bila browser tidak memberi sinyal selesai
+  }catch(e){ endSpeak(); }
 }
+// menirukan: Pipo mengulang maksimal 3 kata yang baru didengar, dengan suaranya sendiri
+function parrot(txt){
+  if(S.sleep || Date.now()-lastParrotAt<6000) return;
+  const words=String(txt||'').trim().split(/\s+/).slice(0,3).join(' ');
+  if(words.length<2) return;
+  lastParrotAt=Date.now();
+  say(`"${words}"`,2000);
+  speakPipo(words);
+}
+function speakText(s){ speakPipo(s); }
 function greetMemory(){
   greeted=true;
   const m=memories[Math.floor(Math.random()*memories.length)];
@@ -386,13 +412,9 @@ function wear(it){
 
 // ---------- reaksi saat Pipo mendengar ----------
 let lastHearAt=0;
-function reactHear(final){
+function reactHear(final,txt){
   pet.listen=final?1.6:1.0;
-  if(final && Date.now()-lastHearAt>8000 && !S.sleep){
-    lastHearAt=Date.now();
-    say(['Hmm? Aku dengar kamu!','Aku denger tuh 👂','Ooh, tadi ngomong apa?'][Math.floor(Math.random()*3)],1800);
-    beep(760,0.08,'sine');
-  }
+  if(final){ beep(760,0.08,'sine'); if(txt) parrot(txt); }
 }
 
 // ---------- pilihan karakter ----------
@@ -426,15 +448,7 @@ function talk(text){
   if(S.sleep){ say('Zzz... (ngigau)'); return; }
   pet.talk=Math.min(4,text.length*0.09+0.8);
   say(`"${text}"`,2600+text.length*60);
-  try{
-    if('speechSynthesis' in window){
-      const u=new SpeechSynthesisUtterance(text);
-      u.pitch=1.9; u.rate=1.15; u.lang='id-ID';
-      const v=pickVoice(); if(v) u.voice=v;
-      u.onend=()=>{ pet.talk=0; };
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    }
-  }catch(e){}
+  speakPipo(text);
   S.needs.senang=clamp(S.needs.senang+2);
   save(); render();
 }
@@ -772,6 +786,8 @@ document.getElementById('bReset').onclick=()=>{
   S=merge(null); S.lastSeen=Date.now(); mode='idle'; game=null; bubbles=[];
   save(); buildShop(); render(); say('Halo! Aku Pipo 👋');
 };
+if(window.parent!==window){ document.body.classList.add('inframe'); document.getElementById('bExit').style.display='block'; }
+document.getElementById('bExit').onclick=()=>{ try{ window.parent.postMessage({type:'pipo-exit'},'*'); }catch(e){} };
 window.addEventListener('pagehide',()=>{ if(started) save(); });
 if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=()=>{}; }
 
