@@ -702,8 +702,8 @@ html.lite #fx .bo{display:none}
 #roomsOv{position:fixed;inset:0;z-index:45;background:#0c0806}
 #gameOv{position:fixed;inset:0;z-index:46;background:#0c0806}#gameOv.hidden{display:none!important}
 #gameOv iframe{display:block;width:100%;height:100%;border:0;background:#0c0806}
-#videoOv{position:fixed;inset:0;z-index:47;background:#07060a}#videoOv.hidden{display:none!important}
-#videoOv iframe{display:block;width:100%;height:100%;border:0;background:#07060a}
+#mainOv{position:fixed;inset:0;z-index:47;background:#0c0806;color:#f6e7c1;display:flex;flex-direction:column}#mainOv.hidden{display:none!important}
+#mainOv header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}#mainOv header button{width:40px;height:40px;margin:0;padding:0;background:none;border:0;color:inherit}#mainIsi{flex:1;overflow:auto}
 #updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(20,14,12,.97);border:1.5px solid var(--gold);box-shadow:0 8px 30px #000a;font-size:14px}
 #updBar button{background:var(--gold);color:#2a1700;border-radius:999px;padding:6px 14px;font-weight:900}
 #roomsOv iframe{display:block;width:100%;height:100%;border:0;background:#0c0806}
@@ -2208,12 +2208,12 @@ body:has(#pgPosts.hidden) :is(#botFab,#actFab,#kebunFab,#petiFab,#botHello){disp
 <nav id="nav" class="nav hidden">
   <button data-t="room" onclick="H.tab('room')"><i><span class="ms">meeting_room</span></i>Room<em class="nb"></em></button>
   <button data-t="posts" class="on" onclick="H.tab('posts')"><i><span class="ms">newspaper</span></i>Postingan<em class="nb"></em></button>
-  <button onclick="H.videos()" title="Feed Video"><i><span class="ms">smart_display</span></i>Video</button>
+  <button onclick="H.gameMenu()" title="Game"><i><span class="ms">sports_esports</span></i>Game</button>
   <button data-t="friends" onclick="H.tab('friends')"><i><span class="ms">group</span></i>Teman<em class="nb"></em></button>
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="kebunFab" class="hidden" onclick="H.kebun()" title="Kebun Ceria" aria-label="Kebun Ceria">🌱</button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="videoOv" class="hidden"><iframe id="videoFrame" title="Feed Video" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"></iframe></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="kebunFab" class="hidden" onclick="H.kebun()" title="Kebun Ceria" aria-label="Kebun Ceria">🌱</button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="mainOv" class="hidden"><header><button onclick="H.closeGameMenu()" aria-label="Kembali"><span class="ms">arrow_back</span></button><b>Game</b></header><div id="mainIsi"></div></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -4285,7 +4285,7 @@ async function startEvents() {
     await loadEvents();
     if (evOpen()) { evIdx = Math.max(0, evList.findIndex(x => x.id === keep)); renderEvent() }
     if (p.eventType !== 'INSERT' || p.new.created_by === uid || !evList.some(x => x.id === p.new.id)) return;
-    const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden') || !$('#fotoOv').classList.contains('hidden') || !$('#reel').classList.contains('hidden');
+    const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#mainOv').classList.contains('hidden') || !$('#fotoOv').classList.contains('hidden') || !$('#reel').classList.contains('hidden');
     if (busy) toast('🎉 Event baru: ' + p.new.title + ' (buka ikon Event di Postingan)');
     else openEvents(Math.max(0, evList.findIndex(x => x.id === p.new.id)));
   }).subscribe();
@@ -7629,10 +7629,91 @@ function fotoBubble(code, mine, at) {
   return `<div class="fotoinv"><b>📸 Ajak foto jarak jauh</b><small>${old ? 'Undangan sudah berakhir' : mine ? 'Menunggu temanmu bergabung' : 'Ketuk untuk bergabung'}</small>${old ? '' : `<button class="sm" onclick="H.fotoJoin('${esc(code)}')">${mine ? 'Buka lagi' : 'Gabung'}</button>`}</div>`;
 }
 /* ---------- Game koin: game.html dibuka sebagai layar di dalam halaman ini (tanpa pindah halaman) ---------- */
-/* ---------- Feed Video: video.html dibuka sebagai layar di atas halaman ini (room/voice tidak terputus) ---------- */
-H.videos = () => { pauseVids(); $('#videoFrame').src = 'video.html'; $('#videoOv').classList.remove('hidden') };
-function closeVideo() { $('#videoOv').classList.add('hidden'); $('#videoFrame').src = 'about:blank' } /* about:blank menghentikan suara video */
-window.VideoAPI = { close: closeVideo };
+/* ---------- Menu Game di bottom nav: daftar game di #mainIsi; tiap game dibuka di layar penuh (#gameFrame) ---------- */
+const GAMES_LIST = [
+  { id: 'pipo', emoji: '🐾', title: 'Pipo, Peliharaan Bicara', desc: 'Beri makan, mandi, tidur, main tangkap bintang, dan ajak Pipo bicara', src: 'pipo.html' }
+];
+/* ---------- Suara Pipo: rekaman di-upload di sini, disimpan di IndexedDB, lalu dikirim ke game (pipo.html) ---------- */
+const PIPO_CATS = [['halo','Sapa saat dibuka'],['sentuh','Saat disentuh'],['lapar','Saat lapar'],['ngantuk','Saat ngantuk'],['makan','Saat makan'],['main','Mulai main'],['menang','Selesai main'],['mandi','Mulai mandi'],['kotor','Saat kotor'],['bersih','Selesai mandi'],['tidur','Saat tidur'],['bangun','Saat bangun'],['lainnya','Lainnya (cadangan)']];
+const PIPO_DB = new Promise((res, rej) => {
+  const r = indexedDB.open('pipo-audio', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('clips', { keyPath: 'key' });
+  r.onsuccess = () => res(r.result);
+  r.onerror = () => rej(r.error);
+});
+async function pipoAll() {
+  const db = await PIPO_DB;
+  return new Promise((res, rej) => {
+    const q = db.transaction('clips').objectStore('clips').getAll();
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error);
+  });
+}
+async function pipoWrite(fn) {
+  const db = await PIPO_DB;
+  return new Promise((res, rej) => {
+    const tx = db.transaction('clips', 'readwrite');
+    fn(tx.objectStore('clips'));
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+function pipoAudioHTML() {
+  return `<div class="pp-box"><b>🔊 Suara Pipo</b><small>Upload rekaman suara (mp3, wav, m4a, ogg). Saat sebuah kategori dipicu, Pipo memutar salah satu rekamannya secara acak. Kategori yang kosong memakai rekaman "Lainnya".</small>` +
+    PIPO_CATS.map(([c, l]) => `<div class="pp-row"><span class="pp-lbl">${l}</span><span class="pp-cnt" id="pc-${c}">0 file</span><label class="pp-btn">+ Upload<input type="file" accept="audio/*" multiple hidden onchange="H.pipoUpload('${c}',this)"></label><button class="pp-btn o" onclick="H.pipoClear('${c}')">Hapus</button></div>`).join('') +
+    `</div>`;
+}
+function pipoPost(all) {
+  const f = document.getElementById('gameFrame');
+  if (!f || !f.contentWindow) return;
+  try { f.contentWindow.postMessage({ type: 'pipo-clips', uid: (typeof uid !== 'undefined' && uid) || null, clips: all.map(r => ({ cat: r.cat, name: r.name, blob: r.blob })) }, '*'); } catch (e) {}
+}
+async function pipoRefresh() {
+  const all = await pipoAll();
+  for (const [c] of PIPO_CATS) {
+    const el = document.getElementById('pc-' + c);
+    if (el) el.textContent = all.filter(r => r.cat === c).length + ' file';
+  }
+  pipoPost(all);
+}
+H.pipoUpload = async (cat, input) => {
+  const files = [...input.files];
+  if (!files.length) return;
+  try {
+    await pipoWrite(st => files.forEach((f, i) => st.put({ key: cat + '|' + Date.now() + '|' + i + '|' + Math.random().toString(36).slice(2, 6), cat, name: f.name, blob: f })));
+    toast(`${files.length} suara ditambahkan`);
+  } catch (e) { toast('Gagal menyimpan suara'); }
+  input.value = '';
+  pipoRefresh().catch(() => {});
+};
+H.pipoClear = async cat => {
+  try {
+    const all = await pipoAll();
+    await pipoWrite(st => all.filter(r => r.cat === cat).forEach(r => st.delete(r.key)));
+    toast('Suara dihapus');
+  } catch (e) { toast('Gagal menghapus suara'); }
+  pipoRefresh().catch(() => {});
+};
+window.addEventListener('message', async e => {
+  const f = document.getElementById('gameFrame');
+  if (!f || e.source !== f.contentWindow) return;
+  if (e.data && e.data.type === 'pipo-ready') pipoPost(await pipoAll());
+});
+
+H.gameMenu = () => {
+  pauseVids();
+  $('#mainIsi').innerHTML = pipoAudioHTML() + GAMES_LIST.map(g => `<button class="gcard" onclick="H.openGame('${g.id}')"><span class="gem">${g.emoji}</span><span class="gtx"><b>${g.title}</b><small>${g.desc}</small></span></button>`).join('');
+  $('#mainOv').classList.remove('hidden');
+  pipoRefresh().catch(() => {});
+};
+H.closeGameMenu = () => $('#mainOv').classList.add('hidden');
+H.openGame = id => {
+  const g = GAMES_LIST.find(x => x.id === id);
+  if (!g) return;
+  $('#mainOv').classList.add('hidden');
+  $('#gameFrame').src = g.src;
+  $('#gameOv').classList.remove('hidden');
+};
 H.games = () => { $('#gameFrame').src = 'game.html'; $('#gameOv').classList.remove('hidden') };
 function closeGame() { $('#gameOv').classList.add('hidden'); $('#gameFrame').src = 'about:blank' }
 /* ---------- Panel Host: gambar tanaman kebun ---------- */
@@ -8725,7 +8806,7 @@ function checkRoomMention(m) {
 let updPending = false;
 function appUpdated() {
   if (updPending) return; updPending = true;
-  const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#roomsOv').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#videoOv').classList.contains('hidden') || !$('#fotoOv').classList.contains('hidden') || reelOpen();
+  const busy = inRm || voiceRecorder || !$('#sheet').classList.contains('hidden') || !$('#storyView').classList.contains('hidden') || !$('#roomsOv').classList.contains('hidden') || !$('#gameOv').classList.contains('hidden') || !$('#mainOv').classList.contains('hidden') || !$('#fotoOv').classList.contains('hidden') || reelOpen();
   if (!busy) { toast('Versi baru ditemukan, memperbarui…'); setTimeout(() => location.reload(), 1200); return } /* aman: tidak sedang di room / mengetik / merekam */
   $('#updBar').classList.remove('hidden'); /* sedang sibuk: biarkan pengguna memilih kapan memperbarui */
 }
@@ -9778,5 +9859,23 @@ sb.channel('custom-designs').on('postgres_changes', { event: '*', schema: 'publi
   setTimeout(show, 3000);
 })();
 </script>
+<style>
+#mainIsi{padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid rgba(245,193,90,.3)}
+.gcard .gem{font-size:34px;flex:none}
+.gcard .gtx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gcard .gtx b{font-size:16px;color:var(--gold)}
+.gcard .gtx small{color:#b7aca2;font-size:12px;font-weight:700}
+.gclose{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:48;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;display:grid;place-items:center}
+.pp-box{background:rgba(255,255,255,.05);border:1px solid rgba(245,193,90,.25);border-radius:16px;padding:12px;display:grid;gap:8px}
+.pp-box>small{color:#b7aca2;font-size:12px;font-weight:700;line-height:1.4}
+.pp-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.pp-lbl{flex:1;min-width:0}
+.pp-cnt{color:#b7aca2;font-size:12px;min-width:44px;text-align:right}
+.pp-btn{background:var(--gold);color:#2a1700;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;cursor:pointer;flex:none}
+.pp-btn.o{background:#ffffff18;color:#fff}
+</style>
+<div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game" allow="microphone; autoplay"></iframe><button class="gclose" onclick="closeGame();H.gameMenu()" title="Tutup game"><span class="ms">close</span></button></div>
+<div id="mainOv" class="hidden"><header><button onclick="H.closeGameMenu()" title="Kembali"><span class="ms">arrow_back</span></button><b style="font-size:18px">Game</b></header><div id="mainIsi"></div></div>
 </body>
 </html>
