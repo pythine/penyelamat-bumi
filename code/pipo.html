@@ -787,7 +787,10 @@ document.getElementById('bReset').onclick=()=>{
   save(); buildShop(); render(); say('Halo! Aku Pipo 👋');
 };
 if(window.parent!==window){ document.body.classList.add('inframe'); document.getElementById('bExit').style.display='block'; }
-document.getElementById('bExit').onclick=()=>{ try{ window.parent.postMessage({type:'pipo-exit'},'*'); }catch(e){} };
+document.getElementById('bExit').onclick=()=>{
+  try{ window.parent.closeGame(); window.parent.H.gameMenu(); return; }catch(e){}   // sama asal: langsung tutup game di host
+  try{ window.parent.postMessage({type:'pipo-exit'},'*'); }catch(e){}
+};
 window.addEventListener('pagehide',()=>{ if(started) save(); });
 if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=()=>{}; }
 
