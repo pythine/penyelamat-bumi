@@ -56,6 +56,52 @@ button.gb.sm{min-width:0;padding:6px 10px;font-size:13px;margin:2px}
 #pause .gb{display:block;width:100%;margin:8px 0}
 #flash{position:fixed;inset:0;background:#dfe8ff;opacity:0;pointer-events:none;z-index:1}
 @media (max-height:500px){#quest{font-size:11px;max-width:220px;padding:5px 8px;line-height:1.3}}
+#exitScr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#05070c;padding:20px;text-align:center;z-index:9}
+#exitScr h1{margin:0;font:800 28px Georgia,serif;color:#ffd978}
+#layoutPanel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000c;z-index:8;padding:12px}
+#layoutPanel label{display:block;margin:10px 0;font-size:14px}
+#layoutPanel .gb{display:block;width:100%;margin:6px 0}
+#editBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:5}
+#touch.editing .tb{outline:2px dashed #7fd0ff;outline-offset:4px}
+#bExitHud{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;font:800 12px system-ui;padding:6px 16px;border-radius:12px;border:2px solid #d9a24a;background:radial-gradient(circle at 35% 30%,#4a3a1e,#15101c);color:#ffe7a6;cursor:pointer;box-shadow:0 3px 8px #000a}
+#bExitHud.hide{display:none!important}
+#rotHint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#05070cf2;color:#ffe7a6;font:800 18px system-ui;text-align:center;padding:24px;z-index:9}
+#rotHint.hide{display:none}
+
+/* ---- tombol sederhana: bundar, tipis, tanpa efek berat ---- */
+.tb{background:#141a2ee6;border:2px solid #d9a24a;color:#fff;font:700 12px system-ui;text-shadow:none;box-shadow:none;overflow:hidden}
+.tb:active,.tb.pressed{opacity:.75}
+#tAtk:active,#tAtk.pressed{transform:scale(.92)!important}
+#tAtk{background:#b8421c;border-color:#f2c35a;font:800 15px system-ui}
+#tSkill{border-color:#6fa8ff}
+#joy{background:#141a2ee6;border:2px solid #d9a24a;box-shadow:none}
+#joyK{background:#d9a24a;box-shadow:none}
+#touch.editing .tb{outline:2px dashed #7fd0ff;outline-offset:3px}
+#layoutPanel.hide,#editBar.hide{display:none!important}
+
+/* ===== susunan tombol: Serang besar di kanan bawah, empat skill setengah lingkaran, baris bawah tengah ===== */
+#tAtk{width:104px!important;height:104px!important;right:40px!important;bottom:40px!important;left:auto!important;top:auto!important}
+#tWeap,#tDodge,#tJump,#tSkill{width:56px!important;height:56px!important;right:64px!important;bottom:64px!important;left:auto!important;top:auto!important}
+#tWeap{transform:rotate(-10deg) translateY(-130px) rotate(10deg)!important}
+#tDodge{transform:rotate(-40deg) translateY(-130px) rotate(40deg)!important}
+#tJump{transform:rotate(-70deg) translateY(-130px) rotate(70deg)!important}
+#tSkill{transform:rotate(-100deg) translateY(-130px) rotate(100deg)!important}
+#tInt,#tHeavy,#tBlock,#tMenu{width:52px!important;height:52px!important;bottom:8px!important;right:auto!important;top:auto!important;left:calc(50% - 119px)!important;transform:none!important}
+#tHeavy{left:calc(50% - 57px)!important}
+#tBlock{left:calc(50% + 5px)!important}
+#tMenu{left:calc(50% + 67px)!important}
+#bExitHud{top:12px!important;bottom:auto!important;left:calc(50% + 48px)!important;transform:none!important;border-radius:8px!important;padding:6px 14px!important;width:auto!important;height:auto!important}
+#zone{bottom:76px!important}
+
+/* lari di sebelah senjata, jarak 28 derajat dari Senjata */
+#tSprint{width:56px!important;height:56px!important;right:64px!important;bottom:64px!important;left:auto!important;top:auto!important;transform:rotate(18deg) translateY(-130px) rotate(-18deg)!important}
+/* Keluar sejajar dengan Jeda */
+#bExitHud{top:6px!important;font:700 13px system-ui!important;padding:6px 14px!important;line-height:normal!important}
+#charPanel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000c;z-index:8;padding:12px}
+#charPanel.hide{display:none!important}
+.chrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #c9a24a33}
+.chrow b{flex:1;font-size:15px}
+.chrow span{font-size:13px;opacity:.8}
 </style></head><body>
 <canvas id="c"></canvas>
 <canvas id="ov"></canvas>
@@ -86,7 +132,27 @@ button.gb.sm{min-width:0;padding:6px 10px;font-size:13px;margin:2px}
   <div class="pl" id="sFps"></div>
   <button class="gb" id="bResume">Lanjutkan</button>
   <button class="gb" id="bQuit">Simpan dan ke Menu Utama</button>
+    <button class="gb" id="bExitGame">Keluar dari game</button>
+    <button class="gb" id="bLayout">Atur tombol kontrol</button>
 </div></div>
+<div id="rotHint" class="hide">Putar HP ke posisi mendatar untuk bermain</div>
+<button id="bExitHud" class="hide" type="button">Keluar</button>
+<div id="layoutPanel" class="hide"><div class="pbox">
+  <b style="color:#ffd978;font:800 18px Georgia,serif">Atur Tombol Kontrol</b>
+  <label>Ukuran tombol <input type="range" id="sSize" min="70" max="140"></label>
+  <label>Transparansi <input type="range" id="sOp" min="30" max="100"></label>
+  <button class="gb" id="bEdit">Mode geser tombol</button>
+  <button class="gb" id="bReset">Reset layout</button>
+  <button class="gb" id="bLayClose">Tutup</button>
+</div></div>
+<div id="editBar" class="hide"><button class="gb sm" id="bEditDone">Selesai mengatur</button></div>
+<div id="charPanel" class="hide"><div class="pbox">
+  <b style="color:#ffd978;font:800 18px Georgia,serif">Pilih Karakter</b>
+  <div id="charGold" class="pl"></div>
+  <div id="charList"></div>
+  <button class="gb" id="bCharClose">Tutup</button>
+</div></div>
+<div id="exitScr" class="hide"><h1>Sampai jumpa</h1><p id="exitTxt"></p><button class="gb" id="bBack">Kembali ke menu</button></div>
 <div id="help" class="hide">WASD gerak · Shift lari · Space lompat · Klik kiri atau J serang · R serang berat · F tahan (pedang/kapak) · C menghindar · 1-4 ganti senjata · Q skill · E interaksi · Klik kanan geser kamera · Scroll zoom · G minum ramuan · I inventaris · Esc jeda</div>
 <div id="touch" class="hide">
   <div id="joy"><div id="joyK"></div></div>
@@ -95,6 +161,7 @@ button.gb.sm{min-width:0;padding:6px 10px;font-size:13px;margin:2px}
   <button class="tb" id="tSkill" style="right:20px;bottom:20px">Skill</button>
   <button class="tb" id="tInt" style="right:110px;bottom:170px;width:62px;height:62px">Interaksi</button>
   <button class="tb" id="tWeap" style="right:20px;bottom:240px;width:62px;height:62px">Senjata</button>
+  <button class="tb" id="tSprint" type="button">Lari</button>
   <button class="tb" id="tHeavy" style="right:200px;bottom:30px;width:62px;height:62px">Berat</button>
   <button class="tb" id="tBlock" style="right:200px;bottom:105px;width:62px;height:62px">Tahan</button>
   <button class="tb" id="tMenu" style="right:20px;bottom:330px;width:62px;height:62px">Menu</button>
@@ -105,10 +172,76 @@ button.gb.sm{min-width:0;padding:6px 10px;font-size:13px;margin:2px}
   <p>Kerajaan Ashes telah hancur. Jelajahi lima wilayah Eldoria, kalahkan goblin, dan temukan artefak di reruntuhan.</p>
   <button class="gb" id="bNew">Mulai Baru</button>
   <button class="gb" id="bCont" disabled>Lanjutkan</button>
+  <button class="gb" id="bChar">Karakter</button>
+  <button class="gb" id="bKeluar">Keluar</button>
   <div id="err"></div>
   <div class="sub">Versi 2: dunia open world dengan lima wilayah.</div>
 </div>
 <script type="module">
+/* ---------- tata letak tombol sentuh ala MLBB: Serang di tengah, skill melingkar ---------- */
+const TOUCH_LAYOUT = { tAtk: [92, 92, 104], tSkill: [180, 92, 56], tDodge: [92, 180, 56], tJump: [180, 180, 56],
+  tWeap: [268, 92, 52], tHeavy: [268, 156, 52], tInt: [268, 220, 52], tBlock: [180, 262, 52] };
+/* ---------- multiplayer: posisi pemain lain lewat Supabase Realtime ---------- */
+const SB_URL = 'https://rojdbucohxpvgnygceie.supabase.co';
+const SB_KEY = 'sb_publishable__KXfm9Yv6VRXStTap-DFyQ_sNOPCLrG';
+const MP = { on: false, ch: null, uid: null, name: 'Pemain', lastSend: 0, started: false, others: new Map() };
+const hashId = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+function remoteModel(name, seed) {
+  const g = new T.Group();
+  const col = new T.Color().setHSL((seed % 360) / 360, 0.6, 0.5);
+  const b = new T.Mesh(new T.CylinderGeometry(0.4, 0.5, 1.8, 10), new T.MeshStandardMaterial({ color: col })); b.position.y = 1.0;
+  const h = new T.Mesh(new T.SphereGeometry(0.3, 12, 10), new T.MeshStandardMaterial({ color: 0xe0b08a })); h.position.y = 2.2;
+  b.castShadow = h.castShadow = true;
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64;
+  const c = cv.getContext('2d'); c.font = 'bold 36px system-ui'; c.textAlign = 'center';
+  c.lineWidth = 6; c.strokeStyle = '#000'; c.strokeText(name, 128, 44); c.fillStyle = '#ffe7a6'; c.fillText(name, 128, 44);
+  const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(cv), depthTest: false }));
+  sp.scale.set(2.6, 0.65, 1); sp.position.y = 2.9;
+  g.add(b, h, sp); scene.add(g); return g;
+}
+async function mpStart() {
+  if (MP.started) return; MP.started = true;
+  try {
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+    const sb2 = createClient(SB_URL, SB_KEY);
+    const { data: { user } } = await sb2.auth.getUser();
+    if (!user) return;
+    MP.uid = user.id;
+    const { data: pr } = await sb2.from('profiles').select('name').eq('id', user.id).maybeSingle();
+    MP.name = (pr && pr.name) || 'Pemain';
+    MP.ch = sb2.channel('eldoria-world', { config: { broadcast: { self: false } } });
+    MP.ch.on('broadcast', { event: 'pos' }, ({ payload }) => {
+      if (!payload || payload.id === MP.uid) return;
+      const o = MP.others.get(payload.id) || {};
+      Object.assign(o, payload, { t: performance.now() });
+      if (o.gx === undefined) { o.gx = payload.x; o.gz = payload.z; }
+      MP.others.set(payload.id, o);
+    });
+    MP.ch.subscribe(st => { MP.on = st === 'SUBSCRIBED'; });
+  } catch (e) { console.warn('multiplayer nonaktif:', e); }
+}
+function mpStop() {
+  try { if (MP.ch) MP.ch.unsubscribe(); } catch (e) {}
+  MP.ch = null; MP.on = false; MP.started = false;
+  for (const o of MP.others.values()) if (o.g) scene.remove(o.g);
+  MP.others.clear();
+}
+function mpTick(dt) {
+  const now = performance.now();
+  if (MP.on && now - MP.lastSend > 120) {
+    MP.lastSend = now;
+    MP.ch.send({ type: 'broadcast', event: 'pos', payload: { id: MP.uid, name: MP.name, x: P.x, z: P.z, face: P.face, lvl: P.lvl, hp: P.hp, maxHp: P.maxHp, wi: P.wi } });
+  }
+  for (const [id, o] of MP.others) {
+    if (now - o.t > 6000) { if (o.g) scene.remove(o.g); MP.others.delete(id); continue; }
+    if (!o.g) o.g = remoteModel(o.name || 'Pemain', hashId(id));
+    o.gx += (o.x - o.gx) * Math.min(1, dt * 10);
+    o.gz += (o.z - o.gz) * Math.min(1, dt * 10);
+    o.g.position.set(o.gx, heightAt(o.gx, o.gz), o.gz);
+    o.g.rotation.y = o.face || 0;
+  }
+}
+
 let T;
 try { T = await import('three'); }
 catch (e) { document.getElementById('err').textContent = 'Mesin 3D gagal dimuat. Periksa internet lalu muat ulang.'; throw e; }
@@ -2416,39 +2549,192 @@ function loadSave() {
   } catch (e) { return false; }
 }
 function start(continueGame) {
+  mpStart(); layoutTouch();
   $('menu').classList.add('hide');
-  for (const id of ['hud', 'quest', 'help', 'zone', 'mini', 'bPause']) $(id).classList.remove('hide');
+  for (const id of ['hud', 'quest', 'help', 'zone', 'mini', 'bPause', 'bExitHud']) $(id).classList.remove('hide');
   initAudio();
   if (TOUCH) $('touch').classList.remove('hide');
   arti.visible = P.stage < 3; artLight.intensity = P.stage < 3 ? 25 : 0;
   running = true;
   say(continueGame ? 'Lanjutkan petualanganmu.' : 'Selamat datang di Eldoria. Kalahkan goblin di hutan.');
 }
-$('bNew').onclick = () => { resetP(); resetChests(); start(false); };
-$('bCont').onclick = () => { if (loadSave()) start(true); };
+/* ---------- pilih & beli karakter dari layar awal ---------- */
+const CHARS = [
+  { id: 'ksatria', name: 'Ksatria Biru', price: 0, c: { armor: 0x2d5fb3, tunic: 0x2d5fb3, pants: 0x2c3142, leather: 0x5a3a22, hair: 0x3a2616 } },
+  { id: 'pemanah', name: 'Pemanah Hijau', price: 300, c: { armor: 0x2e7d3a, tunic: 0x3b5b2e, pants: 0x2a2a1f, leather: 0x6b4a2a, hair: 0x8a5a2a } },
+  { id: 'penyihir', name: 'Penyihir Ungu', price: 500, c: { armor: 0x6a3fa0, tunic: 0x4a2a80, pants: 0x1e1a2e, leather: 0x3a2a40, hair: 0xdde6ff } },
+  { id: 'emas', name: 'Ksatria Emas', price: 800, c: { armor: 0xd9a24a, tunic: 0x8a6418, pants: 0x3a2a10, leather: 0x4a2c10, hair: 0x2a1a0a } },
+];
+const CHAR_KEY = 'eldoria_chars_v1', SAVE_KEY2 = 'eldoria_save_v1';
+function charState() {
+  try { const j = JSON.parse(localStorage.getItem(CHAR_KEY) || 'null'); if (j && Array.isArray(j.owned)) { if (!j.owned.includes('ksatria')) j.owned.push('ksatria'); return j; } } catch (e) {}
+  return { owned: ['ksatria'], selected: 'ksatria' };
+}
+function saveCharState(st) { try { localStorage.setItem(CHAR_KEY, JSON.stringify(st)); } catch (e) {} }
+function saveGold() { try { return (JSON.parse(localStorage.getItem(SAVE_KEY2) || 'null') || {}).gold || 0; } catch (e) { return 0; } }
+function setSaveGold(g) {
+  try { const j = JSON.parse(localStorage.getItem(SAVE_KEY2) || 'null') || {}; j.gold = g; localStorage.setItem(SAVE_KEY2, JSON.stringify(j)); } catch (e) {}
+}
+function applyChar(id) {
+  const ch = CHARS.find(c => c.id === id) || CHARS[0], c = ch.c;
+  armorM.color.setHex(c.armor); tunicM.color.setHex(c.tunic); pantsM.color.setHex(c.pants);
+  leatherM.color.setHex(c.leather); hairM.color.setHex(c.hair);
+}
+function renderChars() {
+  const box = $('charList'); box.replaceChildren();
+  const st = charState();
+  $('charGold').textContent = 'Emas kamu: ' + saveGold();
+  for (const ch of CHARS) {
+    const row = document.createElement('div'); row.className = 'chrow';
+    const nm = document.createElement('b'); nm.textContent = ch.name;
+    const info = document.createElement('span'); info.textContent = ch.price ? ch.price + ' emas' : 'Gratis';
+    const btn = document.createElement('button'); btn.className = 'gb sm';
+    const owned = st.owned.includes(ch.id), sel = st.selected === ch.id;
+    btn.textContent = sel ? 'Dipakai' : owned ? 'Pilih' : 'Beli';
+    btn.disabled = sel;
+    btn.onclick = () => {
+      if (!owned) {
+        const g = saveGold();
+        if (g < ch.price) { say('Emas kurang untuk membeli ' + ch.name); return; }
+        setSaveGold(g - ch.price); st.owned.push(ch.id);
+      }
+      st.selected = ch.id; saveCharState(st); applyChar(ch.id); renderChars();
+    };
+    row.append(nm, info, btn); box.append(row);
+  }
+}
+$('bChar').onclick = () => { renderChars(); $('charPanel').classList.remove('hide'); };
+$('bCharClose').onclick = () => $('charPanel').classList.add('hide');
+applyChar(charState().selected);
+
+$('bNew').onclick = () => { lockLandscape(); resetP(); resetChests(); start(false); };
+$('bCont').onclick = () => { lockLandscape(); if (loadSave()) start(true); };
+$('bKeluar').onclick = quitGame;
+$('bExitGame').onclick = () => { if (confirm('Simpan dan keluar dari game?')) quitGame(); };
+$('bLayout').onclick = () => { $('sSize').value = layoutCfg.size; $('sOp').value = layoutCfg.op; $('layoutPanel').classList.remove('hide'); };
+$('sSize').oninput = e => { layoutCfg.size = +e.target.value; layoutTouch(); saveLayoutCfg(); };
+$('sOp').oninput = e => { layoutCfg.op = +e.target.value; layoutTouch(); saveLayoutCfg(); };
+$('bEdit').onclick = () => { $('layoutPanel').classList.add('hide'); $('pause').classList.add('hide'); setEditMode(true); };
+$('bEditDone').onclick = () => setEditMode(false);
+$('bReset').onclick = () => { layoutCfg = { pos: {}, size: 100, op: 100 }; saveLayoutCfg(); layoutTouch(); $('sSize').value = 100; $('sOp').value = 100; };
+$('bLayClose').onclick = () => $('layoutPanel').classList.add('hide');
+$('bExitHud').onclick = () => { if (confirm('Simpan dan keluar dari game?')) quitGame(); };
+$('bBack').onclick = () => { $('exitScr').classList.add('hide'); $('menu').classList.remove('hide'); try { $('bCont').disabled = !localStorage.getItem(SAVE_KEY); } catch (e) {} };
 try { $('bCont').disabled = !localStorage.getItem(SAVE_KEY); } catch (e) { $('bCont').disabled = true; }
 setInterval(save, 6000);
 addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
 function resize() {
-  const w = innerWidth, h = innerHeight;
+  const rot = document.body.classList.contains('rot');
+  const w = rot ? innerHeight : innerWidth, h = rot ? innerWidth : innerHeight;
   renderer.setSize(w, h, false);
   ov.width = w; ov.height = h;
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
-addEventListener('resize', resize); resize(); applyQuality();
+let layoutCfg = { pos: {}, size: 100, op: 100 };
+function loadLayoutCfg() {
+  try { const j = JSON.parse(localStorage.getItem('eldoria_layout_v2') || 'null'); if (j) layoutCfg = { pos: j.pos || {}, size: j.size || 100, op: j.op || 100 }; } catch (e) {}
+}
+function saveLayoutCfg() { try { localStorage.setItem('eldoria_layout_v2', JSON.stringify(layoutCfg)); } catch (e) {} }
+function layoutScale() { return Math.min(1, innerWidth / 800, innerHeight / 360); }
+function layoutTouch() {
+  const k = layoutScale(), mul = layoutCfg.size / 100;
+  for (const [id, [dx, dy, sz]] of Object.entries(TOUCH_LAYOUT)) {
+    const el = document.getElementById(id); if (!el) continue;
+    const p = layoutCfg.pos[id] || { x: dx, y: dy };
+    const S = Math.round(sz * k * mul);
+    const cx = clamp(p.x * k, S / 2 + 4, innerWidth - S / 2 - 4);
+    const cy = clamp(p.y * k, S / 2 + 4, innerHeight - S / 2 - 4);
+    el.style.width = el.style.height = S + 'px';
+    el.style.right = `calc(${Math.round(cx - S / 2)}px + env(safe-area-inset-right, 0px))`;
+    el.style.bottom = `calc(${Math.round(cy - S / 2)}px + env(safe-area-inset-bottom, 0px))`;
+    el.style.fontSize = Math.round((id === 'tAtk' ? 16 : 13) * Math.max(k * mul, 0.7)) + 'px';
+    el.style.opacity = layoutCfg.op / 100;
+  }
+}
+let editMode = false, dragId = null;
+function setEditMode(on) { editMode = on; $('touch').classList.toggle('editing', on); $('editBar').classList.toggle('hide', !on); }
+$('touch').addEventListener('pointerdown', e => {
+  if (!editMode) return;
+  const el = e.target.closest && e.target.closest('.tb'); if (!el) return;
+  e.stopPropagation(); e.preventDefault(); dragId = el.id;
+}, true);
+window.addEventListener('pointermove', e => {
+  if (!dragId) return;
+  const k = layoutScale();
+  layoutCfg.pos[dragId] = { x: (innerWidth - e.clientX) / k, y: (innerHeight - e.clientY) / k };
+  layoutTouch();
+});
+window.addEventListener('pointerup', () => { if (dragId) { dragId = null; saveLayoutCfg(); } });
+function applyOrientation() {
+  layoutTouch();
+  $('rotHint').classList.toggle('hide', !(running && innerHeight > innerWidth));
+  resize();
+}
+async function lockLandscape() {
+  try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) {}
+  try { await screen.orientation.lock('landscape'); } catch (e) {}
+  applyOrientation();
+}
+function quitGame() {
+  if (running) save();
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  try { screen.orientation.unlock(); } catch (e) {}
+  try { if (AC) AC.suspend(); } catch (e) {}
+  mpStop();
+  running = false; uiOpen = false;
+  for (const id of ['hud', 'quest', 'help', 'zone', 'mini', 'bPause', 'boss', 'touch', 'pause', 'panel', 'dlg', 'rotHint', 'bExitHud', 'layoutPanel', 'editBar']) $(id).classList.add('hide');
+  $('exitTxt').textContent = 'Progres sudah disimpan. Kamu bisa menutup game ini.';
+  $('exitScr').classList.remove('hide');
+  if (window.parent !== window) { try { window.parent.postMessage({ type: 'eldoria-exit' }, '*'); } catch (e) {} }
+}
+addEventListener('resize', applyOrientation); addEventListener('orientationchange', applyOrientation); applyOrientation(); applyQuality();
 
+function clickSfx() {
+  try {
+    if (!AC || AC.state !== 'running') return;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = 900; g.gain.setValueAtTime(0.08, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.05);
+    o.connect(g); g.connect(typeof busSfx !== 'undefined' && busSfx ? busSfx : AC.destination);
+    o.start(); o.stop(AC.currentTime + 0.06);
+  } catch (e) {}
+}
+document.querySelectorAll('#touch .tb').forEach(el => el.addEventListener('pointerdown', () => {
+  if (editMode) return;
+  try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+  el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 120);
+}));
+function updateButtons() {
+  const atk = document.getElementById('tAtk');
+  if (atk) { const f = clamp(P.atkCd / 0.5, 0, 1); atk.classList.toggle('cd', f > 0); atk.style.setProperty('--cd', Math.round(f * 100)); }
+  const sk = document.getElementById('tSkill');
+  if (sk) sk.classList.toggle('ready', P.mp >= 25 && P.dead <= 0);
+  const dg = document.getElementById('tDodge');
+  if (dg) dg.classList.toggle('cd', P.st < 20);
+}
+loadLayoutCfg();
 let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
   const raw = (now - last) / 1000, dt = Math.max(0, Math.min(0.05, raw)); last = now;
   if (running && !uiOpen) update(dt); else updateZone(dt);
+  if (running) mpTick(dt);
   updateWorld(dt); updateVillage(dt); updateWeather(dt); updateAudio(dt); animateNpc(dt); updateOutfit();
   if (raw > 0) fps += (1 / Math.max(raw, 0.001) - fps) * 0.05;
   renderer.render(scene, camera);
   drawOverlay(dt);
 }
 requestAnimationFrame(loop);
+</script>
+<script>
+(function(){
+  var b = document.getElementById('tSprint'); if (!b) return;
+  function fire(type){ window.dispatchEvent(new KeyboardEvent(type, { code: 'ShiftLeft', key: 'Shift', bubbles: true })); }
+  b.addEventListener('pointerdown', function(e){ e.preventDefault(); fire('keydown'); });
+  function up(){ fire('keyup'); }
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+})();
 </script>
 </body></html>
