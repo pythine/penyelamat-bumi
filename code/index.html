@@ -901,6 +901,23 @@ html.lite #fx .bo{display:none}
 #komBox .top{flex-wrap:nowrap}#komBox .top>div{display:flex;gap:6px}
 #komBox .top button{margin:0;min-height:40px;padding:8px 14px;font-size:14px;white-space:nowrap}
 #komBox .top [data-k=hapus]{color:#ff8a9c;border-color:#DC143C}
+#komWel{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,var(--bg,#4a0614),#080808 68%);transition:opacity .4s}
+#komWel.out{opacity:0}
+#komWel .dot{position:absolute;bottom:-10px;border-radius:50%;background:var(--ac,#ff2b55);box-shadow:0 0 8px var(--ac,#ff2b55);animation:komFly linear infinite}
+#komWel .fog{position:absolute;left:-30%;bottom:-20%;width:160%;height:55%;background:radial-gradient(ellipse,#ffffff14,#c9ced60d 40%,transparent 70%);filter:blur(30px);animation:komFog 9s ease-in-out infinite alternate}
+#komWel .komring{position:relative;width:230px;height:230px;display:flex;align-items:center;justify-content:center;flex:none;margin:0 auto}
+#komWel svg{position:absolute;inset:0;width:100%;height:100%;margin:0;transform:rotate(-90deg);filter:drop-shadow(0 0 10px var(--ac,#DC143C))}
+#komWel circle{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:komDraw 1.2s .3s forwards}
+#komWel .komring .lg{position:static;flex:none;margin:0;padding:0;width:150px;height:150px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:70px;background-color:#160308;border:3px solid #c9ced6;box-shadow:0 0 45px var(--ac,#DC143C);animation:komZoom 1.1s 1.2s both}
+#komWel small{letter-spacing:.45em;color:var(--gd,#e6cf9b);margin-top:16px;animation:komUp .8s 2s both}
+#komWel h1{font:800 34px/1.25 Georgia,serif;margin:6px 0;max-width:100%;text-transform:uppercase;text-shadow:0 0 26px var(--ac,#DC143C)}
+#komWel h1 b{display:inline-block;white-space:nowrap}#komWel h1 span{display:inline-block;animation:komUp .6s both}
+#komWel p{color:#c9ced6;max-width:420px;max-height:20vh;overflow:hidden;animation:komUp .8s 3.3s both}
+#komWel button{position:relative;margin-top:18px;padding:14px 34px;border-radius:40px;border:1px solid #c9ced6;background:var(--ac,#DC143C);color:#fff;font-weight:700;letter-spacing:.14em;box-shadow:0 0 24px var(--ac,#dc143c99);animation:komUp .8s 3.6s both}
+@keyframes komDraw{to{stroke-dashoffset:0}}@keyframes komFly{to{transform:translateY(-105vh);opacity:0}}@keyframes komFog{to{transform:translateX(16%)}}
+@keyframes komZoom{from{opacity:0;transform:scale(.3)}}@keyframes komUp{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){#komWel *{animation-duration:.01s!important;animation-delay:0s!important}#komWel .dot{display:none}}
+#komWel{background-size:cover;background-position:center}
 #komBox .post{border-left:3px solid #DC143C}#komBox .post img{margin-top:8px;width:100%}
 #komBox .tgl{display:inline-block;background:#e6cf9b22;color:#e6cf9b;border-radius:999px;padding:3px 10px;font-size:13px;margin:6px 0}
 #komBox{position:fixed;inset:0;z-index:60;background:#0d0508;color:#eee;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 14px 40px}
@@ -9929,7 +9946,7 @@ function komShow(h) {
 }
 async function komList() {
   const { a, mine, m } = await komMine();
-  const item = k => `<div class="c item" data-k="open" data-id="${k.id}">${komLogo(k)}<div><b>${esc(k.name)}</b><small>${k.privat ? '🔒 Privat' : '🌐 Publik'}${k.owner_id === uid ? ' • Milikmu' : m.some(x => x.kom_id === k.id && x.status === 'tunggu') ? ' • Menunggu persetujuan' : ''}</small></div></div>`;
+  const item = k => `<div class="c item" data-k="open" data-w="1" data-id="${k.id}">${komLogo(k)}<div><b>${esc(k.name)}</b><small>${k.privat ? '🔒 Privat' : '🌐 Publik'}${k.owner_id === uid ? ' • Milikmu' : m.some(x => x.kom_id === k.id && x.status === 'tunggu') ? ' • Menunggu persetujuan' : ''}</small></div></div>`;
   const lain = a.filter(k => !mine.includes(k));
   komShow(`<div class="top"><button data-k="x">← Kembali</button></div><div class="hero"><h2>🦉 Komunitas</h2><p>Ketuk grup untuk membukanya.</p></div>
   <button class="add" data-k="new">＋ Tambah Grup</button>
@@ -9964,7 +9981,7 @@ async function komOpen(id) {
   komMine().catch(() => {});
   if (!masuk) komTab = 'info';
   const d = komShow(`<div class="top"><button data-k="list">← Daftar</button><div>${own ? `<button data-k="edit" data-id="${id}">✏️ Ubah</button><button data-k="hapus" data-id="${id}">🗑️ Hapus</button>` : saya ? `<button data-k="keluar" data-id="${id}">${masuk ? 'Keluar' : 'Batalkan permintaan'}</button>` : `<button data-k="join" data-id="${id}">${k.privat ? 'Minta gabung' : 'Gabung'}</button>`}</div></div>
-  <div class="hero">${komLogo(k)}<h2>${esc(k.name)}</h2><p>${esc(k.about)}</p><small>${k.privat ? '🔒 Privat' : '🌐 Publik'}</small></div>
+  <div class="hero">${komLogo(k)}<h2>${esc(k.name)}</h2><p>${esc(k.about)}</p><small>${k.privat ? '🔒 Privat' : '🌐 Publik'}</small>${own ? `<br><button class="main" data-k="samb" data-id="${id}">🎨 Atur sambutan</button>` : ''}</div>
   ${masuk ? `<div class="tabs"><button data-k="tab" data-t="info" data-id="${id}" class="${komTab === 'info' ? 'on' : ''}">📢 Informasi</button><button data-k="tab" data-t="org" data-id="${id}" class="${komTab === 'org' ? 'on' : ''}">👥 Anggota${own && tunggu.length ? ' (' + tunggu.length + ' baru)' : ''}</button></div>` : ''}
   ${own && komTab === 'org' ? ag.filter(a => a.status === 'tunggu').map(a => `<div class="c">${who(a.user_id)} ingin gabung <button data-k="ok" data-id="${id}" data-u="${a.user_id}">Terima</button><button data-k="tolak" data-id="${id}" data-u="${a.user_id}">Tolak</button></div>`).join('') : ''}
   ${masuk && komTab === 'org' ? `<h4>Anggota (${ag.filter(a => a.status === 'ok' && a.user_id !== k.owner_id).length + 1})</h4>${own ? `<button class="add" data-k="tambah" data-id="${id}">＋ Tambah Anggota</button>` : ''}${ag.filter(a => a.status === 'ok' && a.user_id !== uid).map(a => `<div class="c who">${av(a.user_id)}<div><b>${who(a.user_id)}</b><small>${a.user_id === k.owner_id ? 'Pemilik' : 'Anggota'}</small></div>${own ? `<button data-k="tolak" data-id="${id}" data-u="${a.user_id}">Keluarkan</button>` : ''}</div>`).join('') || '<p>Belum ada anggota lain.</p>'}` : ''}
@@ -9994,7 +10011,51 @@ async function komTambah(id) {
   }, 350) };
   inp.focus();
 }
-async function komAct({ k, id, u, p, t }) {
+/* Tema: [nama, latar, warna utama, aksen, harga] — harga asli dicek di server (sambutan.sql) */
+const KOM_TEMA = { merah: ['Scarlet', '#4a0614', '#DC143C', '#e6cf9b', 0], emas: ['Emas Royal', '#3d2c05', '#d4a017', '#fff0b3', 500], samudra: ['Samudra', '#06264a', '#1e90ff', '#9fe8ff', 500], hutan: ['Hutan', '#0b3320', '#1fa866', '#d8f5a2', 500], sakura: ['Sakura', '#4a1030', '#ff5fa2', '#ffd6e7', 500] };
+const komSamb = async id => (await sb.from('kom_sambutan').select().eq('kom_id', id).maybeSingle()).data || { tema: 'merah', dimiliki: [] };
+async function komWelcome(id, coba) {
+  const g = await komQ(sb.from('kom').select('name,logo_url,about').eq('id', id).single());
+  const o = { ...await komSamb(id), ...coba }, t = KOM_TEMA[o.tema] || KOM_TEMA.merah;
+  const w = document.createElement('div'); w.id = 'komWel';
+  w.style.setProperty('--bg', t[1]); w.style.setProperty('--ac', t[2]); w.style.setProperty('--gd', t[3]);
+  if (o.foto) w.style.backgroundImage = `linear-gradient(#000a,#000c),url("${o.foto.replace(/["\\\n]/g, '')}")`;
+  let n = 0;
+  const huruf = g.name.split(' ').map(x => `<b>${[...x].map(c => `<span style="animation-delay:${(2.2 + n++ * .07).toFixed(2)}s">${esc(c)}</span>`).join('')}</b>`).join(' ');
+  const dots = Array.from({ length: 28 }, () => `<i class="dot" style="left:${Math.random() * 100}%;width:${2 + Math.random() * 3}px;aspect-ratio:1;animation-duration:${5 + Math.random() * 6}s;animation-delay:-${Math.random() * 8}s"></i>`).join('');
+  w.innerHTML = `${dots}<div class="fog"></div><div class="komring"><svg viewBox="0 0 230 230" aria-hidden="true"><circle cx="115" cy="115" r="108" pathLength="1" style="stroke:var(--ac,#DC143C)" stroke-width="2"/><circle cx="115" cy="115" r="96" pathLength="1" style="stroke:var(--gd,#e6cf9b)" stroke-width="1"/></svg>${komLogo(g)}</div><small>${esc(o.sapaan || 'WELCOME TO')}</small><h1 aria-label="${esc(g.name)}">${huruf}</h1><p>${esc(o.sub || g.about)}</p><button>MASUK →</button>`;
+  document.body.appendChild(w);
+  await new Promise(ok => w.querySelector('button').onclick = ok);
+  return w;
+}
+async function komToko(id) {
+  const o = await komSamb(id), punya = x => (o.dimiliki || []).includes(x);
+  const label = (x, h) => !h || punya(x) ? 'Pakai' : `Beli ${h} 🪙`;
+  const d = komShow(`<div class="top"><button data-k="open" data-id="${id}">← Kembali</button></div><div class="hero"><h2>🎨 Sambutan Grup</h2><p>Koinmu: ${Number(me.gift_tickets || 0).toLocaleString('id-ID')} 🪙</p></div>
+  <h4>Tema warna</h4><div class="grid">${Object.entries(KOM_TEMA).map(([x, t]) => `<div class="c item" style="background:linear-gradient(160deg,${t[2]},${t[1]})"><b>${t[0]}</b>${o.tema === x ? '<small>✓ Dipakai</small>' : ''}<button data-k="lihat" data-id="${id}" data-t="${x}">Lihat</button><button data-k="beli" data-id="${id}" data-t="${x}" data-h="${t[4]}">${label(x, t[4])}</button></div>`).join('')}</div>
+  <h4>Tulisan sendiri</h4><form class="c" data-i="teks" data-h="1000"><input name="sapaan" maxlength="30" placeholder="Sapaan, mis. SUGENG RAWUH" value="${esc(o.sapaan)}"><textarea name="sub" maxlength="150" placeholder="Kalimat di bawah nama grup">${esc(o.sub)}</textarea><button>${punya('teks') ? 'Simpan' : 'Beli 1000 🪙'}</button></form>
+  <h4>Foto latar sendiri</h4><form class="c" data-i="foto" data-h="2000"><input name="foto" type="file" accept="image/*" required><button>${punya('foto') ? 'Ganti foto' : 'Beli 2000 🪙'}</button></form>`);
+  d.querySelectorAll('form').forEach(f => f.onsubmit = async e => {
+    e.preventDefault(); const i = f.dataset.i, h = +f.dataset.h, b = e.submitter;
+    if (!punya(i) && !confirm(`Beli seharga ${h} koin?`)) return;
+    b.disabled = true;
+    try {
+      if (!punya(i) && Number(me.gift_tickets || 0) < h) throw Error('Koin belum cukup 🪙');
+      const extra = i === 'teks' ? { p_sapaan: f.elements.sapaan.value.trim(), p_sub: f.elements.sub.value.trim() } : { p_foto: await upImg(f.elements.foto.files[0], 1280) };
+      await komBayar(id, i, h, extra);
+    } catch (err) { toast(err.message) }
+    b.disabled = false;
+  });
+}
+async function komBayar(id, item, harga, extra) {
+  me.gift_tickets = await komQ(sb.rpc('kom_beli_sambutan', { p_kom: id, p_item: item, p_maks: harga, ...extra }));
+  toast('Sambutan disimpan 🎉'); await komToko(id);
+}
+async function komAct({ k, id, u, p, t, w, h }) {
+  if (k === 'samb') return komToko(id);
+  if (k === 'lihat') { const el = await komWelcome(id, { tema: t }); el.remove(); return }
+  if (k === 'beli') { const o = await komSamb(id); if (+h && !(o.dimiliki || []).includes(t) && !confirm(`Beli tema ${KOM_TEMA[t][0]} seharga ${h} koin?`)) return; return komBayar(id, t, +h) }
+  if (k === 'open' && w) { komTab = 'info'; const el = await komWelcome(id); try { await komOpen(id) } finally { el.classList.add('out'); setTimeout(() => el.remove(), 400) } return }
   if (k === 'tambah') return komTambah(id);
   if (k === 'open-org') { komTab = 'org'; return komOpen(id) }
   if (k === 'add') { await komQ(sb.from('kom_anggota').insert({ kom_id: id, user_id: u, status: 'ok' })); toast('Anggota ditambahkan.'); komTab = 'org'; return komOpen(id) }
