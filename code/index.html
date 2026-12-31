@@ -702,7 +702,6 @@ html.lite #fx .bo{display:none}
 #roomsOv{position:fixed;inset:0;z-index:45;background:#0c0806}
 #gameOv{position:fixed;inset:0;z-index:46;background:#0c0806}#gameOv.hidden{display:none!important}
 #gameOv iframe{display:block;width:100%;height:100%;border:0;background:#0c0806}
-#gameExit{position:fixed;top:10px;right:10px;z-index:47;padding:6px 14px;border-radius:10px;border:1px solid #c9a24a;background:#14101acc;color:#ffe7a6;font:700 13px system-ui;cursor:pointer}
 #mainOv{position:fixed;inset:0;z-index:47;background:#0c0806;color:#f6e7c1;display:flex;flex-direction:column}#mainOv.hidden{display:none!important}
 #mainOv header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}#mainOv header button{width:40px;height:40px;margin:0;padding:0;background:none;border:0;color:inherit}#mainIsi{flex:1;overflow:auto}
 #updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(20,14,12,.97);border:1.5px solid var(--gold);box-shadow:0 8px 30px #000a;font-size:14px}
@@ -872,6 +871,43 @@ html.lite #fx .bo{display:none}
 #actFab,#actFab.hidden{display:none!important}
 #kebunFab{position:fixed;right:10px;bottom:calc(272px + env(safe-area-inset-bottom));z-index:28;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#8fd45a,#2f6b22);border:2px solid var(--gold);box-shadow:0 4px 16px #000a;font-size:24px;display:grid;place-items:center;padding:0}
 #kebunFab.hidden{display:none!important}
+#komFab{position:fixed;right:10px;bottom:calc(324px + env(safe-area-inset-bottom));z-index:28;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#DC143C,#4a0614);border:2px solid #c9ced6;font-size:22px}
+#komFab.hidden{display:none!important}
+#komFab{background-size:cover;background-position:center}
+#komBox{background:radial-gradient(ellipse at top,#5a0a1c,#0d0508 55%) fixed #0d0508}
+#komBox>*{max-width:620px;margin-left:auto;margin-right:auto}
+#komBox .top{display:flex;justify-content:space-between}
+#komBox .hero{text-align:center;padding:18px 12px;margin:8px auto;border-radius:22px;border:1px solid #DC143C88;background:linear-gradient(160deg,#dc143c33,#ffffff08);box-shadow:0 0 24px #dc143c33}
+#komBox .hero .lg{display:block;width:86px;height:86px;margin:0 auto 8px;border:3px solid #e6cf9b}
+#komBox span.lg{display:inline-grid;place-items:center;background:#4a0614;font-size:1.5em}
+#komBox .item{display:flex;align-items:center;gap:4px;cursor:pointer;background:#ffffff0d}
+#komBox .item small{display:block;color:#c9ced6}
+#komBox .tabs{display:flex;gap:6px}#komBox .tabs button{flex:1}
+#komBox .on,#komBox .main{background:#DC143C;border-color:#e6cf9b}
+#komBox h4{color:#e6cf9b;margin-top:18px;margin-bottom:6px;font-size:15px}
+#komBox button{min-height:42px;border-radius:999px;font-weight:700;padding:9px 18px;cursor:pointer;transition:transform .1s}
+#komBox button:active{transform:scale(.95)}#komBox button:disabled{opacity:.5}
+#komBox .top{position:sticky;top:0;z-index:2;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;background:#1a060bee}
+#komBox .add{display:block;width:100%;margin:10px auto;min-height:54px;font-size:17px;background:linear-gradient(135deg,#ff2b55,#8b0d27);border:1px solid #e6cf9b;box-shadow:0 6px 20px #dc143c66}
+#komBox .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#komBox .item{flex-direction:column;text-align:center;margin:0;padding:16px 8px;border-radius:20px;background:linear-gradient(160deg,#dc143c2e,#ffffff0a)}
+#komBox .item .lg{width:68px;height:68px;margin:0 0 8px;border:2px solid #e6cf9b}
+#komBox form button{width:100%;margin-top:10px;background:#DC143C;border-color:#e6cf9b}
+#komBox summary{list-style:none;text-align:center;font-weight:700;cursor:pointer}
+#komBox .c{border-radius:18px;background:#ffffff0c;box-shadow:0 4px 14px #0006}
+#komBox .who{display:flex;align-items:center;gap:10px;white-space:normal}
+#komBox .who div{flex:1;min-width:0}#komBox .who small{display:block;color:#c9ced6}
+#komBox .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#DC143C,#4a0614);border:2px solid #e6cf9b}
+#komBox .top{flex-wrap:nowrap}#komBox .top>div{display:flex;gap:6px}
+#komBox .top button{margin:0;min-height:40px;padding:8px 14px;font-size:14px;white-space:nowrap}
+#komBox .top [data-k=hapus]{color:#ff8a9c;border-color:#DC143C}
+#komBox .post{border-left:3px solid #DC143C}#komBox .post img{margin-top:8px;width:100%}
+#komBox .tgl{display:inline-block;background:#e6cf9b22;color:#e6cf9b;border-radius:999px;padding:3px 10px;font-size:13px;margin:6px 0}
+#komBox{position:fixed;inset:0;z-index:60;background:#0d0508;color:#eee;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 14px 40px}
+#komBox :is(button,input,textarea){font:inherit;color:#fff;background:#1d0d12;border:1px solid #c9ced655;border-radius:12px;padding:9px 12px;margin:4px 4px 4px 0}
+#komBox :is(input:not([type=checkbox],[type=file]),textarea){width:100%}
+#komBox .c{border:1px solid #c9ced633;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-line}
+#komBox img{max-width:100%;border-radius:10px}#komBox .lg{width:46px;height:46px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
 #actFab{background:radial-gradient(circle at 50% 30%,#4a2c60,#1a0f22);border:2px solid var(--gold)}
 #actFab svg{width:32px;height:32px;pointer-events:none}
 #actFab.new{animation:evWig 1.6s ease-in-out infinite}
@@ -2120,7 +2156,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </style>
 <style>
 /* Tombol Pandu (AI), event, dan peti misi hanya tampil di menu Postingan */
-body:has(#pgPosts.hidden) :is(#botFab,#actFab,#kebunFab,#petiFab,#botHello){display:none!important}
+body:has(#pgPosts.hidden) :is(#botFab,#actFab,#komFab,#kebunFab,#petiFab,#botHello){display:none!important}
 /* Reaksi emoji chat */
 #chat .row :is(.bub,.gbub,.voicebubble),#dmFeed .dmline{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #chat .row img,#dmFeed .dmline img{-webkit-touch-callout:none}
@@ -2259,7 +2295,7 @@ body:has(#pgPosts.hidden) :is(#botFab,#actFab,#kebunFab,#petiFab,#botHello){disp
   <button data-t="me" onclick="H.tab('me')"><i><span class="ms">person</span></i>Profil<em class="nb"></em></button>
 </nav>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="kebunFab" class="hidden" onclick="H.kebun()" title="Kebun Ceria" aria-label="Kebun Ceria">🌱</button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="mainOv" class="hidden"><header><button onclick="H.closeGameMenu()" aria-label="Kembali"><span class="ms">arrow_back</span></button><b>Game</b></header><div id="mainIsi"></div></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game"></iframe><button id="gameExit" type="button" onclick="closeGameFrame()">Keluar</button></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="petiIc" viewBox="0 0 48 48"><defs><linearGradient id="pgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9962f"/></linearGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2f14"/></linearGradient></defs><path d="M6 21C6 11 14 6 24 6s18 5 18 15Z" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><rect x="6" y="21" width="36" height="19" rx="2.5" fill="url(#pgB)" stroke="#3a1c0a" stroke-width="1.5"/><path d="M6 21H42" stroke="url(#pgA)" stroke-width="3"/><rect x="11" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="33" y="8" width="4" height="32" rx="1" fill="url(#pgA)"/><rect x="19.5" y="17" width="9" height="11" rx="2.2" fill="url(#pgA)" stroke="#3a1c0a" stroke-width="1.2"/><circle cx="24" cy="22" r="1.8" fill="#3a1c0a"/><path d="M24 23.5V26" stroke="#3a1c0a" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12Q13 9 17 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/></symbol></svg><button id="petiFab" class="hidden" onclick="H.peti()" title="Peti Misi Event"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><use href="#petiIc"/></svg><b class="pn" style="display:none"></b></button><button id="botFab" class="hidden" onclick="H.bot()" title="Tanya Pandu (pemandu)"><span class="ms">smart_toy</span></button><button id="komFab" class="hidden" onclick="H.kom()" title="Komunitas" aria-label="Komunitas">🦉</button><button id="kebunFab" class="hidden" onclick="H.kebun()" title="Kebun Ceria" aria-label="Kebun Ceria">🌱</button><button id="actFab" class="hidden" onclick="H.gameEvent()" title="Game &amp; Event"><svg id="actFabImg" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1600" stroke-width="2" stroke-linejoin="round"><rect x="9" y="23" width="30" height="19" rx="3" style="fill:var(--gold)"/><rect x="6" y="17" width="36" height="8" rx="3" style="fill:var(--gold)"/><path d="M24 17C17 17 11 14 13 10s9-1 11 7c2-8 9-11 11-7s-4 7-11 7Z" fill="#ff6f9f"/><path d="M21 17h6v25h-6Z" fill="#ff6f9f"/></g><path d="m40 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/></svg></button><div id="botHello" class="hidden"></div><div id="postView" class="hidden" onclick="H.closePost()"></div><div id="reel" class="hidden"></div><div id="ratePop" class="hidden"></div><div id="mainOv" class="hidden"><header><button onclick="H.closeGameMenu()" aria-label="Kembali"><span class="ms">arrow_back</span></button><b>Game</b></header><div id="mainIsi"></div></div><div id="gameOv" class="hidden"><iframe id="gameFrame" title="Game Koin"></iframe></div><div id="roomsOv" class="hidden"><iframe id="roomsFrame" title="Room" allow="microphone"></iframe></div><div id="sheet" class="hidden"></div><div id="fx"></div><div id="svipPop" class="hidden"></div><div id="entranceFX" class="hidden"></div><div id="chestFX" class="hidden"></div><div id="storyView" class="storyview hidden"></div><div id="rgOv" class="hidden"></div><div id="rgInv" class="hidden"></div><div id="toast"></div><div id="nbanner"></div><div id="updBar" class="hidden"><span class="ms">system_update</span><b>Versi baru tersedia</b><button onclick="H.reloadApp()">Perbarui</button></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -4507,7 +4543,7 @@ async function startRoom() {
   if (inRoom) return;
   $('#setup').classList.add('hidden'); $('#room').style.display = 'flex'; $('#nav').classList.remove('hidden'); inRoom = true;
   prof[uid] = { ...prof[uid], ...me }; applyTheme(); nLoad(); logVisit();
-  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); $('#kebunFab')?.classList.remove('hidden'); botWelcome(); misBoot(); rxStart(); bgStart(); lsStart();
+  $('#botFab')?.classList.remove('hidden'); $('#actFab')?.classList.remove('hidden'); $('#kebunFab')?.classList.remove('hidden'); $('#komFab')?.classList.remove('hidden'); komMine().catch(() => {}); botWelcome(); misBoot(); rxStart(); bgStart(); lsStart();
   setTimeout(cleanupDMs, 6000); clearInterval(startRoom.dc); startRoom.dc = setInterval(cleanupDMs, 30 * 60 * 1000);
   settings = (await sb.from('room_settings').select('*').single()).data || settings;
   await loadTitleRules();
@@ -7755,8 +7791,6 @@ H.gameMenu = () => {
   pipoRefresh().catch(() => {});
 };
 H.closeGameMenu = () => $('#mainOv').classList.add('hidden');
-function closeGameFrame() { $('#gameOv').classList.add('hidden'); $('#gameFrame').src = 'about:blank'; }
-window.addEventListener('message', e => { if (e.data && e.data.type === 'eldoria-exit') closeGameFrame(); });
 H.openGame = id => {
   const g = GAMES_LIST.find(x => x.id === id);
   if (!g) return;
@@ -9874,6 +9908,112 @@ H.stuUSave = async () => {
 }
 loadCustomDesigns().catch(() => {});
 sb.channel('custom-designs').on('postgres_changes', { event: '*', schema: 'public', table: 'custom_designs' }, () => { loadCustomDesigns.sig = ''; loadCustomDesigns() }).subscribe();
+
+/* ===== Komunitas (tabel kom, kom_anggota, kom_post) ===== */
+const komQ = async q => { const { data, error } = await q; if (error) { toast(/schema cache|does not exist/i.test(error.message) ? 'Jalankan komunitas.sql dulu di Supabase.' : error.message); throw error } return data };
+const komLogo = k => k.logo_url ? `<img class="lg" src="${esc(k.logo_url)}" alt="">` : '<span class="lg">🦉</span>';
+let komTab = 'info';
+/* Bulatan memakai logo grup yang terakhir dibuka, atau grup pertama yang diikuti */
+async function komMine() {
+  const [a, m] = await Promise.all([komQ(sb.from('kom').select().order('created_at', { ascending: false }).limit(100)), komQ(sb.from('kom_anggota').select().eq('user_id', uid))]);
+  const ikut = k => k.owner_id === uid || m.some(x => x.kom_id === k.id && x.status === 'ok');
+  let last; try { last = localStorage.getItem('kom_last') } catch {}
+  const mine = a.filter(ikut), aktif = mine.find(k => k.id === last) || mine[0], fab = $('#komFab');
+  if (fab) { const url = (aktif?.logo_url || '').replace(/["\\\n]/g, ''); fab.style.backgroundImage = url ? `url("${url}")` : ''; fab.textContent = url ? '' : '🦉'; fab.title = aktif?.name || 'Komunitas' }
+  return { a, mine, m };
+}
+function komShow(h) {
+  let d = $('#komBox'); if (!d) { d = document.createElement('div'); d.id = 'komBox'; document.body.appendChild(d) }
+  d.innerHTML = h; d.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; b.disabled = true; komAct(b.dataset).catch(() => {}).finally(() => b.disabled = false) };
+  return d;
+}
+async function komList() {
+  const { a, mine, m } = await komMine();
+  const item = k => `<div class="c item" data-k="open" data-id="${k.id}">${komLogo(k)}<div><b>${esc(k.name)}</b><small>${k.privat ? '🔒 Privat' : '🌐 Publik'}${k.owner_id === uid ? ' • Milikmu' : m.some(x => x.kom_id === k.id && x.status === 'tunggu') ? ' • Menunggu persetujuan' : ''}</small></div></div>`;
+  const lain = a.filter(k => !mine.includes(k));
+  komShow(`<div class="top"><button data-k="x">← Kembali</button></div><div class="hero"><h2>🦉 Komunitas</h2><p>Ketuk grup untuk membukanya.</p></div>
+  <button class="add" data-k="new">＋ Tambah Grup</button>
+  <h4>Grup saya (${mine.length})</h4>${mine.length ? `<div class="grid">${mine.map(item).join('')}</div>` : '<p>Kamu belum ikut grup. Gabung di bawah atau tambah sendiri.</p>'}
+  <h4>Jelajahi grup lain</h4>${lain.length ? `<div class="grid">${lain.map(item).join('')}</div>` : '<p>Belum ada grup lain.</p>'}`);
+}
+function komForm(k) {
+  const d = komShow(`<button data-k="${k ? 'open' : 'list'}" data-id="${k?.id || ''}">← Batal</button><form><h3>${k ? 'Ubah grup' : 'Tambah grup'}</h3>
+  <input name="nama" placeholder="Nama" required minlength="3" maxlength="40" value="${esc(k?.name)}">
+  <textarea name="about" placeholder="Deskripsi" maxlength="300">${esc(k?.about)}</textarea>
+  <label>Logo <input name="logo" type="file" accept="image/*"></label><br>
+  <label><input name="privat" type="checkbox" ${!k || k.privat ? 'checked' : ''}> Privat (harus disetujui pemilik)</label><br><button>Simpan</button></form>`);
+  d.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); const f = e.target.elements, b = e.submitter; b.disabled = true;
+    try {
+      const v = { name: f.nama.value.trim(), about: f.about.value.trim(), privat: f.privat.checked };
+      if (f.logo.files[0]) v.logo_url = await upImg(f.logo.files[0], 400);
+      const row = await komQ((k ? sb.from('kom').update(v).eq('id', k.id) : sb.from('kom').insert(v)).select().single());
+      await komOpen(row.id);
+    } catch (err) { toast(err.message); b.disabled = false }
+  };
+}
+async function komOpen(id) {
+  const [k, ag, ps] = await Promise.all([komQ(sb.from('kom').select().eq('id', id).single()), komQ(sb.from('kom_anggota').select().eq('kom_id', id)), komQ(sb.from('kom_post').select().eq('kom_id', id).order('created_at', { ascending: false }).limit(50))]);
+  const own = k.owner_id === uid, saya = ag.find(a => a.user_id === uid), masuk = own || saya?.status === 'ok';
+  const ids = [...new Set([...ag, ...ps].map(x => x.user_id || x.author_id))];
+  const nm = Object.fromEntries((ids.length ? await komQ(sb.from('profiles').select('id,name').in('id', ids)) : []).map(p => [p.id, p.name]));
+  const who = i => esc(nm[i] || 'Anggota');
+  const av = i => `<span class="av">${esc([...(nm[i] || 'A')][0].toUpperCase())}</span>`;
+  const tunggu = ag.filter(a => a.status === 'tunggu');
+  if (masuk) try { localStorage.setItem('kom_last', id) } catch {}
+  komMine().catch(() => {});
+  if (!masuk) komTab = 'info';
+  const d = komShow(`<div class="top"><button data-k="list">← Daftar</button><div>${own ? `<button data-k="edit" data-id="${id}">✏️ Ubah</button><button data-k="hapus" data-id="${id}">🗑️ Hapus</button>` : saya ? `<button data-k="keluar" data-id="${id}">${masuk ? 'Keluar' : 'Batalkan permintaan'}</button>` : `<button data-k="join" data-id="${id}">${k.privat ? 'Minta gabung' : 'Gabung'}</button>`}</div></div>
+  <div class="hero">${komLogo(k)}<h2>${esc(k.name)}</h2><p>${esc(k.about)}</p><small>${k.privat ? '🔒 Privat' : '🌐 Publik'}</small></div>
+  ${masuk ? `<div class="tabs"><button data-k="tab" data-t="info" data-id="${id}" class="${komTab === 'info' ? 'on' : ''}">📢 Informasi</button><button data-k="tab" data-t="org" data-id="${id}" class="${komTab === 'org' ? 'on' : ''}">👥 Anggota${own && tunggu.length ? ' (' + tunggu.length + ' baru)' : ''}</button></div>` : ''}
+  ${own && komTab === 'org' ? ag.filter(a => a.status === 'tunggu').map(a => `<div class="c">${who(a.user_id)} ingin gabung <button data-k="ok" data-id="${id}" data-u="${a.user_id}">Terima</button><button data-k="tolak" data-id="${id}" data-u="${a.user_id}">Tolak</button></div>`).join('') : ''}
+  ${masuk && komTab === 'org' ? `<h4>Anggota (${ag.filter(a => a.status === 'ok' && a.user_id !== k.owner_id).length + 1})</h4>${own ? `<button class="add" data-k="tambah" data-id="${id}">＋ Tambah Anggota</button>` : ''}${ag.filter(a => a.status === 'ok' && a.user_id !== uid).map(a => `<div class="c who">${av(a.user_id)}<div><b>${who(a.user_id)}</b><small>${a.user_id === k.owner_id ? 'Pemilik' : 'Anggota'}</small></div>${own ? `<button data-k="tolak" data-id="${id}" data-u="${a.user_id}">Keluarkan</button>` : ''}</div>`).join('') || '<p>Belum ada anggota lain.</p>'}` : ''}
+  ${masuk && komTab === 'info' ? `<details><summary class="c main">✏️ Tulis informasi atau kegiatan</summary><form><textarea name="isi" placeholder="Tulis informasi atau kegiatan" required maxlength="3000"></textarea><label>Tanggal kegiatan <input name="tgl" type="date"></label><label>Foto <input name="foto" type="file" accept="image/*"></label><button class="main">Kirim</button></form></details>` : ''}
+  ${komTab === 'org' ? '' : !masuk && k.privat ? '<div class="c">🔒 Isi grup hanya untuk anggota. Tekan Minta gabung di atas.</div>' : ps.map(p => `<div class="c post"><div class="who">${av(p.author_id)}<div><b>${who(p.author_id)}</b><small>${new Date(p.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' })}</small></div></div>${p.event_date ? `<span class="tgl">📅 Kegiatan: ${new Date(p.event_date + 'T00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}</span><br>` : ''}${esc(p.body)}${p.image_url ? `<br><img loading="lazy" src="${esc(p.image_url)}" alt="">` : ''}${own || p.author_id === uid ? `<br><button data-k="del" data-id="${id}" data-p="${p.id}">Hapus</button>` : ''}</div>`).join('') || '<p>Belum ada postingan.</p>'}`);
+  const f = d.querySelector('form');
+  if (f) f.onsubmit = async e => {
+    e.preventDefault(); const el = f.elements, b = e.submitter; b.disabled = true;
+    try {
+      const image_url = el.foto.files[0] ? await upImg(el.foto.files[0], 1280) : null;
+      await komQ(sb.from('kom_post').insert({ kom_id: id, body: el.isi.value, event_date: el.tgl.value || null, image_url }));
+      await komOpen(id);
+    } catch (err) { toast(err.message); b.disabled = false }
+  };
+}
+async function komTambah(id) {
+  const d = komShow(`<div class="top"><button data-k="open-org" data-id="${id}">← Kembali</button></div><div class="hero"><h2>Tambah Anggota</h2><p>Cari nama, lalu tekan Tambah.</p></div><input placeholder="Ketik minimal 2 huruf nama" aria-label="Cari nama"><div></div>`);
+  const inp = d.querySelector('input'), out = inp.nextElementSibling; let tm, urut = 0;
+  inp.oninput = () => { clearTimeout(tm); const n = ++urut; tm = setTimeout(async () => {
+    const q = inp.value.trim().replace(/[%_\\]/g, ''); if (q.length < 2) { out.innerHTML = ''; return }
+    try {
+      const [ag, k, ps] = await Promise.all([komQ(sb.from('kom_anggota').select('user_id').eq('kom_id', id)), komQ(sb.from('kom').select('owner_id').eq('id', id).single()), komQ(sb.from('profiles').select('id,name').ilike('name', `%${q}%`).limit(30))]);
+      if (n !== urut) return;
+      const ada = new Set([k.owner_id, ...ag.map(a => a.user_id)]);
+      out.innerHTML = ps.filter(x => !ada.has(x.id)).map(x => `<div class="c who"><span class="av">${esc([...(x.name || 'A')][0].toUpperCase())}</span><div><b>${esc(x.name)}</b></div><button class="main" data-k="add" data-id="${id}" data-u="${x.id}">Tambah</button></div>`).join('') || '<p>Tidak ada nama baru yang cocok.</p>';
+    } catch {}
+  }, 350) };
+  inp.focus();
+}
+async function komAct({ k, id, u, p, t }) {
+  if (k === 'tambah') return komTambah(id);
+  if (k === 'open-org') { komTab = 'org'; return komOpen(id) }
+  if (k === 'add') { await komQ(sb.from('kom_anggota').insert({ kom_id: id, user_id: u, status: 'ok' })); toast('Anggota ditambahkan.'); komTab = 'org'; return komOpen(id) }
+  if (k === 'open') komTab = 'info';
+  if (k === 'tab') { komTab = t; return komOpen(id) }
+  if (k === 'x') { komMine().catch(() => {}); return $('#komBox').remove() }
+  if (k === 'list') return komList();
+  if (k === 'new') return komForm();
+  if (k === 'open') return komOpen(id);
+  if (k === 'edit') return komForm(await komQ(sb.from('kom').select().eq('id', id).single()));
+  if (k === 'hapus') { if (!confirm('Hapus komunitas beserta semua isinya?')) return; await komQ(sb.from('kom').delete().eq('id', id)); return komList() }
+  if (k === 'join') { const c = await komQ(sb.from('kom').select('privat').eq('id', id).single()); await komQ(sb.from('kom_anggota').insert({ kom_id: id, status: c.privat ? 'tunggu' : 'ok' })) }
+  if (k === 'keluar') await komQ(sb.from('kom_anggota').delete().match({ kom_id: id, user_id: uid }));
+  if (k === 'ok') await komQ(sb.from('kom_anggota').update({ status: 'ok' }).match({ kom_id: id, user_id: u }));
+  if (k === 'tolak') await komQ(sb.from('kom_anggota').delete().match({ kom_id: id, user_id: u }));
+  if (k === 'del') { if (!confirm('Hapus postingan ini?')) return; await komQ(sb.from('kom_post').delete().eq('id', p)) }
+  return komOpen(id);
+}
+H.kom = () => komList().catch(() => {});
 </script>
 <style>
 #a2hs{position:fixed;z-index:77;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:16px;border-radius:20px;background:#1c1410;border:1px solid #f5c15a66;color:#f4ead9;box-shadow:0 10px 30px #000a}
