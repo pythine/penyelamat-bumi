@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Voice & Gift Room</title>
 <link rel="manifest" href="manifest.json">
+<script>/* daftarkan cache sedini mungkin, tidak menunggu server */ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {})</script>
 <meta name="theme-color" content="#0c0806">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -8736,7 +8737,7 @@ function appUpdated() {
 H.reloadApp = () => location.reload();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if (d.type === 'SW_UPDATED' && /\/(index\.html)?$/.test(d.path || '')) appUpdated() });
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+  (f => document.readyState === 'complete' ? f() : addEventListener('load', f))(() => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
     const ask = m => (navigator.serviceWorker.controller || reg.active)?.postMessage(m);
     const check = () => { reg.update().catch(() => {}); ask({ type: 'CHECK' }) };
     setInterval(() => { if (!document.hidden) check() }, 300000);
