@@ -2692,7 +2692,37 @@ function noteTitle() {
   if (now.l && now.end > Date.now() && now.end - Date.now() < 3 * 864e5)
     pushNotif({ key: 'tsoon:' + now.end, type: 'level', icon: '⏳', title: 'Gelar hampir habis', text: `${tierName(now.l)} berakhir kurang dari 3 hari. Beri hadiah untuk memperpanjang.`, tab: 'me', act: { k: 'tab', t: 'me' } });
 }
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+/* ---------- Simpan data di HP: buka ulang lebih cepat + bisa melihat data terakhir saat offline ---------- */
+const DATA_CACHE = 'app-data-v1'; /* sengaja tanpa awalan "vgr-" supaya tidak dihapus sw.js */
+const REST = SUPABASE_URL + '/rest/v1/';
+const savedSession = () => { try { return JSON.parse(localStorage.getItem('sb-' + new URL(SUPABASE_URL).host.split('.')[0] + '-auth-token')) } catch { return null } };
+const FAST = /^(gift_catalog|gift_videos|custom_designs|title_rules|site_theme|svip_entrances)\?/; /* jarang berubah: tampil dari simpanan dulu */
+const KEEP = /^(profiles|rooms|posts|post_likes|post_comments|messages|direct_messages|friends|relations|rpc\/list_rooms)(\?|$)/; /* cadangan saat offline */
+async function dataFetch(input, init = {}) {
+  const url = String(input?.url || input), method = (init.method || 'GET').toUpperCase(), who = savedSession()?.user?.id;
+  const path = url.startsWith(REST) ? url.slice(REST.length) : '';
+  const probe = /[?&]limit=1(&|$)/.test(path) && /^(profiles\?select=(avatar_border|seat_banner)|(rooms|relations)\?select=id&)/.test(path);
+  const fast = method === 'GET' && (FAST.test(path) || probe);
+  const readable = (method === 'GET' && (fast || KEEP.test(path))) || (method === 'POST' && path.startsWith('rpc/list_rooms'));
+  if (!readable || !who || !('caches' in self)) return fetch(input, init);
+  let cache, key, hit;
+  try {
+    cache = await caches.open(DATA_CACHE);
+    const accept = new Headers(init.headers).get('accept') || '';
+    key = url + (url.includes('?') ? '&' : '?') + '_k=' + encodeURIComponent([who, accept, method === 'POST' ? init.body : ''].join('|'));
+    hit = await cache.match(key);
+  } catch { return fetch(input, init) }
+  const net = () => fetch(input, init).then(async res => {
+    if (res.ok) try {
+      await cache.put(key, res.clone());
+      const all = await cache.keys(); if (all.length > 200) await Promise.all(all.slice(0, all.length - 200).map(k => cache.delete(k)));
+    } catch {}
+    return res;
+  });
+  if (fast && hit) { net().catch(() => {}); return hit }
+  try { return await net() } catch (e) { if (hit) return hit; throw e }
+}
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: dataFetch } });
 /* Simpan token login agar kursi bisa dihapus saat tab ditutup (fetch keepalive tetap jalan walau halaman sudah hilang) */
 let authToken = '';
 sb.auth.onAuthStateChange((_e, sess) => { authToken = sess?.access_token || '' });
@@ -3371,7 +3401,7 @@ H.hostDelEnt = async id => {
 };
 
 /* ---------- 1. Auth anonim + setup profil ---------- */
-const { data: { session } } = await sb.auth.getSession();
+const session = (!navigator.onLine && savedSession()) || (await sb.auth.getSession()).data.session; /* offline: pakai akun tersimpan */
 /* Login anonim hanya terjadi saat belum punya sesi. Jika CAPTCHA aktif, token Turnstile wajib: salinan web di domain lain
    (localhost, hosting orang lain) tidak bisa mendapat token karena Site Key terikat ke daftar domain. */
 function getCaptchaToken() {
@@ -7514,8 +7544,9 @@ H.fotoInvite = async () => {
   if (error) return toast(error.message);
   H.close(); H.foto(code); toast('Undangan foto terkirim. Menunggu ' + (dmPeer?.name || 'teman') + ' bergabung 📸');
 };
-H.fotoJoin = code => { H.close(); H.foto(String(code || '')) };
+H.fotoJoin = code => { if (!/^[A-Z0-9]{6}$/.test(code)) return; H.close(); H.foto(code) };
 function fotoBubble(code, mine, at) {
+  if (!/^[A-Z0-9]{6}$/.test(code)) return '<i style="opacity:.6">(undangan foto tidak valid)</i>'; /* isi pesan dari pengirim: jangan masuk ke onclick tanpa validasi */
   const old = Date.now() - Date.parse(at) > FOTO_TTL;
   return `<div class="fotoinv"><b>📸 Ajak foto jarak jauh</b><small>${old ? 'Undangan sudah berakhir' : mine ? 'Menunggu temanmu bergabung' : 'Ketuk untuk bergabung'}</small>${old ? '' : `<button class="sm" onclick="H.fotoJoin('${esc(code)}')">${mine ? 'Buka lagi' : 'Gabung'}</button>`}</div>`;
 }
