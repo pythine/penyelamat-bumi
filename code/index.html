@@ -2697,7 +2697,7 @@ const DATA_CACHE = 'app-data-v1'; /* sengaja tanpa awalan "vgr-" supaya tidak di
 const REST = SUPABASE_URL + '/rest/v1/';
 const savedSession = () => { try { return JSON.parse(localStorage.getItem('sb-' + new URL(SUPABASE_URL).host.split('.')[0] + '-auth-token')) } catch { return null } };
 const FAST = /^(gift_catalog|gift_videos|custom_designs|title_rules|site_theme|svip_entrances)\?/; /* jarang berubah: tampil dari simpanan dulu */
-const KEEP = /^(profiles|rooms|posts|post_likes|post_comments|messages|direct_messages|friends|relations|rpc\/list_rooms)(\?|$)/; /* cadangan saat offline */
+const KEEP = /^(room_settings|profiles|rooms|posts|post_likes|post_comments|messages|direct_messages|friends|relations|rpc\/list_rooms)(\?|$)/; /* cadangan saat offline */
 async function dataFetch(input, init = {}) {
   const url = String(input?.url || input), method = (init.method || 'GET').toUpperCase(), who = savedSession()?.user?.id;
   const path = url.startsWith(REST) ? url.slice(REST.length) : '';
@@ -3467,6 +3467,7 @@ function drawAv() {
 drawAv();
 H.upSetup = () => pick(async f => { toast('Mengunggah foto…'); try { avatar = await upAvatar(f, 256); drawAv(); toast('Foto siap ✅') } catch (e) { toast(e.message || 'Gagal mengunggah foto') } });
 async function ensureProfile() {
+  if (!navigator.onLine && me?.id) return me; /* offline: pakai profil tersimpan, jangan menulis ke server */
   const name = ($('#nm').value.trim() || 'Anon').slice(0, 16), av = avatar;
   if (!av) return toast('Upload foto profil dulu 📷');
   const { error } = await sb.from('profiles').upsert({ id: uid, name, avatar: av });
